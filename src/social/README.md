@@ -47,3 +47,12 @@ Run: `NODE_PATH=$(npm root -g) node reel.js [voice] [45]` (needs @fontsource/hee
 `ffmpeg -i v.mp4 -i voice/narration.m4a -filter_complex "[1:a]highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -shortest -movflags +faststart out.mp4`.
 Add times such as `3,12.8,22` to get preview stills instead of frames.
 Posts for LinkedIn, Facebook, X and Instagram are in `launch/settlements-posts.md`.
+
+## Block reel (Hebrew, 29 Nov 2026)
+
+`reel/block/reel.js` films the block article's own simulation (it loads `src/block/core.js`, `basemap.js` and `engine.js`): before the works, what would have happened without the flip, today, then an end card. Captions only, silent audio track.
+Files: `block-reel-9x16.mp4` (1080x1920), `block-reel-4x5.mp4` (1080x1350), 26.5s each, `cover.jpg`, and `block-card-4x5.png` (a still with the three bottom-line numbers).
+Run: `NODE_PATH=$(npm root -g) node reel.js [45]` (needs @fontsource/heebo and @fontsource/ibm-plex-sans-hebrew), then
+`ffmpeg -framerate 30 -i f/%04d.jpg -f lavfi -i anullsrc=r=44100:cl=stereo -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -movflags +faststart block-reel-9x16.mp4` (use `f45/` for the feed cut).
+`node reel.js card` makes the still. Add times such as `2,9,15` to get preview stills. `script.md` has the subtitle lines.
+Posts are in `launch/block-posts.md`.

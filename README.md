@@ -12,3 +12,4 @@ Interactive data stories.
 - [One Day in Five](https://yonatanback.com/winter/): how often a toddler in daycare gets sick in winter, in Hebrew. A simulated class of 16, Israeli RSV and flu weeks, and the studies behind it.
 - [Every Kid Thought the Ship Was Theirs](https://yonatanback.com/ships/): the wooden pirate ship playgrounds of 1988 Israel, in Hebrew. A map of 29 ships, the maker, how they ended, and a 3D ship to walk on.
 - [When Was Your Town Founded?](https://yonatanback.com/settlements/): every Jewish locality in Israel by founding year, 1870 to today, in Hebrew. A map you can play and search, eight period maps, and how settlement moved south.
+- [They Flipped Half a Street. Did It Help?](https://yonatanback.com/block/): King George Street in Tel Aviv went one-way and half of Shimshon Street was flipped, in Hebrew. A running simulation of one block, before and after.

@@ -4,3 +4,7 @@ src/social/reel/winter/p*.png
 src/social/reel/winter/_*
 src/social/reel/winter/reel.html
 src/shotmaking/raw/
+src/block/draft.html
+src/social/reel/block/f*/
+src/social/reel/block/_*
+__pycache__/
