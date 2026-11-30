@@ -120,7 +120,7 @@ function drawTop(){const g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g
 }
 function frame(t){
  if(!rev0)rev0=t;const u=Math.min(1,(t-rev0)/REV),e=1-Math.pow(1-u,2.2),front=e*maxD;
- if(ptr<order.length){let to=ptr;if(O.anim==='off')to=order.length;else if(O.anim==='source'){const f=Math.pow(u,2.4)*maxS;   // slow start: most streams are short, the long trunks fill lastwhile(to<order.length&&st[order[to]]<=f)to++}else while(to<order.length&&dn[order[to]]<=front)to++;if(u>=1)to=order.length;grow(to)}
+ if(ptr<order.length){let to=ptr;if(O.anim==='off')to=order.length;else if(O.anim==='source'){const f=Math.pow(u,2.4)*maxS;/* slow start: most streams are short, the long trunks fill last */while(to<order.length&&st[order[to]]<=f)to++}else while(to<order.length&&dn[order[to]]<=front)to++;if(u>=1)to=order.length;grow(to)}
  const g=anim.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
  if(u>=1||O.anim==='off'){g.globalCompositeOperation='lighter';g.globalAlpha=O.anim==='off'?.75:Math.min(.75,(t-rev0-REV)/900);g.setLineDash([1.4,9.6]);g.lineDashOffset=-(t/1000*8)%11;
   for(const k in BIG){const [d,w]=k.split('|');g.strokeStyle='#fff';g.lineWidth=+w+.2;g.stroke(BIG[k])}
