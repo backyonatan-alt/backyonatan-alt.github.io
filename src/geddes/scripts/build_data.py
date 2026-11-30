@@ -156,13 +156,27 @@ for (nm,c),L in named.items():
 NS=[('הירקון','הירקון'),('בן יהודה','בן יהודה'),('דיזנגוף','דיזנגוף'),('אבן גבירול','אבן גבירול')]
 EW=[('בוגרשוב','בוגרשוב'),('פרישמן','פרישמן'),('י. ל. גורדון','גורדון'),('שדרות דוד בן גוריון','שד׳ בן גוריון'),('ארלוזורוב','ארלוזורוב'),("ז'בוטינסקי","ז'בוטינסקי"),('שדרות נורדאו','שד׳ נורדאו')]
 zone=plan.buffer(45)
-def street(nm):
+def street(nm,ns):
+    # the street's pieces inside the plan, with short straight links over gaps that lie along the street (works, unnamed bits)
     L=[l for (n,c),ls in named.items() if n==nm for l in ls]
-    g=unary_union(L).intersection(zone);out=[]
+    g=unary_union(L).intersection(zone);P=[]
     for q in (g.geoms if hasattr(g,'geoms') else [g]):
-        if q.geom_type=='LineString' and q.length>25: out.append(ring(list(q.simplify(2).coords)))
-    return out
-grid={'ns':[[show,street(nm)] for nm,show in NS],'ew':[[show,street(nm)] for nm,show in EW]}
+        if q.geom_type=='LineString' and q.length>25: P.append(list(q.simplify(2).coords))
+    ends=[(k,e,pc[e]) for k,pc in enumerate(P) for e in (0,-1)]
+    allp=[p for pc in P for p in pc];ax=1 if ns else 0
+    lo=min(allp,key=lambda p:p[ax]);hi=max(allp,key=lambda p:p[ax]);bear=math.atan2(hi[1]-lo[1],hi[0]-lo[0])
+    links=[]
+    for k,e,p in ends:
+        best=None
+        for k2,e2,p2 in ends:
+            if k2==k: continue
+            dd=math.dist(p,p2)
+            if 8<dd<170:
+                a=math.atan2(p2[1]-p[1],p2[0]-p[0]);da=abs((a-bear+math.pi/2)%math.pi-math.pi/2)
+                if da<math.radians(28) and (best is None or dd<best[0]): best=(dd,p2)
+        if best: links.append([p,best[1]])
+    return [ring(pc) for pc in P]+[ring(l) for l in links]
+grid={'ns':[[show,street(nm,True)] for nm,show in NS],'ew':[[show,street(nm,False)] for nm,show in EW]}
 # ---- stats
 tb=[b for b in blocks if b['intable']]
 st={'n':len(tb),'g':sum(1 for b in tb if b['g']),'gardens':len(gardens),'pub':sum(1 for b in tb if b['pub']),'both':sum(1 for b in tb if b['pub'] and b['g']),

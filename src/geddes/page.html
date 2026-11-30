@@ -97,7 +97,7 @@ svg{width:100%;height:auto;display:block}
 <div class="fig"><b>בלוק אחד: רחובות ראשיים מסביב, גינה בלב</b><canvas id="mini"></canvas></div>
 <p>את הרחובות שסוגרים את הבלוקים כולם מכירים. רחובות האורך, מדרום לצפון, הם העורקים הראשיים של העיר, ואליהם גדס כיוון את המסחר: הירקון, בן יהודה, דיזנגוף ואבן גבירול. רחובות הרוחב מחברים את הים עם פנים העיר, וחלקם שדרות: בוגרשוב, פרישמן, גורדון, בן גוריון, ארלוזורוב, ז'בוטינסקי ונורדאו.</p>
 <div class="fig"><b>רחובות האורך למסחר, רחובות הרוחב אל הים</b><canvas id="grid"></canvas>
-<div class="legend"><span><i style="background:#1c1f24;height:4px;width:18px;vertical-align:3px"></i>רחוב אורך, עם המסחר</span><span><i style="background:#8b93a3;height:3px;width:18px;vertical-align:3px"></i>רחוב רוחב</span><span><i style="background:#7ccf6b"></i>גינת גדס</span></div></div>
+<div class="legend"><span><i style="background:var(--hi);height:5px;width:20px;vertical-align:3px"></i>רחוב אורך, עם המסחר</span><span><i style="background:#55627a;height:3px;width:20px;vertical-align:3px"></i>רחוב רוחב, מהים אל העיר</span><span><i style="background:#7ccf6b"></i>גינת גדס</span></div></div>
 
 <h2 id="h2v"></h2>
 <p>גדס לא שרטט רשת של מלבנים. כל בלוק יצא קצת אחר: הקטן ביותר <span id="v_min"></span> דונם, הגדול <span id="v_max"></span>. חלק מלבנים, חלק משולשים, חלק נמתחים לאורך שדרה.</p>
@@ -231,26 +231,29 @@ function mini(){var cv=$('mini'),b=D.blocks.filter(function(b){return b.c=='I 4'
  note('רחוב ראשי מסביב',X(top[0]+bw*.12),Y(top[1])+2,X(top[0]+bw*.12),18);
  if(inn)note('רחוב קטן בפנים',X(inn[2]),Y(inn[3]),Math.max(70,X(b.bb[0])-34),Y(inn[3])+34);
  note('הגינה בלב',X(g.c[0]),Y(g.c[1]),Math.min(w-56,X(b.bb[2])+40),Y(g.c[1])-30)}
-// still figure: the whole plan with only the streets everyone knows, named
+// still figure: the real map, with the streets everyone knows drawn as routes and named in bubbles
 function grid(){var cv=$('grid'),r=cv.getBoundingClientRect(),w=r.width,h=r.height,d=Math.min(window.devicePixelRatio||1,2.5);cv.width=w*d;cv.height=h*d;var c=cv.getContext('2d');
- var s=Math.min((w-130)/(PLAN[2]-PLAN[0]),(h-30)/(PLAN[3]-PLAN[1])),cx=(PLAN[0]+PLAN[2])/2-(w>520?30:44)/s,cy=(PLAN[1]+PLAN[3])/2;
- var X=function(x){return w/2+(x-cx)*s},Y=function(y){return h/2-(y-cy)*s};
+ var s=Math.min((w-120)/(PLAN[2]-PLAN[0]),(h-28)/(PLAN[3]-PLAN[1])),cx=(PLAN[0]+PLAN[2])/2-46/s,cy=(PLAN[1]+PLAN[3])/2;
+ var X=function(x){return w/2+(x-cx)*s},Y=function(y){return h/2-(y-cy)*s},NSC=KC.hi,EWC='#55627a';
  c.setTransform(d,0,0,d,0,0);c.fillStyle=T.land;c.fillRect(0,0,w,h);c.setTransform(s*d,0,0,s*d,(w/2-cx*s)*d,(h/2+cy*s)*d);
- c.fillStyle=T.sea;c.fill(pSea);c.fill(pWater);c.fillStyle=T.sand;c.fill(pSand);
- D.blocks.forEach(function(b){c.fillStyle='#dfe2e9';c.fill(b.path)});c.fillStyle='#7ccf6b';c.fill(pGard);
- c.lineCap='round';c.lineJoin='round';
- function st(L,col,wd){c.strokeStyle=col;c.lineWidth=wd/s;L.forEach(function(q){var p=new Path2D();q[1].forEach(function(r){line(p,r)});c.stroke(p)})}
- st(D.grid.ew,'#8b93a3',2.4);st(D.grid.ns,'#1c1f24',3.6);
- c.setTransform(d,0,0,d,0,0);c.textBaseline='middle';c.lineJoin='round';
+ c.fillStyle=T.sea;c.fill(pSea);c.fillStyle=T.sand;c.fill(pSand);c.fillStyle=T.parks;c.fill(pParks);c.fillStyle=T.sea;c.fill(pWater);
+ c.lineCap='round';c.lineJoin='round';c.strokeStyle=T.road;c.lineWidth=7;c.stroke(pR1);c.lineWidth=13;c.stroke(pR2);
+ c.fillStyle=T.bld;c.fill(pB);c.fillStyle='#7ccf6b';c.fill(pGard);
+ function route(L,col,wd){[['#fff',wd+3.2],[col,wd]].forEach(function(k){c.strokeStyle=k[0];c.lineWidth=k[1]/s;L.forEach(function(q){var p=new Path2D();q[1].forEach(function(r){line(p,r)});c.stroke(p)})})}
+ route(D.grid.ew,EWC,3);route(D.grid.ns,NSC,5);
+ c.setTransform(d,0,0,d,0,0);c.textBaseline='middle';c.textAlign='center';
+ function at(q,y){var hit=null;q[1].forEach(function(r){for(var i=0;i<r.length-2;i+=2){var y0=r[i+1],y1=r[i+3];if((y0-y)*(y1-y)<=0&&y0!=y1){var t=(y-y0)/(y1-y0);hit=[r[i]+(r[i+2]-r[i])*t,y]}}});return hit}
  function west(q){var best=null;q[1].forEach(function(r){for(var i=0;i<r.length;i+=2)if(!best||r[i]<best[0])best=[r[i],r[i+1]]});return best}
- function at(q,y){var hit=null;q[1].forEach(function(r){for(var i=0;i<r.length-2;i+=2){var y0=r[i+1],y1=r[i+3];if((y0-y)*(y1-y)<=0&&y0!=y1){var t=(y-y0)/(y1-y0);hit=[r[i]+(r[i+2]-r[i])*t,y,Math.atan2(-(y1-y0),r[i+2]-r[i])]}}});return hit}
- function halo(t,x,y,col){c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=3.5;c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)}
- // north-south names run along their street, each at its own height so they never meet
- var NY={'הירקון':640,'בן יהודה':200,'דיזנגוף':520,'אבן גבירול':-40};c.font='700 13px Heebo,Arial,sans-serif';c.textAlign='center';
- D.grid.ns.forEach(function(q){var e=at(q,NY[q[0]]);if(!e)return;var a=e[2];if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;c.save();c.translate(X(e[0]),Y(e[1]));c.rotate(a);halo(q[0],0,-10,'#1c1f24');c.restore()});
- // east-west names sit over the sea, at the street's western end
- c.font='500 12px Heebo,Arial,sans-serif';c.textAlign='right';
- D.grid.ew.forEach(function(q){var e=west(q);if(e)halo(q[0],X(e[0])-9,Y(e[1]),'#4b5563')})}
+ // a white bubble with a small pointer to the street, like a map callout. side: -1 to the left of the point, 1 to the right
+ function bubble(t,px,py,side,col,big){c.font=(big?'700 13px':'500 11.5px')+' Heebo,Arial,sans-serif';var tw=c.measureText(t).width+(big?18:14),bh=big?26:21,gap=11,bx=side<0?px-gap-tw:px+gap,by=py-bh/2;
+  bx=clamp(bx,3,w-tw-3);c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=7;c.shadowOffsetY=1.5;c.fillStyle='#fff';c.beginPath();
+  if(c.roundRect)c.roundRect(bx,by,tw,bh,7);else c.rect(bx,by,tw,bh);c.fill();c.restore();
+  c.fillStyle='#fff';c.beginPath();var ex=side<0?bx+tw-1:bx+1;c.moveTo(ex,py-5);c.lineTo(px+(side<0?-3:3),py);c.lineTo(ex,py+5);c.closePath();c.fill();
+  c.beginPath();c.arc(px,py,big?4.2:3.2,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.arc(px,py,big?2.8:2,0,7);c.fillStyle=col;c.fill();
+  c.fillStyle=big?'#1c1f24':'#3f4753';c.fillText(t,bx+tw/2,py+1)}
+ D.grid.ew.forEach(function(q){var e=west(q);if(e)bubble(q[0],X(e[0]),Y(e[1]),-1,EWC,false)});
+ var NY={'הירקון':[1130,-1],'בן יהודה':[640,1],'דיזנגוף':[-90,1],'אבן גבירול':[330,-1]};
+ D.grid.ns.forEach(function(q){var k=NY[q[0]],e=at(q,k[0]);if(e)bubble(q[0],X(e[0]),Y(e[1]),k[1],NSC,true)})}
 // every block at the same scale, smallest to largest: no two are alike
 function shapes(){var cv=$('shapes'),L=D.blocks.filter(function(b){return b.intable}).sort(function(a,b){return a.area-b.area});
  var w=cv.parentNode.getBoundingClientRect().width-32,cols=w>=600?9:w>=420?7:5,cell=w/cols,rows=Math.ceil(L.length/cols),h=rows*cell,d=Math.min(window.devicePixelRatio||1,2.5);
