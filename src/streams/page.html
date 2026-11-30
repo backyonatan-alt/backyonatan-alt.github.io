@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לאן הולך הגשם שלכם?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1c1c;--mute:#6b6b6b;--line:#dcdcdc;--med:#2f77c2;--dead:#d5562a;--red:#168f80;--out:#9a9a9a;--sea:#e8eef2;--land:#f8f6f1}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
+.back{display:inline-block;margin:16px 0 6px;color:var(--mute);text-decoration:none;font-size:14px;direction:ltr}
+h1{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:54px;line-height:1.08;margin:6px 0 10px}
+.lede{font-size:20px;max-width:640px;margin:0 0 18px}
+.stage{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start}
+.mapbox{position:relative;width:100%;background:var(--sea);border-radius:6px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.mapbox canvas{display:block;width:100%;height:auto}
+.mapbox canvas+canvas{position:absolute;inset:0}
+.side{position:sticky;top:14px}
+h2{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:0 0 12px}
+.key{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.key li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;font-size:17px}
+.key i{width:14px;height:14px;border-radius:50%}
+.key b{font-variant-numeric:tabular-nums;font-size:20px}
+.find{display:flex;gap:8px;margin:0 0 12px}
+.find input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1.5px solid var(--ink);border-radius:6px;background:#fff}
+.find button{font:inherit;font-weight:500;padding:9px 16px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer}
+.card{border-top:2px solid var(--ink);padding:12px 0 0;min-height:118px}
+.card .where{font-size:15px;color:var(--mute)}
+.card .to{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:30px;line-height:1.15;margin:2px 0 4px}
+.card .km{font-size:17px}
+.card .via{font-size:15px;color:var(--mute);margin-top:4px;line-height:1.45}
+.note{font-size:14px;color:var(--mute);margin-top:18px;line-height:1.5}
+.proto{background:#fff6d6;border:1px solid #e8d48a;font-size:14px;padding:6px 10px;border-radius:6px;margin:10px 0 0;display:inline-block}
+@media(max-width:820px){
+ h1{font-size:38px}.lede{font-size:18px}
+ .stage{grid-template-columns:minmax(0,1fr);gap:14px}
+ .side{display:contents}.top{order:-1}.more{margin-top:8px}
+ .card{min-height:0;padding-bottom:2px}
+ h2{font-size:22px}.card{min-height:104px}.card .to{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">← All stories</a>
+<h1>לאן הולך הגשם שלכם?</h1>
+<p class="lede">טיפת גשם שנופלת בירושלים יכולה להגיע לשני ימים שונים. תלוי באיזה צד של הרחוב היא נפלה. געו במפה, או חפשו יישוב, וראו לאן המים זורמים משם.</p>
+<div class="stage">
+ <div class="mapbox" id="mapbox"><canvas id="base"></canvas><canvas id="anim"></canvas></div>
+  <div class="side">
+  <div class="more"><h2 id="finding"></h2>
+  <ul class="key" id="key"></ul></div>
+  <div class="top"><form class="find" id="find"><input id="q" list="towns" placeholder="חפשו יישוב" autocomplete="off"><datalist id="towns"></datalist><button>טפטפו</button></form>
+  <div class="card" id="card"><div class="where">געו בכל נקודה במפה</div></div></div>
+  <p class="note">הנחלים והכיוונים כאן מחושבים ממפת גבהים (לאן המים היו זורמים לפי השיפוע), לא ממדידה של מים. רוב הנחלים האלה יבשים רוב השנה. האנימציה מראה כיוון בלבד, לא כמות מים. קו החוף של ים המלח הוא משנת 2000. שמות הנחלים: OpenStreetMap&rlm;. גבהים: SRTM&rlm;.</p>
+  <span class="proto">אב טיפוס ראשוני. עדיין לא באתר.</span>
+ </div>
+</div>
+</div>
+<script>
+const D=/*DATA*/null, M=/*MAP*/null;
+const DEST={1:{n:'הים התיכון',c:'--med'},2:{n:'ים המלח',c:'--dead'},3:{n:'ים סוף',c:'--red'},4:{n:'יוצא לסיני',c:'--out'},5:{n:'יוצא מהמפה',c:'--out'},6:{n:'יוצא מהמפה',c:'--out'},7:{n:'יוצא מהמפה',c:'--out'}};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=d=>css(DEST[d].c);
+const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+const SEG=b64(D.seg,Uint16Array),FRAC=b64(D.frac,Uint8Array),GD=b64(D.gd,Uint8Array),OKM=b64(D.okm,Uint8Array);
+// decode segments: points in map units (px at S=190)
+const segs=D.segs.map(([f,area,dest,nxt,km,hide,nm])=>{const p=[f[0]/10,f[1]/10];for(let i=2;i<f.length;i+=2)p.push(p[p.length-2]+f[i]/10,p[p.length-1]+f[i+1]/10);return{p,area,dest,nxt,km,hide,nm}});
+const W=M.w,H=M.h,P=D.P;
+const xy=(lat,lon)=>[(lon-P.lon0)*P.k*P.S,(P.lat0-lat)*P.S];
+const base=document.getElementById('base'),anim=document.getElementById('anim'),box=document.getElementById('mapbox');
+let sc=1,trail=null,t0=0;
+const wid=a=>0.28+0.3*Math.log10(a/D.T+1);
+function paths(min,max){const o={};for(const s of segs){if(s.hide||s.area<min||s.area>=max)continue;const k=s.dest+'|'+wid(s.area).toFixed(1);const p=o[k]||(o[k]=new Path2D());p.moveTo(s.p[0],s.p[1]);for(let i=2;i<s.p.length;i+=2)p.lineTo(s.p[i],s.p[i+1])}return o}
+const LAKES=new Path2D();for(const f of D.lakes){LAKES.moveTo(f[0]/10,f[1]/10);for(let i=2;i<f.length;i+=2)LAKES.lineTo(f[i]/10,f[i+1]/10);LAKES.closePath()}
+const ALL=paths(0,1e9),BIG=paths(25,1e9);
+const LABELS=[['תל אביב',32.08,34.78],['ירושלים',31.78,35.22],['חיפה',32.80,35.00],['באר שבע',31.25,34.79],['אילת',29.56,34.95]];
+function size(){const w=box.clientWidth,dpr=Math.min(devicePixelRatio||1,2);sc=w/W*dpr;for(const c of [base,anim]){c.width=Math.round(w*dpr);c.height=Math.round(w*H/W*dpr)}drawBase()}
+function drawBase(){const g=base.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,W,H);
+ g.fillStyle=css('--land');for(const k of ['nb','isr','pal'])g.fill(new Path2D(M[k]));
+ g.lineCap='round';g.lineJoin='round';
+ for(const k in ALL){const [d,w]=k.split('|');g.strokeStyle=col(+d);g.globalAlpha=+d>3?.5:.62;g.lineWidth=+w;g.stroke(ALL[k])}
+ g.globalAlpha=1;g.fillStyle='#cfdde8';g.fill(LAKES,'evenodd');g.strokeStyle='#3a3a3a';g.lineWidth=.9;g.setLineDash([]);g.stroke(new Path2D(M.isr));g.lineWidth=.6;g.setLineDash([2,2]);g.stroke(new Path2D(M.pal));g.setLineDash([]);
+ g.direction='rtl';g.font='500 11px Heebo,sans-serif';g.textBaseline='middle';
+ for(const [n,la,lo] of LABELS){const [x,y]=xy(la,lo);g.fillStyle='#1c1c1c';g.beginPath();g.arc(x,y,1.8,0,7);g.fill();g.lineWidth=3;g.strokeStyle='rgba(248,246,241,.9)';g.textAlign='right';g.strokeText(n,x-5,y);g.fillText(n,x-5,y)}
+ g.font='500 10px Heebo,sans-serif';g.fillStyle=css('--mute');g.textAlign='center';
+ for(const [n,la,lo] of [['הים התיכון',32.45,34.45],['ים המלח',31.52,35.48],['כנרת',32.82,35.59]]){const [x,y]=xy(la,lo);g.fillText(n,x,y)}
+}
+function frame(t){const g=anim.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
+ g.setLineDash([2.2,7]);g.lineDashOffset=-(t/1000*9)%9.2;
+ for(const k in BIG){const [d,w]=k.split('|');g.strokeStyle=col(+d);g.lineWidth=+w+.7;g.stroke(BIG[k])}
+ g.setLineDash([]);
+ if(trail){const u=Math.min(1,(t-t0)/trail.dur),L=u*trail.len;const T=trail.pts;
+  g.beginPath();g.moveTo(T[0][0],T[0][1]);let i=1,x=T[0][0],y=T[0][1];
+  for(;i<T.length&&T[i][2]<=L;i++){g.lineTo(T[i][0],T[i][1]);x=T[i][0];y=T[i][1]}
+  if(i<T.length){const a=T[i-1],b=T[i],f=(L-a[2])/((b[2]-a[2])||1);x=a[0]+(b[0]-a[0])*f;y=a[1]+(b[1]-a[1])*f;g.lineTo(x,y)}
+  g.strokeStyle='#fff';g.lineWidth=4.2;g.stroke();g.strokeStyle='#111';g.lineWidth=2;g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(T[0][0],T[0][1],3.6,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(T[0][0],T[0][1],2.2,0,7);g.fill();
+  g.fillStyle=col(trail.dest);g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,4.2,0,7);g.fill();g.stroke();
+ }
+ requestAnimationFrame(frame)}
+function drop(lat,lon,name){
+ const i=Math.floor((P.lat0-lat)/D.G),j=Math.floor((lon-P.lon0)/D.G),card=document.getElementById('card');
+ if(i<0||j<0||i>=D.gh||j>=D.gw){return}
+ const c=i*D.gw+j,s=SEG[c],d=GD[c],start=xy(lat,lon);
+ if(s===65535){trail=null;card.innerHTML='<div class="where">'+(name||'')+'</div><div class="km">הנקודה הזאת בים או מחוץ למפה. נסו נקודה ביבשה.</div>';return}
+ const pts=[[start[0],start[1],0]];let km=OKM[c]/10;const via=[];
+ const push=(x,y)=>{const a=pts[pts.length-1];pts.push([x,y,a[2]+Math.hypot(x-a[0],y-a[1])])};
+ if(s!==65534){let k=s,f=FRAC[c]/255,first=true;
+  while(k>=0){const g=segs[k],p=g.p;
+   if(first){let tot=0;const cum=[0];for(let n=2;n<p.length;n+=2){tot+=Math.hypot(p[n]-p[n-2],p[n+1]-p[n-1]);cum.push(tot)}
+    const at=f*tot;let n=1;while(n<cum.length-1&&cum[n]<at)n++;const a=cum[n-1],b=cum[n],q=(at-a)/((b-a)||1);
+    push(p[2*n-2]+(p[2*n]-p[2*n-2])*q,p[2*n-1]+(p[2*n+1]-p[2*n-1])*q);for(let m=n;m<cum.length;m++)push(p[2*m],p[2*m+1]);km+=g.km*(1-f);first=false}
+   else{for(let n=2;n<p.length;n+=2)push(p[n],p[n+1]);km+=g.km}
+   if(g.nm>=0&&!g.hide){const nm=D.names[g.nm];let v=via.find(v=>v[0]===nm);if(!v)via.push(v=[nm,0]);v[1]+=g.km}
+   k=g.nxt}
+ }
+ const names=via.filter(v=>v[1]>=2).map(v=>v[0]);   // a name counts only if the drop follows that stream for 2 km or more
+ const len=pts[pts.length-1][2];trail={pts,len,dest:d,dur:Math.min(6500,1400+km*28)};t0=performance.now();
+ const out=d>3,to=d===4?'יוצאת מהמפה מערבה, לסיני':out?'יוצאת מהמפה':'מגיעה אל '+DEST[d].n;
+ card.innerHTML='<div class="where">'+(name?'טיפה שנופלת ב'+name:'טיפה שנופלת כאן')+'</div><div class="to" style="color:'+col(d)+'">'+to+'</div><div class="km">'+(km<1?'פחות מקילומטר':'כ-'+Math.round(km)+' ק״מ')+' בקו הזרימה'+(out?' עד קצה המפה':'')+'</div>'+(names.length?'<div class="via">בדרך: '+names.join(' ← ')+'</div>':'');
+}
+box.addEventListener('click',e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;drop(P.lat0-y/P.S,P.lon0+x/(P.k*P.S))});
+const dl=document.getElementById('towns');dl.innerHTML=D.towns.map(t=>'<option value="'+t[0].replace(/"/g,'&quot;')+'">').join('');
+document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('q').value.trim(),n=s=>s.replace(/[\s\-־']/g,''),t=D.towns.find(t=>t[0]===v)||D.towns.find(t=>n(t[0])===n(v))||D.towns.find(t=>n(t[0]).startsWith(n(v)));if(t&&v){drop(t[1],t[2],t[0]);box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+// legend and finding, from the computed shares (Israel with the West Bank and Gaza)
+const S=D.stats.both,pc=v=>Math.round(v*100)+'%';
+document.getElementById('finding').textContent='רק '+pc(S[1])+' מהשטח מתנקז ישר לים התיכון. '+pc(S[2])+' זורם פנימה, לים המלח';
+document.getElementById('key').innerHTML=[[2,'זורם לים המלח'],[1,'זורם לים התיכון'],[4,'יוצא לסיני'],[3,'זורם לים סוף']].map(([d,n])=>'<li><i style="background:'+col(d)+'"></i><span>'+n+'</span><b>'+pc(S[d])+'</b></li>').join('');
+addEventListener('resize',size);size();(document.fonts?document.fonts.ready:Promise.resolve()).then(drawBase);requestAnimationFrame(frame);
+const h=new URLSearchParams(location.search).get('t');if(h){const t=D.towns.find(t=>t[0]===h);if(t)drop(t[1],t[2],t[0])}
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Streams (working title: לאן הולך הגשם שלכם?)
+
+Prototype only. No site page yet. Hebrew, RTL: tap the map or search a locality and a drop runs downstream to the Mediterranean, the Dead Sea or the Red Sea.
+
+## Method
+
+Flow is computed from elevation, not surveyed. It shows where water would run by slope. The page must say so. The animation shows direction only, never amounts of water.
+
+1. `dem.py <tiles dir> <work dir>`: ten SRTM 1 arc-second tiles (N29 to N33, E034 and E035) averaged to a 3 arc-second grid (about 90 m).
+2. `flow.py <work dir> <osm_waterways.json>`: priority-flood fill and D8 flow directions. Outlets are the Mediterranean, the Gulf of Eilat, the Dead Sea surface and the grid edge. OSM rivers and streams are cut 10 m into the surface first, so flat country follows the mapped channel. Canals and drains are not used.
+3. `export.py <work dir> <src/settlements/data/bycode2023.xlsx> <osm_waterways.json>`: streams are cells with 4 km2 or more upstream. Writes `data.json`: segments, a 0.01 degree lookup grid for taps, lake outlines, area shares, stream names, all CBS localities.
+4. `python3 build.py`: writes a local `draft.html` (not committed).
+5. `check_hydrorivers.py <work dir> <HydroRIVERS .shp>`: independent check. 94 to 96% of HydroRIVERS points are within 500 m of a computed stream.
+
+Run the scripts with `python3 -I`. Needs numpy, scipy, numba, scikit-image, pillow, pyshp, openpyxl, pyproj. `outline.json` in the work dir is Israel and the West Bank/Gaza polygons from world-atlas 10m.
+
+## Raw data (not in the repo)
+
+```
+mkdir -p ~/streams-data && cd ~/streams-data
+for la in 29 30 31 32 33; do for lo in 034 035; do curl -fsSO "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N$la/N${la}E$lo.hgt.gz"; done; done
+curl -fS -A "data-stories-streams/1.0 (yonatanback.com)" -o osm_waterways.json --data-urlencode 'data=[out:json][timeout:300];way["waterway"~"^(river|stream|canal|drain)$"](29.3,34.1,33.5,36.0);out tags geom;' https://overpass-api.de/api/interpreter
+curl -fsSLO https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip
+```
+
+Downloaded 2026-11-30. Credit OpenStreetMap and SRTM on the page.
+
+## Numbers (model output, 2026-11-30)
+
+Share of land area by where the water ends, Israel with the West Bank and Gaza: Dead Sea 46%, Mediterranean directly 45%, exits west into Sinai 7%, Red Sea 2%. Israel alone: 46, 42, 9, 3. The Golan is outside the outline used for the shares.
+
+## Known limits
+
+- The western Negev leaves the map into Sinai. The page says "exits to Sinai" and nothing more: where it goes from there is outside the data.
+- Closed basins are forced to spill. The Yotvata salt flat runs to Eilat in the model.
+- Lake outlines (Kinneret, Dead Sea and its ponds) are the flat water surfaces in the 2000 elevation survey.
+- A name shows only if a segment lies along an OSM way of that name for half its length, and the drop follows that name for 2 km or more. Names cover about a quarter of the computed stream length.
+- Yonatan's picks so far: streams drawn at equal weight on both sides of every border, thin border lines. The design is a rough first pass and is going to be redone.
