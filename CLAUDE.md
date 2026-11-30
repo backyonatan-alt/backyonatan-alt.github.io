@@ -103,7 +103,7 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 ## Geddes notes (in progress, not on the site)
 
 - Working files in `src/geddes/` (see its `README.md`): Hebrew story on the Geddes plan block gardens, with a live pan-and-zoom map. `python3 src/geddes/build.py` writes a local `draft.html`. No `/geddes/` page yet; publishing needs Yonatan's go.
-- Yonatan's picks, do not undo: a real live map (he rejected a schematic grid outright), Apple Maps look, gardens as soft light green with a small green tree pin and the name under it, community as the point of the article, a personal first-person angle.
+- Yonatan's picks, do not undo: a real live map (he rejected a schematic grid outright), phone-map look (grey houses, white streets), green only for the gardens (green area plus a green pin marker and the name) and other colors for the blocks, community as the point of the article, a personal first-person angle.
 
 ## Adding a new article
 

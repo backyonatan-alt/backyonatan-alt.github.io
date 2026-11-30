@@ -49,7 +49,8 @@ Distance layer: straight line from each building's centre to the nearest Geddes 
 
 - A real live map, never a schematic grid (he rejected the grid outright). Zoom in to the houses, zoom out to the block layer.
 - Apple Maps as the look: cream land, white streets, grey houses, pale parks, blue sea, sand.
-- Gardens: soft light green with a small green tree pin and the name under it. He hated flat dark green fills.
+- Green belongs to the gardens only: each garden is a green area with a green map-pin marker and its name (a pin alone where OSM has no shape). The blocks use other colors (amber = has a garden, blue = public building on the plot, grey = nothing). He asked for this after seeing blocks tinted green.
+- Base map: cool grey like a phone map (the reference he sent: grey houses, white streets, green parks, blue water). The earlier cream look is still in `THEMES` and the draft banner has a switch.
 - The point of the article is community: the people of one block sharing one garden. Personal, first-person angle (fatherhood).
 - He wants a GIF of the map moving in and out. `window.geddesMap` (`tour`, `fly`, `setMode`) is there for scripted camera moves.
 - His own block is the Shimshon HaGibor block, `J 2`: no garden, the Zamenhof clinic stood on the public plot.

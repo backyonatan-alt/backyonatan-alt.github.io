@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c1f24;--mute:#6b7280;--line:#e5e7eb;--hi:#34a853;--pub:#c9825a;--none:#9aa0aa;--bg:#fff}
+:root{--ink:#1c1f24;--mute:#6b7280;--line:#e5e7eb;--hi:#e9a800;--gard:#2e9e47;--near:#3f7fd6;--pub:#7086d6;--none:#9aa0aa;--bg:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
@@ -23,8 +23,8 @@ p{margin:0 0 12px}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .chips button,.go{font:500 13px Heebo,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
-.go{display:inline-block;margin:0 0 12px;border-color:#bfe3c8;background:#eef8f0;color:#1d6b3c}
-#stage{position:relative;border-radius:12px;overflow:hidden;background:#f7f2e6;height:min(74vh,660px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.go{display:inline-block;margin:0 0 12px;border-color:#d5d9e2;background:#f3f5f9;color:#1c1f24}
+#stage{position:relative;border-radius:12px;overflow:hidden;background:#eef0f4;height:min(74vh,660px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #stage.full{position:fixed;inset:0;height:auto;z-index:50;border-radius:0;touch-action:none}
 #cv{display:block;width:100%;height:100%;cursor:grab}
 #cv.drag{cursor:grabbing}
@@ -38,14 +38,14 @@ p{margin:0 0 12px}
 #card .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:8px 0}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
-.legend i.pin{border-radius:50%;background:var(--hi)}
+.legend i.pin{border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gard)}
 .stats{display:flex;gap:10px;margin:10px 0 0}
 .stats div{flex:1;border-top:2px solid var(--ink);padding-top:6px;font-size:13px;color:var(--mute)}
 .stats b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
-.stats .hi{border-color:var(--hi)}.stats .hi b{color:#1d8a3e}
+.stats .hi{border-color:var(--hi)}.stats .hi b{color:#b98300}
 .bars{margin:12px 0}.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
 .bar span{flex:0 0 118px}.bar div{flex:1;background:#e9ebef;border-radius:5px;height:26px;position:relative;direction:ltr}
-.bar div i{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:5px}
+.bar div i{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:5px}.near .bar div i{background:var(--near)}
 .bar b{flex:0 0 104px;font-weight:700}
 svg{width:100%;height:auto;display:block}
 #tl{direction:ltr}#tl text{font:500 12px Heebo,Arial,sans-serif;fill:#6b7280;text-anchor:middle}
@@ -57,7 +57,7 @@ svg{width:100%;height:auto;display:block}
 <body>
 <div class="wrap">
 <a class="back" href="/">← All stories</a>
-<div class="draft">טיוטה. הטקסט המסומן בצהוב הוא הצעה שמחכה לניסוח שלך.</div>
+<div class="draft">טיוטה. הטקסט המסומן בצהוב הוא הצעה שמחכה לניסוח שלך. סגנון מפה: <a href="#" id="th">אפור / קרם</a></div>
 <h1>גדס הבטיח גינה לכל בלוק. <span id="h1n"></span></h1>
 
 <p><span class="todo">כשנהייתי אבא התחלתי להסתכל אחרת על הבלוק שאני גר בו. פתאום שמתי לב לגינה, ולמי שנמצא בה.</span> אז בדקתי מה יש בלב כל בלוק בתל אביב של גדס.</p>
@@ -103,8 +103,8 @@ svg{width:100%;height:auto;display:block}
 <h2 id="h2d"></h2>
 <p>מדדתי לכל בניין בתוכנית את המרחק בקו אוויר לגינת גדס הקרובה. 150 מטר הם בערך שתי דקות הליכה. זה המרחק שילד בן שלוש עוד מסכים ללכת ברגל.</p>
 <p>בבלוק עם גינה חולקים אותה בממוצע <span id="avgb"></span> בניינים. אלה האנשים שרואים זה את זה כל אחר צהריים.</p>
-<div class="bars" id="bars2"></div>
-<div class="legend"><span><i style="background:var(--hi)"></i>בניינים עד 150 מטר מגינת גדס</span><span><i style="background:#e9ebef"></i>רחוקים יותר</span></div>
+<div class="bars near" id="bars2"></div>
+<div class="legend"><span><i style="background:var(--near)"></i>בניינים עד 150 מטר מגינת גדס</span><span><i style="background:#e9ebef"></i>רחוקים יותר</span></div>
 <button class="go" data-m="dist" data-t="all">צבעו את הבתים לפי מרחק</button>
 
 <h2 id="h2tl"></h2>
@@ -148,29 +148,30 @@ function poly(path,r){path.moveTo(r[0],-r[1]);for(var i=2;i<r.length;i+=2)path.l
 function line(path,r){path.moveTo(r[0],-r[1]);for(var i=2;i<r.length;i+=2)path.lineTo(r[i],-r[i+1])}
 function P(list,fn){var p=new Path2D();list.forEach(function(r){(fn||poly)(p,r)});return p}
 var pSea=P(D.sea),pSand=P(D.sand),pWater=P(D.water),pParks=P(D.parks),pR2=P(D.r2,line),pR1=P(D.r1,line),pR0=P(D.r0,line);
-var BINS=[50,100,150,250,1e9],BCOL=['#2f8f46','#63b25e','#a4d48c','#dcdcbc','#ddd7ca'],pB=new Path2D(),pBin=BINS.map(function(){return new Path2D()}),pBout=new Path2D();
+var BINS=[50,100,150,250,1e9],BCOL=['#1f5fbf','#4f86d9','#8fb3ea','#c9d6ee','#d9dce3'],pB=new Path2D(),pBin=BINS.map(function(){return new Path2D()}),pBout=new Path2D();
 D.bld.forEach(function(b){var r=b.slice(2);poly(pB,r);if(b[0]<0)poly(pBout,r);else{for(var k=0;k<BINS.length;k++)if(b[1]<=BINS[k]){poly(pBin[k],r);break}}});
 D.blocks.forEach(function(b){b.path=P(b.p);b.bb=bbox(b.p);b.kind=!b.intable?'x':b.g.length?'g':b.pub?'p':'n'});
 D.gardens.forEach(function(g){g.path=P(g.p)});
 var pGard=new Path2D();D.gardens.forEach(function(g){g.p.forEach(function(r){poly(pGard,r)})});
-var KC={g:[86,176,84],p:[201,130,90],n:[150,156,166]};
+var KC={g:[245,190,40],p:[112,134,214],n:[128,134,146]};
+var THEMES={grey:{land:'#eef0f4',sea:'#a9cdf0',sand:'#f1e7c6',parks:'#d3e8c3',road:'#fff',bld:'#d6d9e1',bldS:'#c7cbd5',out:'#dfe2e8',lab2:'#6f7684',lab1:'#8b919d'},cream:{land:'#f7f2e6',sea:'#a5dbf3',sand:'#f5e6b9',parks:'#dfeccd',road:'#fff',bld:'#e4dfd3',bldS:'#d5cfc1',out:'#e6e1d6',lab2:'#7d776a',lab1:'#9a9488'}},T=THEMES.grey;
 function fit(bb,pad){var w=bb[2]-bb[0],h=bb[3]-bb[1];return {x:(bb[0]+bb[2])/2,y:(bb[1]+bb[3])/2,s:Math.min(W/(w*(1+pad)),H/(h*(1+pad)))}}
 function resize(){dpr=Math.min(window.devicePixelRatio||1,2.5);var r=stage.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;draw()}
 function sx(x){return W/2+(x-cam.x)*cam.s}function sy(y){return H/2-(y-cam.y)*cam.s}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function lim(){var mn=Math.min(W/(BX[2]-BX[0]),H/(BX[3]-BX[1]))*.9;cam.s=clamp(cam.s,mn,6);cam.x=clamp(cam.x,BX[0],BX[2]);cam.y=clamp(cam.y,BX[1],BX[3])}
 function draw(){lim();var s=cam.s,c=ctx;
- c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#f7f2e6';c.fillRect(0,0,W,H);
+ c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=T.land;c.fillRect(0,0,W,H);
  c.setTransform(s*dpr,0,0,s*dpr,(W/2-cam.x*s)*dpr,(H/2+cam.y*s)*dpr);
- c.fillStyle='#a5dbf3';c.fill(pSea);c.fillStyle='#f5e6b9';c.fill(pSand);c.fillStyle='#dfeccd';c.fill(pParks);c.fillStyle='#a5dbf3';c.fill(pWater);
- if(mode=='blocks'){var a=clamp(.62-(s-.3)*.34,.16,.62);
+ c.fillStyle=T.sea;c.fill(pSea);c.fillStyle=T.sand;c.fill(pSand);c.fillStyle=T.parks;c.fill(pParks);c.fillStyle=T.sea;c.fill(pWater);
+ if(mode=='blocks'){var a=clamp(.52-(s-.3)*.3,.15,.52);
   D.blocks.forEach(function(b){if(b.kind=='x')return;var k=KC[b.kind];c.fillStyle='rgba('+k[0]+','+k[1]+','+k[2]+','+(b.kind=='n'?a*.55:a)+')';c.fill(b.path)})}
- c.lineCap='round';c.lineJoin='round';c.strokeStyle='#fff';
+ c.lineCap='round';c.lineJoin='round';c.strokeStyle=T.road;
  if(s>.55){c.lineWidth=4;c.stroke(pR0)}
  c.lineWidth=Math.max(7,1/s);c.stroke(pR1);c.lineWidth=Math.max(13,2.2/s);c.stroke(pR2);
- if(mode=='dist'){c.fillStyle='#e6e1d6';c.fill(pBout);pBin.forEach(function(p,i){c.fillStyle=BCOL[i];c.fill(p)})}
- else{var ba=clamp((s-.38)/.3,0,1);if(ba>0){c.globalAlpha=ba;c.fillStyle='#e4dfd3';c.fill(pB);if(s>1){c.strokeStyle='#d5cfc1';c.lineWidth=.5;c.stroke(pB)}c.globalAlpha=1}}
- c.fillStyle='#a9dc86';c.fill(pGard);c.strokeStyle='#7cc35a';c.lineWidth=Math.max(1,1.2/s);c.stroke(pGard);
+ if(mode=='dist'){c.fillStyle=T.out;c.fill(pBout);pBin.forEach(function(p,i){c.fillStyle=BCOL[i];c.fill(p)})}
+ else{var ba=clamp((s-.38)/.3,0,1);if(ba>0){c.globalAlpha=ba;c.fillStyle=T.bld;c.fill(pB);if(s>1){c.strokeStyle=T.bldS;c.lineWidth=.5;c.stroke(pB)}c.globalAlpha=1}}
+ c.fillStyle='#7ccf6b';c.fill(pGard);c.strokeStyle='#4fae49';c.lineWidth=Math.max(1,1.2/s);c.stroke(pGard);
  D.blocks.forEach(function(b){if(b.kind=='x'){c.setLineDash([8,6]);c.strokeStyle='#9aa0aa';c.lineWidth=Math.max(1.5,1.4/s);c.stroke(b.path);c.setLineDash([])}});
  if(sel){c.strokeStyle='#1c1f24';c.lineWidth=Math.max(3,2.6/s);c.stroke(sel.path)}
  c.setTransform(dpr,0,0,dpr,0,0);labels();pins()}
@@ -180,12 +181,12 @@ function labels(){var c=ctx,s=cam.s;occ=[];c.textAlign='center';c.textBaseline='
  D.labels.forEach(function(l){if(l[1]==2?s<.2:s<1.05)return;var x=sx(l[2]),y=sy(l[3]);if(x<-40||y<-20||x>W+40||y>H+20)return;
   var f=l[1]==2?(s>.8?13:11):11.5;c.font='500 '+f+'px Heebo,Arial,sans-serif';var w=c.measureText(l[0]).width,a=-l[4];if(a>90)a-=180;if(a<-90)a+=180;
   var r=Math.max(w,f)*.55;if(!free(x-r,y-r,2*r,2*r))return;
-  c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=3;c.strokeText(l[0],0,0);c.fillStyle=l[1]==2?'#7d776a':'#9a9488';c.fillText(l[0],0,0);c.restore()})}
-function pins(){var c=ctx,s=cam.s,R=s<.32?5:7.5;
- D.gardens.forEach(function(g){var x=sx(g.c[0]),y=sy(g.c[1]);if(x<-30||y<-30||x>W+30||y>H+30)return;
-  c.beginPath();c.arc(x,y,R+1.3,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle='#34a853';c.fill();
-  c.beginPath();c.moveTo(x,y-R*.6);c.lineTo(x-R*.5,y+R*.15);c.lineTo(x+R*.5,y+R*.15);c.closePath();c.fillStyle='#fff';c.fill();c.fillRect(x-R*.09,y+R*.15,R*.18,R*.38);
-  if(s>.5||g==selG){c.font='700 '+(s>1?13.5:12)+'px Heebo,Arial,sans-serif';var w=c.measureText(g.n).width;if(g==selG||free(x-w/2-3,y+R+2,w+6,16)){c.textAlign='center';c.textBaseline='top';c.strokeStyle='#fff';c.lineWidth=3.5;c.strokeText(g.n,x,y+R+3);c.fillStyle='#1f7a36';c.fillText(g.n,x,y+R+3)}}})}
+  c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=3;c.strokeText(l[0],0,0);c.fillStyle=l[1]==2?T.lab2:T.lab1;c.fillText(l[0],0,0);c.restore()})}
+function pins(){var c=ctx,s=cam.s,R=s<.32?5.5:8;
+ D.gardens.forEach(function(g){var x=sx(g.c[0]),y=sy(g.c[1]);if(x<-30||y<-40||x>W+30||y>H+30)return;
+  var cy=y-R*1.55;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-R*.5,y-R*.75,x-R,y-R*1.05,x-R,cy);c.arc(x,cy,R,Math.PI,0);c.bezierCurveTo(x+R,y-R*1.05,x+R*.5,y-R*.75,x,y);c.closePath();
+  c.fillStyle='#2e9e47';c.fill();c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke();c.beginPath();c.arc(x,cy,R*.38,0,7);c.fillStyle='#fff';c.fill();
+  if(s>.5||g==selG){c.font='700 '+(s>1?13.5:12)+'px Heebo,Arial,sans-serif';var w=c.measureText(g.n).width;if(g==selG||free(x-w/2-3,y+2,w+6,16)){c.textAlign='center';c.textBaseline='top';c.strokeStyle='#fff';c.lineWidth=3.5;c.strokeText(g.n,x,y+3);c.fillStyle='#1f7a36';c.fillText(g.n,x,y+3)}}})}
 // camera moves
 var anim=0;
 function fly(t,ms){cancelAnimationFrame(anim);var a={x:cam.x,y:cam.y,s:cam.s},t0=performance.now();ms=ms||1100;
@@ -197,7 +198,7 @@ function tour(t){var hide=1;
  else if(t=='south'){pick(null);fly(fit(bbOf(function(b){return !b.north}),.08))}
  else if(t.slice(0,2)=='b:'){var b=D.blocks.filter(function(b){return b.c==t.slice(2)})[0];pick(b);var f=fit(b.bb,.5);f.y-=H*.12/f.s;fly(f)}
  $('hint').style.opacity=0}
-window.geddesMap={fly:fly,fit:fit,cam:cam,tour:tour,setMode:setMode,draw:draw,D:D};
+window.geddesMap={fly:fly,fit:fit,cam:cam,tour:tour,setMode:setMode,draw:draw,D:D,theme:function(n){T=THEMES[n];stage.style.background=T.land;draw()}};
 // selection
 function inPoly(r,x,y){var c=false;for(var i=0,j=r.length-2;i<r.length;j=i,i+=2){if((r[i+1]>y)!=(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c=!c}return c}
 function names(a){var o=[];a.forEach(function(n){n=n.replace('שדרות ','שד׳ ').replace("ג'ורג'",'ג׳ורג׳');if(o.indexOf(n)<0)o.push(n)});o=o.slice(0,4);return o.length>1?o.slice(0,-1).join(', ')+' ו'+o[o.length-1]:o.join('')}
@@ -205,7 +206,7 @@ function num(n){return n.toLocaleString('en-US')}
 function pick(b){sel=b;selG=null;var el=$('card');if(!b){el.style.display='none';draw();return}
  var gs=D.gardens.filter(function(g){return g.b==b.c}),h='<b class="t">הבלוק שבין '+names(b.st)+'</b>';
  if(b.kind=='x')h+='הבלוק מופיע במפת הסקר אבל לא בטבלה שלו, אז אין עליו נתונים.<br>';
- else if(gs.length){h+='<span class="k" style="background:var(--hi)"></span>'+(gs.length>1?'גינות: ':'גינה: ')+gs.map(function(g){return '<b>'+g.n+'</b>'+(g.y?' ('+g.y+')':'')+(g.a?', '+num(g.a)+' מ"ר':'')}).join(' · ')+'<br>'+(b.nb?num(b.nb)+' בניינים חולקים אותה.':'');if(b.pub)h+=' בבלוק גם: '+b.pub+'.'}
+ else if(gs.length){h+='<span class="k" style="background:var(--gard)"></span>'+(gs.length>1?'גינות: ':'גינה: ')+gs.map(function(g){return '<b>'+g.n+'</b>'+(g.y?' ('+g.y+')':'')+(g.a?', '+num(g.a)+' מ"ר':'')}).join(' · ')+'<br>'+(b.nb?num(b.nb)+' בניינים חולקים אותה.':'');if(b.pub)h+=' בבלוק גם: '+b.pub+'.'}
  else if(b.pub)h+='<span class="k" style="background:var(--pub)"></span>אין גינת גדס. על המגרש הציבורי: <b>'+b.pub+'</b>.<br>'+num(b.nb)+' בניינים בבלוק.';
  else h+='<span class="k" style="background:var(--none)"></span>אין גינה ואין מגרש ציבורי בלב הבלוק.<br>'+num(b.nb)+' בניינים בבלוק.';
  if(b.fp&&b.kind!='x')h+=' משעול להולכי רגל: '+b.fp+'.';
@@ -232,11 +233,12 @@ cv.addEventListener('dblclick',function(e){var p=loc(e);var t={s:cam.s*2};var wx
 $('zi').onclick=function(){fly({x:cam.x,y:cam.y,s:cam.s*1.7},300)};$('zo').onclick=function(){fly({x:cam.x,y:cam.y,s:cam.s/1.7},300)};
 $('fs').onclick=function(){stage.classList.toggle('full');document.body.style.overflow=stage.classList.contains('full')?'hidden':'';this.textContent=stage.classList.contains('full')?'×':'⛶';resize()};
 function legend(){var L=$('leg');
- if(mode=='blocks')L.innerHTML='<span><i style="background:rgb(150,205,140)"></i>בלוק עם גינת גדס</span><span><i style="background:rgb(222,176,150)"></i>מבנה ציבור על מגרש הגינה</span><span><i style="background:rgb(200,203,208)"></i>שום מגרש ציבורי</span><span><i class="pin"></i>גינת גדס</span>';
+ if(mode=='blocks')L.innerHTML='<span><i class="pin"></i>גינת גדס</span><span><i style="background:rgb(248,214,120)"></i>בלוק שיש בו גינה</span><span><i style="background:rgb(168,180,228)"></i>מבנה ציבור על מגרש הגינה</span><span><i style="background:rgb(196,199,206)"></i>שום מגרש ציבורי</span>';
  else L.innerHTML=['עד 50 מ׳','עד 100','עד 150','עד 250','יותר'].map(function(t,i){return '<span><i style="background:'+BCOL[i]+'"></i>'+t+'</span>'}).join('')+'<span>מרחק הבניין מגינת גדס הקרובה</span>'}
 function setMode(m){mode=m;[].forEach.call($('tabs').children,function(o){o.className=o.dataset.m==m?'on':''});legend();draw()}
 [].forEach.call($('tabs').children,function(b){b.onclick=function(){setMode(b.dataset.m)}});
 [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){if(b.dataset.m)setMode(b.dataset.m);if(b.className=='go')stage.scrollIntoView({behavior:'smooth',block:'center'});tour(b.dataset.t)}});
+$('th').onclick=function(e){e.preventDefault();T=T==THEMES.grey?THEMES.cream:THEMES.grey;stage.style.background=T.land;draw()};
 window.addEventListener('resize',resize);
 resize();var f0=fit(PLAN,.06);cam.x=f0.x;cam.y=f0.y;cam.s=f0.s;legend();draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
@@ -249,7 +251,7 @@ var X=function(y){return PL+(y-y0)/(y1-y0)*(TW-PL-PR)};
 el(t,'line',{x1:PL,x2:TW-PR,y1:base,y2:base,stroke:'#cfd4db'});
 for(var y=1920;y<=2000;y+=10){el(t,'line',{x1:X(y),x2:X(y),y1:base,y2:base+5,stroke:'#cfd4db'});el(t,'text',{x:X(y),y:base+20},y)}
 el(t,'line',{x1:X(1925),x2:X(1925),y1:base-120,y2:base,stroke:'#1c1f24','stroke-dasharray':'3 3'});el(t,'text',{x:X(1925)+5,y:base-124,'class':'an',style:'text-anchor:end'},'1925: התוכנית של גדס');
-var cnt={};G.forEach(function(g){var k=g.yr;cnt[k]=(cnt[k]||0)+1;g.cy=base-11-(cnt[k]-1)*17;el(t,'circle',{cx:X(g.yr),cy:g.cy,r:7.5,fill:'#34a853',stroke:'#fff','stroke-width':1.5})});
+var cnt={};G.forEach(function(g){var k=g.yr;cnt[k]=(cnt[k]||0)+1;g.cy=base-11-(cnt[k]-1)*17;el(t,'circle',{cx:X(g.yr),cy:g.cy,r:7.5,fill:'#2e9e47',stroke:'#fff','stroke-width':1.5})});
 var E=G.filter(function(g){return g.y==String(g.yr)}),l=E[E.length-1];
 $('h2tl').textContent='הגינה האחרונה נפתחה ב-'+l.yr+', '+(l.yr-1925)+' שנה אחרי התוכנית';
 el(t,'text',{x:X(l.yr)+8,y:l.cy-44,'class':'an',style:'text-anchor:start'},l.n+', '+l.yr);el(t,'line',{x1:X(l.yr),x2:X(l.yr),y1:l.cy-10,y2:l.cy-38,stroke:'#9aa0aa'});
