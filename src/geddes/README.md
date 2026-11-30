@@ -45,6 +45,14 @@ Yonatan with coordinates. Garden areas are computed from the OSM shapes.
 Distance layer: straight line from each building's centre to the nearest Geddes garden. 3,256 buildings inside the blocks;
 73% are within 150 m (79% north of Gordon, 63% south).
 
+## Block cards
+
+Every block gets a full card, with or without a garden (Yonatan asked for this: a block with no garden must not be a dead end).
+The card shows what is in the heart of the block today, the share of the block the plan gave to the garden where the survey states it
+(`PLAN_PCT` in `build_data.py`, booklet א section 2.4, 19 blocks), the nearest Geddes garden and how far the block's buildings are from it,
+other green in the block from OSM, the footpath, and a short dated history from `data/block_notes.csv` (one row per event, with its source).
+So far only `J 2` has history rows. Add rows only with a source.
+
 ## Yonatan's picks so far
 
 - A real live map, never a schematic grid (he rejected the grid outright). Zoom in to the houses, zoom out to the block layer.

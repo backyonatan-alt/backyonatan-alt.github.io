@@ -27,6 +27,10 @@ GARD={'כיכר היל':['30127380'],'ברנדר':['30127397'],'סמטת עמו�
 PINS={'השופטים':(32.07685505145178,34.782840779068664),"שד' ז'ן ז'ורס":(32.083148,34.773190)}   # no shape in OSM; Jaures = middle of the street, unconfirmed
 SHOW={'גימפל/הנביאים':'גימפל (הנביאים)','קרמסקי/מיכה':'קרמסקי','גריזים פ. פקיעין':'פקיעין','מרקוביץ פרדריק':'מרקוביץ','קהילת קנדה/טורונטו':'טורונטו',"שד' עמנואל הרומי":'עמנואל הרומי',
 'גוטליב/פורסט היל':'פורסט היל','וכסלבאום ערן':'ערן','האם/לטריס':'גן האם (לטריס)','קרוון אברהם':'קרוון','צמח נחום/חיסין':'צמח (חיסין)',"שד' ז'ן ז'ורס":"ז'ן ז'ורס",'פרוג':'פרוג / הוד'}
+PLAN_PCT={'B 4':3.6,'C 5':7.6,'D 5':10.5,'G 6-7':4,'G 8':4.6,'J 1':5,'J 2':5,'B 6-7':19.8,'C 1-3':7,'C 4':13.1,'D 1-3':11.8,'D 4':7.1,
+'E 1-3':25.2,'E 4':8.1,'E 5':19,'E 6-7':16.6,'E 8':10.7,'F 8':22.7,'K 1':7.1}   # planned garden as % of the block area; the ideal block garden is 11%
+NOTES=collections.defaultdict(list)
+for r in csv.DictReader(open(os.path.join(DATA,'block_notes.csv'),encoding='utf-8')): NOTES[r['block']].append([r['year'],r['text']])
 used=set(i for v in GARD.values() for i in v)
 G=list(csv.DictReader(open(os.path.join(DATA,'gardens.csv'),encoding='utf-8')))
 BL=list(csv.DictReader(open(os.path.join(DATA,'blocks.csv'),encoding='utf-8')))
@@ -45,7 +49,7 @@ for g in G:
     else: raise SystemExit('garden not placed: '+nm)
 assert len(gardens)==30
 # ---- base layers
-coast=[];sand=[];water=[];parks=[];bld=[];roads={0:[],1:[],2:[]};named=collections.defaultdict(list)
+coast=[];sand=[];water=[];parks=[];pnames=[];bld=[];roads={0:[],1:[],2:[]};named=collections.defaultdict(list)
 for i,w in ways.items():
     t=w['t'];pts=[nodes[n] for n in w['nd'] if n in nodes]
     if len(pts)<2: continue
@@ -55,7 +59,7 @@ for i,w in ways.items():
     if closed and t.get('natural')=='beach': sand.append(Polygon(pts))
     elif closed and (t.get('natural')=='water' or t.get('leisure')=='swimming_pool'): water.append(Polygon(pts))
     elif closed and i in used: pass
-    elif closed and (t.get('leisure') in('park','garden','playground') or t.get('landuse') in('grass','village_green','forest')): parks.append(Polygon(pts))
+    elif closed and (t.get('leisure') in('park','garden','playground') or t.get('landuse') in('grass','village_green','forest')): parks.append(Polygon(pts));pnames.append(t.get('name') if t.get('leisure') in('park','garden') else None if t.get('leisure')!='playground' else 'מגרש משחקים')
     elif closed and 'building' in t: bld.append(Polygon(pts))
     elif 'highway' in t:
         h=t['highway']
@@ -107,7 +111,8 @@ miss=[c for c in info if c not in by];print('table blocks not drawn:',miss)
 # ---- buildings: block and distance to the nearest garden
 gu=unary_union(ggeom)
 plan=unary_union(bgeom)
-bout=[];dist_in=[]
+bout=[];dist_in=[];bd=collections.defaultdict(list)
+gpairs=list(zip(ggeom,[g['n'] for g in gardens]))
 for p in bld:
     if not p.is_valid: p=p.buffer(0)
     if p.is_empty or p.area<12: continue
@@ -115,10 +120,24 @@ for p in bld:
     if not B.contains(c): continue
     bi=next((k for k,g in enumerate(bgeom) if g.contains(c)),-1)
     d=round(gu.distance(c)) if bi>=0 else -1
-    if bi>=0: blocks[bi]['nb']=blocks[bi].get('nb',0)+1;dist_in.append((d,blocks[bi]['north']))
+    if bi>=0:
+        blocks[bi]['nb']=blocks[bi].get('nb',0)+1;dist_in.append((d,blocks[bi]['north']))
+        bd[bi].append((d,min(gpairs,key=lambda q:q[0].distance(c))[1]))
     q=p.simplify(0.7)
     bout.append([bi,d]+ring(list(q.exterior.coords)[:-1]))
-for b in blocks: b.setdefault('nb',0)
+import statistics as _st
+for k,b in enumerate(blocks):
+    b.setdefault('nb',0);L=bd.get(k,[])
+    if L:
+        b['med']=round(_st.median([d for d,_ in L])/5)*5;b['n150']=sum(1 for d,_ in L if d<=150)
+        b['near']=collections.Counter(n for _,n in L).most_common(1)[0][0]
+    b['plan']=PLAN_PCT.get(b['c']);b['notes']=NOTES.get(b['c'],[])
+    og=[]
+    for q,nm in zip(parks,pnames):
+        q=q.buffer(0)
+        if q.area>=250 and bgeom[k].contains(q.representative_point()): og.append((round(q.area/10)*10,nm))
+    og.sort(reverse=True)
+    b['og']=[[a,n] for a,n in og[:3]];b['oga']=sum(a for a,_ in og)
 # ---- street labels
 labels=[]
 for (nm,c),L in named.items():
