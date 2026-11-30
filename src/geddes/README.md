@@ -38,8 +38,10 @@ Block outlines follow the survey's block map (booklet א p. 58). Approximate one
 Tel Hai and Bar Giora) and the four "0" blocks east of Ibn Gabirol (taken as Ibn Gabirol to Dubnov, between David HaMelech,
 Zeitlin, HaShoftim, Shaul HaMelech and Kaplan). `C 4` is on the survey map but not in its table: drawn dashed, not counted.
 
-Gardens: 28 have a shape from OSM (ids in `GARD` in `build_data.py`). Two are pins only: השופטים (the community garden on 668 St,
-coordinate from Yonatan) and ז'ן ז'ורס (middle of the street, not confirmed). דבורה אופמן, פינצ'וק, ערן and לטריס were confirmed by
+Gardens: 28 have a shape from OSM (ids in `GARD` in `build_data.py`). השופטים is a pin only (the community garden on 668 St,
+coordinate from Yonatan). ז'ן ז'ורס is not a lawn at all: the survey's card (booklet ב p. 287) says the boulevard was planned with a green core
+and became a street with trees and parking on both sides (1,395 m2). It is drawn as a row of green dots along the OSM street, never as a filled area.
+Yonatan wants to check it on the ground before anything is published. דבורה אופמן, פינצ'וק, ערן and לטריס were confirmed by
 Yonatan with coordinates. Garden areas are computed from the OSM shapes.
 
 Distance layer: straight line from each building's centre to the nearest Geddes garden. 3,256 buildings inside the blocks;
@@ -58,11 +60,12 @@ So far only `J 2` has history rows. Add rows only with a source.
 - A real live map, never a schematic grid (he rejected the grid outright). Zoom in to the houses, zoom out to the block layer.
 - Apple Maps as the look: cream land, white streets, grey houses, pale parks, blue sea, sand.
 - Green belongs to the gardens only: each garden is a green area with a small green map-pin marker and its name (a pin alone where OSM has no shape). Keep the pins small: big ones hid the garden behind them. Once the green area is big enough on screen the pin is dropped and only the name stays. The blocks use one other hue: strong = has a garden, pale = a public building took the plot, grey = nothing. Never yellow with blue: he rejected that pair as Maccabi Tel Aviv's colors. He picked orange (over purple) on 30 Nov 2026.
-- Base map: cool grey like a phone map (the reference he sent: grey houses, white streets, green parks, blue water). The earlier cream look is still in `THEMES` and the draft banner has a switch.
+- Base map: cool grey like a phone map (the reference he sent: grey houses, white streets, green parks, blue water). He picked grey over the earlier cream look on 30 Nov 2026.
 - The point of the article is community: the people of one block sharing one garden. Personal, first-person angle (fatherhood).
 - He wants a GIF of the map moving in and out. `window.geddesMap` (`tour`, `fly`, `setMode`) is there for scripted camera moves.
 - Page order: the map must show up fast. Top of the page is the headline, the personal hook and one short line on Geddes, then the live map. The fuller explainer (who Geddes was, what a block is, with a small real-map figure of one block) comes after the map. He tried the explainer above the map and it pushed the map too far down on a phone.
 - Ruth garden's block is presented as "the perfect block", with an invitation to visit, let the kids play and have coffee at the small kiosk (בוטקה) in the garden. The kiosk is from Yonatan; the survey also mentions "the historic kiosk building in Ruth garden" (booklet א, conclusions).
-- He wants the article to say that every block is a little different, and that this is what gives the plan character: the benefits of a block without Manhattan's repetition. The page shows all 64 blocks at one scale for this. The Manhattan block size (about 80 by 270 m) is general knowledge and still needs a source.
+- He wants the article to say that every block is a little different, and that this is what gives the plan character: the benefits of a block without Manhattan's repetition. The page shows all 64 blocks at one scale for this. The Manhattan line is sourced: every block is 200 ft (61 m) north to south and only the east-west length varies (The Greatest Grid, Museum of the City of New York).
 - He asked to name the streets everyone knows and to say that the north-south ones carry the commerce. The explainer has a paragraph and a figure (`grid` in `map_data.json`): north-south main roads הירקון, בן יהודה, דיזנגוף, אבן גבירול as thick orange routes; east-west streets בוגרשוב, פרישמן, גורדון, בן גוריון, ארלוזורוב, ז'בוטינסקי, נורדאו as thinner slate routes; names in white callout bubbles on the real map. He rejected a first version (bare lines on flat grey blocks, names as plain text) as not pretty enough; the look to follow is the map-ad reference he sent (routes with white casing, white bubbles with a pointer). Source for the roles: the survey's summary of the Geddes report (main roads south to north for business without disturbing homes; secondary east-west streets linking the sea and the city, some of them boulevards).
+- Approved by him on 30 Nov 2026: the opening line about becoming a father, and the "150 metres is as far as a three-year-old agrees to walk" line. The headline is still open: he wants one built on the fatherhood angle.
 - His own block is the Shimshon HaGibor block, `J 2`: no garden, the Zamenhof clinic stood on the public plot.
