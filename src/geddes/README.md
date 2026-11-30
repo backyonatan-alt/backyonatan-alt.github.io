@@ -61,4 +61,7 @@ So far only `J 2` has history rows. Add rows only with a source.
 - Base map: cool grey like a phone map (the reference he sent: grey houses, white streets, green parks, blue water). The earlier cream look is still in `THEMES` and the draft banner has a switch.
 - The point of the article is community: the people of one block sharing one garden. Personal, first-person angle (fatherhood).
 - He wants a GIF of the map moving in and out. `window.geddesMap` (`tour`, `fly`, `setMode`) is there for scripted camera moves.
+- Page order he asked for: a short explainer of the Geddes plan and what a block is at the very start (with a small real-map figure of one block), then the live map.
+- Ruth garden's block is presented as "the perfect block", with an invitation to visit, let the kids play and have coffee at the small kiosk (בוטקה) in the garden. The kiosk is from Yonatan, not from a source.
+- He wants the article to say that every block is a little different, and that this is what gives the plan character: the benefits of a block without Manhattan's repetition. The page shows all 64 blocks at one scale for this. The Manhattan block size (about 80 by 270 m) is general knowledge and still needs a source.
 - His own block is the Shimshon HaGibor block, `J 2`: no garden, the Zamenhof clinic stood on the public plot.

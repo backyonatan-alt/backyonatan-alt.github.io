@@ -132,6 +132,9 @@ for k,b in enumerate(blocks):
         b['med']=round(_st.median([d for d,_ in L])/5)*5;b['n150']=sum(1 for d,_ in L if d<=150)
         b['near']=collections.Counter(n for _,n in L).most_common(1)[0][0]
     b['plan']=PLAN_PCT.get(b['c']);b['notes']=NOTES.get(b['c'],[])
+    gs=[(g,geo) for g,geo in zip(gardens,ggeom) if g['b']==b['c'] and g['a']]
+    if gs:
+        g,geo=max(gs,key=lambda q:q[0]['a']);b['off']=round(geo.centroid.distance(bgeom[k].centroid));b['gpct']=round(100*sum(q[0]['a'] for q in gs)/bgeom[k].area,1)
     og=[]
     for q,nm in zip(parks,pnames):
         q=q.buffer(0)
