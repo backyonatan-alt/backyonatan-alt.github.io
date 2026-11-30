@@ -171,6 +171,13 @@ const orderS=[...segs.keys()].sort((a,b)=>st[a]-st[b]),maxS=st[orderS[orderS.len
 function big(){const o={};for(const s of segs){if(s.hide||s.area<Math.max(25,O.dens))continue;const k=s.dest+'|'+wid(s.area).toFixed(1);const p=o[k]||(o[k]=new Path2D());p.moveTo(s.p[0],s.p[1]);for(let i=2;i<s.p.length;i+=2)p.lineTo(s.p[i],s.p[i+1])}return o}
 const LAKES=new Path2D();for(const f of D.lakes){LAKES.moveTo(f[0]/10,f[1]/10);for(let i=2;i<f.length;i+=2)LAKES.lineTo(f[i]/10,f[i+1]/10);LAKES.closePath()}
 let BIG=big();
+// main named streams, ranked by the catchment at the middle of their course (one mislabelled segment near a confluence cannot promote a small stream)
+const NLAB=14,mix=h=>{const v=h.replace('#','');return'rgb('+[0,2,4].map(i=>Math.round((parseInt(v.slice(i,i+2),16)+255*1.4)/2.4)).join(',')+')'};
+const STREAMS=(()=>{const m=new Map();segs.forEach((s,i)=>{if(s.nm<0||s.hide||s.area<O.dens)return;const n=D.names[s.nm];let e=m.get(n);if(!e)m.set(n,e={n,km:0,area:0,dest:Math.min(4,s.dest),list:[]});e.km+=s.km;e.area=Math.max(e.area,s.area);e.list.push(i)});
+ const out=[];for(const e of m.values()){if(e.km<15)continue;e.list.sort((a,b)=>dn[b]-dn[a]);let acc=0,mid=e.list[0];for(const i of e.list){acc+=segs[i].km;if(acc>=e.km/2){mid=i;break}}
+  e.area=segs[mid].area;e.c=[.5,.36,.64,.24,.76].map(f=>{let acc=0,at=e.list[0];for(const i of e.list){acc+=segs[i].km;if(acc>=e.km*f){at=i;break}}const q=segs[at].p,k=Math.floor(q.length/4)*2;return[q[k],q[k+1]]});out.push(e)}
+ return out.sort((a,b)=>b.area-a.area)})();
+const SEAS=[['הים התיכון',32.45,34.45],['ים המלח',31.52,35.47],['כנרת',32.82,35.59]];
 const LABELS=[['תל אביב',32.08,34.78],['ירושלים',31.78,35.22],['חיפה',32.80,35.00],['באר שבע',31.25,34.79],['אילת',29.56,34.95]];
 function size(){const w=box.clientWidth,dpr=Math.min(devicePixelRatio||1,2);sc=w/W*dpr;for(const c of [base,anim,topc]){c.width=Math.round(w*dpr);c.height=Math.round(w*H/W*dpr)}land();const n=ptr;ptr=0;grow(n);drawTop()}
 function land(){const g=base.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=css('--bg');g.fillRect(0,0,W,H);
@@ -184,8 +191,19 @@ function drawTop(){const g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g
  const ISR=new Path2D(M.isr);g.lineJoin='round';g.strokeStyle='rgba(6,10,19,.75)';g.lineWidth=2.6;g.stroke(ISR);g.strokeStyle='rgba(255,255,255,.88)';g.lineWidth=1.1;g.stroke(ISR);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=.7;g.setLineDash([2.5,2.5]);g.stroke(new Path2D(M.pal));g.setLineDash([]);
  g.direction='rtl';g.font='500 11px Heebo,sans-serif';g.textBaseline='middle';g.lineJoin='round';
  for(const [n,la,lo] of LABELS){const [x,y]=xy(la,lo);g.fillStyle='#fff';g.beginPath();g.arc(x,y,1.7,0,7);g.fill();g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.85)';g.textAlign='right';g.strokeText(n,x-5,y);g.fillText(n,x-5,y)}
+ // names of the main streams: the named streams with the most land draining into them, one label each, placed mid-course, skipped when it would sit on another label
+ const boxes=LABELS.map(([n,la,lo])=>{const [x,y]=xy(la,lo),w=g.measureText(n).width;return[x-7-w,y-7,x+3,y+7]});
+ for(const [n,la,lo] of SEAS){const [x,y]=xy(la,lo),w=g.measureText(n).width;boxes.push([x-w/2-2,y-7,x+w/2+2,y+7])}
+ const IN=new Path2D();IN.addPath(new Path2D(M.isr));IN.addPath(new Path2D(M.pal));const inside=(x,y)=>g.isPointInPath(IN,x*sc,y*sc);
+ g.font='500 9px Heebo,sans-serif';g.textAlign='center';
+ const place=(s,x,y)=>{const w=g.measureText(s.n).width,bx=[x-w/2-3,y-12,x+w/2+3,y+1];if(bx[0]<2||bx[2]>W-2||bx[1]<2||boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))return false;boxes.push(bx);
+  g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.92)';g.strokeText(s.n,x,y-5);g.fillStyle=mix(col(s.dest));g.fillText(s.n,x,y-5);return true};
+ // streams inside the country first, then a few of the big ones beyond the border
+ let n=0;for(const s of STREAMS){if(n>=NLAB)break;const c=s.c.filter(q=>inside(q[0],q[1]));if(c.some(q=>place(s,q[0],q[1]))){s.on=1;n++}}
+ n=0;for(const s of STREAMS){if(n>=3)break;if(s.on)continue;const c=s.c.filter(q=>!inside(q[0],q[1]));if(c.length===s.c.length&&c.some(q=>place(s,q[0],q[1])))n++}
+ for(const s of STREAMS)s.on=0;
  g.font='500 10px Heebo,sans-serif';g.fillStyle='#7f8aa0';g.textAlign='center';
- for(const [n,la,lo] of [['הים התיכון',32.45,34.45],['ים המלח',31.52,35.47],['כנרת',32.82,35.59]]){const [x,y]=xy(la,lo);g.lineWidth=2.5;g.strokeStyle='rgba(6,10,19,.8)';g.strokeText(n,x,y);g.fillText(n,x,y)}
+ for(const [n,la,lo] of SEAS){const [x,y]=xy(la,lo);g.lineWidth=2.5;g.strokeStyle='rgba(6,10,19,.8)';g.strokeText(n,x,y);g.fillText(n,x,y)}
 }
 function frame(t){
  if(!rev0)rev0=t;const u=Math.min(1,(t-rev0)/REV),e=1-Math.pow(1-u,2.2),front=e*maxD;
