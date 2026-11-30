@@ -182,11 +182,13 @@ function labels(){var c=ctx,s=cam.s;occ=[];c.textAlign='center';c.textBaseline='
   var f=l[1]==2?(s>.8?13:11):11.5;c.font='500 '+f+'px Heebo,Arial,sans-serif';var w=c.measureText(l[0]).width,a=-l[4];if(a>90)a-=180;if(a<-90)a+=180;
   var r=Math.max(w,f)*.55;if(!free(x-r,y-r,2*r,2*r))return;
   c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=3;c.strokeText(l[0],0,0);c.fillStyle=l[1]==2?T.lab2:T.lab1;c.fillText(l[0],0,0);c.restore()})}
-function pins(){var c=ctx,s=cam.s,R=s<.32?5.5:8;
+function pins(){var c=ctx,s=cam.s,R=s<.32?3.6:4.8;
  D.gardens.forEach(function(g){var x=sx(g.c[0]),y=sy(g.c[1]);if(x<-30||y<-40||x>W+30||y>H+30)return;
-  var cy=y-R*1.55;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-R*.5,y-R*.75,x-R,y-R*1.05,x-R,cy);c.arc(x,cy,R,Math.PI,0);c.bezierCurveTo(x+R,y-R*1.05,x+R*.5,y-R*.75,x,y);c.closePath();
-  c.fillStyle='#2e9e47';c.fill();c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke();c.beginPath();c.arc(x,cy,R*.38,0,7);c.fillStyle='#fff';c.fill();
-  if(s>.5||g==selG){c.font='700 '+(s>1?13.5:12)+'px Heebo,Arial,sans-serif';var w=c.measureText(g.n).width;if(g==selG||free(x-w/2-3,y+2,w+6,16)){c.textAlign='center';c.textBaseline='top';c.strokeStyle='#fff';c.lineWidth=3.5;c.strokeText(g.n,x,y+3);c.fillStyle='#1f7a36';c.fillText(g.n,x,y+3)}}})}
+  var big=g.a&&Math.sqrt(g.a)*s>30,ly=y+3;     // once the green area is big enough to see, drop the pin and keep the name
+  if(!big){var cy=y-R*1.55;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-R*.5,y-R*.75,x-R,y-R*1.05,x-R,cy);c.arc(x,cy,R,Math.PI,0);c.bezierCurveTo(x+R,y-R*1.05,x+R*.5,y-R*.75,x,y);c.closePath();
+   c.fillStyle='#2e9e47';c.fill();c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke();c.beginPath();c.arc(x,cy,R*.36,0,7);c.fillStyle='#fff';c.fill()}
+  else ly=y-7;
+  if(s>.5||g==selG){c.font='700 '+(s>1?13:11.5)+'px Heebo,Arial,sans-serif';var w=c.measureText(g.n).width;if(g==selG||free(x-w/2-3,ly-1,w+6,16)){c.textAlign='center';c.textBaseline='top';c.strokeStyle='#fff';c.lineWidth=3.5;c.strokeText(g.n,x,ly);c.fillStyle='#1f7a36';c.fillText(g.n,x,ly)}}})}
 // camera moves
 var anim=0;
 function fly(t,ms){cancelAnimationFrame(anim);var a={x:cam.x,y:cam.y,s:cam.s},t0=performance.now();ms=ms||1100;
