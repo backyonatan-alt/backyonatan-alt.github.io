@@ -200,7 +200,7 @@ function drawTop(){const g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g
   g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.92)';g.strokeText(s.n,x,y-5);g.fillStyle=mix(col(s.dest));g.fillText(s.n,x,y-5);return true};
  // streams inside the country first, then a few of the big ones beyond the border
  let n=0;for(const s of STREAMS){if(n>=NLAB)break;const c=s.c.filter(q=>inside(q[0],q[1]));if(c.some(q=>place(s,q[0],q[1]))){s.on=1;n++}}
- n=0;for(const s of STREAMS){if(n>=3)break;if(s.on)continue;const c=s.c.filter(q=>!inside(q[0],q[1]));if(c.length===s.c.length&&c.some(q=>place(s,q[0],q[1])))n++}
+ n=0;for(const s of STREAMS){if(n>=3)break;if(s.on)continue;g.lineWidth=26;const c=s.c.filter(q=>!inside(q[0],q[1])&&!g.isPointInStroke(IN,q[0]*sc,q[1]*sc));if(c.length===s.c.length&&c.some(q=>place(s,q[0],q[1])))n++}
  for(const s of STREAMS)s.on=0;
  g.font='500 10px Heebo,sans-serif';g.fillStyle='#7f8aa0';g.textAlign='center';
  for(const [n,la,lo] of SEAS){const [x,y]=xy(la,lo);g.lineWidth=2.5;g.strokeStyle='rgba(6,10,19,.8)';g.strokeText(n,x,y);g.fillText(n,x,y)}
