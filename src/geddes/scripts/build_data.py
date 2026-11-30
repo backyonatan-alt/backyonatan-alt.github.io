@@ -157,25 +157,29 @@ NS=[('הירקון','הירקון'),('בן יהודה','בן יהודה'),('די
 EW=[('בוגרשוב','בוגרשוב'),('פרישמן','פרישמן'),('י. ל. גורדון','גורדון'),('שדרות דוד בן גוריון','שד׳ בן גוריון'),('ארלוזורוב','ארלוזורוב'),("ז'בוטינסקי","ז'בוטינסקי"),('שדרות נורדאו','שד׳ נורדאו')]
 zone=plan.buffer(45)
 def street(nm,ns):
-    # the street's pieces inside the plan, with short straight links over gaps that lie along the street (works, unnamed bits)
+    # one centre line per street: OSM draws boulevards and wide streets as two parallel ways, which rendered as a thicker line.
+    # Walk along the street's axis (north-south or east-west), and at each step take the middle of every piece crossed.
     L=[l for (n,c),ls in named.items() if n==nm for l in ls]
-    g=unary_union(L).intersection(zone);P=[]
+    g=unary_union(L).intersection(zone);segs=[]
     for q in (g.geoms if hasattr(g,'geoms') else [g]):
-        if q.geom_type=='LineString' and q.length>25: P.append(list(q.simplify(2).coords))
-    ends=[(k,e,pc[e]) for k,pc in enumerate(P) for e in (0,-1)]
-    allp=[p for pc in P for p in pc];ax=1 if ns else 0
-    lo=min(allp,key=lambda p:p[ax]);hi=max(allp,key=lambda p:p[ax]);bear=math.atan2(hi[1]-lo[1],hi[0]-lo[0])
-    links=[]
-    for k,e,p in ends:
-        best=None
-        for k2,e2,p2 in ends:
-            if k2==k: continue
-            dd=math.dist(p,p2)
-            if 8<dd<170:
-                a=math.atan2(p2[1]-p[1],p2[0]-p[0]);da=abs((a-bear+math.pi/2)%math.pi-math.pi/2)
-                if da<math.radians(28) and (best is None or dd<best[0]): best=(dd,p2)
-        if best: links.append([p,best[1]])
-    return [ring(pc) for pc in P]+[ring(l) for l in links]
+        if q.geom_type=='LineString':
+            cs=list(q.coords);segs+=list(zip(cs,cs[1:]))
+    ax=1 if ns else 0;ot=1-ax
+    lo=min(min(a[ax],b[ax]) for a,b in segs);hi=max(max(a[ax],b[ax]) for a,b in segs)
+    import statistics as _s
+    pts=[];t=lo
+    while t<=hi:
+        xs=[a[ot]+(b[ot]-a[ot])*(t-a[ax])/(b[ax]-a[ax]) for a,b in segs if a[ax]!=b[ax] and min(a[ax],b[ax])<=t<=max(a[ax],b[ax])]
+        if xs:
+            m=_s.median(xs);xs=[x for x in xs if abs(x-m)<45];v=sum(xs)/len(xs)
+            pts.append((v,t) if ns else (t,v))
+        t+=15
+    out=[];cur=[]
+    for p in pts:
+        if cur and abs(p[ax]-cur[-1][ax])>230: out.append(cur);cur=[]
+        cur.append(p)
+    if cur: out.append(cur)
+    return [ring(list(LineString(c).simplify(2.5).coords)) for c in out if len(c)>1]
 grid={'ns':[[show,street(nm,True)] for nm,show in NS],'ew':[[show,street(nm,False)] for nm,show in EW]}
 # ---- stats
 tb=[b for b in blocks if b['intable']]
