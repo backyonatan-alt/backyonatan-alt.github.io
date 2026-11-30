@@ -167,11 +167,14 @@ def street(nm,ns):
     ax=1 if ns else 0;ot=1-ax
     lo=min(min(a[ax],b[ax]) for a,b in segs);hi=max(max(a[ax],b[ax]) for a,b in segs)
     import statistics as _s
-    pts=[];t=lo
+    pts=[];t=lo;prev=None
     while t<=hi:
         xs=[a[ot]+(b[ot]-a[ot])*(t-a[ax])/(b[ax]-a[ax]) for a,b in segs if a[ax]!=b[ax] and min(a[ax],b[ax])<=t<=max(a[ax],b[ax])]
         if xs:
-            m=_s.median(xs);xs=[x for x in xs if abs(x-m)<45];v=sum(xs)/len(xs)
+            # follow the roadway we are already on: where the two carriageways drift apart, averaging them made the line jump
+            ref=_s.median(xs) if prev is None else prev
+            near=[x for x in xs if abs(x-ref)<22] or [min(xs,key=lambda x:abs(x-ref))]
+            v=sum(near)/len(near);prev=v
             pts.append((v,t) if ns else (t,v))
         t+=15
     out=[];cur=[]
@@ -179,7 +182,15 @@ def street(nm,ns):
         if cur and abs(p[ax]-cur[-1][ax])>230: out.append(cur);cur=[]
         cur.append(p)
     if cur: out.append(cur)
-    return [ring(list(LineString(c).simplify(2.5).coords)) for c in out if len(c)>1]
+    def smooth(c,step=15,k=4):
+        # resample along the line and average each point with its neighbours (about 60 m each way), ends kept in place:
+        # removes the small sideways steps left where one carriageway hands over to the other
+        ln=LineString(c);n=max(2,int(ln.length//step));P=[ln.interpolate(i/n,normalized=True) for i in range(n+1)];P=[(q.x,q.y) for q in P]
+        r=[]
+        for i in range(len(P)):
+            w=min(k,i,len(P)-1-i);W=P[i-w:i+w+1];r.append((sum(q[0] for q in W)/len(W),sum(q[1] for q in W)/len(W)))
+        return r
+    return [ring(list(LineString(smooth(c)).simplify(1.2).coords)) for c in out if len(c)>2]
 grid={'ns':[[show,street(nm,True)] for nm,show in NS],'ew':[[show,street(nm,False)] for nm,show in EW]}
 # ---- stats
 tb=[b for b in blocks if b['intable']]

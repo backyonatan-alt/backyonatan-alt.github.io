@@ -249,7 +249,6 @@ function grid(){var cv=$('grid'),r=cv.getBoundingClientRect(),w=r.width,h=r.heig
   bx=clamp(bx,3,w-tw-3);c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=7;c.shadowOffsetY=1.5;c.fillStyle='#fff';c.beginPath();
   if(c.roundRect)c.roundRect(bx,by,tw,bh,7);else c.rect(bx,by,tw,bh);c.fill();c.restore();
   c.fillStyle='#fff';c.beginPath();var ex=side<0?bx+tw-1:bx+1;c.moveTo(ex,py-5);c.lineTo(px+(side<0?-3:3),py);c.lineTo(ex,py+5);c.closePath();c.fill();
-  c.beginPath();c.arc(px,py,big?4.2:3.2,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.arc(px,py,big?2.8:2,0,7);c.fillStyle=col;c.fill();
   c.fillStyle=big?'#1c1f24':'#3f4753';c.fillText(t,bx+tw/2,py+1)}
  D.grid.ew.forEach(function(q){var e=west(q);if(e)bubble(q[0],X(e[0]),Y(e[1]),-1,EWC,false)});
  var NY={'הירקון':[1130,-1],'בן יהודה':[640,1],'דיזנגוף':[-90,1],'אבן גבירול':[330,-1]};
