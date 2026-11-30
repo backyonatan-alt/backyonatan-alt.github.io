@@ -16,7 +16,7 @@ def geom_d(g):
 GED={'30127380':'כיכר היל','30127397':'ברנדר','30773602':'גימפל','30773215':'וינר','1086138844':'מרקוביץ','30781052':'טורונטו','30169869':'גימפל',
 '30781000':'מלץ','30779303':'נצר','35159886':'גורן גולדשטיין','30773406':'דבורה ברון','30742281':'פורסט היל','35159932':'ערן','35160039':"פינצ'וק",
 '24893732':'כיכר מסריק','35169732':'רות','35148309':'לטריס','31539405':'קרוון','31539397':'צמח','35172420':'קרמסקי','30615734':'הלן','30773357':'פקיעין',
-'87529590':'פרוג','87531219':'הוד','34589559':'טאו','179418255':'סמטת עמוס','545734631':'אמסטרדם','149268483':'עמנואל הרומי'}
+'87529590':'פרוג','87531219':'הוד','34589559':'טאו','179418255':'סמטת עמוס','545734631':'אמסטרדם','149268483':'עמנואל הרומי','35160270':'דבורה אופמן'}
 coast=[];sand=[];water=[];parks=[];ged=[];bld=[];roads={0:[],1:[],2:[]};names={}
 for i,w in ways.items():
     t=w['t'];pts=[nodes[n] for n in w['nd'] if n in nodes]
@@ -59,7 +59,7 @@ for nm,L in names.items():
     x,y=U((m.x,m.y));lab.append('<text x="%g" y="%g" transform="rotate(%.0f %g %g)" class="sn">%s</text>'%(x,y+2.2,ang,x,y,nm.replace('שדרות ','שד׳ ')))
 o+=lab
 # gardens with no shape in OSM: pin only, at a coordinate Yonatan gave (lat, lon)
-PINS={'השופטים':(32.07685505145178,34.782840779068664)}
+PINS={'השופטים':(32.07685505145178,34.782840779068664),"ז'ן ז'ורס":(32.083148,34.773190)}  # Jaures: middle of the street in OSM, to be confirmed
 from shapely.geometry import Point
 import math as _m
 pinpts=[(Point((lo-34.778)*_m.cos(_m.radians(32.085))*111320.0,(la-32.085)*110574.0),nm) for nm,(la,lo) in PINS.items()]
@@ -75,5 +75,5 @@ svg{width:100%%;height:auto;display:block;border-radius:12px;direction:ltr}
 .sn{font:500 6.4px Heebo,Arial,sans-serif;fill:#8d8778;text-anchor:middle;direction:rtl;paint-order:stroke;stroke:#fff;stroke-width:1.6px}
 .gn{font:700 7.6px Heebo,Arial,sans-serif;fill:#2a8a3e;text-anchor:middle;direction:rtl;paint-order:stroke;stroke:#fff;stroke-width:2.2px}
 p{font-size:14px;color:#6b7280;margin:8px 2px}</style>
-<div class="wrap"><p>טיוטת מפה בלבד. עם סיכה ירוקה: גינות גדס שזוהו עד עכשיו (28 מתוך 30 גינות, %d צורות). מפה: © OpenStreetMap.</p>%s</div></html>'''%(len(ged),svg)
+<div class="wrap"><p>טיוטת מפה בלבד. עם סיכה ירוקה: גינות גדס שזוהו עד עכשיו (30 מתוך 30 גינות, %d צורות). מפה: © OpenStreetMap.</p>%s</div></html>'''%(len(ged),svg)
 open('work/map.html','w',encoding='utf-8').write(html);print(len(html)//1024,'KB',len(bld),len(ged))
