@@ -126,7 +126,17 @@ for row in it:
     if not nm or not co: continue
     t=str(int(co)); lo,la=itm.transform(int(t[:6]),int(t[6:])); nm=' '.join(str(nm).replace('-',' - ').split()).replace(' - ','-')
     towns.append((nm,round(la,4),round(lo,4)))
+towns=[t for t in towns if LAT1<=t[1]<=P['lat0'] and P['lon0']<=t[2]<=LON1]   # drops the CBS "area" pseudo-records, whose coordinates are not places
+# watershed lines: the edge of everything that drains to the Dead Sea, and of everything that drains to the Red Sea
+divs={}
+for k in (2,3):
+    m=ndi.binary_opening(dest[::4,::4]==k,iterations=1); rings=[]
+    for cn in measure.find_contours(np.pad(m,1).astype(float),0.5):
+        if len(cn)<200: continue
+        raw=[((34+((c-1)*4+2)/1200-P['lon0'])*P['k']*P['S'],(P['lat0']-(34-((r-1)*4+2)/1200))*P['S']) for r,c in cn]; h=len(raw)//2
+        pts=dp(raw[:h+1],0.25)+dp(raw[h:],0.25)[1:]; rings.append([round(v*10) for q in pts for v in q])
+    divs[str(k)]=rings; print('divide',k,len(rings),'rings',sum(len(r)//2 for r in rings),'pts')
 towns.sort(); print('towns',len(towns),[t[0] for t in towns if 'תל אביב' in t[0] or t[0] in ('נצרת','חברון','אום אל-פחם','רהט')])
 b64=lambda a:base64.b64encode(a.tobytes()).decode()
-json.dump(dict(P=P,T=T,G=G,gh=gh,gw=gw,segs=out,seg=b64(seg),frac=b64(frac),gd=b64(gd),okm=b64(okm),stats=stats,towns=towns,lakes=lakes,names=namelist),open(HERE+'/data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(P=P,T=T,G=G,gh=gh,gw=gw,segs=out,seg=b64(seg),frac=b64(frac),gd=b64(gd),okm=b64(okm),stats=stats,towns=towns,lakes=lakes,names=namelist,divs=divs),open(HERE+'/data.json','w'),ensure_ascii=False,separators=(',',':'))
 import os; print('data.json',os.path.getsize(HERE+'/data.json')//1024,'KB')

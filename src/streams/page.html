@@ -43,9 +43,37 @@ body.hero .stage{border-radius:0;padding:26px max(20px,calc(50vw - 540px)) 30px;
 body.hero .stage h1{color:#fff;font-size:60px;margin:0 0 12px}body.hero .stage .lede{color:#c9d1df;margin:0 0 22px}
 body.hero .stage .back{color:var(--dim);margin:0 0 14px}
 body.hero .note,body.hero .proto{margin-inline:max(20px,calc(50vw - 540px))}
+
+/* article below the stage */
+.art{max-width:680px;margin:0 auto;padding:10px 20px 0}
+.art section{margin:54px 0 0}
+.art h2{font-size:32px;line-height:1.18;margin:0 0 12px;color:var(--ink)}
+.art p{margin:0 0 12px}
+.art .how p{font-size:16px;color:#444}
+.fig{margin:22px 0 0}
+.fig h3{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:21px;line-height:1.25;margin:0 0 10px}
+.fig.dark{background:var(--bg);color:var(--txt);border-radius:12px;padding:18px 16px 16px}
+.fig canvas{display:block;width:100%;height:auto}
+#divmap{max-width:430px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#c9d1df;margin:0 0 12px}
+.chips span{display:flex;align-items:center;gap:6px}.chips i{width:11px;height:11px;border-radius:2px;opacity:.75}.chips i.ln{height:0;width:18px;border-top:2px solid #fff;border-radius:0;opacity:1}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.minis div{text-align:center}.minis b{display:block;font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-size:26px;line-height:1.1}.minis span{display:block;font-size:13px;color:#c9d1df;margin-bottom:6px;line-height:1.3;min-height:2.6em}
+.bars{display:grid;gap:16px}
+.bars .row b{display:block;font-size:15px;font-weight:500;margin-bottom:4px}
+.bars .bar{display:flex;height:34px;border-radius:3px;overflow:hidden}
+.bars .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.bars .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}.bars .lg span{display:flex;align-items:center;gap:6px}.bars .lg i{width:11px;height:11px;border-radius:2px}
+.trips{border-top:2px solid var(--ink);margin-top:14px}
+.trips button{display:grid;grid-template-columns:7.2em 5.4em 4.4em 1fr;gap:8px;align-items:baseline;width:100%;text-align:right;font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:9px 2px;cursor:pointer;color:var(--ink)}
+.trips button:hover{background:#f6f6f6}
+.trips .d{font-weight:700}.trips .k{font-variant-numeric:tabular-nums}.trips .v{font-size:14px;color:var(--mute)}
+body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
 @media(max-width:820px){
  body.hero .stage{padding:14px 12px 18px;margin:0;grid-template-columns:minmax(0,1fr);gap:14px}body.hero .stage h1{font-size:38px}
  .head{order:-2}
+ .art h2{font-size:26px}.fig h3{font-size:19px}.minis{gap:6px}.minis b{font-size:20px}.minis span{font-size:11.5px}
+ .trips button{grid-template-columns:5.6em 4.8em 3.6em;font-size:15px}.trips .v{grid-column:1/-1}
 
  h1{font-size:38px}.lede{font-size:18px}
  .stage{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px;margin:0 -8px}
@@ -69,7 +97,48 @@ body.hero .note,body.hero .proto{margin-inline:max(20px,calc(50vw - 540px))}
   <ul class="key" id="key"></ul></div>
  </div>
 </div>
-<p class="note">הנחלים והכיוונים כאן מחושבים ממפת גבהים (לאן המים היו זורמים לפי השיפוע), לא ממדידה של מים. רוב הנחלים האלה יבשים רוב השנה. האנימציה מראה כיוון בלבד, לא כמות מים. קו החוף של ים המלח הוא משנת 2000. שמות הנחלים: OpenStreetMap&rlm;. גבהים: SRTM&rlm;.</p>
+<article class="art">
+<section>
+<h2>קו אחד מחלק את הארץ לשניים</h2>
+<p>לאורך גב ההר עובר קו פרשת המים. גשם שיורד ממערב לקו זורם אל הים התיכון. גשם שיורד ממזרח לו זורם אל בקעת הירדן, ומשם אל ים המלח.</p>
+<p>הקו עובר בתוך ירושלים. הוא גם מפריד בין נצרת לעפולה, שרחוקות זו מזו <span id="f-na"></span> קילומטרים: המים של נצרת מגיעים לים התיכון, והמים של עפולה לים המלח.</p>
+<figure class="fig dark">
+ <h3>קו פרשת המים עובר בגב ההר, מהגליל ועד הנגב</h3>
+ <div class="chips"><span><i style="background:var(--med)"></i>מכאן לים התיכון</span><span><i style="background:var(--dead)"></i>מכאן לים המלח</span><span><i style="background:var(--red)"></i>מכאן לים סוף</span><span><i class="ln"></i>קו פרשת המים</span></div>
+ <canvas id="divmap"></canvas>
+</figure>
+</section>
+<section>
+<h2>כמעט חצי מהשטח זורם אל ים בלי מוצא</h2>
+<p>ים המלח הוא לא ים. אין לו מוצא. מה שמגיע אליו נשאר שם עד שהוא מתאדה.</p>
+<p>ובכל זאת <span id="f-dead"></span> מהשטח מתנקז אליו: הגליל המזרחי, הגולן, עמק הירדן, מדבר יהודה, ורוב הנגב והערבה. לים התיכון מגיעים ישירות <span id="f-med"></span>. הנגב המערבי יוצא מהמפה אל סיני, ורק הקצה הדרומי זורם אל ים סוף.</p>
+<figure class="fig dark">
+ <h3 id="t-seas"></h3>
+ <div class="minis" id="minis"></div>
+</figure>
+</section>
+<section>
+<h2>אבל רוב היישובים בצד של הים התיכון</h2>
+<p>השטח מתחלק כמעט חצי חצי. היישובים לא. בדקתי לאן זורמים המים מכל אחד מ-<span id="f-nt"></span> היישובים שבקובץ היישובים של הלמ״ס.</p>
+<figure class="fig">
+ <h3 id="t-towns"></h3>
+ <div class="bars" id="bars"></div>
+</figure>
+</section>
+<section>
+<h2>המסעות הארוכים, והקצרים</h2>
+<p>טיפה שיורדת ב<span id="f-long"></span> עוברת <span id="f-longkm"></span> ק״מ עד ים המלח. זה המסלול הארוך ביותר שמצאתי. הארוך ביותר אל הים התיכון מתחיל דווקא בהר חברון: מ<span id="f-lmed"></span> המים זורמים דרומה לבקעת באר שבע, ורק אז מערבה, <span id="f-lmedkm"></span> ק״מ.</p>
+<p>לחצו על שורה כדי לראות את המסלול במפה.</p>
+<div class="trips" id="trips"></div>
+</section>
+<section class="how">
+<h2>איך זה נעשה</h2>
+<p>הנחלים והכיוונים כאן מחושבים ממפת גבהים: לכל נקודה חישבתי לאן המים היו זורמים ממנה לפי השיפוע. זו לא מדידה של מים. רוב הנחלים האלה יבשים רוב השנה, והאנימציה מראה כיוון בלבד, לא כמות.</p>
+<p>באזורים שטוחים השיפוע כמעט לא מכריע, ולכן שם המודל הולך אחרי ערוצי הנחלים שממופים ב-OpenStreetMap&rlm;. משם גם שמות הנחלים. השוויתי את התוצאה לרשת הנחלים העולמית HydroRIVERS&rlm;: יותר מ-90% מהנקודות שלה נמצאות עד 500 מטר מנחל שחישבתי.</p>
+<p>מה שהמודל לא יודע: הנגב המערבי יוצא מהמפה אל סיני, ולאן המים ממשיכים משם כבר מחוץ לנתונים. אגנים סגורים, כמו מלחת יטבתה, המודל מכריח לגלוש הלאה. קו החוף של ים המלח הוא משנת 2000.</p>
+<p>אחוזי השטח מחושבים על ישראל, הגדה המערבית ועזה, בלי רמת הגולן. גבהים: SRTM&rlm;. יישובים: קובץ היישובים של הלמ״ס, 2023.</p>
+</section>
+</article>
 <span class="proto">אב טיפוס. עדיין לא באתר.</span>
 </div>
 <script>
@@ -170,6 +239,52 @@ function layout(){const hero=O.layout==='hero';document.body.classList.toggle('h
  if(hero){els.forEach(e=>HEAD.appendChild(e));side.prepend(HEAD)}else{els.forEach(e=>wrap.insertBefore(e,stage));HEAD.remove()}}
 layout();
 addEventListener('resize',size);size();(document.fonts?document.fonts.ready:Promise.resolve()).then(drawTop);requestAnimationFrame(frame);
+
+// ---------- the article below the map ----------
+const DCOL={1:'--med',2:'--dead',3:'--red',4:'--out'};
+function route(lat,lon){const i=Math.floor((P.lat0-lat)/D.G),j=Math.floor((lon-P.lon0)/D.G);if(i<0||j<0||i>=D.gh||j>=D.gw)return null;const c=i*D.gw+j,s=SEG[c];if(s===65535)return null;
+ let km=OKM[c]/10;const via=[];if(s!==65534){let k=s,f=FRAC[c]/255,first=true;while(k>=0){const g=segs[k];km+=first?g.km*(1-f):g.km;first=false;if(g.nm>=0&&!g.hide){const nm=D.names[g.nm];let v=via.find(v=>v[0]===nm);if(!v)via.push(v=[nm,0]);v[1]+=g.km}k=g.nxt}}
+ return{dest:GD[c],km,via:via.filter(v=>v[1]>=2).map(v=>v[0])}}
+const R=D.towns.map(t=>({n:t[0],lat:t[1],lon:t[2],r:route(t[1],t[2])})).filter(t=>t.r);
+const town=n=>R.find(t=>t.n===n),num=n=>n.toLocaleString('en-US'),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+const kmBetween=(a,b)=>Math.hypot((a.lat-b.lat)*111.2,(a.lon-b.lon)*111.2*Math.cos(a.lat*Math.PI/180));
+// basin picture from the lookup grid, one translucent colour per destination
+function basins(only){const c=document.createElement('canvas');c.width=D.gw;c.height=D.gh;const g=c.getContext('2d'),im=g.createImageData(D.gw,D.gh);
+ for(let i=0;i<GD.length;i++){let d=GD[i];if(d>4)d=4;if(!d||(only&&d!==only))continue;const h=col(d).replace('#',''),o=i*4;im.data[o]=parseInt(h.slice(0,2),16);im.data[o+1]=parseInt(h.slice(2,4),16);im.data[o+2]=parseInt(h.slice(4,6),16);im.data[o+3]=255}
+ g.putImageData(im,0,0);return c}
+function mini(cv,o){const w=cv.clientWidth||cv.parentNode.clientWidth,dpr=Math.min(devicePixelRatio||1,2),s=w/W*dpr;cv.width=Math.round(w*dpr);cv.height=Math.round(w*H/W*dpr);
+ const g=cv.getContext('2d');g.setTransform(s,0,0,s,0,0);g.fillStyle=css('--bg');g.fillRect(0,0,W,H);g.fillStyle=css('--land');for(const k of ['nb','isr','pal'])g.fill(new Path2D(M[k]));
+ const ISR=new Path2D(M.isr),PAL=new Path2D(M.pal),IN=new Path2D();IN.addPath(ISR);IN.addPath(PAL);
+ g.save();g.clip(IN);g.globalAlpha=o.only?.85:.5;g.imageSmoothingEnabled=true;g.drawImage(basins(o.only),0,0,D.gw*D.G*P.k*P.S,D.gh*D.G*P.S);g.globalAlpha=1;
+ if(o.divide){g.lineJoin='round';for(const k of ['2','3'])for(const f of D.divs[k]){g.beginPath();g.moveTo(f[0]/10,f[1]/10);for(let i=2;i<f.length;i+=2)g.lineTo(f[i]/10,f[i+1]/10);g.closePath();g.strokeStyle='rgba(6,10,19,.8)';g.lineWidth=3.2;g.stroke();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()}}
+ g.restore();g.fillStyle='#16203a';g.fill(LAKES,'evenodd');
+ g.strokeStyle='rgba(255,255,255,'+(o.only?.55:.8)+')';g.lineWidth=o.only?1.4:.9;g.stroke(ISR);
+ if(o.labels){g.direction='rtl';g.font='500 9.5px Heebo,sans-serif';g.textBaseline='middle';g.lineJoin='round';
+  for(const [n,side] of o.labels){const t=town(n);if(!t)continue;const [x,y]=xy(t.lat,t.lon);g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.6,0,7);g.fill();g.fillStyle=col(t.r.dest>4?4:t.r.dest);g.beginPath();g.arc(x,y,1.7,0,7);g.fill();
+   const lab=n.replace('תל אביב-יפו','תל אביב');g.textAlign=side>0?'right':'left';g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.9)';g.strokeText(lab,x-5*side,y);g.fillStyle='#fff';g.fillText(lab,x-5*side,y)}}
+}
+function article(){
+ const S=D.stats.both,na=town('נצרת'),af=town('עפולה');if(na&&af)set('f-na',Math.round(kmBetween(na,af)));
+ set('f-dead',pc(S[2]));set('f-med',pc(S[1]));set('f-nt',num(R.length));
+ mini(document.getElementById('divmap'),{divide:true,labels:[['חיפה',1],['נצרת',1],['עפולה',-1],['צפת',-1],['תל אביב-יפו',1],['ירושלים',1],['חברון',1],['באר שבע',1],['ערד',-1],['דימונה',1],['מצפה רמון',1],['אילת',1],['קריית שמונה',-1]]});
+ // the seas
+ set('t-seas',pc(S[2])+' מהשטח מתנקז לים המלח, יותר מאשר לים התיכון');
+ const ms=document.getElementById('minis');ms.innerHTML='';for(const [d,n] of [[2,'לים המלח'],[1,'לים התיכון'],[4,'יוצא לסיני'],[3,'לים סוף']]){const e=document.createElement('div');e.innerHTML='<b style="color:'+col(d)+'">'+pc(S[d])+'</b><span>'+n+'</span><canvas></canvas>';ms.appendChild(e);mini(e.querySelector('canvas'),{only:d})}
+ // localities against area
+ const cnt={1:0,2:0,3:0,4:0};for(const t of R)cnt[Math.min(4,t.r.dest)]++;const tp=d=>cnt[d]/R.length;
+ set('t-towns',pc(S[2])+' מהשטח זורם לים המלח, אבל רק '+pc(tp(2))+' מהיישובים');
+ const LIGHT={1:'#2f77c2',2:'#d6219c',3:'#168f6a',4:'#8a8f98'},bar=f=>'<div class="bar">'+[2,1,4,3].map(d=>'<i style="background:'+LIGHT[d]+';width:'+f(d)*100+'%">'+(f(d)>.06?pc(f(d)):'')+'</i>').join('')+'</div>';
+ document.getElementById('bars').innerHTML='<div class="lg">'+[[2,'לים המלח'],[1,'לים התיכון'],[4,'יוצא לסיני'],[3,'לים סוף']].map(([d,n])=>'<span><i style="background:'+LIGHT[d]+'"></i>'+n+'</span>').join('')+'</div><div class="row"><b>שטח</b>'+bar(d=>S[d])+'</div><div class="row"><b>יישובים ('+num(R.length)+')</b>'+bar(tp)+'</div>';
+ // journeys
+ const by=d=>R.filter(t=>t.r.dest===d).sort((a,b)=>b.r.km-a.r.km),L=by(2)[0],LM=by(1)[0];
+ set('f-long',L.n);set('f-longkm',Math.round(L.r.km));set('f-lmed',LM.n);set('f-lmedkm',Math.round(LM.r.km));
+ const pick=[L,LM,...['קריית שמונה','מצפה רמון','דימונה','עפולה','נצרת','ירושלים','תל אביב-יפו','אילת'].map(town)].filter((t,i,a)=>t&&a.indexOf(t)===i).sort((a,b)=>b.r.km-a.r.km),nz=R.find(t=>t.n.startsWith('ניצנה'));if(nz)pick.push(nz);
+ const LT={1:'#2f77c2',2:'#d6219c',3:'#168f6a',4:'#6f7480'},tr=document.getElementById('trips');tr.innerHTML='';
+ for(const t of pick){const d=Math.min(4,t.r.dest),b=document.createElement('button');b.type='button';
+  b.innerHTML='<span>'+t.n.replace(' (קהילת חינוך)','')+'</span><span class="d" style="color:'+LT[d]+'">'+({1:'לים התיכון',2:'לים המלח',3:'לים סוף',4:'יוצא לסיני'})[d]+'</span><span class="k">'+(t.r.km<1?'פחות מ-1':Math.round(t.r.km))+' ק״מ</span><span class="v">'+t.r.via.join(' ← ')+'</span>';
+  b.addEventListener('click',()=>{drop(t.lat,t.lon,t.n);box.scrollIntoView({behavior:'smooth',block:'center'})});tr.appendChild(b)}
+}
+article();addEventListener('resize',article);
 const h=Q.get('t');if(h){const t=D.towns.find(t=>t[0]===h);if(t)drop(t[1],t[2],t[0])}
 </script>
 </body>

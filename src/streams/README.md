@@ -36,3 +36,12 @@ Share of land area by where the water ends, Israel with the West Bank and Gaza: 
 - Lake outlines (Kinneret, Dead Sea and its ponds) are the flat water surfaces in the 2000 elevation survey.
 - A name shows only if a segment lies along an OSM way of that name for half its length, and the drop follows that name for 2 km or more. Names cover about a quarter of the computed stream length.
 - Yonatan's picks (2026-11-30): streams drawn at equal weight on both sides of every border, thin border lines. Fixed dark stage that opens the page full width with the headline on it (layout B), neon colours (blue Mediterranean, pink Dead Sea, green Red Sea, gray for what leaves the map), no glow, medium density (streams with 12 km2 or more upstream are drawn; taps still use the full 4 km2 network). The first light design is gone. Animation: the map draws itself from the sources down to the sea, never from the sea inland (Yonatan rejected that direction).
+
+## Article sections (draft, 2026-11-30)
+
+Below the map stage, in this order: the watershed line (map with the divide and city dots), the area shares (four small maps), area against localities (two bars), the long and short journeys (a clickable list that runs the drop on the main map), and how it was made. Every number in the text and charts is filled in by the page from `data.json`, nothing is typed by hand. Headline kept: לאן הולך הגשם שלכם?
+
+- Localities: 1,319 CBS 2023 localities with coordinates inside the map. The CBS "area" pseudo-records are dropped. 76% drain to the Mediterranean, 23% to the Dead Sea.
+- The area shares cover Israel, the West Bank and Gaza without the Golan, while the locality list is the CBS file (it includes Golan and West Bank Israeli localities and no Palestinian ones). The two bars do not share a denominator. The page says what each one counts.
+- A locality is one point (the CBS coordinate). Jerusalem sits on the divide and its point falls on the Dead Sea side.
+- Opening animation: 2.5 seconds, sources to sea. Outline: Green Line, Golan outside, strong white border. Yonatan's picks, not to be changed.
