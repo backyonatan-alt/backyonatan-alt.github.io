@@ -16,7 +16,7 @@ Hebrew data story on the Geddes plan block gardens of Tel Aviv: which blocks got
   (downloaded 30 Nov 2026 by Yonatan). The raw .osm files (23 MB) are not in the repo; put them in `osm/` next to `scripts/`.
 - `scripts/load.py` merges the tiles, `scripts/faces.py` cuts blocks along the main streets (check image),
   `scripts/map.py` draws the base map (Apple Maps-like look: cream land, white streets, grey houses, pale parks, blue sea)
-  with the survey gardens matched so far in dark green. 27 of 30 gardens matched to OSM polygons (not drawn in OSM or not found: ז׳ן ז׳ורס, דבורה אופמן, השופטים); the block outlines are not on the map yet.
+  with the survey gardens matched so far in dark green. 28 of 30 gardens located (השופטים is a pin only, from a coordinate Yonatan gave: it is the community garden on 668 St and has no shape in OSM; still missing: ז׳ן ז׳ורס, דבורה אופמן); the block outlines are not on the map yet.
 - A schematic grid version of the page was tried and rejected by Yonatan: he wants a real map like /block/. Do not go back to the grid.
 - Yonatan's picks so far: a real map, never the grid; Apple Maps as the look; gardens as soft light green with a small green tree pin and the name under it (he hated flat dark green fills).
 - His own block is the Shimshon HaGibor block, J 2 in the survey: no garden, the Zamenhof clinic stood on the public plot.

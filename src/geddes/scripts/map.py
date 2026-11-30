@@ -58,7 +58,12 @@ for nm,L in names.items():
     ang=-math.degrees(math.atan2(b.y-a.y,b.x-a.x));ang=ang+180 if ang>90 else ang-180 if ang<-90 else ang
     x,y=U((m.x,m.y));lab.append('<text x="%g" y="%g" transform="rotate(%.0f %g %g)" class="sn">%s</text>'%(x,y+2.2,ang,x,y,nm.replace('שדרות ','שד׳ ')))
 o+=lab
-for p,nm in ged:
+# gardens with no shape in OSM: pin only, at a coordinate Yonatan gave (lat, lon)
+PINS={'השופטים':(32.07685505145178,34.782840779068664)}
+from shapely.geometry import Point
+import math as _m
+pinpts=[(Point((lo-34.778)*_m.cos(_m.radians(32.085))*111320.0,(la-32.085)*110574.0),nm) for nm,(la,lo) in PINS.items()]
+for p,nm in ged+pinpts:
     c=p.representative_point();x,y=U((c.x,c.y))
     o.append('<g class="pin"><circle cx="%g" cy="%g" r="5.2" fill="#fff"/><circle cx="%g" cy="%g" r="4.2" fill="#34a853"/><path d="M%g,%g l-2.1,2.9 h4.2z M%g,%g v1.7" fill="#fff" stroke="#fff" stroke-width=".7"/></g><text x="%g" y="%g" class="gn">%s</text>'%(x,y,x,y,x,y-2.4,x,y+.5,x,y+12.2,nm))
 o.append('</svg>')
@@ -70,5 +75,5 @@ svg{width:100%%;height:auto;display:block;border-radius:12px;direction:ltr}
 .sn{font:500 6.4px Heebo,Arial,sans-serif;fill:#8d8778;text-anchor:middle;direction:rtl;paint-order:stroke;stroke:#fff;stroke-width:1.6px}
 .gn{font:700 7.6px Heebo,Arial,sans-serif;fill:#2a8a3e;text-anchor:middle;direction:rtl;paint-order:stroke;stroke:#fff;stroke-width:2.2px}
 p{font-size:14px;color:#6b7280;margin:8px 2px}</style>
-<div class="wrap"><p>טיוטת מפה בלבד. עם סיכה ירוקה: גינות גדס שזוהו עד עכשיו (%d צורות, 27 מתוך 30 גינות). מפה: © OpenStreetMap.</p>%s</div></html>'''%(len(ged),svg)
+<div class="wrap"><p>טיוטת מפה בלבד. עם סיכה ירוקה: גינות גדס שזוהו עד עכשיו (28 מתוך 30 גינות, %d צורות). מפה: © OpenStreetMap.</p>%s</div></html>'''%(len(ged),svg)
 open('work/map.html','w',encoding='utf-8').write(html);print(len(html)//1024,'KB',len(bld),len(ged))
