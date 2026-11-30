@@ -54,7 +54,7 @@ svg{width:100%;height:auto;display:block}
 #tl{direction:ltr}#tl text{font:500 12px Heebo,Arial,sans-serif;fill:#6b7280;text-anchor:middle}
 #tl text.an{fill:#1c1f24;direction:rtl}
 .note{font-size:14px;color:var(--mute)}.note li{margin-bottom:4px}
-@media(max-width:480px){#mini{height:250px}h1{font-size:27px}.tabs button{font-size:12.5px}.bar span{flex-basis:92px}.bar b{flex-basis:86px}#stage{height:70vh}}
+@media(max-width:480px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips button{flex:0 0 auto}.tabs{margin-top:10px}#mini{height:250px}h1{font-size:27px}.tabs button{font-size:12.5px}.bar span{flex-basis:92px}.bar b{flex-basis:86px}#stage{height:70vh}}
 </style>
 </head>
 <body>
@@ -64,10 +64,7 @@ svg{width:100%;height:auto;display:block}
 <h1>גדס הבטיח גינה לכל בלוק. <span id="h1n"></span></h1>
 
 <p><span class="todo">כשנהייתי אבא התחלתי להסתכל אחרת על הבלוק שאני גר בו. פתאום שמתי לב לגינה, ולמי שנמצא בה.</span></p>
-<p>ב-1925 תל אביב הייתה עיר קטנה של כמה שכונות. ראש העיר דיזנגוף הזמין את פטריק גדס, מתכנן ערים סקוטי, לשרטט לה עתיד. התוכנית שלו היא מה שנקרא היום הצפון הישן ולב העיר: מבוגרשוב עד הירקון, ומהים עד אבן גבירול.</p>
-<p>גדס בנה את העיר מיחידה אחת שחוזרת על עצמה, הבלוק. רחובות ראשיים מסביב, עם התנועה והחנויות. רחובות קטנים ושקטים בפנים. ובלב הבלוק גינה קטנה, למי שגר סביבה.</p>
-<div class="fig"><b>בלוק אחד: רחובות ראשיים מסביב, גינה בלב</b><canvas id="mini"></canvas></div>
-<p>בדקתי בלוק אחרי בלוק מה יש היום במקום שבו הייתה אמורה להיות הגינה. המפה חיה: אפשר להתקרב עד הבית ולהתרחק עד שרואים את כל התוכנית.</p>
+<p>ב-1925 שרטט פטריק גדס את תל אביב כעיר של בלוקים, ובלב כל בלוק גינה קטנה לשכנים. בדקתי בלוק אחרי בלוק מה יש שם היום.</p>
 
 <div class="tabs" id="tabs">
 <button data-m="blocks" class="on">מה יש בכל בלוק</button>
@@ -93,6 +90,11 @@ svg{width:100%;height:auto;display:block}
 <div><b id="s3"></b>בלוקים בלי שום מגרש ציבורי</div>
 </div>
 
+
+<h2>מה זה בלוק של גדס</h2>
+<p>ב-1925 תל אביב הייתה עיר קטנה של כמה שכונות. ראש העיר דיזנגוף הזמין את פטריק גדס, מתכנן ערים סקוטי, לשרטט לה עתיד. התוכנית שלו היא מה שנקרא היום הצפון הישן ולב העיר: מבוגרשוב עד הירקון, ומהים עד אבן גבירול.</p>
+<p>גדס בנה את העיר מיחידה אחת שחוזרת על עצמה, הבלוק. רחובות ראשיים מסביב, עם התנועה והחנויות. רחובות קטנים ושקטים בפנים. ובלב הבלוק גינה קטנה, למי שגר סביבה.</p>
+<div class="fig"><b>בלוק אחד: רחובות ראשיים מסביב, גינה בלב</b><canvas id="mini"></canvas></div>
 
 <h2 id="h2v"></h2>
 <p>גדס לא שרטט רשת של מלבנים. כל בלוק יצא קצת אחר: הקטן ביותר <span id="v_min"></span> דונם, הגדול <span id="v_max"></span>. חלק מלבנים, חלק משולשים, חלק נמתחים לאורך שדרה.</p>
