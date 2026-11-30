@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c1f24;--mute:#6b7280;--line:#e5e7eb;--hi:#e9a800;--gard:#2e9e47;--near:#3f7fd6;--pub:#7086d6;--none:#9aa0aa;--bg:#fff}
+:root{--ink:#1c1f24;--mute:#6b7280;--line:#e5e7eb;--hi:#d9652a;--hid:#b04c18;--gard:#2e9e47;--near:#d9652a;--pub:#f0b284;--none:#9aa0aa;--bg:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
@@ -42,7 +42,7 @@ p{margin:0 0 12px}
 .stats{display:flex;gap:10px;margin:10px 0 0}
 .stats div{flex:1;border-top:2px solid var(--ink);padding-top:6px;font-size:13px;color:var(--mute)}
 .stats b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
-.stats .hi{border-color:var(--hi)}.stats .hi b{color:#b98300}
+.stats .hi{border-color:var(--hi)}.stats .hi b{color:var(--hid)}
 .bars{margin:12px 0}.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
 .bar span{flex:0 0 118px}.bar div{flex:1;background:#e9ebef;border-radius:5px;height:26px;position:relative;direction:ltr}
 .bar div i{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:5px}.near .bar div i{background:var(--near)}
@@ -57,7 +57,7 @@ svg{width:100%;height:auto;display:block}
 <body>
 <div class="wrap">
 <a class="back" href="/">← All stories</a>
-<div class="draft">טיוטה. הטקסט המסומן בצהוב הוא הצעה שמחכה לניסוח שלך. סגנון מפה: <a href="#" id="th">אפור / קרם</a></div>
+<div class="draft">טיוטה. הטקסט המסומן בצהוב הוא הצעה שמחכה לניסוח שלך. סגנון מפה: <a href="#" id="th">אפור / קרם</a>. צבע הבלוקים: <a href="#" id="pl">כתום / סגול</a></div>
 <h1>גדס הבטיח גינה לכל בלוק. <span id="h1n"></span></h1>
 
 <p><span class="todo">כשנהייתי אבא התחלתי להסתכל אחרת על הבלוק שאני גר בו. פתאום שמתי לב לגינה, ולמי שנמצא בה.</span> אז בדקתי מה יש בלב כל בלוק בתל אביב של גדס.</p>
@@ -148,12 +148,16 @@ function poly(path,r){path.moveTo(r[0],-r[1]);for(var i=2;i<r.length;i+=2)path.l
 function line(path,r){path.moveTo(r[0],-r[1]);for(var i=2;i<r.length;i+=2)path.lineTo(r[i],-r[i+1])}
 function P(list,fn){var p=new Path2D();list.forEach(function(r){(fn||poly)(p,r)});return p}
 var pSea=P(D.sea),pSand=P(D.sand),pWater=P(D.water),pParks=P(D.parks),pR2=P(D.r2,line),pR1=P(D.r1,line),pR0=P(D.r0,line);
-var BINS=[50,100,150,250,1e9],BCOL=['#1f5fbf','#4f86d9','#8fb3ea','#c9d6ee','#d9dce3'],pB=new Path2D(),pBin=BINS.map(function(){return new Path2D()}),pBout=new Path2D();
+var BINS=[50,100,150,250,1e9],pB=new Path2D(),pBin=BINS.map(function(){return new Path2D()}),pBout=new Path2D();
 D.bld.forEach(function(b){var r=b.slice(2);poly(pB,r);if(b[0]<0)poly(pBout,r);else{for(var k=0;k<BINS.length;k++)if(b[1]<=BINS[k]){poly(pBin[k],r);break}}});
 D.blocks.forEach(function(b){b.path=P(b.p);b.bb=bbox(b.p);b.kind=!b.intable?'x':b.g.length?'g':b.pub?'p':'n'});
 D.gardens.forEach(function(g){g.path=P(g.p)});
 var pGard=new Path2D();D.gardens.forEach(function(g){g.p.forEach(function(r){poly(pGard,r)})});
-var KC={g:[245,190,40],p:[112,134,214],n:[128,134,146]};
+// block colors: one hue, strong = the block has its garden, pale = a public building took the plot, grey = nothing. Never yellow with blue (Maccabi).
+var PALS={orange:{g:[222,108,48],p:[240,178,132],n:[128,134,146],hi:'#d9652a',dark:'#b04c18',ramp:['#b8501f','#dd7a42','#f0aa7f','#f3d6c2','#dcdde3']},
+ purple:{g:[112,84,190],p:[178,162,224],n:[128,134,146],hi:'#7054be',dark:'#553ca0',ramp:['#5a3ea8','#8468c9','#b3a0e0','#d9d0ef','#dcdde3']}},KC=PALS.orange,BCOL=KC.ramp;
+function sw(k,a){var c=KC[k],m=function(v){return Math.round(255-(255-v)*a)};return 'rgb('+m(c[0])+','+m(c[1])+','+m(c[2])+')'}
+function pal(n){KC=PALS[n];BCOL=KC.ramp;var r=document.documentElement.style;r.setProperty('--hi',KC.hi);r.setProperty('--near',KC.hi);r.setProperty('--hid',KC.dark);r.setProperty('--pub',sw('p',1))}
 var THEMES={grey:{land:'#eef0f4',sea:'#a9cdf0',sand:'#f1e7c6',parks:'#d3e8c3',road:'#fff',bld:'#d6d9e1',bldS:'#c7cbd5',out:'#dfe2e8',lab2:'#6f7684',lab1:'#8b919d'},cream:{land:'#f7f2e6',sea:'#a5dbf3',sand:'#f5e6b9',parks:'#dfeccd',road:'#fff',bld:'#e4dfd3',bldS:'#d5cfc1',out:'#e6e1d6',lab2:'#7d776a',lab1:'#9a9488'}},T=THEMES.grey;
 function fit(bb,pad){var w=bb[2]-bb[0],h=bb[3]-bb[1];return {x:(bb[0]+bb[2])/2,y:(bb[1]+bb[3])/2,s:Math.min(W/(w*(1+pad)),H/(h*(1+pad)))}}
 function resize(){dpr=Math.min(window.devicePixelRatio||1,2.5);var r=stage.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;draw()}
@@ -200,7 +204,7 @@ function tour(t){var hide=1;
  else if(t=='south'){pick(null);fly(fit(bbOf(function(b){return !b.north}),.08))}
  else if(t.slice(0,2)=='b:'){var b=D.blocks.filter(function(b){return b.c==t.slice(2)})[0];pick(b);var f=fit(b.bb,.5);f.y-=H*.12/f.s;fly(f)}
  $('hint').style.opacity=0}
-window.geddesMap={fly:fly,fit:fit,cam:cam,tour:tour,setMode:setMode,draw:draw,D:D,theme:function(n){T=THEMES[n];stage.style.background=T.land;draw()}};
+window.geddesMap={fly:fly,fit:fit,cam:cam,tour:tour,setMode:setMode,draw:draw,D:D,theme:function(n){T=THEMES[n];stage.style.background=T.land;draw()},pal:function(n){pal(n);legend();draw()}};
 // selection
 function inPoly(r,x,y){var c=false;for(var i=0,j=r.length-2;i<r.length;j=i,i+=2){if((r[i+1]>y)!=(r[j+1]>y)&&x<(r[j]-r[i])*(y-r[i+1])/(r[j+1]-r[i+1])+r[i])c=!c}return c}
 function names(a){var o=[];a.forEach(function(n){n=n.replace('שדרות ','שד׳ ').replace("ג'ורג'",'ג׳ורג׳');if(o.indexOf(n)<0)o.push(n)});o=o.slice(0,4);return o.length>1?o.slice(0,-1).join(', ')+' ו'+o[o.length-1]:o.join('')}
@@ -235,12 +239,13 @@ cv.addEventListener('dblclick',function(e){var p=loc(e);var t={s:cam.s*2};var wx
 $('zi').onclick=function(){fly({x:cam.x,y:cam.y,s:cam.s*1.7},300)};$('zo').onclick=function(){fly({x:cam.x,y:cam.y,s:cam.s/1.7},300)};
 $('fs').onclick=function(){stage.classList.toggle('full');document.body.style.overflow=stage.classList.contains('full')?'hidden':'';this.textContent=stage.classList.contains('full')?'×':'⛶';resize()};
 function legend(){var L=$('leg');
- if(mode=='blocks')L.innerHTML='<span><i class="pin"></i>גינת גדס</span><span><i style="background:rgb(248,214,120)"></i>בלוק שיש בו גינה</span><span><i style="background:rgb(168,180,228)"></i>מבנה ציבור על מגרש הגינה</span><span><i style="background:rgb(196,199,206)"></i>שום מגרש ציבורי</span>';
+ if(mode=='blocks')L.innerHTML='<span><i class="pin"></i>גינת גדס</span><span><i style="background:'+sw('g',.6)+'"></i>בלוק שיש בו גינה</span><span><i style="background:'+sw('p',.6)+'"></i>מבנה ציבור על מגרש הגינה</span><span><i style="background:'+sw('n',.35)+'"></i>שום מגרש ציבורי</span>';
  else L.innerHTML=['עד 50 מ׳','עד 100','עד 150','עד 250','יותר'].map(function(t,i){return '<span><i style="background:'+BCOL[i]+'"></i>'+t+'</span>'}).join('')+'<span>מרחק הבניין מגינת גדס הקרובה</span>'}
 function setMode(m){mode=m;[].forEach.call($('tabs').children,function(o){o.className=o.dataset.m==m?'on':''});legend();draw()}
 [].forEach.call($('tabs').children,function(b){b.onclick=function(){setMode(b.dataset.m)}});
 [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){if(b.dataset.m)setMode(b.dataset.m);if(b.className=='go')stage.scrollIntoView({behavior:'smooth',block:'center'});tour(b.dataset.t)}});
 $('th').onclick=function(e){e.preventDefault();T=T==THEMES.grey?THEMES.cream:THEMES.grey;stage.style.background=T.land;draw()};
+$('pl').onclick=function(e){e.preventDefault();pal(KC==PALS.orange?'purple':'orange');legend();draw()};
 window.addEventListener('resize',resize);
 resize();var f0=fit(PLAN,.06);cam.x=f0.x;cam.y=f0.y;cam.s=f0.s;legend();draw();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
