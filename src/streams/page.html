@@ -76,7 +76,7 @@ body.hero .note,body.hero .proto{margin-inline:max(20px,calc(50vw - 540px))}
 const D=/*DATA*/null, M=/*MAP*/null;
 const DEST={1:{n:'הים התיכון',c:'--med'},2:{n:'ים המלח',c:'--dead'},3:{n:'ים סוף',c:'--red'},4:{n:'יוצא לסיני',c:'--out'},5:{n:'יוצא מהמפה',c:'--out'},6:{n:'יוצא מהמפה',c:'--out'},7:{n:'יוצא מהמפה',c:'--out'}};
 // design picks (2026-11-30): map opens the page, neon colours, no glow, medium density
-const Q=new URLSearchParams(location.search),O={layout:'hero',pal:'neon',glow:0,dens:12,anim:'mouth'};
+const Q=new URLSearchParams(location.search),O={layout:'hero',pal:'neon',glow:0,dens:12,anim:'source'};
 const PALS={neon:['#35b6ff','#ff4fd2','#3fe08c','#9aa3b2'],warm:['#38bdf8','#ff9a2e','#c084fc','#8f98a8'],one:['#5f7d9c','#ff4fd2','#5f9c8c','#59627a'],ice:['#7cc4ff','#ffd24a','#5eead4','#8791a3']};
 function applyPal(){const c=PALS[O.pal],r=document.documentElement.style;r.setProperty('--med',c[0]);r.setProperty('--dead',c[1]);r.setProperty('--red',c[2]);r.setProperty('--out',c[3])}
 applyPal();
@@ -91,11 +91,14 @@ const xy=(lat,lon)=>[(lon-P.lon0)*P.k*P.S,(P.lat0-lat)*P.S];
 const base=document.getElementById('base'),anim=document.getElementById('anim'),topc=document.getElementById('top'),box=document.getElementById('mapbox');
 let sc=1,trail=null,t0=0,rev0=0,ptr=0;
 const wid=a=>0.26+0.44*Math.log10(a/D.T+1);
-// distance from the downstream end of every segment to its outlet: the reveal grows from the mouths upstream
+// dn: distance from the downstream end of every segment to its outlet.
+// The map draws itself the way water runs: every stream starts at its source at the same moment and runs downstream to the sea.
 const dn=new Float32Array(segs.length).fill(-1);
 for(let i=0;i<segs.length;i++){const st=[];let k=i;while(k>=0&&dn[k]<0){st.push(k);k=segs[k].nxt}let d=k>=0?dn[k]+segs[k].km:0;while(st.length){const s=st.pop();dn[s]=d;d+=segs[s].km}}
-const orderM=[...segs.keys()].sort((a,b)=>dn[a]-dn[b]),maxD=dn[orderM[orderM.length-1]]+1,REV=6500;
-const up=i=>dn[i]+segs[i].km,orderS=[...segs.keys()].sort((a,b)=>up(b)-up(a));let order=O.anim==='source'?orderS:orderM;
+const orderM=[...segs.keys()].sort((a,b)=>dn[a]-dn[b]),maxD=dn[orderM[orderM.length-1]]+1,REV=7500;
+// st: how far the water has already come when it enters a segment (the longest path from any source above it)
+const st=new Float32Array(segs.length);for(const i of [...segs.keys()].sort((a,b)=>dn[b]-dn[a])){const n=segs[i].nxt;if(n>=0)st[n]=Math.max(st[n],st[i]+segs[i].km)}
+const orderS=[...segs.keys()].sort((a,b)=>st[a]-st[b]),maxS=st[orderS[orderS.length-1]]+1;let order=O.anim==='source'?orderS:orderM;
 function big(){const o={};for(const s of segs){if(s.hide||s.area<Math.max(25,O.dens))continue;const k=s.dest+'|'+wid(s.area).toFixed(1);const p=o[k]||(o[k]=new Path2D());p.moveTo(s.p[0],s.p[1]);for(let i=2;i<s.p.length;i+=2)p.lineTo(s.p[i],s.p[i+1])}return o}
 const LAKES=new Path2D();for(const f of D.lakes){LAKES.moveTo(f[0]/10,f[1]/10);for(let i=2;i<f.length;i+=2)LAKES.lineTo(f[i]/10,f[i+1]/10);LAKES.closePath()}
 let BIG=big();
@@ -117,7 +120,7 @@ function drawTop(){const g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g
 }
 function frame(t){
  if(!rev0)rev0=t;const u=Math.min(1,(t-rev0)/REV),e=1-Math.pow(1-u,2.2),front=e*maxD;
- if(ptr<order.length){let to=ptr;if(O.anim==='off')to=order.length;else if(O.anim==='source'){const f=(1-e)*maxD;while(to<order.length&&up(order[to])>=f)to++}else while(to<order.length&&dn[order[to]]<=front)to++;if(u>=1)to=order.length;grow(to)}
+ if(ptr<order.length){let to=ptr;if(O.anim==='off')to=order.length;else if(O.anim==='source'){const f=Math.pow(u,2.4)*maxS;   // slow start: most streams are short, the long trunks fill lastwhile(to<order.length&&st[order[to]]<=f)to++}else while(to<order.length&&dn[order[to]]<=front)to++;if(u>=1)to=order.length;grow(to)}
  const g=anim.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
  if(u>=1||O.anim==='off'){g.globalCompositeOperation='lighter';g.globalAlpha=O.anim==='off'?.75:Math.min(.75,(t-rev0-REV)/900);g.setLineDash([1.4,9.6]);g.lineDashOffset=-(t/1000*8)%11;
   for(const k in BIG){const [d,w]=k.split('|');g.strokeStyle='#fff';g.lineWidth=+w+.2;g.stroke(BIG[k])}
