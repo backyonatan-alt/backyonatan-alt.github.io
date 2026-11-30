@@ -100,6 +100,11 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 - The geometry numbers in the text are computed on the page from `core.js`. The "3% to 11% more cars park" line in the bottom-line box is typed in from long model runs (see the comment in `page.html`); re-run if the model changes.
 - Share images: `NODE_PATH=$(npm root -g) node src/block/og.js` renders `block/preview.png` (Hebrew) and `block/card.png` (English home row). `python3 src/block/build.py` with no argument writes a local `draft.html`.
 
+## Geddes notes (in progress, not on the site)
+
+- Working files in `src/geddes/` (see its `README.md`): Hebrew story on the Geddes plan block gardens, with a live pan-and-zoom map. `python3 src/geddes/build.py` writes a local `draft.html`. No `/geddes/` page yet; publishing needs Yonatan's go.
+- Yonatan's picks, do not undo: a real live map (he rejected a schematic grid outright), Apple Maps look, gardens as soft light green with a small green tree pin and the name under it, community as the point of the article, a personal first-person angle.
+
 ## Adding a new article
 
 1. Make a folder at the root (`/name/`) with `index.html` and a `preview.png`.

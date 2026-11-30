@@ -1,22 +1,55 @@
-# Geddes blocks (working files, no page yet)
+# Geddes blocks (in progress, no page on the site yet)
 
-Hebrew data story on the Geddes plan block gardens of Tel Aviv: which blocks got the garden the plan promised.
+Hebrew data story: Geddes promised every Tel Aviv block a garden in its heart. Which blocks got one, and what that garden means for the people who live around it.
+The personal angle is Yonatan's: becoming a father changed how he looks at the block, the garden and the neighbours who share it.
 
-- `data/gardens.csv`: the 30 gardens with founding year as printed in the survey table (p. 135); `year` is the mid-decade for "שנות ה-50/90".
+## Build
+
+`python3 src/geddes/build.py` writes `draft.html` (local preview, ignored by git) from `page.html` + `map_data.json`.
+There is no `/geddes/` page yet. Publishing needs Yonatan's go, plus GA, OG tags, a preview image and a home row.
+
+## Data
+
 - `data/blocks.csv`: one row per urban block, transcribed 30 Nov 2026 from the block contents table (p. 107) of
   "עיר גינות: גינות הבלוק בתכנית גדס בתל אביב", booklet א, Ruth Liberty-Shalev and Adi Har-Noy, Dec 2022
-  (Tel Aviv-Yafo Municipality and the White City Center). Columns: block code, the main street on its south side (the table groups blocks between main streets),
-  Geddes garden(s), footpath(s), public building(s). Several names in one cell are split with `;`.
-- Check: 63 blocks, 26 with a garden (30 gardens), 23 with a public building, 10 with both, 24 with neither.
-  The survey states 30 gardens, 42%, 39% and 61%; the public building count (37% here) still needs a proofreading pass.
+  (Tel Aviv-Yafo Municipality and the White City Center). Proofread against the page at high resolution.
+  The table prints "A 1-4" twice; the second one (Brenner garden, under the Yirmiyahu band) is the B row and is stored as `B 1-3`.
+- `data/gardens.csv`: the 30 gardens with the founding year printed in the survey (p. 135). `year` is mid-decade for "שנות ה-50/90".
+  The asterisk the survey puts on some years is kept in `flag`; its meaning was not found.
+- Counts: 64 blocks, 27 with a garden (30 gardens), 23 with a public building, 10 with both, 24 with neither.
+  The survey states 42% with a garden (27 of 64, matches) and 39% with a public building (we count 23, 36%).
+  North of Gordon 19 of 32 blocks have a garden, south of it 8 of 32.
 - The survey PDFs are rights-reserved and are not in the repo. Use its facts with credit, never its maps or images.
 
-## Map (in progress)
-- OSM source: four exports of https://www.openstreetmap.org/api/0.6/map?bbox=... covering 34.764,32.068 to 34.792,32.102
-  (downloaded 30 Nov 2026 by Yonatan). The raw .osm files (23 MB) are not in the repo; put them in `osm/` next to `scripts/`.
-- `scripts/load.py` merges the tiles, `scripts/faces.py` cuts blocks along the main streets (check image),
-  `scripts/map.py` draws the base map (Apple Maps-like look: cream land, white streets, grey houses, pale parks, blue sea)
-  with the survey gardens matched so far in dark green. All 30 gardens located. דבורה אופמן confirmed by Yonatan (coordinate). Pins only, no shape in OSM: השופטים (the community garden on 668 St, coordinate from Yonatan) and ז׳ן ז׳ורס (placed at the middle of the street, not yet confirmed); the block outlines are not on the map yet.
-- A schematic grid version of the page was tried and rejected by Yonatan: he wants a real map like /block/. Do not go back to the grid.
-- Yonatan's picks so far: a real map, never the grid; Apple Maps as the look; gardens as soft light green with a small green tree pin and the name under it (he hated flat dark green fills).
-- His own block is the Shimshon HaGibor block, J 2 in the survey: no garden, the Zamenhof clinic stood on the public plot.
+## Map pipeline (`scripts/`)
+
+OSM source: four exports of `https://www.openstreetmap.org/api/0.6/map?bbox=...` covering 34.764,32.068 to 34.792,32.102,
+downloaded 30 Nov 2026 by Yonatan. The raw files (23 MB) are not in the repo. To rebuild, put them in `osm/` and run from a
+working folder that has `osm/` and `work/`:
+
+1. `load.py` merges the tiles into `work/osm.pkl`.
+2. `faces2.py` cuts the area into blocks along the streets listed in `blocks_cfg.json` (main streets, plus named side streets,
+   some clipped or extended to close gaps at Dizengoff Square). With a window and a file name it also draws a check image.
+3. `assign.py` gives each survey block code its cut-out piece, using one point inside each block (`blocks_points.json`).
+4. `build_data.py <data dir> <out.json>` writes `map_data.json`: base map, blocks with their table row, bounding streets,
+   building count and garden area, the 30 gardens, per-building distance to the nearest garden, street labels and the page numbers.
+
+Block outlines follow the survey's block map (booklet א p. 58). Approximate ones: J 4 / K 3-4 / L 3-4 (split along Bar Kokhva,
+Tel Hai and Bar Giora) and the four "0" blocks east of Ibn Gabirol (taken as Ibn Gabirol to Dubnov, between David HaMelech,
+Zeitlin, HaShoftim, Shaul HaMelech and Kaplan). `C 4` is on the survey map but not in its table: drawn dashed, not counted.
+
+Gardens: 28 have a shape from OSM (ids in `GARD` in `build_data.py`). Two are pins only: השופטים (the community garden on 668 St,
+coordinate from Yonatan) and ז'ן ז'ורס (middle of the street, not confirmed). דבורה אופמן, פינצ'וק, ערן and לטריס were confirmed by
+Yonatan with coordinates. Garden areas are computed from the OSM shapes.
+
+Distance layer: straight line from each building's centre to the nearest Geddes garden. 3,256 buildings inside the blocks;
+73% are within 150 m (79% north of Gordon, 63% south).
+
+## Yonatan's picks so far
+
+- A real live map, never a schematic grid (he rejected the grid outright). Zoom in to the houses, zoom out to the block layer.
+- Apple Maps as the look: cream land, white streets, grey houses, pale parks, blue sea, sand.
+- Gardens: soft light green with a small green tree pin and the name under it. He hated flat dark green fills.
+- The point of the article is community: the people of one block sharing one garden. Personal, first-person angle (fatherhood).
+- He wants a GIF of the map moving in and out. `window.geddesMap` (`tour`, `fly`, `setMode`) is there for scripted camera moves.
+- His own block is the Shimshon HaGibor block, `J 2`: no garden, the Zamenhof clinic stood on the public plot.
