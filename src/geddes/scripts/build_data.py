@@ -152,6 +152,17 @@ for (nm,c),L in named.items():
             f=(k+.5)/n;p=l.interpolate(f,normalized=True);a=l.interpolate(max(0,f-.04),normalized=True);b=l.interpolate(min(1,f+.04),normalized=True)
             if not B.buffer(-30).contains(p): continue
             labels.append([nm.replace('שדרות ','שד׳ '),c,r1(p.x),r1(p.y),round(math.degrees(math.atan2(b.y-a.y,b.x-a.x)))])
+# ---- the named grid: north-south main roads (Geddes: business streets) and east-west secondary streets (sea to the city)
+NS=[('הירקון','הירקון'),('בן יהודה','בן יהודה'),('דיזנגוף','דיזנגוף'),('אבן גבירול','אבן גבירול')]
+EW=[('בוגרשוב','בוגרשוב'),('פרישמן','פרישמן'),('י. ל. גורדון','גורדון'),('שדרות דוד בן גוריון','שד׳ בן גוריון'),('ארלוזורוב','ארלוזורוב'),("ז'בוטינסקי","ז'בוטינסקי"),('שדרות נורדאו','שד׳ נורדאו')]
+zone=plan.buffer(45)
+def street(nm):
+    L=[l for (n,c),ls in named.items() if n==nm for l in ls]
+    g=unary_union(L).intersection(zone);out=[]
+    for q in (g.geoms if hasattr(g,'geoms') else [g]):
+        if q.geom_type=='LineString' and q.length>25: out.append(ring(list(q.simplify(2).coords)))
+    return out
+grid={'ns':[[show,street(nm)] for nm,show in NS],'ew':[[show,street(nm)] for nm,show in EW]}
 # ---- stats
 tb=[b for b in blocks if b['intable']]
 st={'n':len(tb),'g':sum(1 for b in tb if b['g']),'gardens':len(gardens),'pub':sum(1 for b in tb if b['pub']),'both':sum(1 for b in tb if b['pub'] and b['g']),
@@ -167,6 +178,6 @@ st['bld_g']=sum(b['nb'] for b in tb if b['g']);st['bld_ng']=sum(b['nb'] for b in
 print(st)
 out={'box':[X0,Y0,X1,Y1],'sea':polys(sea),'sand':[r for p in sand for r in polys(clip(p))],'water':[r for p in water for r in polys(clip(p).intersection(land))],
  'parks':[r for p in parks for r in polys(clip(p.simplify(0.6)))],'r2':lines(roads[2],0.8),'r1':lines(roads[1],0.8),'r0':lines(roads[0],0.8),
- 'bld':bout,'blocks':blocks,'gardens':gardens,'labels':labels,'stats':st,'plan':polys(plan.buffer(20).buffer(-20).simplify(3))}
+ 'bld':bout,'blocks':blocks,'gardens':gardens,'labels':labels,'stats':st,'grid':grid,'plan':polys(plan.buffer(20).buffer(-20).simplify(3))}
 json.dump(out,open(OUT,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(os.path.getsize(OUT)//1024,'KB',len(bout),'buildings',len(blocks),'blocks',len(labels),'labels')
