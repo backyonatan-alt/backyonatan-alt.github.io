@@ -43,10 +43,6 @@ body.hero .stage{border-radius:0;padding:26px max(20px,calc(50vw - 540px)) 30px;
 body.hero .stage h1{color:#fff;font-size:60px;margin:0 0 12px}body.hero .stage .lede{color:#c9d1df;margin:0 0 22px}
 body.hero .stage .back{color:var(--dim);margin:0 0 14px}
 body.hero .note,body.hero .proto{margin-inline:max(20px,calc(50vw - 540px))}
-/* prototype-only options bar */
-.opts{position:fixed;inset-inline:0;bottom:0;z-index:9;background:#fffbe8;border-top:1px solid #e3d7a0;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:#4a4320}
-.opts label{display:flex;gap:5px;align-items:center}.opts select{font:inherit;padding:2px 4px}
-body{padding-bottom:70px}
 @media(max-width:820px){
  body.hero .stage{padding:14px 12px 18px;margin:0;grid-template-columns:minmax(0,1fr);gap:14px}body.hero .stage h1{font-size:38px}
  .head{order:-2}
@@ -76,17 +72,11 @@ body{padding-bottom:70px}
 <p class="note">הנחלים והכיוונים כאן מחושבים ממפת גבהים (לאן המים היו זורמים לפי השיפוע), לא ממדידה של מים. רוב הנחלים האלה יבשים רוב השנה. האנימציה מראה כיוון בלבד, לא כמות מים. קו החוף של ים המלח הוא משנת 2000. שמות הנחלים: OpenStreetMap&rlm;. גבהים: SRTM&rlm;.</p>
 <span class="proto">אב טיפוס. עדיין לא באתר.</span>
 </div>
-<div class="opts" id="opts"><b>אפשרויות, רק באב הטיפוס:</b>
-<label>פריסה<select data-k="layout"><option value="side">A · מפה בתוך העמוד</option><option value="hero">B · המפה פותחת את העמוד</option></select></label>
-<label>צבעים<select data-k="pal"><option value="neon">1 · ניאון</option><option value="warm">2 · מדבר וים</option><option value="one">3 · צבע אחד בולט</option><option value="ice">4 · כחול וזהב</option></select></label>
-<label>זוהר<select data-k="glow"><option value="1">בינוני</option><option value="0">בלי</option><option value="2">חזק</option></select></label>
-<label>צפיפות<select data-k="dens"><option value="4">כל הנחלים</option><option value="12">בינונית</option><option value="30">רק הגדולים</option></select></label>
-<label>אנימציה<select data-k="anim"><option value="mouth">מהים פנימה</option><option value="source">מההר אל הים</option><option value="off">בלי</option></select></label>
-</div>
 <script>
 const D=/*DATA*/null, M=/*MAP*/null;
 const DEST={1:{n:'הים התיכון',c:'--med'},2:{n:'ים המלח',c:'--dead'},3:{n:'ים סוף',c:'--red'},4:{n:'יוצא לסיני',c:'--out'},5:{n:'יוצא מהמפה',c:'--out'},6:{n:'יוצא מהמפה',c:'--out'},7:{n:'יוצא מהמפה',c:'--out'}};
-const Q=new URLSearchParams(location.search),O={layout:Q.get('layout')||'side',pal:Q.get('pal')||'neon',glow:+(Q.get('glow')??1),dens:+(Q.get('dens')||4),anim:Q.get('anim')||'mouth'};
+// design picks (2026-11-30): map opens the page, neon colours, no glow, medium density
+const Q=new URLSearchParams(location.search),O={layout:'hero',pal:'neon',glow:0,dens:12,anim:'mouth'};
 const PALS={neon:['#35b6ff','#ff4fd2','#3fe08c','#9aa3b2'],warm:['#38bdf8','#ff9a2e','#c084fc','#8f98a8'],one:['#5f7d9c','#ff4fd2','#5f9c8c','#59627a'],ice:['#7cc4ff','#ffd24a','#5eead4','#8791a3']};
 function applyPal(){const c=PALS[O.pal],r=document.documentElement.style;r.setProperty('--med',c[0]);r.setProperty('--dead',c[1]);r.setProperty('--red',c[2]);r.setProperty('--out',c[3])}
 applyPal();
@@ -176,10 +166,8 @@ const HEAD=document.createElement('div');HEAD.className='head';const wrap=docume
 function layout(){const hero=O.layout==='hero';document.body.classList.toggle('hero',hero);const els=['.back','h1','.lede'].map(s=>document.querySelector(s));
  if(hero){els.forEach(e=>HEAD.appendChild(e));side.prepend(HEAD)}else{els.forEach(e=>wrap.insertBefore(e,stage));HEAD.remove()}}
 layout();
-for(const s of document.querySelectorAll('#opts select')){const k=s.dataset.k;s.value=String(O[k]);s.addEventListener('change',()=>{O[k]=(k==='glow'||k==='dens')?+s.value:s.value;Q.set(k,s.value);history.replaceState(null,'','?'+Q);
- applyPal();legend();layout();order=O.anim==='source'?orderS:orderM;BIG=big();size();land();ptr=0;rev0=0;if(trail)document.querySelector('.card .to')&&(document.querySelector('.card .to').style.color=col(trail.dest))})}
 addEventListener('resize',size);size();(document.fonts?document.fonts.ready:Promise.resolve()).then(drawTop);requestAnimationFrame(frame);
-const h=new URLSearchParams(location.search).get('t');if(h){const t=D.towns.find(t=>t[0]===h);if(t)drop(t[1],t[2],t[0])}
+const h=Q.get('t');if(h){const t=D.towns.find(t=>t[0]===h);if(t)drop(t[1],t[2],t[0])}
 </script>
 </body>
 </html>
