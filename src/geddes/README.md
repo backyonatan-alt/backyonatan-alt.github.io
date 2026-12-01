@@ -14,9 +14,9 @@ There is no `/geddes/` page yet. Publishing needs Yonatan's go, plus GA, OG tags
   "עיר גינות: גינות הבלוק בתכנית גדס בתל אביב", booklet א, Ruth Liberty-Shalev and Adi Har-Noy, Dec 2022
   (Tel Aviv-Yafo Municipality and the White City Center). Proofread against the page at high resolution.
   The table prints "A 1-4" twice; the second one (Brenner garden, under the Yirmiyahu band) is the B row and is stored as `B 1-3`.
-- `data/gardens.csv`: the 30 gardens with the founding year printed in the survey (p. 135). `year` is mid-decade for "שנות ה-50/90".
+- `data/gardens.csv`: the survey's 30 gardens (29 are used, see below) with the founding year printed in the survey (p. 135). `year` is mid-decade for "שנות ה-50/90".
   The asterisk the survey puts on some years is kept in `flag`; its meaning was not found.
-- Counts: 64 blocks, 27 with a garden (30 gardens), 23 with a public building, 10 with both, 24 with neither.
+- Counts: 64 blocks, 27 with a garden (29 gardens; the survey lists 30), 23 with a public building, 10 with both, 24 with neither.
   The survey states 42% with a garden (27 of 64, matches) and 39% with a public building (we count 23, 36%).
   North of Gordon 19 of 32 blocks have a garden, south of it 8 of 32.
 - The survey PDFs are rights-reserved and are not in the repo. Use its facts with credit, never its maps or images.
@@ -32,20 +32,22 @@ working folder that has `osm/` and `work/`:
    some clipped or extended to close gaps at Dizengoff Square). With a window and a file name it also draws a check image.
 3. `assign.py` gives each survey block code its cut-out piece, using one point inside each block (`blocks_points.json`).
 4. `build_data.py <data dir> <out.json>` writes `map_data.json`: base map, blocks with their table row, bounding streets,
-   building count and garden area, the 30 gardens, per-building distance to the nearest garden, street labels and the page numbers.
+   building count and garden area, the 29 gardens, per-building distance to the nearest garden, street labels and the page numbers.
 
 Block outlines follow the survey's block map (booklet א p. 58). Approximate ones: J 4 / K 3-4 / L 3-4 (split along Bar Kokhva,
 Tel Hai and Bar Giora) and the four "0" blocks east of Ibn Gabirol (taken as Ibn Gabirol to Dubnov, between David HaMelech,
 Zeitlin, HaShoftim, Shaul HaMelech and Kaplan). `C 4` is on the survey map but not in its table: drawn dashed, not counted.
 
 Gardens: 28 have a shape from OSM (ids in `GARD` in `build_data.py`). השופטים is a pin only (the community garden on 668 St,
-coordinate from Yonatan). ז'ן ז'ורס is not a lawn at all: the survey's card (booklet ב p. 287) says the boulevard was planned with a green core
-and became a street with trees and parking on both sides (1,395 m2). It is drawn as a row of green dots along the OSM street, never as a filled area.
-Yonatan wants to check it on the ground before anything is published. דבורה אופמן, פינצ'וק, ערן and לטריס were confirmed by
+coordinate from Yonatan). ז'ן ז'ורס is in the survey's list of 30 but is not counted here: the survey's own card (booklet ב p. 287-290) says the boulevard was planned
+with a green core and became a street with trees and parking ("a typical street section, not a boulevard or a garden"), and Yonatan checked:
+the only garden in block G 6-7 is דבורה אופמן. It is not drawn, not counted and not used for distances (`NOT_GARDENS` in `build_data.py`);
+its story is in the block's notes. So the page says 29 gardens, and the method notes explain the gap from the survey's 30.
+דבורה אופמן, פינצ'וק, ערן and לטריס were confirmed by
 Yonatan with coordinates. Garden areas are computed from the OSM shapes.
 
 Distance layer: straight line from each building's centre to the nearest Geddes garden. 3,256 buildings inside the blocks;
-73% are within 150 m (79% north of Gordon, 63% south).
+71% are within 150 m (77% north of Gordon, 63% south).
 
 ## Block cards
 

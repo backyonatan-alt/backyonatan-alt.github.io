@@ -25,9 +25,10 @@ GARD={'כיכר היל':['30127380'],'ברנדר':['30127397'],'סמטת עמו�
 'דבורה ברון':['30773406'],'גוטליב/פורסט היל':['30742281'],'דבורה אופמן':['35160270'],'וכסלבאום ערן':['35159932'],'פרוג':['87529590','87531219'],
 "פינצ'וק":['35160039'],'כיכר מסריק':['24893732'],'רות':['35169732'],'האם/לטריס':['35148309'],'קרוון אברהם':['31539405'],'צמח נחום/חיסין':['31539397']}
 PINS={'השופטים':(32.07685505145178,34.782840779068664)}   # no shape in OSM; coordinate from Yonatan
-# Jean Jaures "garden" is the street itself: planned as a boulevard with a green core, today a tree-lined street (survey, booklet B p. 287).
-# Drawn as a band along the OSM street, as wide as the survey's 1,395 m2 over the street's length.
-STREET_GARDENS={"שד' ז'ן ז'ורס":("ז'אן ז'ורס",1395)}
+# The survey counts the Jean Jaures boulevard as a Geddes garden. It was planned with a green core and became a street with trees and
+# parking (survey, booklet B p. 287-290: "a typical street section, not a boulevard or a garden"). Yonatan checked: the only garden in
+# block G 6-7 is Dvora Ofman. So it is not drawn, not counted and not used for distances. Its story is in block_notes.csv.
+NOT_GARDENS={"שד' ז'ן ז'ורס"}
 SHOW={'גימפל/הנביאים':'גימפל (הנביאים)','קרמסקי/מיכה':'קרמסקי','גריזים פ. פקיעין':'פקיעין','מרקוביץ פרדריק':'מרקוביץ','קהילת קנדה/טורונטו':'טורונטו',"שד' עמנואל הרומי":'עמנואל הרומי',
 'גוטליב/פורסט היל':'פורסט היל','וכסלבאום ערן':'ערן','האם/לטריס':'גן האם (לטריס)','קרוון אברהם':'קרוון','צמח נחום/חיסין':'צמח (חיסין)',"שד' ז'ן ז'ורס":"ז'ן ז'ורס",'פרוג':'פרוג / הוד'}
 PLAN_PCT={'B 4':3.6,'C 5':7.6,'D 5':10.5,'G 6-7':4,'G 8':4.6,'J 1':5,'J 2':5,'B 6-7':19.8,'C 1-3':7,'C 4':13.1,'D 1-3':11.8,'D 4':7.1,
@@ -42,21 +43,16 @@ def wpoly(i):
 gardens=[];ggeom=[]
 for g in G:
     nm=g['garden']
+    if nm in NOT_GARDENS: continue
     if nm in GARD:
         geo=unary_union([wpoly(i) for i in GARD[nm]]);c=geo.representative_point() if len(GARD[nm])==1 else wpoly(GARD[nm][-1]).representative_point()
         gardens.append({'n':SHOW.get(nm,nm),'b':g['block'],'y':g['year_text'],'yr':int(g['year']) if g['year'] else None,'a':round(geo.area/10)*10,'p':polys(geo),'c':[r1(c.x),r1(c.y)]})
-        ggeom.append(geo)
-    elif nm in STREET_GARDENS:
-        sn,area=STREET_GARDENS[nm]
-        ln=unary_union([LineString([nodes[n] for n in w['nd'] if n in nodes]) for w in ways.values() if w['t'].get('name')==sn and 'highway' in w['t']])
-        geo=ln.buffer(area/ln.length/2,cap_style=2);c=geo.representative_point()
-        gardens.append({'n':SHOW.get(nm,nm),'b':g['block'],'y':g['year_text'],'yr':int(g['year']) if g['year'] else None,'a':area,'p':[],'c':[r1(c.x),r1(c.y)],'line':[ring(list(q.coords)) for q in (ln.geoms if hasattr(ln,'geoms') else [ln])]})
         ggeom.append(geo)
     elif nm in PINS:
         x,y=M(*PINS[nm]);gardens.append({'n':SHOW.get(nm,nm),'b':g['block'],'y':g['year_text'],'yr':int(g['year']) if g['year'] else None,'a':None,'p':[],'c':[r1(x),r1(y)]})
         ggeom.append(Point(x,y).buffer(12))
     else: raise SystemExit('garden not placed: '+nm)
-assert len(gardens)==30
+assert len(gardens)==29
 # ---- base layers
 coast=[];sand=[];water=[];parks=[];pnames=[];bld=[];roads={0:[],1:[],2:[]};named=collections.defaultdict(list)
 for i,w in ways.items():
@@ -203,7 +199,7 @@ def street(nm,ns):
 grid={'ns':[[show,street(nm,True)] for nm,show in NS],'ew':[[show,street(nm,False)] for nm,show in EW]}
 # ---- stats
 tb=[b for b in blocks if b['intable']]
-st={'n':len(tb),'g':sum(1 for b in tb if b['g']),'gardens':len(gardens),'pub':sum(1 for b in tb if b['pub']),'both':sum(1 for b in tb if b['pub'] and b['g']),
+st={'n':len(tb),'g':sum(1 for b in tb if b['g']),'gardens':len(gardens),'survey_gardens':len(G),'pub':sum(1 for b in tb if b['pub']),'both':sum(1 for b in tb if b['pub'] and b['g']),
  'none':sum(1 for b in tb if not b['g'] and not b['pub']),
  'north':[sum(1 for b in tb if b['north']),sum(1 for b in tb if b['north'] and b['g'])],'south':[sum(1 for b in tb if not b['north']),sum(1 for b in tb if not b['north'] and b['g'])],
  'bld':len(dist_in)}

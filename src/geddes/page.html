@@ -138,7 +138,8 @@ svg{width:100%;height:auto;display:block}
 <li>הבלוקים, הגינות ומה שיש בכל בלוק: "עיר גינות: גינות הבלוק בתכנית גדס בתל אביב", סקר של רות ליברטי-שלו ועדי הר-נוי לעיריית תל אביב-יפו ולמרכז העיר הלבנה, דצמבר 2022. הספירה נעשתה מחדש מתוך טבלת הבלוקים של הסקר.</li>
 <li>גינת גדס, לפי הסקר: מגרש שמופיע כגינה באחת ממפות התוכנית, ויש בו היום מרחב פתוח עם עצים שנגיש לציבור.</li>
 <li>המפה, הבתים והרחובות: © OpenStreetMap. גבולות הבלוקים שורטטו מחדש לאורך הרחובות לפי מפת הבלוקים של הסקר. בלוק אחד שמופיע במפת הסקר ולא בטבלה שלו מסומן בקו מקווקו ולא נספר.</li>
-<li>גינת השופטים מסומנת בסיכה בלי צורה, כי היא לא משורטטת ב-OpenStreetMap. שדרות ז'ן ז'ורס, שהסקר סופר כגינת גדס, הן היום רחוב עם עצים. הן מסומנות בשורת נקודות ירוקות לאורך הרחוב.</li>
+<li>גינת השופטים מסומנת בסיכה בלי צורה, כי היא לא משורטטת ב-OpenStreetMap.</li>
+<li>הסקר סופר 30 גינות. אחת מהן, שדרות ז'ן ז'ורס, תוכננה כשדרה עם לב ירוק והיא היום רחוב עם עצים וחניה. לא ספרתי אותה כגינה, ולכן יש כאן 29. הסיפור שלה מופיע בכרטיס של הבלוק.</li>
 <li>מידות הבלוק במנהטן: The Greatest Grid, Museum of the City of New York.</li>
 <li>המרחק נמדד בקו אוויר ממרכז הבניין לגינת גדס הקרובה, לא לאורך הרחוב. שטח הגינות חושב מהמפה.</li>
 <li>שיעור הגינה המתוכננת מתוך שטח הבלוק מופיע בסקר רק לחלק מהבלוקים, ומוצג בכרטיס הבלוק איפה שהוא קיים.</li>
@@ -175,8 +176,7 @@ var BINS=[50,100,150,250,1e9],pB=new Path2D(),pBin=BINS.map(function(){return ne
 D.bld.forEach(function(b){var r=b.slice(2);poly(pB,r);if(b[0]<0)poly(pBout,r);else{for(var k=0;k<BINS.length;k++)if(b[1]<=BINS[k]){poly(pBin[k],r);break}}});
 D.blocks.forEach(function(b){b.path=P(b.p);b.bb=bbox(b.p);b.kind=!b.intable?'x':b.g.length?'g':b.pub?'p':'n'});
 D.gardens.forEach(function(g){g.path=P(g.p)});
-var pGard=new Path2D(),pTrees=new Path2D();D.gardens.forEach(function(g){g.p.forEach(function(r){poly(pGard,r)});(g.line||[]).forEach(function(r){line(pTrees,r)})});
-function trees(c,s){c.save();c.strokeStyle='#4fae49';c.lineCap='round';c.lineWidth=Math.max(5,2.4/s);c.setLineDash([.1,Math.max(11,5/s)]);c.stroke(pTrees);c.restore()}
+var pGard=new Path2D();D.gardens.forEach(function(g){g.p.forEach(function(r){poly(pGard,r)})});
 // block colors: one hue, strong = the block has its garden, pale = a public building took the plot, grey = nothing. Never yellow with blue (Maccabi).
 var PALS={orange:{g:[222,108,48],p:[240,178,132],n:[128,134,146],hi:'#d9652a',dark:'#b04c18',ramp:['#b8501f','#dd7a42','#f0aa7f','#f3d6c2','#dcdde3']}},KC=PALS.orange,BCOL=KC.ramp;
 function sw(k,a){var c=KC[k],m=function(v){return Math.round(255-(255-v)*a)};return 'rgb('+m(c[0])+','+m(c[1])+','+m(c[2])+')'}
@@ -198,7 +198,7 @@ function draw(){lim();var s=cam.s,c=ctx;
  c.lineWidth=Math.max(7,1/s);c.stroke(pR1);c.lineWidth=Math.max(13,2.2/s);c.stroke(pR2);
  if(mode=='dist'){c.fillStyle=T.out;c.fill(pBout);pBin.forEach(function(p,i){c.fillStyle=BCOL[i];c.fill(p)})}
  else{var ba=clamp((s-.38)/.3,0,1);if(ba>0){c.globalAlpha=ba;c.fillStyle=T.bld;c.fill(pB);if(s>1){c.strokeStyle=T.bldS;c.lineWidth=.5;c.stroke(pB)}c.globalAlpha=1}}
- c.fillStyle='#7ccf6b';c.fill(pGard);c.strokeStyle='#4fae49';c.lineWidth=Math.max(1,1.2/s);c.stroke(pGard);trees(c,s);
+ c.fillStyle='#7ccf6b';c.fill(pGard);c.strokeStyle='#4fae49';c.lineWidth=Math.max(1,1.2/s);c.stroke(pGard);
  D.blocks.forEach(function(b){if(b.kind=='x'){c.setLineDash([8,6]);c.strokeStyle='#9aa0aa';c.lineWidth=Math.max(1.5,1.4/s);c.stroke(b.path);c.setLineDash([])}});
  if(sel){c.strokeStyle='#1c1f24';c.lineWidth=Math.max(3,2.6/s);c.stroke(sel.path)}
  c.setTransform(dpr,0,0,dpr,0,0);labels();pins()}
@@ -211,7 +211,7 @@ function labels(){var c=ctx,s=cam.s;occ=[];c.textAlign='center';c.textBaseline='
   c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=3;c.strokeText(l[0],0,0);c.fillStyle=l[1]==2?T.lab2:T.lab1;c.fillText(l[0],0,0);c.restore()})}
 function pins(){var c=ctx,s=cam.s,R=s<.32?3.6:4.8;
  D.gardens.forEach(function(g){var x=sx(g.c[0]),y=sy(g.c[1]);if(x<-30||y<-40||x>W+30||y>H+30)return;
-  var big=g.a&&!g.line&&Math.sqrt(g.a)*s>30,ly=y+3;     // once the green area is big enough to see, drop the pin and keep the name
+  var big=g.a&&Math.sqrt(g.a)*s>30,ly=y+3;     // once the green area is big enough to see, drop the pin and keep the name
   if(!big){var cy=y-R*1.55;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-R*.5,y-R*.75,x-R,y-R*1.05,x-R,cy);c.arc(x,cy,R,Math.PI,0);c.bezierCurveTo(x+R,y-R*1.05,x+R*.5,y-R*.75,x,y);c.closePath();
    c.fillStyle='#2e9e47';c.fill();c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke();c.beginPath();c.arc(x,cy,R*.36,0,7);c.fillStyle='#fff';c.fill()}
   else ly=y-7;
@@ -280,7 +280,7 @@ function pick(b){sel=b;selG=null;var el=$('card');if(!b){el.style.display='none'
  var gs=D.gardens.filter(function(g){return g.b==b.c}),h='<b class="t">הבלוק שבין '+names(b.st)+'</b>',F=[];
  // what is in the heart of the block today
  if(b.kind=='x')h+='<p class="s"><span class="k" style="background:var(--none)"></span>הבלוק מופיע במפת הסקר אבל לא בטבלה שלו, אז לא ידוע מה יש היום על מגרש הגינה.</p>';
- else if(gs.length)h+='<p class="s"><span class="k" style="background:var(--gard)"></span>'+(gs.length>1?'גינות: ':'גינה: ')+gs.map(function(g){return '<b>'+g.n+'</b>'+(g.y?' ('+g.y+')':'')+(g.a?', '+num(g.a)+' מ"ר':'')+(g.line?', רחוב עם עצים ולא גינה של ממש':'')}).join(' · ')+'</p>';
+ else if(gs.length)h+='<p class="s"><span class="k" style="background:var(--gard)"></span>'+(gs.length>1?'גינות: ':'גינה: ')+gs.map(function(g){return '<b>'+g.n+'</b>'+(g.y?' ('+g.y+')':'')+(g.a?', '+num(g.a)+' מ"ר':'')}).join(' · ')+'</p>';
  else if(b.pub)h+='<p class="s"><span class="k" style="background:var(--pub)"></span>אין גינת גדס. על מגרש הגינה: <b>'+b.pub+'</b></p>';
  else h+='<p class="s"><span class="k" style="background:var(--none)"></span>אין גינת גדס ואין מגרש ציבורי בלב הבלוק.</p>';
  // the same facts for every block, with or without a garden
