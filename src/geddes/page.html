@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>גדס הבטיח גינה לכל בלוק</title>
+<title>כשנהייתי אבא התחלתי לספור גינות</title>
 <!--HEAD-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
@@ -61,10 +61,10 @@ svg{width:100%;height:auto;display:block}
 <div class="wrap">
 <a class="back" href="/">← All stories</a>
 <div class="draft">טיוטה. עוד לא באתר.</div>
-<h1>גדס הבטיח גינה לכל בלוק. <span id="h1n"></span></h1>
+<h1>כשנהייתי אבא התחלתי לספור גינות</h1>
 
 <p>כשנהייתי אבא התחלתי להסתכל אחרת על הבלוק שאני גר בו. פתאום שמתי לב לגינה, ולמי שנמצא בה.</p>
-<p>ב-1925 שרטט פטריק גדס את תל אביב כעיר של בלוקים, ובלב כל בלוק גינה קטנה לשכנים. בדקתי בלוק אחרי בלוק מה יש שם היום.</p>
+<p>ב-1925 שרטט פטריק גדס את תל אביב כעיר של בלוקים, ובלב כל בלוק גינה קטנה לשכנים. בדקתי בלוק אחרי בלוק מה יש שם היום: <b id="h1n"></b></p>
 
 <div class="tabs" id="tabs">
 <button data-m="blocks" class="on">מה יש בכל בלוק</button>
@@ -152,7 +152,7 @@ svg{width:100%;height:auto;display:block}
 (function(){
 var S=D.stats,$=function(i){return document.getElementById(i)},pct=function(a,b){return Math.round(100*a/b)+'%'};
 // ---------- numbers in the text
-$('h1n').textContent=S.g+' מתוך '+S.n+' קיבלו.';
+$('h1n').textContent=S.g+' מתוך '+S.n+' קיבלו גינה.';
 $('s1').textContent=S.g;$('s2').textContent=S.pub;$('s3').textContent=S.none;
 $('pe').textContent=(S.n-S.none)+' מתוך '+S.n;
 $('h2ns').textContent='בצפון '+pct(S.north[1],S.north[0])+' מהבלוקים קיבלו גינה. בדרום '+pct(S.south[1],S.south[0]);
