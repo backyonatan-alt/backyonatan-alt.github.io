@@ -34,7 +34,8 @@ var EDGES = [
   {a:'GCS2', b:'NVC2', dir:1, st:'chen'}, {a:'NVC2', b:'HC2', dir:1, st:'chen'},
   {a:'HC2', b:'NC2', dir:1, st:'chen'}, {a:'NC2', b:'GCN2', dir:1, st:'chen'}
 ];
-var GATES_IN = ['GN','GW','GS','GCN','GCS2','GE1','GE3'];
+// Sderot Chen from the south (GCS2) is not an entrance: no left into HaNevi'im, Ha-Shoftim runs east, no left into Netsach Israel.
+var GATES_IN = ['GN','GW','GS','GCN','GE1','GE3'];
 var GATES_OUT = ['GN','GS','GCS','GCN2','GE1','GE2','GE3'];
 var INNER = ['z1','z2','g1','g2','s1','s2','h1','h2'];
 // Turn bans, from OpenStreetMap turn restrictions (all dated before the works):
@@ -43,7 +44,8 @@ var INNER = ['z1','z2','g1','g2','s1','s2','h1','h2'];
 //   no left from King George southbound into HaNevi'im            (15354361)
 //   no left from Sderot Chen southbound across to HaNevi'im east  (2743910)
 //   no left from Sderot Chen northbound into HaNevi'im west       (2743911)
-var BANS = { 'KN>KZ>ZS':1, 'GW>KZ>KH':1, 'KZ>KH>SN':1, 'HC>NVC>NVC2':1, 'GCS2>NVC2>NVC':1 };
+//   no left from Sderot Chen northbound into Netsach Israel west (from Yonatan, 1 Dec 2026; not in OpenStreetMap)
+var BANS = { 'KN>KZ>ZS':1, 'GW>KZ>KH':1, 'KZ>KH>SN':1, 'HC>NVC>NVC2':1, 'GCS2>NVC2>NVC':1, 'HC2>NC2>NC':1 };
 
 function pts(a,b){
   var k=a+'-'+b, r=[NODES[a]];

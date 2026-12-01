@@ -138,17 +138,18 @@ svg.map text{direction:rtl;unicode-bidi:plaintext}
 <p class="race" id="race"></p>
 
 <h2 id="ttl"></h2>
-<p class="sub">לאזור נכנסים משבעה מקומות: כיכר מסריק, זמנהוף ממערב, קינג ג'ורג' מדרום, שד' ח"ן מצפון ומדרום, נצח ישראל והנביאים ממזרח. הטבלה מראה מאיפה אפשר להגיע לכל קטע בלי לצאת מהמפה.</p>
+<p class="sub">לאזור נכנסים משישה מקומות: כיכר מסריק, זמנהוף ממערב, קינג ג'ורג' מדרום, שד' ח"ן מצפון, נצח ישראל והנביאים ממזרח. הטבלה מראה מאיפה אפשר להגיע לכל קטע בלי לצאת מהמפה.</p>
 <div class="grid" id="grid"></div>
 
 <h2>מה ההיפוך נתן, ומה הוא עלה</h2>
 <p id="f1"></p>
 <p id="f2"></p>
 <p id="f3"></p>
+<p id="f4"></p>
 
 <h2>איך זה נבנה</h2>
 <ul class="note">
-<li>המפה, הבתים ואורכי הרחובות מ-OpenStreetMap. גם כיווני הנסיעה ואיסורי הפנייה משם. ההיפוך בשמשון הגיבור עדיין לא מעודכן שם, והוא לפי מה שרואים ברחוב.</li>
+<li>המפה, הבתים ואורכי הרחובות מ-OpenStreetMap. גם כיווני הנסיעה ואיסורי הפנייה משם. ההיפוך בשמשון הגיבור ואיסור הפנייה שמאלה משד' ח"ן לנצח ישראל לא מעודכנים שם, והם לפי מה שרואים ברחוב.</li>
 <li>כל השאר הנחות: כל כניסה שולחת אותה כמות מכוניות, מכוניות נוסעות בערך 20 קמ"ש, ומספר החניות בכל קטע הוא לפי האורך שלו.</li>
 <li>כל החניות תפוסות בהתחלה ומתפנות באקראי. מכונית נוסעת לכיוון הרחוב שלה, לוקחת את החניה הפנויה הראשונה שהיא עוברת לידה, וממשיכה להסתובב ברחובות שאפשר להגיע אליהם. אחרי תשע דקות חיפוש היא מוותרת ויוצאת.</li>
 <li>המודל לא מצייר נסיעות מחוץ למפה. מי שאין לו דרך חוקית לקטע מסוים פשוט לא מגיע אליו.</li>
@@ -200,8 +201,9 @@ var R2={};
 function cnt(s,k){return R2[s][k].d.filter(function(x){return x!==null;}).length;}
 function avg(s,k){var a=R2[s][k].d;return a.reduce(function(x,y){return x+y;},0)/a.length;}
 var grid=document.getElementById('grid'),h='<div></div><div class="h">לפני העבודות</div><div class="h">בלי ההיפוך</div><div class="h">היום</div>',same=0;
-INNER.forEach(function(k){if(cnt('A',k)===7&&cnt('B',k)===7&&cnt('C',k)===7){same++;return;}
-  h+='<div>'+NAMES[k]+'</div>';['A','B','C'].forEach(function(s){var n=cnt(s,k);h+=n===7?'<div class="c ok">מכל מקום</div>':n===1?'<div class="c no">רק מזמנהוף ממערב</div>':'<div class="c">מ-'+n+' מקומות</div>';});});
+var NG=GATES_IN.length;
+INNER.forEach(function(k){if(cnt('A',k)===NG&&cnt('B',k)===NG&&cnt('C',k)===NG){same++;return;}
+  h+='<div>'+NAMES[k]+'</div>';['A','B','C'].forEach(function(s){var n=cnt(s,k);h+=n===NG?'<div class="c ok">מכל מקום</div>':n===1?'<div class="c no">רק מזמנהוף ממערב</div>':'<div class="c">מ-'+n+' מקומות</div>';});});
 h+='<div class="rest">שאר '+same+' הקטעים: מכל מקום, בכל שלושת המצבים.</div>';
 grid.innerHTML=h;
 var cutB=INNER.filter(function(k){return cnt('B',k)===1;}).length,cutC=INNER.filter(function(k){return cnt('C',k)===1;}).length;
@@ -209,20 +211,26 @@ var W=['אפס','קטע אחד','שני קטעים','שלושה קטעים','א�
 document.getElementById('ttl').textContent='בלי ההיפוך '+W[cutB]+' היו נשארים עם כניסה אחת. היום רק '+W[cutC]+'.';
 function pct(x){return Math.round(Math.abs(x)*100);}
 var gi=GATES_IN.indexOf('GW');
-document.getElementById('f1').textContent='החצי הצפוני של שמשון הגיבור הוא המרוויח הגדול. לפני העבודות הדרך אליו עברה בקינג ג\'ורג\' צפונה ובזמנהוף. היום עולים אליו ישר מהנביאים, והדרך הממוצעת משבע הכניסות קצרה בכ-'+pct(1-avg('C','s1')/avg('A','s1'))+'% מזו שהייתה לפני העבודות.';
+document.getElementById('f1').textContent='החצי הצפוני של שמשון הגיבור הוא המרוויח הגדול. לפני העבודות הדרך אליו עברה בקינג ג\'ורג\' צפונה ובזמנהוף. היום עולים אליו ישר מהנביאים, והדרך הממוצעת משש הכניסות קצרה בכ-'+pct(1-avg('C','s1')/avg('A','s1'))+'% מזו שהייתה לפני העבודות.';
 function mt(x){return Math.round(x*M_PER_UNIT/10)*10;}
 // The short summary under the running map. Geometry numbers are computed here; the parking range comes from long runs
-// of the model (six runs of four simulated hours each, at two to five cars per freed space, 29 Nov 2026). Re-run if the model changes.
+// of the model (six runs of four simulated hours each, at two to five cars per freed space, re-run 1 Dec 2026 after the Chen / Netsach Israel turn ban). Re-run if the model changes.
 (function(){
   function tile(cls,label,big,sub){return '<div class="'+cls+'"><div class="l">'+label+'</div><b>'+big+'</b>'+sub+'</div>';}
   document.getElementById('tiles').innerHTML=
     tile('','קטעי רחוב שנכנסים אליהם רק ממקום אחד',cutC,'במקום '+cutB+' בלי ההיפוך')+
     tile('','סיבוב נוסף כשלא מצאת חניה בשמשון',mt(R2.C.s1.loop)+'<small>מ\'</small>','במקום '+mt(R2.A.s1.loop)+' לפני העבודות, קצר ב-'+pct(1-R2.C.s1.loop/R2.A.s1.loop)+'%')+
     tile('bad','המחיר: מזמנהוף ממערב לשמשון הצפוני',mt(R2.C.s1.d[gi])+'<small>מ\'</small>','במקום '+mt(R2.A.s1.d[gi])+' לפני העבודות');
-  document.getElementById('sumnote').textContent='חניה, לפי המודל: היום מצליחות לחנות 3% עד 11% יותר מכוניות מאשר בלי ההיפוך, וכמעט כמו לפני העבודות.';
+  document.getElementById('sumnote').textContent='חניה, לפי המודל: היום מצליחות לחנות 3% עד 9% יותר מכוניות מאשר בלי ההיפוך, וכמעט כמו לפני העבודות.';
 })();
 document.getElementById('f2').textContent='גם הסיבוב החוזר התקצר. מי שלא מצא חניה בשמשון הגיבור צריך להקיף ולחזור. לפני העבודות הסיבוב הזה יצא לקינג ג\'ורג\' והיה באורך של כ-'+mt(R2.A.s1.loop)+' מטר. היום הוא נשאר בתוך הבלוק: זמנהוף, גדעון, השופטים, שד\' ח"ן, הנביאים וחזרה לשמשון. כ-'+mt(R2.C.s1.loop)+' מטר, קצר בכ-'+pct(1-R2.C.s1.loop/R2.A.s1.loop)+'%. בלי ההיפוך לא היה סיבוב כזה בכלל.';
 document.getElementById('f3').textContent='המחיר: הקטע הראשון של זמנהוף, מקינג ג\'ורג\' עד שמשון, נשאר עם כניסה אחת, מהצד השני של קינג ג\'ורג\'. ומי שנכנס משם ורוצה לחצי הצפוני של שמשון הגיבור כבר לא יכול לפנות אליו. הוא צריך להקיף דרך גדעון, השופטים, שד\' ח"ן והנביאים: כ-'+mt(R2.C.s1.d[gi])+' מטר במקום כ-'+mt(R2.A.s1.d[gi])+'.';
+(function(){var names={GN:'מכיכר מסריק',GCN:'משד\' ח"ן מצפון',GE1:'מנצח ישראל ממזרח',GW:'מזמנהוף ממערב',GS:'מקינג ג\'ורג\' מדרום',GE3:'מהנביאים ממזרח'};
+  function from(s){return GATES_IN.filter(function(gt,i){return R2[s].g1.d[i]!==null;});}
+  var a=from('A'),b=from('B'),c=from('C');
+  if(a.length===GATES_IN.length&&c.length<a.length&&b.join()===c.join())
+    document.getElementById('f4').textContent='ויש קטע שההיפוך לא עזר לו: החצי הצפוני של גדעון. לפני העבודות הגיעו אליו מכל מקום. מאז שקינג ג\'ורג\' חד-סטרי מגיעים אליו רק '+c.slice(0,-1).map(function(k){return names[k];}).join(', ')+' ו'+names[c[c.length-1]]+'. מי שלא מצא שם חניה לא יכול להקיף ולחזור בלי לצאת מהמפה.';
+})();
 })();
 </script>
 </body>

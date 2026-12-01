@@ -123,7 +123,7 @@ function MapView(host,o){
     var gate=GATES_IN[Math.floor(r1()*GATES_IN.length)],x=r1()*TOT,key=INNER[INNER.length-1];
     for(var i=0;i<INNER.length;i++){x-=G.A.inner[INNER[i]].len;if(x<=0){key=INNER[i];break;}}
     var path=fromGate(g,gate,goalOf(g.inner[key]));
-    if(!path){var c=[];INNER.forEach(function(k){var p=fromGate(g,gate,goalOf(g.inner[k]));if(p)c.push(p);});path=c[Math.floor(r2()*c.length)];if(v.counting)v.stat.nohome++;}
+    if(!path){var c=[];INNER.forEach(function(k){var p=fromGate(g,gate,goalOf(g.inner[k]));if(p)c.push(p);});if(!c.length)return;path=c[Math.floor(r2()*c.length)];if(v.counting)v.stat.nohome++;}
     if(v.counting)v.stat.in++;
     cars.push({arcs:path,i:0,s:0,born:v.time,mode:'drive',dot:el('circle',{r:o.mini?10:6,fill:INK},L.cars)});
   }
@@ -177,7 +177,7 @@ function MapView(host,o){
   v.el=svg;v.setState(o.state||'A');
 }
 function flows(s){var g=G[s],w={},mx=0;
-  INNER.forEach(function(k){var t=g.inner[k];GATES_IN.forEach(function(gt){var p=fromGate(g,gt,goalOf(t)),forced=!p;if(forced)p=fromGate(g,'GW',goalOf(t));var x=t.len/TOT/GATES_IN.length;
+  INNER.forEach(function(k){var t=g.inner[k];GATES_IN.forEach(function(gt){var p=fromGate(g,gt,goalOf(t)),forced=!p;if(forced)p=fromGate(g,'GW',goalOf(t));if(!p)return;var x=t.len/TOT/GATES_IN.length;
     p.forEach(function(a){var key=[a.a,a.b].sort().join('-');w[key]=w[key]||{arc:a,all:0,forced:0};w[key].all+=x;if(forced)w[key].forced+=x;});});});
   for(var k in w)mx=Math.max(mx,w[k].all);return{w:w,max:mx};}
 var FMAX=Math.max(flows('A').max,flows('B').max,flows('C').max);
