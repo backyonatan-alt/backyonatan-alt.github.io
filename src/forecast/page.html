@@ -108,7 +108,7 @@ footer{height:60px}
 <p>בדקתי חמש סערות. לכל אחת השוויתי את כמות הגשם שהמודל חזה לכמות שירדה.</p>
 <figure id="f1">
 <div class="ftitle">התחזית של ה-AI משבוע מראש טובה מזו של המודל הפיזיקלי מאתמול</div>
-<div class="key"><span><b style="background:var(--hi)"></b>מודל AI אירופי</span><span><b style="background:var(--gr)"></b>מודל פיזיקלי אירופי</span></div>
+<div class="key"><span><b style="background:var(--hi)"></b>מודל AI אירופי</span><span><b style="background:var(--gr)"></b>מודל פיזיקלי אירופי</span><span>טעות ממוצעת לסערה, במ"מ</span></div>
 <div class="chart" id="c1"></div>
 </figure>
 <p>מודל ה-AI טעה ב-<span id="t-ai-lo"></span> עד <span id="t-ai-hi"></span> מ"מ בממוצע לסערה. כמעט לא משנה אם שואלים אותו שבוע מראש או יום מראש.</p>
@@ -203,7 +203,7 @@ function path(s,Y,arr,color,w,draw){
 const dot=(s,Y,d,v,c)=>el('circle',{cx:X(d),cy:Y(v),r:4,fill:c,class:'fade'},s);
 
 function chart1(){
-  const {s,Y}=frame($('c1'),300,45,[0,10,20],'מ"מ טעות');
+  const {s,Y}=frame($('c1'),300,45,[0,10,20],'');
   path(s,Y,S.ifs.miss,'var(--gr)',2.5,1); path(s,Y,S.ai.miss,'var(--hi)',3,1);
   for(const [k,c,cl] of [['ifs','var(--gr)','g fade'],['ai','var(--hi)','hi fade']]){
     const a=S[k].miss; dot(s,Y,7,a[6],c); dot(s,Y,1,a[0],c);
