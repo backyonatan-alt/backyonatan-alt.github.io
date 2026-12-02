@@ -11,8 +11,17 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 - All four model ids work. AIFS starts mid-winter 2024-25, so the first full winter with all four is 2025-26.
   ICON has no 7-day-ahead values.
 - `check.py` compares models to each other. No measured rain yet, so no accuracy finding yet.
-- Suspect: `gfs_seamless` totals drop to about a third at 5-7 days ahead, and `icon_seamless` jumps at 5-6.
-  Probably the "seamless" mix switching models or time steps. Explain or replace before using those leads.
+- GFS and ICON beyond 4 days ahead are not usable as downloaded: GFS season totals fall to about a third
+  at 5-7 days, ICON rises by half or more at 5-6. Cause not confirmed (looks like the "seamless" mix changing
+  time step or model). Until explained, compare the four models at 1-4 days only. IFS and AIFS look steady to 7.
+- Measured daily rain: NOAA GHCN-Daily has no Israeli station with rain after Aug 2025 (`fetch_obs.py` output). Out.
+  Real source is the IMS station API, which needs a token. Yonatan has an email draft asking for one.
+- `data/ims_monthly_rain.csv`: IMS monthly rain for Oct 2025-Apr 2026, read from the monthly summary PDFs
+  (source per row). Monthly sums match the IMS season table within 1-3 mm.
+- `monthly.py`: model monthly totals vs those figures. One winter, three points, monthly only:
+  all four models give Jerusalem far too little rain (21% to 64% of measured, 1 day ahead);
+  AIFS has the closest season total in all three cities at 1 day ahead; IFS gives Tel Aviv 67% too much.
+  Not yet a finding for the article: needs daily measured rain and a look at grid cell vs station.
 
 ## Open
 
