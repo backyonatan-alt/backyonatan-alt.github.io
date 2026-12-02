@@ -17,8 +17,9 @@ Live at https://yonatanback.com/
 | `/ships/` | Every Kid Thought the Ship Was Theirs (Hebrew page, title כל ילד היה בטוח שרק לו יש ספינה, RTL: the wooden pirate ship playgrounds of 1988, map of 29 ships, the maker, fates, 3D ship tour) | `src/ships/` (`page.html`, `ship3d.html`, `prep.py` makes `data.json`, `map.json`) | `python3 src/ships/build.py` |
 | `/settlements/` | When Was Your Town Founded? (Hebrew page, title מתי קם היישוב שלכם?, RTL: every Jewish locality by founding year 1870-2023, playable map, eight period maps, north-south scatter) | `src/settlements/` (`page.html`; `data/` + `prep.py` make `data.json`, `map.json`) | `python3 src/settlements/build.py site` |
 | `/block/` | They Flipped Half a Street. Did It Help? (Hebrew page, title הפכו כיוון של חצי רחוב. זה עזר?, RTL: King George St in Tel Aviv went one-way and half of Shimshon St was flipped; a running car and parking simulation of one block in three states) | `src/block/` (`page.html`, `engine.js`, `core.js`; `osm_build.py` makes the geometry block in `core.js` and `basemap.js`) | `python3 src/block/build.py site` |
+| `/streams/` | Where Does Your Rain Go? (Hebrew page, title לאן הולך הגשם שלכם?, RTL: a dark map of every stream in Israel colored by the sea it ends in; tap or search a locality and a drop runs downstream; watershed line, area shares, localities, longest journeys) | `src/streams/` (`page.html`, `data.json`; `dem.py`, `flow.py`, `export.py` make `data.json` from raw data that is not in the repo) | `python3 src/streams/build.py site` |
 
-Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html` or the three sports `index.html` files. They are build output and get overwritten.
+Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `streams/index.html` or the three sports `index.html` files. They are build output and get overwritten.
 
 ## Rules for this site
 
@@ -99,6 +100,14 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 - Yonatan's picks, do not undo: map style like a phone map with houses, the block in focus and the rest faded; green means open or the fix, red means closed; streets with one way in are solid light red with a "the only entrance" arrow (no dashes, no "7 of 7" tags, no road signs on the street); direction marks are thin still chevrons (moving triangles looked like cars); a free space is a small green bay, never a dot (dots are cars); few cars, scarce parking; live counters under the maps; a short bottom-line box after the running map; no trip picker and no traffic-width map.
 - The geometry numbers in the text are computed on the page from `core.js`. The "3% to 9% more cars park" line in the bottom-line box is typed in from long model runs (see the comment in `page.html`); re-run if the model changes.
 - Share images: `NODE_PATH=$(npm root -g) node src/block/og.js` renders `block/preview.png` (Hebrew) and `block/card.png` (English home row). `python3 src/block/build.py` with no argument writes a local `draft.html`.
+
+## Streams notes
+
+- Hebrew page, `dir="rtl"`. The dark map stage opens the page full width with the headline on it; the article below is on white. Headline font IBM Plex Sans Hebrew 700, body Heebo. Every number in the text and charts is filled in by the page from `data.json`.
+- Flow is computed from elevation (SRTM, about 90 m) with OpenStreetMap rivers and streams cut into it. It is a model of where water would run, not a survey, most of these streams are dry most of the year, and the animation shows direction only. The page says so. Method, raw data commands and known limits are in `src/streams/README.md`.
+- Colors: blue Mediterranean, pink Dead Sea, green Red Sea, gray for the western Negev, which leaves the map into Sinai. That gray is labelled "לים התיכון, דרך סיני": the Sinai leg is from published work on Wadi El-Arish, not computed. No title may say the Dead Sea gets more than the Mediterranean (46% against 45% direct plus 7% through Sinai).
+- Yonatan's picks, do not undo: map opens the page (layout B), neon colors, no glow, medium density, streams at equal weight on both sides of every border, a strong white Green Line border with the Golan outside it, automatic stream name labels (about 14), the opening animation runs from the sources to the sea in 4.5 seconds (he rejected sea-to-source outright, 7.5 s was too long and 2.5 s too fast), the replay button stays, short method note.
+- Share images: `NODE_PATH=$(npm root -g) node src/streams/og.js` renders `streams/preview.png` (Hebrew) and `streams/card.png` (English home row) from the built page, so run `build.py site` first. `python3 src/streams/build.py` with no argument writes a local `draft.html`.
 
 ## Geddes notes (in progress, not on the site)
 

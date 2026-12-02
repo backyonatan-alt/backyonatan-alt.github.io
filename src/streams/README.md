@@ -1,6 +1,6 @@
 # Streams (working title: לאן הולך הגשם שלכם?)
 
-Prototype only. No site page yet. Hebrew, RTL: tap the map or search a locality and a drop runs downstream to the Mediterranean, the Dead Sea or the Red Sea.
+Live at https://yonatanback.com/streams/ since 2026-12-02 (`python3 src/streams/build.py site`, then `node src/streams/og.js` for the share images). Hebrew, RTL: tap the map or search a locality and a drop runs downstream to the Mediterranean, the Dead Sea or the Red Sea.
 
 ## Method
 
@@ -9,7 +9,7 @@ Flow is computed from elevation, not surveyed. It shows where water would run by
 1. `dem.py <tiles dir> <work dir>`: ten SRTM 1 arc-second tiles (N29 to N33, E034 and E035) averaged to a 3 arc-second grid (about 90 m).
 2. `flow.py <work dir> <osm_waterways.json>`: priority-flood fill and D8 flow directions. Outlets are the Mediterranean, the Gulf of Eilat, the Dead Sea surface and the grid edge. OSM rivers and streams are cut 10 m into the surface first, so flat country follows the mapped channel. Canals and drains are not used.
 3. `export.py <work dir> <src/settlements/data/bycode2023.xlsx> <osm_waterways.json>`: streams are cells with 4 km2 or more upstream. Writes `data.json`: segments, a 0.01 degree lookup grid for taps, lake outlines, area shares, stream names, all CBS localities.
-4. `python3 build.py`: writes a local `draft.html` (not committed).
+4. `python3 build.py`: writes a local `draft.html` (not committed). `python3 build.py site` writes `streams/index.html`.
 5. `check_hydrorivers.py <work dir> <HydroRIVERS .shp>`: independent check. 94 to 96% of HydroRIVERS points are within 500 m of a computed stream.
 
 Run the scripts with `python3 -I`. Needs numpy, scipy, numba, scikit-image, pillow, pyshp, openpyxl, pyproj. `outline.json` in the work dir is Israel and the West Bank/Gaza polygons from world-atlas 10m.
