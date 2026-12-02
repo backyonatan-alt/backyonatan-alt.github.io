@@ -28,6 +28,13 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   AIFS had both storms a week ahead at roughly the final size and barely moved after; IFS a week ahead had
   a fraction of it. GFS and ICON at 5-7 days are not usable (artifact above). Days are UTC days.
 
+- Five storms now (13-16 Nov, 24-25 Nov, Byron, 26-29 Dec, 12-13 Jan), 15 storm-by-city cases, 683 mm measured.
+  `events.py` writes `events_summary.json`. AIFS total is flat from 7 days to 1 day (411 to 422 mm, about 60%).
+  IFS climbs from 155 (23%) to 521 (76%). Average miss per case: AIFS 21-25 mm at every lead, IFS 29-39.
+  IFS ends closer on the total because it overshoots Tel Aviv and undershoots Jerusalem and the two cancel.
+  Left out: 6 Dec 2025 (no rain at these stations) and 18-19 Mar 2026 (table could not be read reliably).
+- `draft_chart.js` renders `draft_chart.png`, a first draft of the opening chart at 390 px. Yonatan has not approved it.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
