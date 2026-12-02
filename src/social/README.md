@@ -56,3 +56,12 @@ Run: `NODE_PATH=$(npm root -g) node reel.js [45]` (needs @fontsource/heebo and @
 `ffmpeg -framerate 30 -i f/%04d.jpg -f lavfi -i anullsrc=r=44100:cl=stereo -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -movflags +faststart block-reel-9x16.mp4` (use `f45/` for the feed cut).
 `node reel.js card` makes the still. Add times such as `2,9,15` to get preview stills. `script.md` has the subtitle lines.
 Posts are in `launch/block-posts.md`.
+
+## Streams reel (Hebrew, draft 2 Dec 2026)
+
+`reel/streams/reel.js` films the streams article's own page: it loads the built `streams/index.html`, swaps the page clock for a virtual one and draws every frame at an exact time. Scenes: the empty map, the streams drawing themselves from source to sea, the Dead Sea share (everything else dims, 46%), a drop from Nazareth and a drop from Afula, the "this is a calculation, most of these streams are dry" line, end card.
+Status: draft. `script.md` has the narration for Yonatan to edit and record; the line times in `reel.js` are a guess until then, and the first line is a placeholder for a real personal opening. The draft cuts (39.9 s, silent) are not in the repo.
+Run: `python3 src/streams/build.py site`, then `NODE_PATH=$(npm root -g) node reel.js [45]` (needs @fontsource/heebo and @fontsource/ibm-plex-sans-hebrew), then
+`ffmpeg -framerate 30 -i f/%04d.jpg -f lavfi -i anullsrc=r=44100:cl=stereo -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -movflags +faststart out.mp4` (use `f45/` for the feed cut), or the voice line from the settlements reel once there is a recording.
+`node reel.js cover` makes `cover.jpg`. Add times such as `2,16,26` to get preview stills.
+Posts are in `launch/streams-posts.md`.

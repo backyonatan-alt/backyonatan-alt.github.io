@@ -9,3 +9,4 @@ src/social/reel/block/f*/
 src/social/reel/block/_*
 __pycache__/
 src/streams/draft.html
+src/social/reel/streams/streams-reel-draft-*.mp4
