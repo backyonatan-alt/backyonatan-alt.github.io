@@ -23,7 +23,7 @@ h1{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size
 h2{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:27px;line-height:1.22;margin:0 0 16px}
 h2 em{font-style:normal;color:var(--dead)}
 .key{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
-.key li{display:grid;grid-template-columns:9.5em 1fr 2.6em;gap:10px;align-items:center;font-size:16px;color:#c9d1df}
+.key li{display:grid;grid-template-columns:11.5em 1fr 2.6em;gap:10px;align-items:center;font-size:16px;color:#c9d1df}
 .key .bar{height:9px;border-radius:2px;box-shadow:0 0 10px currentColor;background:currentColor;justify-self:start}
 .key b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--txt);text-align:left}
 .find{display:flex;gap:8px;margin:0 0 14px}
@@ -65,7 +65,7 @@ body.hero .note,body.hero .proto{margin-inline:max(20px,calc(50vw - 540px))}
 .bars .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
 .bars .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}.bars .lg span{display:flex;align-items:center;gap:6px}.bars .lg i{width:11px;height:11px;border-radius:2px}
 .trips{border-top:2px solid var(--ink);margin-top:14px}
-.trips button{display:grid;grid-template-columns:7.2em 5.4em 4.4em 1fr;gap:8px;align-items:baseline;width:100%;text-align:right;font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:9px 2px;cursor:pointer;color:var(--ink)}
+.trips button{display:grid;grid-template-columns:7.2em 10em 4.4em 1fr;gap:8px;align-items:baseline;width:100%;text-align:right;font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:9px 2px;cursor:pointer;color:var(--ink)}
 .trips button:hover{background:#f6f6f6}
 .trips .d{font-weight:700}.trips .k{font-variant-numeric:tabular-nums}.trips .v{font-size:14px;color:var(--mute)}
 body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
@@ -73,13 +73,13 @@ body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
  body.hero .stage{padding:14px 12px 18px;margin:0;grid-template-columns:minmax(0,1fr);gap:14px}body.hero .stage h1{font-size:38px}
  .head{order:-2}
  .art h2{font-size:26px}.fig h3{font-size:19px}.minis{gap:6px}.minis b{font-size:20px}.minis span{font-size:11.5px}
- .trips button{grid-template-columns:5.6em 4.8em 3.6em;font-size:15px}.trips .v{grid-column:1/-1}
+ .trips button{grid-template-columns:5.6em 9.6em 3.6em;font-size:15px}.trips .v{grid-column:1/-1}
 
  h1{font-size:38px}.lede{font-size:18px}
  .stage{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px;margin:0 -8px}
  .side{display:contents}.top{order:-1}
  h2{font-size:22px}.card{min-height:0}.card .to{font-size:26px}
- .key li{grid-template-columns:8.5em 1fr 2.6em;font-size:15px}
+ .key li{grid-template-columns:10.5em 1fr 2.6em;font-size:15px}
 }
 </style>
 </head>
@@ -111,7 +111,7 @@ body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
 <section>
 <h2>כמעט חצי מהשטח זורם אל ים בלי מוצא</h2>
 <p>ים המלח הוא לא ים. אין לו מוצא. מה שמגיע אליו נשאר שם עד שהוא מתאדה.</p>
-<p>ובכל זאת <span id="f-dead"></span> מהשטח מתנקז אליו: הגליל המזרחי, הגולן, עמק הירדן, מדבר יהודה, ורוב הנגב והערבה. לים התיכון מגיעים ישירות <span id="f-med"></span>. הנגב המערבי יוצא מהמפה אל סיני, ורק הקצה הדרומי זורם אל ים סוף.</p>
+<p>ובכל זאת <span id="f-dead"></span> מהשטח מתנקז אליו: הגליל המזרחי, הגולן, עמק הירדן, מדבר יהודה, ורוב הנגב והערבה. לים התיכון מגיעים ישירות <span id="f-med"></span>, ועוד <span id="f-sin"></span> דרך סיני: הנגב המערבי יוצא מהמפה אל ואדי אל-עריש, שנשפך לים התיכון. רק הקצה הדרומי זורם אל ים סוף.</p>
 <figure class="fig dark">
  <h3 id="t-seas"></h3>
  <div class="minis" id="minis"></div>
@@ -135,7 +135,7 @@ body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
 <h2>איך זה נעשה</h2>
 <p>הנחלים והכיוונים כאן מחושבים ממפת גבהים: לכל נקודה חישבתי לאן המים היו זורמים ממנה לפי השיפוע. זו לא מדידה של מים. רוב הנחלים האלה יבשים רוב השנה, והאנימציה מראה כיוון בלבד, לא כמות.</p>
 <p>באזורים שטוחים השיפוע כמעט לא מכריע, ולכן שם המודל הולך אחרי ערוצי הנחלים שממופים ב-OpenStreetMap&rlm;. משם גם שמות הנחלים. השוויתי את התוצאה לרשת הנחלים העולמית HydroRIVERS&rlm;: יותר מ-90% מהנקודות שלה נמצאות עד 500 מטר מנחל שחישבתי.</p>
-<p>מה שהמודל לא יודע: הנגב המערבי יוצא מהמפה אל סיני, ולאן המים ממשיכים משם כבר מחוץ לנתונים. אגנים סגורים, כמו מלחת יטבתה, המודל מכריח לגלוש הלאה. קו החוף של ים המלח הוא משנת 2000.</p>
+<p>מה שהמודל לא יודע: הנגב המערבי יוצא מהמפה אל סיני, ושם הנתונים שלי נגמרים. לפי מחקרים על ואדי אל-עריש, הנחלים האלה הם יובלים שלו, והוא נשפך לים התיכון ליד העיר אל-עריש. את הקטע הזה לא חישבתי. אגנים סגורים, כמו מלחת יטבתה, המודל מכריח לגלוש הלאה. קו החוף של ים המלח הוא משנת 2000.</p>
 <p>אחוזי השטח מחושבים על ישראל, הגדה המערבית ועזה, בלי רמת הגולן. גבהים: SRTM&rlm;. יישובים: קובץ היישובים של הלמ״ס, 2023.</p>
 </section>
 </article>
@@ -143,7 +143,7 @@ body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
 </div>
 <script>
 const D=/*DATA*/null, M=/*MAP*/null;
-const DEST={1:{n:'הים התיכון',c:'--med'},2:{n:'ים המלח',c:'--dead'},3:{n:'ים סוף',c:'--red'},4:{n:'יוצא לסיני',c:'--out'},5:{n:'יוצא מהמפה',c:'--out'},6:{n:'יוצא מהמפה',c:'--out'},7:{n:'יוצא מהמפה',c:'--out'}};
+const DEST={1:{n:'הים התיכון',c:'--med'},2:{n:'ים המלח',c:'--dead'},3:{n:'ים סוף',c:'--red'},4:{n:'לים התיכון, דרך סיני',c:'--out'},5:{n:'יוצא מהמפה',c:'--out'},6:{n:'יוצא מהמפה',c:'--out'},7:{n:'יוצא מהמפה',c:'--out'}};
 // design picks (2026-11-30): map opens the page, neon colours, no glow, medium density
 const Q=new URLSearchParams(location.search),O={layout:'hero',pal:'neon',glow:0,dens:12,anim:'source'};
 const PALS={neon:['#35b6ff','#ff4fd2','#3fe08c','#9aa3b2'],warm:['#38bdf8','#ff9a2e','#c084fc','#8f98a8'],one:['#5f7d9c','#ff4fd2','#5f9c8c','#59627a'],ice:['#7cc4ff','#ffd24a','#5eead4','#8791a3']};
@@ -240,7 +240,7 @@ function drop(lat,lon,name){
  }
  const names=via.filter(v=>v[1]>=2).map(v=>v[0]);   // a name counts only if the drop follows that stream for 2 km or more
  const len=pts[pts.length-1][2];trail={pts,len,dest:d,dur:Math.min(6500,1400+km*28)};t0=performance.now();
- const out=d>3,to=d===4?'יוצאת מהמפה מערבה, לסיני':out?'יוצאת מהמפה':'מגיעה אל '+DEST[d].n;
+ const out=d>3,to=d===4?'יוצאת לסיני, ומשם לים התיכון':out?'יוצאת מהמפה':'מגיעה אל '+DEST[d].n;
  card.innerHTML='<div class="where">'+(name?'טיפה שנופלת ב'+name:'טיפה שנופלת כאן')+'</div><div class="to" style="color:'+col(d)+'">'+to+'</div><div class="km">'+(km<1?'פחות מקילומטר':'כ-'+Math.round(km)+' ק״מ')+' בקו הזרימה'+(out?' עד קצה המפה':'')+'</div>'+(names.length?'<div class="via">בדרך: '+names.join(' ← ')+'</div>':'');
 }
 box.addEventListener('click',e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;drop(P.lat0-y/P.S,P.lon0+x/(P.k*P.S))});
@@ -249,7 +249,7 @@ document.getElementById('find').addEventListener('submit',e=>{e.preventDefault()
 // legend and finding, from the computed shares (Israel with the West Bank and Gaza)
 const S=D.stats.both,pc=v=>Math.round(v*100)+'%';
 function legend(){document.getElementById('finding').innerHTML='<em>'+pc(S[2])+' מהשטח לא מגיע לים.</em> המים שלו זורמים פנימה, אל ים המלח';
-document.getElementById('key').innerHTML=[[2,'זורם לים המלח'],[1,'זורם לים התיכון'],[4,'יוצא לסיני'],[3,'זורם לים סוף']].map(([d,n])=>'<li><span>'+n+'</span><i class="bar" style="color:'+col(d)+';width:'+Math.max(3,S[d]/S[2]*100)+'%"></i><b>'+pc(S[d])+'</b></li>').join('')}
+document.getElementById('key').innerHTML=[[2,'זורם לים המלח'],[1,'זורם לים התיכון'],[4,'לים התיכון, דרך סיני'],[3,'זורם לים סוף']].map(([d,n])=>'<li><span>'+n+'</span><i class="bar" style="color:'+col(d)+';width:'+Math.max(3,S[d]/S[2]*100)+'%"></i><b>'+pc(S[d])+'</b></li>').join('')}
 legend();
 // layout option B: headline, intro and back link move onto the dark stage
 const HEAD=document.createElement('div');HEAD.className='head';const wrap=document.querySelector('.wrap'),stage=document.querySelector('.stage'),side=document.querySelector('.side');
@@ -283,23 +283,23 @@ function mini(cv,o){const w=cv.clientWidth||cv.parentNode.clientWidth,dpr=Math.m
 }
 function article(){
  const S=D.stats.both,na=town('נצרת'),af=town('עפולה');if(na&&af)set('f-na',Math.round(kmBetween(na,af)));
- set('f-dead',pc(S[2]));set('f-med',pc(S[1]));set('f-nt',num(R.length));
+ set('f-dead',pc(S[2]));set('f-med',pc(S[1]));set('f-sin',pc(S[4]));set('f-nt',num(R.length));
  mini(document.getElementById('divmap'),{divide:true,labels:[['חיפה',1],['נצרת',1],['עפולה',-1],['צפת',-1],['תל אביב-יפו',1],['ירושלים',1],['חברון',1],['באר שבע',1],['ערד',-1],['דימונה',1],['מצפה רמון',1],['אילת',1],['קריית שמונה',-1]]});
  // the seas
- set('t-seas',pc(S[2])+' מהשטח מתנקז לים המלח, יותר מאשר לים התיכון');
- const ms=document.getElementById('minis');ms.innerHTML='';for(const [d,n] of [[2,'לים המלח'],[1,'לים התיכון'],[4,'יוצא לסיני'],[3,'לים סוף']]){const e=document.createElement('div');e.innerHTML='<b style="color:'+col(d)+'">'+pc(S[d])+'</b><span>'+n+'</span><canvas></canvas>';ms.appendChild(e);mini(e.querySelector('canvas'),{only:d})}
+ set('t-seas',pc(S[2])+' מהשטח זורם לים המלח ולא מגיע לים');
+ const ms=document.getElementById('minis');ms.innerHTML='';for(const [d,n] of [[2,'לים המלח'],[1,'לים התיכון'],[4,'לים התיכון, דרך סיני'],[3,'לים סוף']]){const e=document.createElement('div');e.innerHTML='<b style="color:'+col(d)+'">'+pc(S[d])+'</b><span>'+n+'</span><canvas></canvas>';ms.appendChild(e);mini(e.querySelector('canvas'),{only:d})}
  // localities against area
  const cnt={1:0,2:0,3:0,4:0};for(const t of R)cnt[Math.min(4,t.r.dest)]++;const tp=d=>cnt[d]/R.length;
  set('t-towns',pc(S[2])+' מהשטח זורם לים המלח, אבל רק '+pc(tp(2))+' מהיישובים');
  const LIGHT={1:'#2f77c2',2:'#d6219c',3:'#168f6a',4:'#8a8f98'},bar=f=>'<div class="bar">'+[2,1,4,3].map(d=>'<i style="background:'+LIGHT[d]+';width:'+f(d)*100+'%">'+(f(d)>.06?pc(f(d)):'')+'</i>').join('')+'</div>';
- document.getElementById('bars').innerHTML='<div class="lg">'+[[2,'לים המלח'],[1,'לים התיכון'],[4,'יוצא לסיני'],[3,'לים סוף']].map(([d,n])=>'<span><i style="background:'+LIGHT[d]+'"></i>'+n+'</span>').join('')+'</div><div class="row"><b>שטח</b>'+bar(d=>S[d])+'</div><div class="row"><b>יישובים ('+num(R.length)+')</b>'+bar(tp)+'</div>';
+ document.getElementById('bars').innerHTML='<div class="lg">'+[[2,'לים המלח'],[1,'לים התיכון'],[4,'לים התיכון, דרך סיני'],[3,'לים סוף']].map(([d,n])=>'<span><i style="background:'+LIGHT[d]+'"></i>'+n+'</span>').join('')+'</div><div class="row"><b>שטח</b>'+bar(d=>S[d])+'</div><div class="row"><b>יישובים ('+num(R.length)+')</b>'+bar(tp)+'</div>';
  // journeys
  const by=d=>R.filter(t=>t.r.dest===d).sort((a,b)=>b.r.km-a.r.km),L=by(2)[0],LM=by(1)[0];
  set('f-long',L.n);set('f-longkm',Math.round(L.r.km));set('f-lmed',LM.n);set('f-lmedkm',Math.round(LM.r.km));
  const pick=[L,LM,...['קריית שמונה','מצפה רמון','דימונה','עפולה','נצרת','ירושלים','תל אביב-יפו','אילת'].map(town)].filter((t,i,a)=>t&&a.indexOf(t)===i).sort((a,b)=>b.r.km-a.r.km),nz=R.find(t=>t.n.startsWith('ניצנה'));if(nz)pick.push(nz);
  const LT={1:'#2f77c2',2:'#d6219c',3:'#168f6a',4:'#6f7480'},tr=document.getElementById('trips');tr.innerHTML='';
  for(const t of pick){const d=Math.min(4,t.r.dest),b=document.createElement('button');b.type='button';
-  b.innerHTML='<span>'+t.n.replace(' (קהילת חינוך)','')+'</span><span class="d" style="color:'+LT[d]+'">'+({1:'לים התיכון',2:'לים המלח',3:'לים סוף',4:'יוצא לסיני'})[d]+'</span><span class="k">'+(t.r.km<1?'פחות מ-1':Math.round(t.r.km))+' ק״מ</span><span class="v">'+t.r.via.join(' ← ')+'</span>';
+  b.innerHTML='<span>'+t.n.replace(' (קהילת חינוך)','')+'</span><span class="d" style="color:'+LT[d]+'">'+({1:'לים התיכון',2:'לים המלח',3:'לים סוף',4:'לים התיכון, דרך סיני'})[d]+'</span><span class="k">'+(t.r.km<1?'פחות מ-1':Math.round(t.r.km))+' ק״מ</span><span class="v">'+t.r.via.join(' ← ')+'</span>';
   b.addEventListener('click',()=>{drop(t.lat,t.lon,t.n);box.scrollIntoView({behavior:'smooth',block:'center'})});tr.appendChild(b)}
 }
 article();addEventListener('resize',article);

@@ -31,7 +31,7 @@ Share of land area by where the water ends, Israel with the West Bank and Gaza: 
 
 ## Known limits
 
-- The western Negev leaves the map into Sinai. The page says "exits to Sinai" and nothing more: where it goes from there is outside the data.
+- The western Negev leaves the map into Sinai, where the data ends. Published studies of Wadi El-Arish (Sinai's largest drainage system, about 21,700 km2, outlet on the Mediterranean near El-Arish) put those streams in its basin, so the page labels them "לים התיכון, דרך סיני" in their own gray colour and the method note says this leg was not computed. Counted that way the Mediterranean gets about 52% (45% directly plus 7% through Sinai) against 46% for the Dead Sea, so no title may say the Dead Sea gets more than the Mediterranean (Yonatan approved this fix on 2026-12-02).
 - Closed basins are forced to spill. The Yotvata salt flat runs to Eilat in the model.
 - Lake outlines (Kinneret, Dead Sea and its ponds) are the flat water surfaces in the 2000 elevation survey.
 - A name shows only if a segment lies along an OSM way of that name for half its length, and the drop follows that name for 2 km or more. Names cover about a quarter of the computed stream length.
