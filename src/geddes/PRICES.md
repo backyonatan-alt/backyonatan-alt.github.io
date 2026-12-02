@@ -15,7 +15,7 @@ A side test, run 2 Dec 2026. Not on the page yet. Yonatan has not decided whethe
 - Location: each deal is placed by its parcel. Parcel outlines come from the Tel Aviv municipality GIS (IView2 MapServer, layer 524 "חלקות"); the parcel centre gives the block and the straight-line distance to the nearest of the 29 gardens.
 - Kept: apartments only (דירה בבית קומות, דירה, דירת גן, דירת גג, פנטהאוז), inside the 64 survey blocks (plus C 4), 20 to 250 m2, sold 2003 to 2024, price per m2 between 0.4 and 2.5 times that year's median. Duplicates across the three parts dropped by deal key.
 - Result: 12,179 deals on 2,679 parcels. 27 garden blocks (6,245 deals), 12 blocks with a public building and no garden (2,225), 25 with neither (3,709, C 4 included). G-H 1 (city hall) has no apartment deals.
-- The raw deal file is NOT in the repo. It was built in the browser pane and could not be saved from there. `data/prices_by_block.csv` holds the per-block summary: deals, median price per m2 relative to the plan-wide median of the same year (`median_rel`), the same for 2015 on, median distance to the sea, north-south position and distance to the nearest garden.
+- The deal file is `data/deals.csv` (12,650 apartment deals in the blocks before cleaning, one row per deal: block, position, distance to the nearest garden, date, price, area, floor, building year, street, parcel). It was built in the browser pane and saved from there. `data/prices_by_block.csv` is the per-block summary: deals, median price per m2 relative to the plan-wide median of the same year (`median_rel`), the same for 2015 on, median distance to the sea, north-south position and distance to the nearest garden.
 
 ## Model
 
@@ -54,6 +54,25 @@ Block J 2 (Shimshon): 203 deals, median 4.7% below the plan-wide median of the s
 - Sea distance uses a straight coast line.
 - The survey says 9 garden plots were rezoned to housing but gives them only as a count and a map image. Which blocks they are is still unknown.
 
+## Is it statistically significant?
+
+Yes, once like is compared with like. `python3 src/geddes/scripts/prices/model.py` prints all of this.
+
+| Test | Result | p |
+|---|---|---|
+| Garden block, full controls | +4.1% (95% CI +1.6% to +6.7%) | 0.002 |
+| Within 50 m of a garden, full controls | +5.5% (+2.1% to +8.9%) | 0.0015 |
+| 50-100 m | +1.7% (-0.8% to +4.3%) | 0.18 |
+| 100-150 m | +0.6% (-2.2% to +3.4%) | 0.67 |
+| Public building, no garden (vs garden block) | -3.7% (-6.2% to -1.2%) | 0.005 |
+| Nothing (vs garden block) | -4.1% (-7.2% to -0.9%) | 0.012 |
+| Garden block, 2015 on | +3.7% (+1.5% to +5.9%) | 0.001 |
+| Shuffle test: 27 random blocks named "garden", 2,000 times, full controls | real gap beaten in 0.6% of shuffles | 0.006 |
+| Garden block, year of sale only, no other controls | +3.0% (-0.6% to +6.8%) | 0.10 |
+| Block medians, garden (27) vs the rest (37), no model | 1.023 vs 0.990 | 0.07 to 0.09 |
+
+So the raw gap alone is suggestive but not significant. It becomes clear when size, floor, building age, sea distance and main street are held equal. p-values use a t distribution with 63 degrees of freedom (64 block clusters).
+
 ## Scripts
 
-`scripts/prices/locate_deals.js` is the code run in the browser pane on the odata.org.il tab (parcels and deals already fetched into `PARC` and `DEALS`): it places each deal in a block and measures the distance to a garden. `scripts/prices/model.js` is the cleaning and the regressions.
+`scripts/prices/model.py` is the analysis: cleaning, regressions, p-values, shuffle test. It reads `data/deals.csv`. `scripts/prices/locate_deals.js` is the code that was run in the browser pane on the odata.org.il tab (parcels and deals already fetched into `PARC` and `DEALS`) to place each deal in a block and measure the distance to a garden; `scripts/prices/model.js` is the first, in-browser version of the model and gives the same numbers.
