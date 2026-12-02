@@ -65,7 +65,7 @@ svg{width:100%;height:auto;display:block}
 <h1>כשנהייתי אבא התחלתי לספור גינות</h1>
 
 <p>כשנהייתי אבא התחלתי להסתכל אחרת על הבלוק שאני גר בו. פתאום שמתי לב לגינה, ולמי שנמצא בה.</p>
-<p>ב-1925 שרטט פטריק גדס את תל אביב כעיר של בלוקים, ובלב כל בלוק גינה קטנה לשכנים. בדקתי בלוק אחרי בלוק מה יש שם היום: <b id="h1n"></b></p>
+<p>ב-1925 שרטט פטריק גדס את תל אביב כעיר של בלוקים, ובלב כל בלוק גינה קטנה לשכנים. בדקתי בלוק אחרי בלוק מה יש שם היום: <b id="h1n"></b> ובדקתי גם מה זה שווה: דירה שיושבת ממש על הגינה נמכרת ב-<span id="p_50b"></span>% יותר. מטר אחרי, כלום.</p>
 
 <div class="tabs" id="tabs">
 <button data-m="blocks" class="on">מה יש בכל בלוק</button>
@@ -91,6 +91,15 @@ svg{width:100%;height:auto;display:block}
 <div><b id="s3"></b>בלוקים בלי שום מגרש ציבורי</div>
 </div>
 
+
+<h2>גינה שווה כסף, אבל רק למי שגר ממש עליה</h2>
+<p>בדקתי גם את מחירי הדירות. <span id="p_n"></span> דירות נמכרו בבלוקים האלה בין 2003 ל-2024. השוויתי דירות דומות: אותה שנה, אותו גודל, אותה קומה, אותו גיל בניין, אותו מרחק מהים.</p>
+<p>דירה שנמצאת עד 50 מטר מגינת גדס נמכרה ב-<span id="p_50"></span>% יותר למטר. בדירה טיפוסית זה בערך <span id="p_nis"></span> אלף שקל.</p>
+<p>ומעבר ל-50 מטר הפער נעלם. או שגרים ממש על הגינה, או שהיא לא נספרת במחיר. רק <span id="p_sh"></span>% מהבניינים בתוכנית קרובים עד כדי כך.</p>
+<svg id="pr" viewBox="0 0 640 300"></svg>
+<div class="legend"><span><i style="background:var(--hi);border-radius:50%"></i>הפער במחיר למטר, מול דירות דומות שרחוקות 150 מטר ויותר מגינה</span><span><i style="background:#9aa0aa;height:2px;width:20px;vertical-align:4px"></i>הטווח הסביר של הפער</span></div>
+<p>ומה קורה בבלוק שקיבל מבנה ציבור במקום גינה? במחיר זה לא מפצה. דירות שם נמכרו ב-<span id="p_pub"></span>% פחות מדירות דומות בבלוק עם גינה, כמעט כמו בבלוקים שלא קיבלו כלום (<span id="p_non"></span>%).</p>
+<p>זה פער בין דירות דומות, לא הוכחה שהגינה היא הסיבה.</p>
 
 <h2>מה זה בלוק של גדס</h2>
 <p>תל אביב של 1925 הייתה עיר קטנה של כמה שכונות. ראש העיר דיזנגוף הזמין את פטריק גדס, מתכנן ערים סקוטי, לשרטט לה עתיד. התוכנית שלו היא מה שנקרא היום הצפון הישן ולב העיר: מבוגרשוב עד הירקון, ומהים עד אבן גבירול.</p>
@@ -125,15 +134,6 @@ svg{width:100%;height:auto;display:block}
 <div class="bars near" id="bars2"></div>
 <div class="legend"><span><i style="background:var(--near)"></i>בניינים עד 150 מטר מגינת גדס</span><span><i style="background:#e9ebef"></i>רחוקים יותר</span></div>
 <button class="go" data-m="dist" data-t="all">צבעו את הבתים לפי מרחק</button>
-
-<h2>גינה שווה כסף, אבל רק למי שגר ממש עליה</h2>
-<p>בדקתי גם את מחירי הדירות. <span id="p_n"></span> דירות נמכרו בבלוקים האלה בין 2003 ל-2024. השוויתי דירות דומות: אותה שנה, אותו גודל, אותה קומה, אותו גיל בניין, אותו מרחק מהים.</p>
-<p>דירה שנמצאת עד 50 מטר מגינת גדס נמכרה ב-<span id="p_50"></span>% יותר למטר. בדירה טיפוסית זה בערך <span id="p_nis"></span> אלף שקל.</p>
-<p>ומעבר ל-50 מטר הפער נעלם. או שגרים ממש על הגינה, או שהיא לא נספרת במחיר. רק <span id="p_sh"></span>% מהבניינים בתוכנית קרובים עד כדי כך.</p>
-<svg id="pr" viewBox="0 0 640 300"></svg>
-<div class="legend"><span><i style="background:var(--hi);border-radius:50%"></i>הפער במחיר למטר, מול דירות דומות שרחוקות 150 מטר ויותר מגינה</span><span><i style="background:#9aa0aa;height:2px;width:20px;vertical-align:4px"></i>הטווח הסביר של הפער</span></div>
-<p>ומה קורה בבלוק שקיבל מבנה ציבור במקום גינה? במחיר זה לא מפצה. דירות שם נמכרו ב-<span id="p_pub"></span>% פחות מדירות דומות בבלוק עם גינה, כמעט כמו בבלוקים שלא קיבלו כלום (<span id="p_non"></span>%).</p>
-<p>זה פער בין דירות דומות, לא הוכחה שהגינה היא הסיבה.</p>
 
 <h2 id="h2tl"></h2>
 <p>הגינות לא נפתחו יחד. רובן קמו סביב 1940, הרבה מהן כחורשות. אבל כמה בלוקים חיכו עשרות שנים. כל נקודה היא גינה אחת, לפי שנת ההקמה.</p>
@@ -356,7 +356,7 @@ el(t,'text',{x:X(my),y:base-11-mx*17-8,'class':'an'},mx+' גינות ב-'+my);
 // ---------- prices by distance from a garden
 (function(){var P=D.prices;if(!P)return;var NS='http://www.w3.org/2000/svg';function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
 var b50=P.bands[0],nis=Math.round(P.typical.price*b50.pct/100/10000)*10,inB=D.bld.filter(function(b){return b[0]>=0}),sh=Math.round(100*inB.filter(function(b){return b[1]<=50}).length/inB.length);
-$('p_n').textContent=num(P.deals);$('p_50').textContent=b50.pct;$('p_nis').textContent=nis;$('p_sh').textContent=sh;$('p_pub').textContent=Math.abs(P.types[0].pct);$('p_non').textContent=Math.abs(P.types[1].pct);
+$('p_n').textContent=num(P.deals);$('p_50').textContent=b50.pct;$('p_50b').textContent=b50.pct;$('p_nis').textContent=nis;$('p_sh').textContent=sh;$('p_pub').textContent=Math.abs(P.types[0].pct);$('p_non').textContent=Math.abs(P.types[1].pct);
 var s=$('pr'),W=innerWidth<600?380:640,PL=40,PR=8,T=16,B=232,lo=-4.5,hi=12,Y=function(v){return B-(v-lo)/(hi-lo)*(B-T)};s.setAttribute('viewBox','0 0 '+W+' 300');
 var pts=P.bands.concat([{pct:0,ref:1}]),lab=['עד 50','50 עד 100','100 עד 150','150 ויותר'],cw=(W-PL-PR)/4;
 [0,5,10].forEach(function(v){el(s,'line',{x1:PL,x2:W-PR,y1:Y(v),y2:Y(v),stroke:v?'#eceef2':'#1c1f24','stroke-width':1});el(s,'text',{x:PL-7,y:Y(v)+4,style:'text-anchor:end'},(v?'+':'')+v+'%')});
