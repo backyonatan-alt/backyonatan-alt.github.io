@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מי ידע שיירד גשם?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf8;--ink:#1d2230;--muted:#6a6f7c;--line:#dcd6c8;--hi:#e0482b;--ink-2:#3c4458;--gr:#8c919c;--gr2:#c3c0b6;
+--display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--hi);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,9vw,76px);line-height:1.02;margin:10px 0 14px}
+.dek{font-size:20px;color:var(--ink-2);margin:0 0 6px;line-height:1.45}
+p{margin:0 0 14px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.2;margin:52px 0 12px}
+.big{font-family:var(--display);font-weight:800;color:var(--hi)}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 6px;margin:22px 0}
+figure{margin:24px 0 30px;padding:0}
+.ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 8px}
+.key b{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-left:6px}
+.key b.dash{height:0;border-top:2px dashed var(--ink)}
+.chart{direction:ltr;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.btns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 11px;border-radius:999px;cursor:pointer}
+.btns button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
+svg .hi{fill:var(--hi);font-weight:700;font-size:14px}
+svg .g{fill:var(--muted);font-weight:700;font-size:14px}
+svg .ink{fill:var(--ink);font-weight:700}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.in .draw{stroke-dashoffset:0}
+.fade{opacity:0;transition:opacity .5s ease 1.3s}.in .fade{opacity:1}
+.bars{display:grid;gap:18px}
+.bars h4{margin:0 0 4px;font-size:15px}
+.bar{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin:3px 0}
+.bar .t{position:relative;height:16px}
+.bar .t i{position:absolute;right:0;top:0;height:100%;background:var(--gr2);border-radius:2px}
+.bar .t u{position:absolute;top:-3px;bottom:-3px;width:0;border-right:2px dashed var(--ink)}
+.bar .t span{position:absolute;top:-2px;font-size:13px;font-weight:700;padding:0 6px 0 3px;white-space:nowrap;background:var(--bg);z-index:1;line-height:20px}
+.bar.ai .t i{background:var(--hi)}.bar.ai{color:var(--hi);font-weight:700}
+.bar.m .t i{background:var(--ink)}.bar.m{color:var(--ink);font-weight:700}
+.method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
+.method ul{padding-right:18px;margin:6px 0}
+footer{height:60px}
+.proto{position:fixed;top:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+</style>
+</head>
+<body>
+<span class="proto">טיוטה</span>
+<a class="back" href="/">→ All stories</a>
+<div class="wrap">
+<header>
+<div class="kicker">תחזית מזג האוויר</div>
+<h1>מי ידע שיירד גשם?</h1>
+<p class="dek">בדקתי ארבעה מודלים של מזג אוויר מול הגשם שירד בחורף שעבר. אחד מהם הוא AI.</p>
+</header>
+
+<p>בדצמבר 2025 עברה כאן הסערה ביירון. בבאר שבע ירדו <b id="t-by-m"></b> מ"מ.</p>
+<p>שבוע לפני כן, מודל אחד כבר אמר <b id="t-by-ai"></b>.</p>
+<p>המודל הזה לא פותר אף משוואה. הוא AI.</p>
+
+<div class="brief">
+<p>האפליקציה בטלפון לא חוזה את מזג האוויר בעצמה. היא נשענת על מודלים עולמיים: האירופי, האמריקאי, הגרמני ועוד כמה.</p>
+<p>כולם עובדים באותה שיטה. מחלקים את האטמוספרה לריבועים, ופותרים את משוואות הפיזיקה של אוויר, חום ולחות, צעד אחרי צעד קדימה בזמן.</p>
+<p>בפברואר 2025 המרכז האירופי התחיל להריץ לצד המודל הרגיל שלו גם מודל AI. הוא לא פותר משוואות. הוא למד מעשרות שנים של נתוני מזג אוויר איך נראה המחר.</p>
+<p>רציתי לדעת מי מהם צודק כאן. אז לקחתי את התחזיות של ארבעה מודלים לחורף 2025-26, לתל אביב, לירושלים ולבאר שבע, והשוויתי אותן לגשם שהשירות המטאורולוגי מדד.</p>
+</div>
+
+<h2>שבוע לפני או יום לפני, ה-AI טעה פחות</h2>
+<p>בדקתי חמש סערות. לכל אחת השוויתי את כמות הגשם שהמודל חזה לכמות שירדה.</p>
+<figure id="f1">
+<div class="ftitle">התחזית של ה-AI משבוע מראש טובה מזו של המודל הפיזיקלי מאתמול</div>
+<div class="key"><span><b style="background:var(--hi)"></b>מודל AI אירופי</span><span><b style="background:var(--gr)"></b>מודל פיזיקלי אירופי</span></div>
+<div class="chart" id="c1"></div>
+</figure>
+<p>מודל ה-AI טעה ב-<span id="t-ai-lo"></span> עד <span id="t-ai-hi"></span> מ"מ בממוצע לסערה. כמעט לא משנה אם שואלים אותו שבוע מראש או יום מראש.</p>
+<p>המודל הפיזיקלי של אותו מרכז טעה ב-<span id="t-if-7"></span> מ"מ שבוע מראש, והשתפר ל-<span id="t-if-1"></span> יום מראש.</p>
+<p>ועדיין, שניהם רחוקים. בסערה ממוצעת ירדו <span id="t-avg"></span> מ"מ. טעות של <span id="t-ai-1"></span> מ"מ היא חצי סערה.</p>
+
+<h2>המודל הפיזיקלי מגלה את הסערה מאוחר</h2>
+<p>בחמש הסערות ירדו בשלוש הערים <span id="t-tot"></span> מ"מ בסך הכל.</p>
+<figure id="f2">
+<div class="ftitle">שבוע מראש ה-AI כבר ראה <span id="t-ai-p7"></span> מהגשם. המודל הפיזיקלי ראה <span id="t-if-p7"></span></div>
+<div class="key"><span><b style="background:var(--hi)"></b>מודל AI אירופי</span><span><b style="background:var(--gr)"></b>מודל פיזיקלי אירופי</span><span><b class="dash"></b>ירד בפועל</span></div>
+<div class="chart" id="c2"></div>
+</figure>
+<p>ה-AI כמעט לא זז מאז. גם יום לפני הוא עמד על <span id="t-ai-p1"></span>.</p>
+<p>המודל הפיזיקלי טיפס כל יום, ויום לפני הסערה כבר עמד על <span id="t-if-p1"></span>. יותר מה-AI.</p>
+<p>אז למה הוא עדיין טועה יותר? כי הטעויות שלו מתקזזות. הוא נותן לתל אביב הרבה יותר מדי גשם ולירושלים הרבה פחות מדי, והסכום יוצא קרוב.</p>
+
+<h2>סערה אחרי סערה</h2>
+<p>בחרו סערה ועיר, ותראו איך התחזית של כל מודל השתנתה ככל שהסערה התקרבה.</p>
+<figure id="f3">
+<div class="btns" id="b-ev"></div>
+<div class="btns" id="b-ct"></div>
+<div class="ftitle" id="t3"></div>
+<div class="key"><span><b style="background:var(--hi)"></b>AI אירופי</span><span><b style="background:var(--gr)"></b>פיזיקלי אירופי</span><span><b style="background:var(--gr2)"></b>אמריקאי וגרמני, עד 4 ימים</span><span><b class="dash"></b>ירד בפועל</span></div>
+<div class="chart" id="c3"></div>
+</figure>
+
+<h2>בחורף שלם, כולם מפספסים את ירושלים</h2>
+<figure id="f4">
+<div class="ftitle">בירושלים ירדו <span id="t-j-m"></span> מ"מ. המודל הכי קרוב חזה <span id="t-j-best"></span></div>
+<div class="key"><span>גשם מאוקטובר 2025 עד אפריל 2026, במ"מ. תחזית מיום מראש.</span><span><b class="dash"></b>נמדד</span></div>
+<div class="bars" id="c4"></div>
+</figure>
+<p>בסערה של ינואר ירדו בירושלים <span id="t-j-jan"></span> מ"מ ביומיים. אף מודל לא חזה יותר מ-<span id="t-j-janmax"></span>, בשום טווח.</p>
+<p>ההסבר הסביר: הריבועים של המודלים רחבים בערך 25 ק"מ. בריבוע כזה ההר נמרח לגבעה נמוכה, והגשם שלו נעלם. לא בדקתי את זה, זו השערה.</p>
+<p>בתל אביב הבעיה הפוכה. המודל הפיזיקלי האירופי חזה לעונה <span id="t-ta-if"></span> מ"מ. ירדו <span id="t-ta-m"></span>.</p>
+
+<h2>אז AI מחליף את החזאים?</h2>
+<p>עוד לא.</p>
+<p>מודל ה-AI למד מנתונים שמודל פיזיקלי ייצר. בלי הפיזיקה לא היה לו ממה ללמוד.</p>
+<p>וגם הוא נתן לירושלים רק <span id="t-j-aip"></span> מהגשם שירד.</p>
+<p>מה שכן רואים בחמש הסערות האלה: הוא ידע על הסערה כמה ימים לפני המודל הוותיק.</p>
+
+<div class="method">
+<b>איך זה נעשה</b>
+<ul>
+<li>תחזיות: ארכיון Open-Meteo, ארבעה מודלים (IFS ו-AIFS האירופיים, GFS האמריקאי, ICON הגרמני). גשם נמדד: סיכומי השירות המטאורולוגי.</li>
+<li>חורף אחד, חמש סערות, שלוש ערים. מספיק כדי לראות כיוון, לא כדי להכריע.</li>
+<li>המודלים חוזים ריבוע של כ-25 ק"מ והתחנה מודדת נקודה אחת. האמריקאי והגרמני נבדקו עד 4 ימים מראש.</li>
+</ul>
+</div>
+<footer></footer>
+</div>
+<script>
+const DATA=/*DATA*/;
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+// Hebrew label: rtl, with start/end swapped so "start" still means the left edge at x
+function txt(s,x,y,str,cls,anchor){const t=el('text',{x,y,direction:'rtl','text-anchor':anchor=='start'?'end':anchor=='end'?'start':'middle'},s);if(cls)t.setAttribute('class',cls);t.textContent=str;return t}
+const set=(id,v)=>{$(id).textContent=v};
+const S=DATA.summary, MT=DATA.measured_total, pc=v=>Math.round(100*v/MT)+'%';
+const EV={'Nov 13-16':'13-16 בנובמבר','Nov 24-25':'24-25 בנובמבר','Byron':'ביירון, 7-12 בדצמבר','Dec 26-29':'26-29 בדצמבר','Jan 12-13':'12-13 בינואר'};
+const CT={tel_aviv:'תל אביב',jerusalem:'ירושלים',beer_sheva:'באר שבע'};
+const NAME={ai:'AI אירופי',ifs:'פיזיקלי אירופי',gfs:'אמריקאי',icon:'גרמני'};
+const find=(e,c)=>DATA.cases.find(k=>k.event==e&&k.city==c);
+
+// numbers in the text
+const by=find('Byron','beer_sheva'); set('t-by-m',Math.round(by.measured)); set('t-by-ai',Math.round(by.f.ai[6]));
+set('t-ai-lo',Math.round(Math.min(...S.ai.miss))); set('t-ai-hi',Math.round(Math.max(...S.ai.miss)));
+set('t-if-7',Math.round(S.ifs.miss[6])); set('t-if-1',Math.round(S.ifs.miss[0])); set('t-avg',DATA.avg_storm); set('t-ai-1',Math.round(S.ai.miss[0]));
+set('t-tot',MT); set('t-ai-p7',pc(S.ai.total[6])); set('t-if-p7',pc(S.ifs.total[6])); set('t-ai-p1',pc(S.ai.total[0])); set('t-if-p1',pc(S.ifs.total[0]));
+const J=DATA.season.jerusalem, TA=DATA.season.tel_aviv;
+set('t-j-m',J.measured); set('t-j-best',Math.max(J.ai,J.ifs,J.gfs,J.icon)); set('t-j-aip',Math.round(100*J.ai/J.measured)+'%');
+const jj=find('Jan 12-13','jerusalem'); set('t-j-jan',Math.round(jj.measured)); set('t-j-janmax',Math.round(Math.max(...Object.values(jj.f).flat())));
+set('t-ta-if',TA.ifs); set('t-ta-m',TA.measured);
+
+// shared line chart: x = days ahead, 7 on the left to 1 on the right
+const W=390,L=12,R=12,PADR=62;
+const X=d=>L+8+(7-d)/6*(W-L-R-PADR-8);
+function frame(box,H,ymax,ticks,unit){
+  box.innerHTML='';const s=el('svg',{viewBox:`0 0 ${W} ${H}`},box),T=18,B=34,Y=v=>T+(1-v/ymax)*(H-T-B);
+  ticks.forEach((v,i)=>{el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'},s);txt(s,L,Y(v)-4,v+(i==ticks.length-1?' '+unit:''),null,'start')});
+  [7,5,3,1].forEach(d=>txt(s,d==7?L:X(d),H-B+18,d==7?'שבוע לפני':d==1?'יום לפני':d+' ימים',null,d==7?'start':'middle'));
+  return {s,Y};
+}
+function path(s,Y,arr,color,w,draw){
+  const d=arr.map((v,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const p=el('path',{d,fill:'none',stroke:color,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+  if(draw){p.setAttribute('pathLength',1);p.setAttribute('class','draw')}
+  return p;
+}
+const dot=(s,Y,d,v,c)=>el('circle',{cx:X(d),cy:Y(v),r:4,fill:c,class:'fade'},s);
+
+function chart1(){
+  const {s,Y}=frame($('c1'),300,45,[0,10,20],'מ"מ טעות');
+  path(s,Y,S.ifs.miss,'var(--gr)',2.5,1); path(s,Y,S.ai.miss,'var(--hi)',3,1);
+  for(const [k,c,cl] of [['ifs','var(--gr)','g fade'],['ai','var(--hi)','hi fade']]){
+    const a=S[k].miss; dot(s,Y,7,a[6],c); dot(s,Y,1,a[0],c);
+    txt(s,X(7)+10,Y(a[6])-9,Math.round(a[6])+' מ"מ',cl,'start'); txt(s,X(1)+9,Y(a[0])+5,Math.round(a[0])+' מ"מ',cl,'start');
+  }
+}
+function chart2(){
+  const {s,Y}=frame($('c2'),320,760,[0,250,500],'מ"מ');
+  el('line',{x1:L,x2:W-R,y1:Y(MT),y2:Y(MT),stroke:'var(--ink)','stroke-dasharray':'3 3'},s); txt(s,W-R,Y(MT)-6,'ירד בפועל: '+MT+' מ"מ','ink','end');
+  path(s,Y,S.ifs.total,'var(--gr)',2.5,1); path(s,Y,S.ai.total,'var(--hi)',3,1);
+  for(const [k,c,cl,dy] of [['ifs','var(--gr)','g fade',18],['ai','var(--hi)','hi fade',-9]]){
+    const a=S[k].total; dot(s,Y,7,a[6],c); dot(s,Y,1,a[0],c);
+    txt(s,X(7)+10,Y(a[6])+dy,pc(a[6]),cl,'start'); txt(s,X(1)+9,Y(a[0])+5,pc(a[0]),cl,'start');
+  }
+}
+let ev='Byron', ct='beer_sheva';
+function chart3(){
+  const c=find(ev,ct), all=Object.values(c.f).flat().concat(c.measured), top=Math.max(...all);
+  const step=top>120?50:top>60?25:top>24?10:5, ymax=Math.ceil(top*1.15/step)*step, ticks=[0,step,2*step].filter(v=>v<ymax);
+  const {s,Y}=frame($('c3'),300,ymax,ticks,'מ"מ');
+  el('line',{x1:L,x2:W-R,y1:Y(c.measured),y2:Y(c.measured),stroke:'var(--ink)','stroke-dasharray':'3 3'},s);
+  txt(s,W-R,Y(c.measured)-6,'ירד: '+(c.measured<1?c.measured:Math.round(c.measured))+' מ"מ','ink','end');
+  path(s,Y,c.f.gfs,'var(--gr2)',2); path(s,Y,c.f.icon,'var(--gr2)',2);
+  path(s,Y,c.f.ifs,'var(--gr)',2.5); path(s,Y,c.f.ai,'var(--hi)',3);
+  const a=c.f.ai[0],b=c.f.ifs[0],up=a>=b?1:-1, gap=Math.abs(Y(a)-Y(b))<16?8:0;
+  el('circle',{cx:X(1),cy:Y(a),r:4,fill:'var(--hi)'},s); el('circle',{cx:X(1),cy:Y(b),r:4,fill:'var(--gr)'},s);
+  txt(s,X(1)+9,Y(a)+5-up*gap,Math.round(a)+' מ"מ','hi','start'); txt(s,X(1)+9,Y(b)+5+up*gap,Math.round(b)+' מ"מ','g','start');
+  el('circle',{cx:X(7),cy:Y(c.f.ai[6]),r:4,fill:'var(--hi)'},s); el('circle',{cx:X(7),cy:Y(c.f.ifs[6]),r:4,fill:'var(--gr)'},s);
+  const m=c.measured, da=Math.abs(c.f.ai[6]-m), di=Math.abs(c.f.ifs[6]-m);
+  set('t3',CT[ct]+', '+EV[ev]+'. שבוע מראש: '+(Math.round(da)==Math.round(di)?'שני המודלים האירופיים טעו באותה מידה':(da<di?'ה-AI':'המודל הפיזיקלי')+' היה קרוב יותר'));
+}
+function buttons(id,map,get,setv){
+  const b=$(id);b.innerHTML='';
+  for(const k in map){const t=document.createElement('button');t.textContent=map[k].split(',')[0];if(k==get())t.className='on';t.onclick=()=>{setv(k);buttons(id,map,get,setv);chart3()};b.appendChild(t)}
+}
+function chart4(){
+  const box=$('c4');box.innerHTML='';
+  const max=Math.max(...Object.values(DATA.season).flatMap(r=>Object.values(r)));
+  for(const c of ['jerusalem','tel_aviv','beer_sheva']){
+    const r=DATA.season[c], d=document.createElement('div');d.innerHTML='<h4>'+CT[c]+'</h4>';
+    const rows=[['m','נמדד',r.measured]].concat(['ai','ifs','gfs','icon'].map(k=>[k,NAME[k],r[k]]));
+    for(const [k,n,v] of rows){
+      const w=(100*v/max*0.8).toFixed(1), mw=(100*r.measured/max*0.8).toFixed(1);
+      d.innerHTML+=`<div class="bar ${k}"><div>${n}</div><div class="t"><i style="width:${w}%"></i>${k=='m'?'':`<u style="right:${mw}%"></u>`}<span style="right:${w}%">${v}</span></div></div>`;
+    }
+    box.appendChild(d);
+  }
+}
+chart1();chart2();chart4();
+buttons('b-ev',EV,()=>ev,k=>ev=k);buttons('b-ct',CT,()=>ct,k=>ct=k);chart3();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35});
+['f1','f2'].forEach(id=>io.observe($(id)));
+</script>
+</body>
+</html>

@@ -40,6 +40,13 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 - No IMS token: Yonatan decided not to request it (too much work). The article stands on the IMS storm summaries
   and monthly tables. So no day-by-day test and no "search your town".
 
+- Page draft: `page.html` + `prep.py` (writes `data.json` from the raw files) + `build.py`.
+  `python3 src/forecast/build.py` writes a local `draft.html`. `build.py site` writes `/forecast/` with analytics
+  and share tags, and needs Yonatan's go. No `preview.png`, home row or reel yet. Every number in the text is
+  filled by the page from `data.json`. Headline "מי ידע שיירד גשם?" is Claude's pick, not yet Yonatan's.
+- Yonatan asked for the method note to be short (three bullets). Keep it that way.
+- Left out of the page on purpose: "ten times faster, a thousandth of the energy" (source is about another AIFS version).
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
