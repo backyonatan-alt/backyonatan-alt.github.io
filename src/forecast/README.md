@@ -47,6 +47,18 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 - Yonatan asked for the method note to be short (three bullets). Keep it that way.
 - Left out of the page on purpose: "ten times faster, a thousandth of the energy" (source is about another AIFS version).
 
+- Playable map (2 Dec 2026): Yonatan found the line charts not interesting enough and asked for something to play,
+  a map with the rain. Now the opening figure: two maps (AI, physics), forecast storm rain per 0.25 degree square,
+  playing from 7 days ahead to 1, with measured storm totals at IMS stations as dots and a live average miss per map.
+  Squares are drawn as they are, not smoothed. `fetch_grid.py` (run on his Mac, output in `~/forecast_raw/grid`)
+  -> `prep_grid.py` -> `grid.json`. Outline comes from `src/settlements/map.json`.
+- Station tables: `data/ims_event_stations.csv` (289 rows, three storms), read from the PDFs by a model.
+  Spot-check before publishing. Stations sit at the locality of the same name; about 30 names had no match and are dropped.
+- A week ahead, share of the rain measured at the placed stations: 26-29 Dec AI 58%, physics 9%; Byron 76% and 30%;
+  12-13 Jan 74% and 37%.
+- Known gap: 8 coastal squares are empty because the first download snapped them to the nearest land square.
+  `fetch_grid.py` now asks for the nearest square. Needs a rerun into a new folder (`~/forecast_raw/grid2`).
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,

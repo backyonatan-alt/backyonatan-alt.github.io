@@ -7,6 +7,8 @@ page = open('page.html', encoding='utf8').read()
 data = open('data.json', encoding='utf8').read(); json.loads(data)
 assert page.count('/*DATA*/') == 1
 page = page.replace('/*DATA*/', data, 1)
+for tag, f in (('/*GRID*/', 'grid.json'), ('/*MAP*/', '../settlements/map.json')):
+    t = open(f, encoding='utf8').read(); json.loads(t); assert page.count(tag) == 1; page = page.replace(tag, t, 1)
 if len(sys.argv) < 2 or sys.argv[1] != 'site':
     open('draft.html', 'w', encoding='utf8').write(page); print('wrote draft.html', len(page)); sys.exit()
 T = "מי ידע שיירד גשם?"

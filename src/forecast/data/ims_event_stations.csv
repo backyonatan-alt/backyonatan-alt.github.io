@@ -1,0 +1,290 @@
+event,station,rain_mm,source
+Dec 26-29,Har Harasha,118,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nahariyya,30,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Azriqam,69,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Zova,91,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Shavei Zion,45,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Negba,56,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Jerusalem,85,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Akko,51,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Ashkelon Port,20,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Ma'ale Adummim,46,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Haifa (Port),31,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Erez,23,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Beit Jamal,67,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Haifa Technion,50,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Yakhini,60,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Zur Hadassa,94,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Hai-Bar Carmel,30,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Be'eri,57,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Rosh Zurim,88,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Yagur,58,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Besor,53,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Dorot,52,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,En Carmel,41,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Kefar Giladi,70,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Bet Kama,49,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nahal Me'arot,53,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Elon,39,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Beer Sheva,53,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Kerem Maharal,60,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Gamla,50,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Sede Boqer,7,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,En Hashofet,69,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Mizpe Ramon,4,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Zichron Yaakov,44,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Kabri,36,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Banias,67,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Amikam,54,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Dafna,53,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Gilad,63,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Harashim,64,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Kefar Blum,35,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nahal Taninim,24,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Karmiel,74,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Kefar Nahum,47,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Gan Shemuel,35,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Deir Hana,51,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Zemah,42,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,En HaHoresh,28,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nazareth,65,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Sede Eliyyahu,37,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Tel Yizhaq,50,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Newe Ya'ar,54,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Gilgal,12,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Hakfar Hayarok,38,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Bet HaArava,15,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nahshonim,94,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nir David,56,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Mezoke Dragot,3,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Tel Aviv Coast,74,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Ma'ale Gilboa,68,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Sedom,3,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Bet Dagan,60,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Kedumim,114,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Hazeva,3,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Ben Gurion Airport,67,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Qarne Shomron,88,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Paran,0,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Rishon Lezion,59,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Itamar,67,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Timna (Ramon Airport),0,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Nezer Sereni,80,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Ariel,78,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Dec 26-29,Eilat,0,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Byron,Rosh Haniqra,103,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Rehovot,103,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Har Harasha,66,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Nahariyya,140,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Qevuzat Yavne,90,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Zova,86,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Shavei Zion,139,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Azrikam,115,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Jerusalem Center,61,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Akko,116,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Negba,103,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Ma'ale Adumim,44,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Haifa (Port),168,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Ashkelon Port,134,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Beit Jamal,99,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Haifa Technion,164,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Erez,169,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Zur Hadassa,112,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Hai-Bar Carmel,171,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Yakhini,137,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Rosh Zurim,122,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Yagur,108,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Be'eri,83,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Dorot,138,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Atlit,212,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Besor,47,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Beit Qama,88,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Ein Carmel,189,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Kefar Giladi,48,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Beer Sheva,33,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Nahal Me'arot,209,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Elon,111,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Sede Boqer,1,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Kerem Maharal,149,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Gamla,24,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Mizpe Ramon,3,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,En Hashofet,89,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Merom Golan,38,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Banias,67,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Zichron Yaakov,139,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Kabri,119,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Dafna,37,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Amikam,108,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Zefat Har Kenaan,42,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Kefar Blum,29,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Gilad,83,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Harashim,65,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Kefar Nahum,25,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Nahal Taninim,165,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Karmiel,62,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Zemah,28,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Gan Shmuel,135,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Deir Hana,50,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Sede Eliyyahu,39,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,En HaHoresh,97,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Nazareth,64,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Gilgal,29,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Kefar Hess,80,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Newe Ya'ar,86,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Beit HaArava,37,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Hakfar Hayarok,112,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Afula,60,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Mizuqei Dragot,34,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Nahshonim,60,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Nir David,38,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Sedom,8,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Tel Aviv Coast,106,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Ma'ale Gilboa,40,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Hazeva,4,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Bet Dagan,113,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Qarne Shomron,57,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Paran,0.4,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Ben Gurion Airport,83,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Itamar,29,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Timna (Ramon Airport),6,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Rishon Lezion,112,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Ariel,48,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Byron,Eilat,0.1,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Jan 12-13,Rosh Haniqra,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nahariyya,25,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Evron,29,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Shave Ziyyon,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Regba,24,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Bet HaEmeq,25,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Akko,27,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,En HaMifraz,31,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Masaryk,35,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Afeq,32,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Hasidim,48,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Haifa (Port),30,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Haifa Technion,37,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Yagur,46,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Atlit,21,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Daliyat al-Karmel,52,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,En Hashofet,50,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ma'ayan Zevi,32,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Zichron Yaakov,31,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Amikam,38,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Gilad,35,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nahal Taninim,23,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Regavim,28,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Binyamina,22,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Pardes Hanna,29,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,En HaHoresh,47,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Be'erotayim,39,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kadima,35,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Hess,30,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nir Eliyyahu,25,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Shemaryahu,20,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Hakfar Hayarok,17,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nahshonim,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Ma'ash,23,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Tel Aviv Coast,16,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Mikve Yisrael,24,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Bet Dagan,29,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ben Gurion Airport,24,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Rishon Lezion,29,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nezer Sereni,49,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Rehovot,42,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Misgav Dov,70,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nir Galim,50,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Qevuzat Yavne,59,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Azriqam,87,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Be'er Tuvia,92,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nizanim,86,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Warburg,111,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Timorim,148,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Masu'ot Yitzhak,121,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kedma,125,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,En Zurim,112,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Negba,51,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ashkelon,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Talmei Yaffe,30,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Erez,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Yakhini,32,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Be'eri,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Magen,29,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Besor,26,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nimrod Fortress,60,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,El Rom,74,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Merom Golan Picman,70,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Gamla,66,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Bene Yehuda,39,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Giladi,56,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Yiftah,54,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Elon,44,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kabri,25,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Hurfeish,53,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Tefen,57,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Zefat Har Kenaan,46,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Beit Jann,65,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Harashim,62,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Karmiel,51,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Eshhar,49,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Deir Hana,50,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Yodfat,40,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Lavi,46,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Harduf,40,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Allon HaGalil,45,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nazareth,51,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Tavor,43,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Gazit,44,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Newe Ya'ar,57,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Afula Nir HaEmek,48,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Givat Oz,51,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nir David,31,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Banias,45,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Dafna,38,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Blum,36,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ayelet HaShahar,38,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kefar Nahum,33,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ginosar,37,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Tiberias,33,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Zemah,31,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Sede Eliyyahu,16,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ma'ale Gilboa,32,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Kedumim,51,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Har Brakha,54,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Qarne Shomron,53,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Elkana,49,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ariel,73,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Eli,68,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Shilo,66,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Neve Tzuf,74,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Har Harasha,86,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Talmon,82,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Psagot,100,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Mevo Horon,74,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Nahshon,88,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Beit Meir,95,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Zova,117,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Jerusalem Center,100,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Ma'ale Adumim,74,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Beit Jamal,84,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Tzur Hadassa,100,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Netiv HaLamed-He,127,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Rosh Zurim,73,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Lahav,35,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Dorot,29,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Beit Kama,32,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Arad,7,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Omer,25,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Beer Sheva,19,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Negev Junction,3,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Sede Boqer,0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Mizpe Ramon,1,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Neot Semadar,0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Argaman,12,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Gilgal,18,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Beit HaArava,7,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Sedom,1,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Hazeva,0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Paran,0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Yotvata,0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Timna (Ramon Airport),0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf
+Jan 12-13,Eilat,0,https://ims.gov.il/sites/default/files/2026-02/Rain%20and%20Wind%20Event%20Summary%20of%2012-13%20January%202026.pdf

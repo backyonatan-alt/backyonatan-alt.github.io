@@ -32,7 +32,7 @@ for name, (a, b) in STORMS.items():
             for i in range(0, len(PTS), N):
                 part = PTS[i:i + N]
                 q = urllib.parse.urlencode(dict(latitude=','.join('%.2f' % p[0] for p in part), longitude=','.join('%.2f' % p[1] for p in part),
-                                                start_date=a, end_date=b, hourly=VARS, models=m, timezone='GMT'), safe=',')
+                                                start_date=a, end_date=b, hourly=VARS, models=m, timezone='GMT', cell_selection='nearest'), safe=',')
                 r = json.loads(get(BASE + q)); rows += r if isinstance(r, list) else [r]
                 time.sleep(1.5)
             json.dump(rows, open(path, 'w'))
