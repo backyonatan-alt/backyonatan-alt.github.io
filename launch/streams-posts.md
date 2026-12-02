@@ -2,12 +2,12 @@
 
 Article: https://yonatanback.com/streams/
 Videos: the 4:5 cut for LinkedIn, the 9:16 cut for Instagram with "share to Facebook" on. X gets the 4:5 cut.
-The first line of each post is the same personal opening as the reel. It is a placeholder until Yonatan writes a true one.
+The first line of each post is the same personal opening as the reel: Yonatan built this because of the storm, with all the rain and the floods (his words, 2 Dec 2026).
 
 ## LinkedIn (4:5 video, link in the first comment)
 
 ```
-יורד גשם, ואני שואל את עצמי: לאן כל המים האלה הולכים?
+בסערה האחרונה, עם כל הגשם והשיטפונות, שאלתי את עצמי לאן כל המים האלה הולכים.
 
 אז בניתי מפה של כל הנחלים בארץ, וצבעתי כל נחל לפי הים שהוא מגיע אליו.
 
@@ -32,7 +32,7 @@ https://yonatanback.com/streams/
 ## Instagram, shared to Facebook (9:16 video)
 
 ```
-יורד גשם, ואני שואל את עצמי: לאן כל המים האלה הולכים?
+בסערה האחרונה, עם כל הגשם והשיטפונות, שאלתי את עצמי לאן כל המים האלה הולכים.
 
 אז בניתי מפה של כל הנחלים בארץ, וצבעתי כל נחל לפי הים שהוא מגיע אליו.
 
@@ -55,9 +55,11 @@ https://yonatanback.com/streams/
 ## X (4:5 video)
 
 ```
+אחרי כל הגשם והשיטפונות רציתי לדעת לאן המים הולכים, אז בניתי מפה.
+
 46% משטח הארץ לא מגיע לים בכלל. המים שלו זורמים פנימה, אל ים המלח.
 
-בניתי מפה של כל הנחלים, כל נחל בצבע של הים שהוא מגיע אליו. אפשר לגעת בכל נקודה ולראות לאן הגשם הולך משם.
+כל הנחלים, כל נחל בצבע של הים שהוא מגיע אליו. אפשר לגעת בכל נקודה ולראות לאן הגשם הולך משם.
 
 לאן הולך הגשם שלכם?
 ```

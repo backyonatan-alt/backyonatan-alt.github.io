@@ -14,16 +14,16 @@ const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
 // Lines: [start, end, subtitle]. The subtitle is what Yonatan says. {P} and {K} are filled from the page's own numbers.
 // DRAFT TIMING: these times are a guess at reading speed. Replace them with the pauses in his recording (see script.md).
 const SC=[
- [0.3,4.2,'יורד גשם, ואני שואל את עצמי:<br>לאן כל המים האלה הולכים?'],
- [4.4,9.4,'אז בניתי מפה של כל הנחלים בארץ.<br>כל נחל צבוע לפי הים שהוא מגיע אליו'],
- [9.6,13.2,'<em class="b">כחול</em> זורם לים התיכון.<br><em class="p">ורוד</em> זורם לים המלח'],
- [13.4,18.6,'הכי הפתיע אותי: <em class="p">{P} מהשטח</em><br>זורם פנימה, לים המלח,<br>ולא מגיע לים'],
- [18.8,22.6,'נצרת ועפולה רחוקות {K} קילומטרים.<br>הגשם של נצרת מגיע <em class="b">לים התיכון</em>'],
- [22.8,27.0,'הגשם של עפולה<br>מגיע <em class="p">לים המלח</em>'],
- [27.2,32.6,'רק שרוב הנחלים האלה יבשים<br>כמעט כל השנה. זה חישוב לפי<br>גובה פני השטח, לא מדידה של מים'],
- [32.8,35.6,'חפשו את היישוב שלכם, ותראו<br>לאן הגשם שלכם הולך']];
+ [0.3,5.2,'בסערה האחרונה, עם כל הגשם<br>והשיטפונות, שאלתי את עצמי:<br>לאן כל המים האלה הולכים?'],
+ [5.4,10.4,'אז בניתי מפה של כל הנחלים בארץ.<br>כל נחל צבוע לפי הים שהוא מגיע אליו'],
+ [10.6,14.2,'<em class="b">כחול</em> זורם לים התיכון.<br><em class="p">ורוד</em> זורם לים המלח'],
+ [14.4,19.6,'הכי הפתיע אותי: <em class="p">{P} מהשטח</em><br>זורם פנימה, לים המלח,<br>ולא מגיע לים'],
+ [19.8,23.6,'נצרת ועפולה רחוקות {K} קילומטרים.<br>הגשם של נצרת מגיע <em class="b">לים התיכון</em>'],
+ [23.8,28.0,'הגשם של עפולה<br>מגיע <em class="p">לים המלח</em>'],
+ [28.2,33.6,'רק שרוב הנחלים האלה יבשים<br>כמעט כל השנה. זה חישוב לפי<br>גובה פני השטח, לא מדידה של מים'],
+ [33.8,36.6,'חפשו את היישוב שלכם, ותראו<br>לאן הגשם שלכם הולך']];
 if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});   // the feed cut has a narrow text column: let the lines wrap on their own
-const T={fill:4.4,pink:13.4,back:18.8,drop1:19.4,drop2:22.8,END:35.9,DUR:39.9};
+const T={fill:5.4,pink:14.4,back:19.8,drop1:20.4,drop2:23.8,END:36.9,DUR:40.9};
 // layout: 9:16 has the subtitles above a centred map; 4:5 has the map on the left and the subtitles beside it
 const L=FEED?{mw:500,mx:30,my:70,capTop:150,capR:40,capL:570,capF:47,tagTop:88,bigTop:640,bigR:40,bigF:150,srcTop:1206,srcR:40,srcL:570}
             :{mw:600,mx:240,my:440,capTop:176,capR:60,capL:60,capF:58,tagTop:112,bigTop:846,bigR:742,bigF:118,srcTop:392,srcR:60,srcL:60};
