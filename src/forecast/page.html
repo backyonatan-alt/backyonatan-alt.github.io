@@ -318,7 +318,14 @@ function setStorm(k){stop();storm=k;pos=0;makeLattice();buildMap('ai');buildMap(
   const bx=$('b-st');bx.innerHTML='';for(const e in STN){const t=document.createElement('button');t.textContent=STN[e].split(',')[0];if(e==storm)t.className='on';t.onclick=()=>setStorm(e);bx.appendChild(t)}}
 $('sl').step='any'; $('pl').onclick=play; $('sl').oninput=e=>{stop();pos=+e.target.value;showFrame()}; $('sl').onchange=e=>{pos=Math.round(pos);showFrame()};
 setStorm(storm);
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>{if(!playing&&pos==0)play()},700)}}),{threshold:.5}).observe($('fm'));
+let auto=false;const startAuto=()=>{if(auto)return;auto=true;if(!playing&&pos==0)play()};
+try{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(startAuto,700)}}),{threshold:.15}).observe($('fm'))}catch(e){}
+setTimeout(startAuto,2500);
+// line draw-in: starts when a chart scrolls into view. If the browser never reports that (some preview frames don't),
+// the lines are shown anyway after a moment, so a chart can never stay empty.
+const reveal=id=>$(id).classList.add('in');
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});['f1','f2'].forEach(id=>io.observe($(id)))}catch(e){['f1','f2'].forEach(reveal)}
+setTimeout(()=>['f1','f2'].forEach(reveal),2500);
 </script>
 </body>
 </html>
