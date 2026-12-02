@@ -53,13 +53,18 @@ svg .ink{fill:var(--ink);font-weight:700}
 .maps .st{font-size:12px;color:var(--muted);text-align:center;margin:2px 0 0;line-height:1.3}.maps .st b{font-size:17px;color:var(--ink);display:block}
 .maps svg{display:block;width:100%;height:auto;direction:ltr}
 .maps rect{transition:fill .7s linear}
-.play{display:flex;align-items:center;gap:10px;margin:8px 0 6px;direction:rtl}
+.play{display:flex;align-items:center;gap:10px;margin:8px 0 6px;direction:ltr}
 .play button{white-space:nowrap;font:700 14px var(--body);border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
-.play input{flex:1;min-width:80px;accent-color:var(--hi);direction:rtl}
+.play input{flex:1;min-width:80px;accent-color:var(--hi);direction:ltr}
+.ends{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted);margin:-4px 0 6px;padding-left:84px}#fm.dark .ends{color:#a9b4cc}
 .when{font-family:var(--display);font-weight:800;font-size:22px;margin:2px 0 6px}
 .ramp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:8px 0 0;direction:ltr;flex-wrap:wrap}
 .ramp i{display:inline-block;height:10px;width:120px;border-radius:2px}
-.ramp em{font-style:normal;direction:rtl}.ramp u{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:#6fa3d0;margin:0 2px 0 10px}
+.ramp em{font-style:normal;direction:rtl}.ramp u{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:#78acd6;margin:0 2px 0 10px}
+#fm.dark{background:#0e1730;color:#e9edf7;border-radius:14px;padding:16px 14px 14px;margin-left:-8px;margin-right:-8px}
+#fm.dark .st,#fm.dark .ramp{color:#a9b4cc}#fm.dark .st b{color:#fff}#fm.dark .maps h4.ai{color:#ff8a6b}
+#fm.dark .btns button{background:transparent;color:#e9edf7;border-color:#3a4a72}#fm.dark .btns button.on{background:#e9edf7;color:#0e1730}
+#fm.dark .play button{background:#e9edf7;color:#0e1730}#fm.dark .ramp u{border-color:#e9edf7;background:#46bae2}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
 .method ul{padding-right:18px;margin:6px 0}
 footer{height:60px}
@@ -81,6 +86,7 @@ footer{height:60px}
 <div class="btns" id="b-st"></div>
 <div class="when" id="when"></div>
 <div class="play"><button id="pl">▶ נגן</button><input type="range" id="sl" min="0" max="6" step="1" value="0" aria-label="ימים לפני הסערה"></div>
+<div class="ends"><span>שבוע לפני</span><span>יום לפני</span></div>
 <div class="maps">
 <div><h4 class="ai">מודל AI</h4><div id="m-ai"></div><p class="st">טעות ממוצעת בתחנות<b id="s-ai"></b></p></div>
 <div><h4>מודל פיזיקלי</h4><div id="m-ifs"></div><p class="st">טעות ממוצעת בתחנות<b id="s-ifs"></b></p></div>
@@ -247,42 +253,72 @@ function chart4(){
   }
 }
 chart1();chart2();chart4();
-// playable map: forecast rain per grid square, 7 days ahead to 1 day ahead, with measured rain at stations
+// playable map: forecast rain per 0.25 degree grid square, 7 days ahead to 1 day ahead, with measured rain at stations.
+// The field is smoothed between square centres for display (bilinear). It adds no detail: the model still has one value per ~25 km.
 const GRID=/*GRID*/, MAP=/*MAP*/;
+const LOOK=new URLSearchParams(location.search).get('look')||'light';   // draft only: ?look=dark
 const STN={'Dec 26-29':'26-29 בדצמבר','Byron':'ביירון, 7-12 בדצמבר','Jan 12-13':'12-13 בינואר'};
-const STOPS=[[0,[241,238,230]],[10,[214,228,238]],[25,[169,201,226]],[50,[111,163,208]],[100,[52,112,178]],[150,[23,63,122]]];
-function col(v){v=Math.max(0,Math.min(150,v));for(let i=1;i<STOPS.length;i++)if(v<=STOPS[i][0]){const [a,c]=STOPS[i-1],[b,d]=STOPS[i],t=(v-a)/(b-a);return 'rgb('+c.map((x,k)=>Math.round(x+(d[k]-x)*t)).join(',')+')'}}
+const RAMPS={light:[[0,[246,243,236]],[5,[226,235,241]],[15,[186,212,232]],[35,[120,172,214]],[70,[58,120,186]],[110,[30,78,146]],[150,[16,44,98]]],
+             dark:[[0,[14,23,48]],[5,[22,40,82]],[15,[28,72,132]],[35,[34,122,186]],[70,[70,186,226]],[110,[170,232,246]],[150,[255,255,255]]]};
+const STOPS=RAMPS[LOOK], INK=LOOK=='dark'?'#e9edf7':'#1d2230', BG=LOOK=='dark'?'#0e1730':'#f6f3ec';
+if(LOOK=='dark')$('fm').classList.add('dark');
+function rgb(v){v=Math.max(0,Math.min(150,v));for(let i=1;i<STOPS.length;i++)if(v<=STOPS[i][0]){const [a,c]=STOPS[i-1],[b,d]=STOPS[i],t=(v-a)/(b-a);return [c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t,c[2]+(d[2]-c[2])*t]}}
+const col=v=>'rgb('+rgb(v).map(Math.round).join(',')+')';
 $('ramp').style.background='linear-gradient(90deg,'+STOPS.map(([v,c])=>'rgb('+c.join(',')+') '+(v/1.5)+'%').join(',')+')';
 const PX=lon=>(lon-MAP.P.lon0)*MAP.P.k*MAP.P.S, PY=lat=>(MAP.P.lat0-lat)*MAP.P.S;
-let storm='Dec 26-29', fr=0, timer=null; const rects={ai:[],ifs:[]};
+const NLA=16,NLO=7,LA0=29.5,LO0=34.25, MH=784, RW=79, RH=196;        // field is computed at 79x196 and scaled up
+const LAND=new Path2D(MAP.isr+MAP.pal);
+let storm='Dec 26-29', pos=0, playing=false, last=0; const ctx={}, lattice={};
+// lattice[key][lead-1] = 16x7 values. A square missing from the download gets the mean of its neighbours (display only).
+function makeLattice(){
+  const g=GRID[storm];
+  for(const k of ['ai','ifs']) lattice[k]=g.f[k].map(row=>{
+    const a=Array.from({length:NLA},()=>Array(NLO).fill(null));
+    g.cells.forEach(([la,lo],i)=>{a[Math.round((la-LA0)*4)][Math.round((lo-LO0)*4)]=row[i]});
+    for(let r=0;r<NLA;r++)for(let c=0;c<NLO;c++)if(a[r][c]==null){const n=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].map(([y,x])=>a[y]&&a[y][x]).filter(v=>v!=null&&v!==undefined);a[r][c]=n.length?n.reduce((p,q)=>p+q,0)/n.length:0}
+    return a});
+}
 function buildMap(key){
-  const g=GRID[storm], box=$('m-'+key);box.innerHTML='';
-  const s=el('svg',{viewBox:'0 0 '+MAP.w+' 784'},box); rects[key]=[];
-  g.cells.forEach(([la,lo])=>rects[key].push(el('rect',{x:PX(lo-.125),y:PY(la+.125),width:PX(lo+.125)-PX(lo-.125)+.4,height:PY(la-.125)-PY(la+.125)+.4,fill:col(0)},s)));
-  el('path',{d:MAP.pal,fill:'none',stroke:'#1d2230','stroke-width':.8,'stroke-dasharray':'3 2',opacity:.6},s);
-  el('path',{d:MAP.isr,fill:'none',stroke:'#1d2230','stroke-width':1.4,'stroke-linejoin':'round'},s);
-  g.stations.forEach(([n,la,lo,mm])=>{const c=el('circle',{cx:PX(lo),cy:PY(la),r:4.2,fill:col(mm),stroke:'#1d2230','stroke-width':1},s);el('title',{},c).textContent=n+': '+mm+' מ"מ'});
+  const g=GRID[storm], box=$('m-'+key);box.innerHTML='';box.style.position='relative';
+  const cv=document.createElement('canvas');cv.width=MAP.w*2;cv.height=MH*2;cv.style.cssText='display:block;width:100%;height:auto;border-radius:8px';box.appendChild(cv);ctx[key]=cv.getContext('2d');
+  const s=el('svg',{viewBox:'0 0 '+MAP.w+' '+MH,style:'position:absolute;inset:0;width:100%;height:100%'},box);
+  el('path',{d:MAP.pal,fill:'none',stroke:INK,'stroke-width':.8,'stroke-dasharray':'3 2',opacity:.55},s);
+  el('path',{d:MAP.isr,fill:'none',stroke:INK,'stroke-width':1.3,'stroke-linejoin':'round',opacity:.9},s);
+  g.stations.forEach(([n,la,lo,mm])=>{const c=el('circle',{cx:PX(lo),cy:PY(la),r:4,fill:col(mm),stroke:LOOK=='dark'?'#0e1730':'#fff','stroke-width':1.6},s);
+    el('circle',{cx:PX(lo),cy:PY(la),r:4.9,fill:'none',stroke:INK,'stroke-width':.7,opacity:.8},s);el('title',{},c).textContent=n+': '+mm+' מ"מ'});
+}
+const tmp=document.createElement('canvas');tmp.width=RW;tmp.height=RH;const tctx=tmp.getContext('2d'),img=tctx.createImageData(RW,RH);
+function draw(key){
+  const i0=Math.min(5,Math.floor(pos)), t=pos-i0, A=lattice[key][6-i0], B=lattice[key][6-Math.min(6,i0+1)], d=img.data;   // frame 0 = 7 days ahead
+  for(let y=0;y<RH;y++){
+    const lat=MAP.P.lat0-(y+.5)*(MH/RH)/MAP.P.S, fr=Math.max(0,Math.min(NLA-1,(lat-LA0)*4)), r0=Math.min(NLA-2,Math.floor(fr)), ty=fr-r0;
+    for(let x=0;x<RW;x++){
+      const lon=MAP.P.lon0+(x+.5)*(MAP.w/RW)/(MAP.P.k*MAP.P.S), fc=Math.max(0,Math.min(NLO-1,(lon-LO0)*4)), c0=Math.min(NLO-2,Math.floor(fc)), tx=fc-c0;
+      const f=G=>(G[r0][c0]*(1-tx)+G[r0][c0+1]*tx)*(1-ty)+(G[r0+1][c0]*(1-tx)+G[r0+1][c0+1]*tx)*ty;
+      const c=rgb(f(A)*(1-t)+f(B)*t), o=(y*RW+x)*4; d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255;
+    }}
+  tctx.putImageData(img,0,0);
+  const c=ctx[key];c.save();c.setTransform(2,0,0,2,0,0);c.fillStyle=BG;c.fillRect(0,0,MAP.w,MH);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  c.globalAlpha=.32;c.drawImage(tmp,0,0,MAP.w,MH);            // sea and neighbours: the model forecasts there too, shown faint
+  c.globalAlpha=1;c.clip(LAND);c.drawImage(tmp,0,0,MAP.w,MH);c.restore();
 }
 function cellOf(g,la,lo){const a=Math.round(la*4)/4,o=Math.round(lo*4)/4;return g.cells.findIndex(c=>c[0]==a&&c[1]==o)}
 function stat(key,lead){const g=GRID[storm];let e=0,n=0,f=0,m=0;g.stations.forEach(([_,la,lo,mm])=>{const i=cellOf(g,la,lo);if(i<0)return;const v=g.f[key][lead-1][i];e+=Math.abs(v-mm);f+=v;m+=mm;n++});return {miss:e/n,share:f/m}}
 function showFrame(){
-  const lead=7-fr, g=GRID[storm];
-  for(const k of ['ai','ifs']){g.f[k][lead-1].forEach((v,i)=>rects[k][i].setAttribute('fill',col(v)));set('s-'+k,Math.round(stat(k,lead).miss)+' מ"מ')}
-  set('when',lead==7?'שבוע לפני הסערה':lead==1?'יום לפני הסערה':lead+' ימים לפני הסערה'); $('sl').value=fr;
+  const lead=7-Math.round(pos);
+  for(const k of ['ai','ifs']){draw(k);set('s-'+k,Math.round(stat(k,lead).miss)+' מ"מ')}
+  set('when',lead==7?'שבוע לפני הסערה':lead==1?'יום לפני הסערה':lead+' ימים לפני הסערה'); $('sl').value=pos;
 }
-function stop(){clearInterval(timer);timer=null;$('pl').textContent='▶ נגן'}
-function play(){if(timer){stop();return} if(fr>=6){fr=0;showFrame()} $('pl').textContent='❚❚ עצור';timer=setInterval(()=>{if(fr>=6){stop();return}fr++;showFrame()},1100)}
-function setStorm(k){stop();storm=k;fr=0;buildMap('ai');buildMap('ifs');showFrame();
+function stop(){playing=false;$('pl').textContent='▶ נגן'}
+function tick(ts){if(!playing)return;if(!last)last=ts;pos=Math.min(6,pos+(ts-last)/1300);last=ts;showFrame();if(pos>=6){stop();return}requestAnimationFrame(tick)}
+function play(){if(playing){stop();return} if(pos>=6)pos=0; playing=true;last=0;$('pl').textContent='❚❚ עצור';requestAnimationFrame(tick)}
+function setStorm(k){stop();storm=k;pos=0;makeLattice();buildMap('ai');buildMap('ifs');showFrame();
   const a=stat('ai',7).share,b=stat('ifs',7).share,pp=x=>Math.round(100*x)+'%';
   set('tm','שבוע לפני הסערה, מודל ה-AI חזה '+pp(a)+' מהגשם שנמדד בתחנות. המודל הפיזיקלי חזה '+pp(b));
   const bx=$('b-st');bx.innerHTML='';for(const e in STN){const t=document.createElement('button');t.textContent=STN[e].split(',')[0];if(e==storm)t.className='on';t.onclick=()=>setStorm(e);bx.appendChild(t)}}
-$('pl').onclick=play; $('sl').oninput=e=>{stop();fr=+e.target.value;showFrame()};
+$('sl').step='any'; $('pl').onclick=play; $('sl').oninput=e=>{stop();pos=+e.target.value;showFrame()}; $('sl').onchange=e=>{pos=Math.round(pos);showFrame()};
 setStorm(storm);
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>{if(!timer&&fr==0)play()},700)}}),{threshold:.5}).observe($('fm'));
-
-buttons('b-ev',EV,()=>ev,k=>ev=k);buttons('b-ct',CT,()=>ct,k=>ct=k);chart3();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35});
-['f1','f2'].forEach(id=>io.observe($(id)));
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>{if(!playing&&pos==0)play()},700)}}),{threshold:.5}).observe($('fm'));
 </script>
 </body>
 </html>

@@ -59,6 +59,13 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 - Known gap: 8 coastal squares are empty because the first download snapped them to the nearest land square.
   `fetch_grid.py` now asks for the nearest square. Needs a rerun into a new folder (`~/forecast_raw/grid2`).
 
+- Yonatan found the squares "too mosaic" and asked for better graphics (2 Dec 2026). The map is now a smooth field
+  on a canvas (bilinear between square centres, display only, say so in the method note), clipped to the land and
+  faint over the sea, with continuous playback. Two looks to pick from: light, and dark with `?look=dark`. Not picked yet.
+  The 8 squares missing from the first download are filled from their neighbours for display until the rerun (`grid2`).
+- He wants time to run left to right, like numbers, not right to left like Hebrew: the play slider goes week before
+  (left) to day before (right), same as the line charts.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
