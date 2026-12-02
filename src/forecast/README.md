@@ -35,6 +35,11 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   Left out: 6 Dec 2025 (no rain at these stations) and 18-19 Mar 2026 (table could not be read reliably).
 - `draft_chart.js` renders `draft_chart.png`, a first draft of the opening chart at 390 px. Yonatan has not approved it.
 
+- `draft_chart_b.js` renders `draft_chart_b.png`: average miss per storm case by days ahead. Yonatan asked for
+  this version over the share-of-rain one (2 Dec 2026). Not approved as final.
+- No IMS token: Yonatan decided not to request it (too much work). The article stands on the IMS storm summaries
+  and monthly tables. So no day-by-day test and no "search your town".
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
