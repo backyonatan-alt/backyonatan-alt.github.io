@@ -71,3 +71,7 @@ So far only `J 2` has history rows. Add rows only with a source.
 - He asked to name the streets everyone knows and to say that the north-south ones carry the commerce. The explainer has a paragraph and a figure (`grid` in `map_data.json`): north-south main roads הירקון, בן יהודה, דיזנגוף, אבן גבירול as thick orange routes; east-west streets בוגרשוב, פרישמן, גורדון, בן גוריון, ארלוזורוב, ז'בוטינסקי, נורדאו as thinner slate routes; names in white callout bubbles on the real map. He rejected a first version (bare lines on flat grey blocks, names as plain text) as not pretty enough; the look to follow is the map-ad reference he sent (routes with white casing, white bubbles with a pointer). Source for the roles: the survey's summary of the Geddes report (main roads south to north for business without disturbing homes; secondary east-west streets linking the sea and the city, some of them boulevards).
 - Approved by him on 30 Nov 2026: the opening line about becoming a father, and the "150 metres is as far as a three-year-old agrees to walk" line. The headline is still open: he wants one built on the fatherhood angle.
 - His own block is the Shimshon HaGibor block, `J 2`: no garden, the Zamenhof clinic stood on the public plot.
+
+## Price test (side analysis)
+
+See `PRICES.md`: apartments in blocks that kept a Geddes garden sold for about 4% more per m2 (12,179 deals, 2003-2024). Summary per block in `data/prices_by_block.csv`. Not on the page; Yonatan has not decided.
