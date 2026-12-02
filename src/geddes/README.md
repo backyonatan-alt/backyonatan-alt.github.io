@@ -78,3 +78,5 @@ See `PRICES.md`: similar apartments within 50 m of a Geddes garden sold for 5.5%
 
 - Blocks with nothing are very pale orange, not grey (grey read as "outside the plan"). One hue in three strengths. Yonatan picked it, 2 Dec 2026.
 - דבורה אופמן is dated "שנות ה-70" (1975 on the timeline), not the survey table's 1946: the survey's own card says 1946 is the basketball court (מגרש עמירם) and the garden was planted in the mid-1970s. Yonatan picked it, 2 Dec 2026.
+
+- The all-blocks figure is a set of mini maps: every block at one scale with its houses, orange for houses up to 50 m from the block garden, name, area and "N houses on the garden" under each. Yonatan picked it over a plain colored version and a grouped version, 2 Dec 2026 (`shapes_options.js` drew the options).
