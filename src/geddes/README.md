@@ -75,3 +75,5 @@ So far only `J 2` has history rows. Add rows only with a source.
 ## Price test
 
 See `PRICES.md`: similar apartments within 50 m of a Geddes garden sold for 5.5% more per m2, and beyond 50 m the gap is gone (12,179 deals, 2003-2024). It is a section in the draft with one chart. `python3 src/geddes/scripts/prices/model.py` rewrites `prices.json`; run it before `build.py` if `data/deals.csv` changes. 19% of the buildings in the plan are within 50 m of a garden (computed on the page from the map data).
+
+- Blocks with nothing are very pale orange, not grey (grey read as "outside the plan"). One hue in three strengths. Yonatan picked it, 2 Dec 2026.

@@ -191,7 +191,7 @@ D.blocks.forEach(function(b){b.path=P(b.p);b.bb=bbox(b.p);b.kind=!b.intable?'x':
 D.gardens.forEach(function(g){g.path=P(g.p)});
 var pGard=new Path2D();D.gardens.forEach(function(g){g.p.forEach(function(r){poly(pGard,r)})});
 // block colors: one hue, strong = the block has its garden, pale = a public building took the plot, grey = nothing. Never yellow with blue (Maccabi).
-var PALS={orange:{g:[222,108,48],p:[240,178,132],n:[128,134,146],hi:'#d9652a',dark:'#b04c18',ramp:['#b8501f','#dd7a42','#f0aa7f','#f3d6c2','#dcdde3']}},KC=PALS.orange,BCOL=KC.ramp;
+var PALS={orange:{g:[222,108,48],p:[240,178,132],n:[243,200,168],hi:'#d9652a',dark:'#b04c18',ramp:['#b8501f','#dd7a42','#f0aa7f','#f3d6c2','#dcdde3']}},KC=PALS.orange,BCOL=KC.ramp;
 function sw(k,a){var c=KC[k],m=function(v){return Math.round(255-(255-v)*a)};return 'rgb('+m(c[0])+','+m(c[1])+','+m(c[2])+')'}
 function pal(n){KC=PALS[n];BCOL=KC.ramp;var r=document.documentElement.style;r.setProperty('--hi',KC.hi);r.setProperty('--near',KC.hi);r.setProperty('--hid',KC.dark);r.setProperty('--pub',sw('p',1))}
 var THEMES={grey:{land:'#eef0f4',sea:'#a9cdf0',sand:'#f1e7c6',parks:'#d3e8c3',road:'#fff',bld:'#d6d9e1',bldS:'#c7cbd5',out:'#dfe2e8',lab2:'#6f7684',lab1:'#8b919d'}},T=THEMES.grey;
