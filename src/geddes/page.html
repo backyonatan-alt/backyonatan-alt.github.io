@@ -272,8 +272,8 @@ function grid(){var cv=$('grid'),r=cv.getBoundingClientRect(),w=r.width,h=r.heig
 function shapes(){var cv=$('shapes'),L=D.blocks.filter(function(b){return b.intable}).sort(function(a,b){return a.area-b.area});
  // every block at one scale, with its houses: orange = up to 50 m from the block's Geddes garden
  var HB={};D.bld.forEach(function(h){if(h[0]>=0)(HB[h[0]]=HB[h[0]]||[]).push(h)});
- var w=cv.parentNode.getBoundingClientRect().width,cols=w>=640?6:w>=440?4:3,cell=w/cols,d=Math.min(window.devicePixelRatio||1,2.5),mx=0,LB=52;
- L.forEach(function(b){mx=Math.max(mx,b.bb[2]-b.bb[0],b.bb[3]-b.bb[1])});var s=(cell-12)/mx,rows=[],y=4;
+ var w=cv.parentNode.getBoundingClientRect().width,cols=w>=640?6:4,sm=w<440,cell=w/cols,d=Math.min(window.devicePixelRatio||1,2.5),mx=0,LB=sm?44:52;
+ L.forEach(function(b){mx=Math.max(mx,b.bb[2]-b.bb[0],b.bb[3]-b.bb[1])});var s=(cell-(sm?8:12))/mx,rows=[],y=4;
  for(var i=0;i<L.length;i+=cols){var r=L.slice(i,i+cols),rh=0;r.forEach(function(b){rh=Math.max(rh,(b.bb[3]-b.bb[1])*s)});rows.push([r,y,rh]);y+=rh+(r.some(function(b){return b.g.length})?LB:LB-14)}
  cv.style.height=y+'px';cv.width=w*d;cv.height=y*d;var c=cv.getContext('2d');
  rows.forEach(function(R){R[0].forEach(function(b,k){var ox=w-(k+.5)*cell,oy=R[1]+R[2]/2,cx=(b.bb[0]+b.bb[2])/2,cy=(b.bb[1]+b.bb[3])/2,bi=D.blocks.indexOf(b),hs=HB[bi]||[],on=0;
@@ -281,10 +281,10 @@ function shapes(){var cv=$('shapes'),L=D.blocks.filter(function(b){return b.inta
   var pg=new Path2D(),po=new Path2D();hs.forEach(function(h){var near=b.g.length&&h[1]<=50;if(near)on++;poly(near?po:pg,h.slice(2))});
   c.fillStyle='#c9cdd6';c.fill(pg);c.fillStyle=KC.hi;c.fill(po);
   D.gardens.forEach(function(g){if(g.b==b.c&&g.p.length){c.fillStyle='#5fc24e';c.fill(g.path);c.strokeStyle='#3f9e38';c.lineWidth=.8/s;c.stroke(g.path)}});
-  c.setTransform(d,0,0,d,0,0);c.textAlign='center';c.textBaseline='alphabetic';c.direction='rtl';var ty=R[1]+R[2]+16,nm=b.g.join(', '),t=nm||b.pub||'בלי גינה';
-  c.font='700 12.5px Heebo,Arial,sans-serif';while(t.length>4&&c.measureText(t).width>cell-8)t=t.slice(0,-2)+'…';c.fillStyle=nm?'#1f7a36':'#6b7280';c.fillText(t,ox,ty);
-  c.font='400 11.5px Heebo,Arial,sans-serif';c.fillStyle='#6b7280';c.fillText(b.area+' דונם',ox,ty+15);
-  if(nm){c.fillStyle=KC.dark;c.font='500 11.5px Heebo,Arial,sans-serif';c.fillText(on+' בתים על הגינה',ox,ty+30)}})});c.setTransform(1,0,0,1,0,0)}
+  c.setTransform(d,0,0,d,0,0);c.textAlign='center';c.textBaseline='alphabetic';c.direction='rtl';var ty=R[1]+R[2]+(sm?13:16),nm=b.g.join(', '),t=nm||b.pub||'בלי גינה';
+  c.font='700 '+(sm?10.5:12.5)+'px Heebo,Arial,sans-serif';while(t.length>4&&c.measureText(t).width>cell-4)t=t.slice(0,-2)+'…';c.fillStyle=nm?'#1f7a36':'#6b7280';c.fillText(t,ox,ty);
+  c.font='400 '+(sm?10:11.5)+'px Heebo,Arial,sans-serif';c.fillStyle='#6b7280';c.fillText(b.area+' דונם',ox,ty+(sm?12:15));
+  if(nm){c.fillStyle=KC.dark;c.font='500 '+(sm?10:11.5)+'px Heebo,Arial,sans-serif';c.fillText(on+' בתים על הגינה',ox,ty+(sm?24:30))}})});c.setTransform(1,0,0,1,0,0)}
 // camera moves
 var anim=0;
 function fly(t,ms){cancelAnimationFrame(anim);var a={x:cam.x,y:cam.y,s:cam.s},t0=performance.now();ms=ms||1100;
