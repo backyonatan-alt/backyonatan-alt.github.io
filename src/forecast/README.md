@@ -6,9 +6,13 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 
 ## Status, 2 Dec 2026
 
-- `fetch.py` is written but has NOT run. The Open-Meteo host is blocked from the Claude workspace.
-  Model ids in it are unchecked; its coverage table shows which came back with numbers.
-- No data pulled, no finding yet. Do not write any conclusion before the numbers exist.
+- `fetch.py` ran on Yonatan's Mac (the host is blocked from the Claude workspace). 48 raw files,
+  about 10 MB, in `~/forecast_raw` on his Mac. Not in the repo.
+- All four model ids work. AIFS starts mid-winter 2024-25, so the first full winter with all four is 2025-26.
+  ICON has no 7-day-ahead values.
+- `check.py` compares models to each other. No measured rain yet, so no accuracy finding yet.
+- Suspect: `gfs_seamless` totals drop to about a third at 5-7 days ahead, and `icon_seamless` jumps at 5-6.
+  Probably the "seamless" mix switching models or time steps. Explain or replace before using those leads.
 
 ## Open
 
