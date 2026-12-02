@@ -72,6 +72,6 @@ So far only `J 2` has history rows. Add rows only with a source.
 - Approved by him on 30 Nov 2026: the opening line about becoming a father, and the "150 metres is as far as a three-year-old agrees to walk" line. The headline is still open: he wants one built on the fatherhood angle.
 - His own block is the Shimshon HaGibor block, `J 2`: no garden, the Zamenhof clinic stood on the public plot.
 
-## Price test (side analysis)
+## Price test
 
-See `PRICES.md`: apartments in blocks that kept a Geddes garden sold for about 4% more per m2 (12,179 deals, 2003-2024). Summary per block in `data/prices_by_block.csv`. Not on the page; Yonatan has not decided.
+See `PRICES.md`: similar apartments within 50 m of a Geddes garden sold for 5.5% more per m2, and beyond 50 m the gap is gone (12,179 deals, 2003-2024). It is a section in the draft with one chart. `python3 src/geddes/scripts/prices/model.py` rewrites `prices.json`; run it before `build.py` if `data/deals.csv` changes. 19% of the buildings in the plan are within 50 m of a garden (computed on the page from the map data).

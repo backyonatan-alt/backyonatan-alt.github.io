@@ -5,5 +5,6 @@ import os,sys
 H=os.path.dirname(os.path.abspath(__file__))
 page=open(os.path.join(H,'page.html'),encoding='utf-8').read();data=open(os.path.join(H,'map_data.json'),encoding='utf-8').read()
 out=os.path.join(H,'draft.html')
-open(out,'w',encoding='utf-8').write(page.replace('/*DATA*/','var D='+data+';'))
+prices=open(os.path.join(H,'prices.json'),encoding='utf-8').read()   # made by scripts/prices/model.py
+open(out,'w',encoding='utf-8').write(page.replace('/*DATA*/','var D='+data+';D.prices='+prices+';'))
 print('wrote',out)

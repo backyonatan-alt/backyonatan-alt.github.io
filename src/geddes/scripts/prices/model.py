@@ -78,6 +78,22 @@ show('row fixed effects', ols(D, yd(yrs) + ctrl + rowFE + [gB]), ['gardenBlock']
 show('inner streets', ols([r for r in D if not r['main']], yd(yrs) + [c for c in ctrl if c[0] != 'main'] + [gB]), ['gardenBlock'])
 show('built before 2000', ols([r for r in D if r['by'] < 2000], yd(yrs) + [c for c in ctrl if c[0] != 'new2000'] + [gB]), ['gardenBlock'])
 show('without C 4', ols([r for r in D if r['b'] != 'C 4'], yd(yrs) + ctrl + [gB]), ['gardenBlock'])
+# finer distance bands (reference: 150 m and more), and the numbers the page uses
+import json
+def band(a, b): return ('d%d_%d' % (a, b), lambda r, a=a, b=b: 1 if a <= r['d'] < b else 0)
+fine = [band(0, 25), band(25, 50), band(50, 75), band(75, 100), band(100, 150)]
+show('fine bands', ols(D, yd(yrs) + ctrl + fine), [c[0] for c in fine])
+def pack(res, keys):
+    n, G, o = res
+    return [dict(k=k, pct=round(100 * (math.exp(o[k][0]) - 1), 1), lo=round(100 * (math.exp(o[k][3]) - 1), 1), hi=round(100 * (math.exp(o[k][4]) - 1), 1), p=round(o[k][2], 4)) for k in keys]
+recent = [r for r in D if r['yr'] >= 2022]
+out = dict(deals=len(D), parcels=len({r['parcel'] for r in D}), years=[min(r['yr'] for r in D), max(r['yr'] for r in D)],
+           bands=pack(ols(D, yd(yrs) + ctrl + dB), ['d0_50', 'd50_100', 'd100_150']),
+           n_bands=[sum(1 for r in D if a <= r['d'] < b) for a, b in ((0, 50), (50, 100), (100, 150), (150, 1e9))],
+           block=pack(ols(D, yd(yrs) + ctrl + [gB]), ['gardenBlock'])[0], types=pack(ols(D, yd(yrs) + ctrl + tB), ['pubNoGarden', 'nothing']),
+           typical=dict(area=st.median(r['area'] for r in recent), price=st.median(r['pps'] * r['area'] for r in recent), years=[2022, 2024]))
+json.dump(out, open(os.path.join(HERE, '..', '..', 'prices.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(json.dumps(out, ensure_ascii=False))
 # block-level check: one number per block (median relative price), garden vs not, no model
 bm = collections.defaultdict(list)
 for r in D: bm[(r['b'], r['t'])].append(r['rel'])

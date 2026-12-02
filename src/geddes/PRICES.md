@@ -1,6 +1,6 @@
 # Geddes: do apartments cost more in a block with a garden?
 
-A side test, run 2 Dec 2026. Not on the page yet. Yonatan has not decided whether it goes in.
+Run 2 Dec 2026. Yonatan's read of it: "this is the real story, either you are on it or it doesn't count". It is a section in the draft ("גינה שווה כסף, אבל רק למי שגר ממש עליה") with one chart, price gap by distance from a garden. `scripts/prices/model.py` writes `prices.json`, which `build.py` adds to the page data as `D.prices`.
 
 ## Bottom line
 
@@ -64,6 +64,8 @@ Yes, once like is compared with like. `python3 src/geddes/scripts/prices/model.p
 | Within 50 m of a garden, full controls | +5.5% (+2.1% to +8.9%) | 0.0015 |
 | 50-100 m | +1.7% (-0.8% to +4.3%) | 0.18 |
 | 100-150 m | +0.6% (-2.2% to +3.4%) | 0.67 |
+| Finer bands: 0-25 m / 25-50 m | +6.2% / +5.0% | 0.001 / 0.008 |
+| Finer bands: 50-75 m / 75-100 m | +1.3% / +2.2% | 0.33 / 0.15 |
 | Public building, no garden (vs garden block) | -3.7% (-6.2% to -1.2%) | 0.005 |
 | Nothing (vs garden block) | -4.1% (-7.2% to -0.9%) | 0.012 |
 | Garden block, 2015 on | +3.7% (+1.5% to +5.9%) | 0.001 |

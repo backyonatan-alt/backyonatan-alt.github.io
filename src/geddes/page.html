@@ -51,6 +51,7 @@ p{margin:0 0 12px}
 .bar div i{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:5px}.near .bar div i{background:var(--near)}
 .bar b{flex:0 0 104px;font-weight:700}
 svg{width:100%;height:auto;display:block}
+#pr{direction:ltr;display:block;width:100%;margin:6px 0 2px}#pr text{font:500 12px Heebo,Arial,sans-serif;fill:#6b7280;text-anchor:middle}#pr text.an{direction:rtl}#pr text.big{font-weight:700;font-size:17px;fill:var(--hid)}#pr text.dk{fill:#1c1f24}
 #tl{direction:ltr}#tl text{font:500 12px Heebo,Arial,sans-serif;fill:#6b7280;text-anchor:middle}
 #tl text.an{fill:#1c1f24;direction:rtl}
 .note{font-size:14px;color:var(--mute)}.note li{margin-bottom:4px}
@@ -125,12 +126,23 @@ svg{width:100%;height:auto;display:block}
 <div class="legend"><span><i style="background:var(--near)"></i>בניינים עד 150 מטר מגינת גדס</span><span><i style="background:#e9ebef"></i>רחוקים יותר</span></div>
 <button class="go" data-m="dist" data-t="all">צבעו את הבתים לפי מרחק</button>
 
+<h2>גינה שווה כסף, אבל רק למי שגר ממש עליה</h2>
+<p>בדקתי גם את מחירי הדירות. <span id="p_n"></span> דירות נמכרו בבלוקים האלה בין 2003 ל-2024. השוויתי דירות דומות: אותה שנה, אותו גודל, אותה קומה, אותו גיל בניין, אותו מרחק מהים.</p>
+<p>דירה שנמצאת עד 50 מטר מגינת גדס נמכרה ב-<span id="p_50"></span>% יותר למטר. בדירה טיפוסית זה בערך <span id="p_nis"></span> אלף שקל.</p>
+<p>ומעבר ל-50 מטר הפער נעלם. או שגרים ממש על הגינה, או שהיא לא נספרת במחיר. רק <span id="p_sh"></span>% מהבניינים בתוכנית קרובים עד כדי כך.</p>
+<svg id="pr" viewBox="0 0 640 300"></svg>
+<div class="legend"><span><i style="background:var(--hi);border-radius:50%"></i>הפער במחיר למטר, מול דירות דומות שרחוקות 150 מטר ויותר מגינה</span><span><i style="background:#9aa0aa;height:2px;width:20px;vertical-align:4px"></i>הטווח הסביר של הפער</span></div>
+<p>ומה קורה בבלוק שקיבל מבנה ציבור במקום גינה? במחיר זה לא מפצה. דירות שם נמכרו ב-<span id="p_pub"></span>% פחות מדירות דומות בבלוק עם גינה, כמעט כמו בבלוקים שלא קיבלו כלום (<span id="p_non"></span>%).</p>
+<p>זה פער בין דירות דומות, לא הוכחה שהגינה היא הסיבה.</p>
+
 <h2 id="h2tl"></h2>
 <p>הגינות לא נפתחו יחד. רובן קמו סביב 1940, הרבה מהן כחורשות. אבל כמה בלוקים חיכו עשרות שנים. כל נקודה היא גינה אחת, לפי שנת ההקמה.</p>
 <svg id="tl" viewBox="0 0 640 215"></svg>
 
 <h2>לאן נעלמו הגינות? לבתי ספר ולבתי כנסת</h2>
 <p>ברוב המקרים הגינה לא הפכה למגדל. כשהתוכנית אושרה, חלק גדול מהמגרשים שנשמרו לגינות עברו למבני ציבור: בית ספר, גן ילדים, בית כנסת, קופת חולים.</p>
+<p>לפי הסקר, גדס סימן 54 מגרשים לגינות בלוק. 23 מהם נשארו שטח פתוח. 31 שינו ייעוד: 19 למבני ציבור, 9 למגורים, 2 למסחר ואחד לכביש. רוב השינויים, 19 מתוך 31, נעשו עד 1940, השנה שבה התוכנית אושרה.</p>
+<p>ב-13 בלוקים יש היום מבנה ציבור ואין גינה: חמישה מוסדות חינוך, שלושה בתי כנסת, שני בנייני עירייה, בית אבות, מתחם המעביר ומרפאה אחת, זאת שבבלוק שלי, שהפכה בינתיים לדירות.</p>
 <p>בסוף, <span id="pe"></span> מהבלוקים שמרו על מגרש ציבורי כלשהו בלב הבלוק. בשאר לא נשאר מהרעיון כלום.</p>
 
 <h2>איך זה נבדק</h2>
@@ -138,6 +150,7 @@ svg{width:100%;height:auto;display:block}
 <li>הבלוקים, הגינות ומה שיש בכל בלוק: "עיר גינות: גינות הבלוק בתכנית גדס בתל אביב", סקר של רות ליברטי-שלו ועדי הר-נוי לעיריית תל אביב-יפו ולמרכז העיר הלבנה, דצמבר 2022. הספירה נעשתה מחדש מתוך טבלת הבלוקים של הסקר.</li>
 <li>גינת גדס, לפי הסקר: מגרש שמופיע כגינה באחת ממפות התוכנית, ויש בו היום מרחב פתוח עם עצים שנגיש לציבור.</li>
 <li>המפה, הבתים והרחובות: © OpenStreetMap. גבולות הבלוקים שורטטו מחדש לאורך הרחובות לפי מפת הבלוקים של הסקר. בלוק אחד שמופיע במפת הסקר ולא בטבלה שלו מסומן בקו מקווקו ולא נספר.</li>
+<li>מחירי הדירות: מאגר עסקאות הנדל"ן של רשות המסים, בעותק הפתוח שבאתר "מידע לעם" (odata.org.il). העותק חלקי ואין בו מספרי בתים, ולכן כל עסקה מוקמה לפי החלקה שלה, בעזרת שכבת החלקות של עיריית תל אביב-יפו. נכללו רק דירות של 20 עד 250 מ"ר. ההשוואה היא רגרסיה של מחיר למטר, עם פיקוח על שנת המכירה, גודל הדירה, הקומה, בניין חדש או ישן, המרחק מהים, המיקום מצפון לדרום ורחוב ראשי. הטווח בתרשים הוא רווח סמך של 95%. "דירה טיפוסית" היא החציון של 2022 עד 2024: 63 מ"ר ב-4 מיליון שקל.</li>
 <li>גינת השופטים מסומנת בסיכה בלי צורה, כי היא לא משורטטת ב-OpenStreetMap.</li>
 <li>הסקר סופר 30 גינות. אחת מהן, שדרות ז'ן ז'ורס, תוכננה כשדרה עם לב ירוק והיא היום רחוב עם עצים וחניה. לא ספרתי אותה כגינה, ולכן יש כאן 29. הסיפור שלה מופיע בכרטיס של הבלוק.</li>
 <li>מידות הבלוק במנהטן: The Greatest Grid, Museum of the City of New York.</li>
@@ -340,7 +353,25 @@ $('h2tl').textContent='הגינה האחרונה נפתחה ב-'+l.yr+', '+(l.yr
 el(t,'text',{x:X(l.yr)+8,y:l.cy-44,'class':'an',style:'text-anchor:start'},l.n+', '+l.yr);el(t,'line',{x1:X(l.yr),x2:X(l.yr),y1:l.cy-10,y2:l.cy-38,stroke:'#9aa0aa'});
 var mx=0,my=0;for(var k in cnt)if(cnt[k]>mx){mx=cnt[k];my=+k}
 el(t,'text',{x:X(my),y:base-11-mx*17-8,'class':'an'},mx+' גינות ב-'+my);
+// ---------- prices by distance from a garden
+(function(){var P=D.prices;if(!P)return;var NS='http://www.w3.org/2000/svg';function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+var b50=P.bands[0],nis=Math.round(P.typical.price*b50.pct/100/10000)*10,inB=D.bld.filter(function(b){return b[0]>=0}),sh=Math.round(100*inB.filter(function(b){return b[1]<=50}).length/inB.length);
+$('p_n').textContent=num(P.deals);$('p_50').textContent=b50.pct;$('p_nis').textContent=nis;$('p_sh').textContent=sh;$('p_pub').textContent=Math.abs(P.types[0].pct);$('p_non').textContent=Math.abs(P.types[1].pct);
+var s=$('pr'),W=innerWidth<600?380:640,PL=40,PR=8,T=16,B=232,lo=-4.5,hi=12,Y=function(v){return B-(v-lo)/(hi-lo)*(B-T)};s.setAttribute('viewBox','0 0 '+W+' 300');
+var pts=P.bands.concat([{pct:0,ref:1}]),lab=['עד 50','50 עד 100','100 עד 150','150 ויותר'],cw=(W-PL-PR)/4;
+[0,5,10].forEach(function(v){el(s,'line',{x1:PL,x2:W-PR,y1:Y(v),y2:Y(v),stroke:v?'#eceef2':'#1c1f24','stroke-width':1});el(s,'text',{x:PL-7,y:Y(v)+4,style:'text-anchor:end'},(v?'+':'')+v+'%')});
+pts.forEach(function(b,i){var x=PL+cw*(i+.5),first=i==0;
+ if(!b.ref){el(s,'line',{x1:x,x2:x,y1:Y(b.hi),y2:Y(b.lo),stroke:first?'#e7a57e':'#c3c8d1','stroke-width':3,'stroke-linecap':'round'})}
+ el(s,'circle',{cx:x,cy:Y(b.pct),r:first?9:7,fill:first?'#d9652a':b.ref?'#fff':'#9aa0aa',stroke:b.ref?'#9aa0aa':'#fff','stroke-width':2});
+ if(first){el(s,'text',{x:x+15,y:Y(b.pct)-25,'class':'big',style:'text-anchor:start'},'+'+b.pct+'%');el(s,'text',{x:x+15,y:Y(b.pct)-9,'class':'an dk',style:'text-anchor:end'},'כ-'+nis+' אלף שקל');el(s,'text',{x:x+15,y:Y(b.pct)+6,'class':'an dk',style:'text-anchor:end'},'בדירה טיפוסית')}
+ else if(b.ref){el(s,'text',{x:x,y:Y(0)-15,'class':'an dk'},'נקודת ההשוואה')}
+ else{el(s,'text',{x:x+12,y:Y(b.pct)+4,style:'text-anchor:start'},'+'+b.pct+'%')}
+ el(s,'text',{x:x,y:B+18,'class':'an dk'},lab[i]);el(s,'text',{x:x,y:B+34,'class':'an'},num(P.n_bands[i])+' דירות')});
+el(s,'text',{x:PL+cw*2,y:Y(-3.4),'class':'an dk'},'מכאן אי אפשר להבדיל את הפער מאפס');
+el(s,'text',{x:PL+(W-PL-PR)/2,y:B+56,'class':'an'},'מרחק מגינת גדס, במטרים');
 })();
+})();
+
 </script>
 </body>
 </html>
