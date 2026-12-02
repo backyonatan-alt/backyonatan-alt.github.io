@@ -45,4 +45,4 @@ Below the map stage, in this order: the watershed line (map with the divide and 
 - The area shares cover Israel, the West Bank and Gaza without the Golan, while the locality list is the CBS file (it includes Golan and West Bank Israeli localities and no Palestinian ones). The two bars do not share a denominator. The page says what each one counts.
 - A locality is one point (the CBS coordinate). Jerusalem sits on the divide and its point falls on the Dead Sea side.
 - Stream name labels on the main map: automatic (about 14 inside the country by mid-course catchment, plus up to 3 beyond the border), Yonatan picked automatic over a hand list.
-- Opening animation: 2.5 seconds, sources to sea. Outline: Green Line, Golan outside, strong white border. Yonatan's picks, not to be changed.
+- Opening animation: 4.5 seconds, sources to sea (7.5 was too long, 2.5 too fast). Outline: Green Line, Golan outside, strong white border. Yonatan's picks, not to be changed.
