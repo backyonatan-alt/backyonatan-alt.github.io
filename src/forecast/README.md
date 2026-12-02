@@ -23,6 +23,11 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   AIFS has the closest season total in all three cities at 1 day ahead; IFS gives Tel Aviv 67% too much.
   Not yet a finding for the article: needs daily measured rain and a look at grid cell vs station.
 
+- `data/ims_event_rain.csv` + `events.py`: IMS event totals for the two big Dec 2025 storms (Byron 7-12 Dec,
+  26-29 Dec) vs what each model forecast for those days, 1 to 7 days ahead. Two storms, three stations:
+  AIFS had both storms a week ahead at roughly the final size and barely moved after; IFS a week ahead had
+  a fraction of it. GFS and ICON at 5-7 days are not usable (artifact above). Days are UTC days.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,

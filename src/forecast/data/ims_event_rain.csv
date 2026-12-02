@@ -1,0 +1,7 @@
+station,event,start,end,rain_mm,source
+Tel Aviv Coast,Byron,2025-12-07,2025-12-12,106,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Jerusalem Center,Byron,2025-12-07,2025-12-12,61,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Beer Sheva,Byron,2025-12-07,2025-12-12,33,https://ims.gov.il/sites/default/files/2026-01/Rain%20System%20Byron%20Event%20Summary%20of%207%E2%80%9312%20December%202025.pdf
+Tel Aviv Coast,Dec 26-29,2025-12-26,2025-12-29,74,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Jerusalem,Dec 26-29,2025-12-26,2025-12-29,85,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
+Beer Sheva,Dec 26-29,2025-12-26,2025-12-29,53,https://ims.gov.il/sites/default/files/2026-02/Rainfall%20Event%20Summary%20of%2026%E2%80%9329%20December%202025.pdf
