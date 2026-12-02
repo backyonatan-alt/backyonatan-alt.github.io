@@ -112,8 +112,9 @@ svg{width:100%;height:auto;display:block}
 <h2 id="h2v"></h2>
 <p>גדס לא שרטט רשת של מלבנים. כל בלוק יצא קצת אחר: הקטן ביותר <span id="v_min"></span> דונם, הגדול <span id="v_max"></span>. חלק מלבנים, חלק משולשים, חלק נמתחים לאורך שדרה.</p>
 <p>זה מה שנותן לתוכנית אופי. מקבלים את היתרונות של בלוק, רחוב שקט וגינה קרובה, בלי החזרתיות של מנהטן, שם כל הבלוקים באותו רוחב בדיוק, 61 מטר, ורק האורך משתנה.</p>
+<p>הנה כולם, מהקטן לגדול, באותו קנה מידה. הבתים הכתומים הם אלה שיושבים ממש על הגינה של הבלוק.</p>
 <canvas id="shapes"></canvas>
-<div class="legend"><span><i style="background:#cfd3dc"></i>כל הבלוקים באותו קנה מידה, מהקטן לגדול</span><span><i style="background:#7ccf6b"></i>גינת גדס</span></div>
+<div class="legend"><span><i style="background:#5fc24e"></i>גינת גדס</span><span><i style="background:var(--hi)"></i>בית עד 50 מטר מהגינה של הבלוק</span><span><i style="background:#c9cdd6"></i>שאר הבתים</span></div>
 
 <h2>הבלוק המושלם: גינת רות</h2>
 <p>אם צריך לבחור בלוק אחד שיצא כמו שגדס רצה, זה הבלוק של גינת רות, בין פרישמן, ריינס, שלמה המלך וזמנהוף. הגינה יושבת כמעט בדיוק במרכז הבלוק. <span id="r_nb"></span> בניינים חולקים אותה, וחצי מהם נמצאים עד <span id="r_med"></span> מטר ממנה. הרחובות הקטנים שמובילים אליה נקראים רות, שולמית, יעל ואסתר המלכה.</p>
@@ -269,11 +270,21 @@ function grid(){var cv=$('grid'),r=cv.getBoundingClientRect(),w=r.width,h=r.heig
  D.grid.ns.forEach(function(q){var k=NY[q[0]],e=at(q,k[0]);if(e)bubble(c,w,q[0],X(e[0]),Y(e[1]),k[1],true)})}
 // every block at the same scale, smallest to largest: no two are alike
 function shapes(){var cv=$('shapes'),L=D.blocks.filter(function(b){return b.intable}).sort(function(a,b){return a.area-b.area});
- var w=cv.parentNode.getBoundingClientRect().width-32,cols=w>=600?9:w>=420?7:5,cell=w/cols,rows=Math.ceil(L.length/cols),h=rows*cell,d=Math.min(window.devicePixelRatio||1,2.5);
- cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;var c=cv.getContext('2d'),mx=0;L.forEach(function(b){mx=Math.max(mx,b.bb[2]-b.bb[0],b.bb[3]-b.bb[1])});var s=(cell-4)/mx;
- L.forEach(function(b,i){var col=cols-1-i%cols,row=Math.floor(i/cols),ox=(col+.5)*cell,oy=(row+.5)*cell,cx=(b.bb[0]+b.bb[2])/2,cy=(b.bb[1]+b.bb[3])/2;
-  c.setTransform(s*d,0,0,s*d,(ox-cx*s)*d,(oy+cy*s)*d);c.fillStyle='#cfd3dc';c.fill(b.path);
-  D.gardens.forEach(function(g){if(g.b==b.c&&g.p.length){c.fillStyle='#7ccf6b';c.fill(g.path)}})})}
+ // every block at one scale, with its houses: orange = up to 50 m from the block's Geddes garden
+ var HB={};D.bld.forEach(function(h){if(h[0]>=0)(HB[h[0]]=HB[h[0]]||[]).push(h)});
+ var w=cv.parentNode.getBoundingClientRect().width,cols=w>=640?6:w>=440?4:3,cell=w/cols,d=Math.min(window.devicePixelRatio||1,2.5),mx=0,LB=52;
+ L.forEach(function(b){mx=Math.max(mx,b.bb[2]-b.bb[0],b.bb[3]-b.bb[1])});var s=(cell-12)/mx,rows=[],y=4;
+ for(var i=0;i<L.length;i+=cols){var r=L.slice(i,i+cols),rh=0;r.forEach(function(b){rh=Math.max(rh,(b.bb[3]-b.bb[1])*s)});rows.push([r,y,rh]);y+=rh+(r.some(function(b){return b.g.length})?LB:LB-14)}
+ cv.style.height=y+'px';cv.width=w*d;cv.height=y*d;var c=cv.getContext('2d');
+ rows.forEach(function(R){R[0].forEach(function(b,k){var ox=w-(k+.5)*cell,oy=R[1]+R[2]/2,cx=(b.bb[0]+b.bb[2])/2,cy=(b.bb[1]+b.bb[3])/2,bi=D.blocks.indexOf(b),hs=HB[bi]||[],on=0;
+  c.setTransform(s*d,0,0,s*d,(ox-cx*s)*d,(oy+cy*s)*d);c.fillStyle='#f4f5f8';c.fill(b.path);c.strokeStyle='#d5d9e2';c.lineWidth=1/s;c.stroke(b.path);
+  var pg=new Path2D(),po=new Path2D();hs.forEach(function(h){var near=b.g.length&&h[1]<=50;if(near)on++;poly(near?po:pg,h.slice(2))});
+  c.fillStyle='#c9cdd6';c.fill(pg);c.fillStyle=KC.hi;c.fill(po);
+  D.gardens.forEach(function(g){if(g.b==b.c&&g.p.length){c.fillStyle='#5fc24e';c.fill(g.path);c.strokeStyle='#3f9e38';c.lineWidth=.8/s;c.stroke(g.path)}});
+  c.setTransform(d,0,0,d,0,0);c.textAlign='center';c.textBaseline='alphabetic';c.direction='rtl';var ty=R[1]+R[2]+16,nm=b.g.join(', '),t=nm||b.pub||'בלי גינה';
+  c.font='700 12.5px Heebo,Arial,sans-serif';while(t.length>4&&c.measureText(t).width>cell-8)t=t.slice(0,-2)+'…';c.fillStyle=nm?'#1f7a36':'#6b7280';c.fillText(t,ox,ty);
+  c.font='400 11.5px Heebo,Arial,sans-serif';c.fillStyle='#6b7280';c.fillText(b.area+' דונם',ox,ty+15);
+  if(nm){c.fillStyle=KC.dark;c.font='500 11.5px Heebo,Arial,sans-serif';c.fillText(on+' בתים על הגינה',ox,ty+30)}})});c.setTransform(1,0,0,1,0,0)}
 // camera moves
 var anim=0;
 function fly(t,ms){cancelAnimationFrame(anim);var a={x:cam.x,y:cam.y,s:cam.s},t0=performance.now();ms=ms||1100;
@@ -338,7 +349,7 @@ function setMode(m){mode=m;[].forEach.call($('tabs').children,function(o){o.clas
 [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){if(b.dataset.m)setMode(b.dataset.m);if(b.className=='go')stage.scrollIntoView({behavior:'smooth',block:'center'});tour(b.dataset.t)}});
 window.addEventListener('resize',resize);window.addEventListener('resize',mini);window.addEventListener('resize',shapes);window.addEventListener('resize',grid);
 resize();var f0=fit(PLAN,.06);cam.x=f0.x;cam.y=f0.y;cam.s=f0.s;legend();draw();
-shapes();mini();grid();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw();mini();grid()});
+shapes();mini();grid();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw();mini();grid();shapes()});
 setTimeout(function(){$('hint').style.opacity=0},6000);
 
 // ---------- timeline
