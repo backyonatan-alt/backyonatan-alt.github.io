@@ -18,8 +18,9 @@ Live at https://yonatanback.com/
 | `/settlements/` | When Was Your Town Founded? (Hebrew page, title מתי קם היישוב שלכם?, RTL: every Jewish locality by founding year 1870-2023, playable map, eight period maps, north-south scatter) | `src/settlements/` (`page.html`; `data/` + `prep.py` make `data.json`, `map.json`) | `python3 src/settlements/build.py site` |
 | `/block/` | They Flipped Half a Street. Did It Help? (Hebrew page, title הפכו כיוון של חצי רחוב. זה עזר?, RTL: King George St in Tel Aviv went one-way and half of Shimshon St was flipped; a running car and parking simulation of one block in three states) | `src/block/` (`page.html`, `engine.js`, `core.js`; `osm_build.py` makes the geometry block in `core.js` and `basemap.js`) | `python3 src/block/build.py site` |
 | `/streams/` | Where Does Your Rain Go? (Hebrew page, title לאן הולך הגשם שלכם?, RTL: a dark map of every stream in Israel colored by the sea it ends in; tap or search a locality and a drop runs downstream; watershed line, area shares, localities, longest journeys) | `src/streams/` (`page.html`, `data.json`; `dem.py`, `flow.py`, `export.py` make `data.json` from raw data that is not in the repo) | `python3 src/streams/build.py site` |
+| `/geddes/` | I Looked for a Garden for My Daughter. I Found What It Is Worth (Hebrew page, title חיפשתי גינה ללכת אליה עם הילדה. מצאתי כמה היא שווה, RTL: the block gardens of the 1925 Geddes plan for Tel Aviv, a live pan-and-zoom map of 64 blocks and 29 gardens, apartment prices by distance from a garden) | `src/geddes/` (`page.html`, `map_data.json`, `prices.json`; `scripts/` make the two data files) | `python3 src/geddes/build.py site` |
 
-Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `streams/index.html` or the three sports `index.html` files. They are build output and get overwritten.
+Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `streams/index.html`, `geddes/index.html` or the three sports `index.html` files. They are build output and get overwritten.
 
 ## Rules for this site
 
@@ -109,10 +110,14 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 - Yonatan's picks, do not undo: map opens the page (layout B), neon colors, no glow, medium density, streams at equal weight on both sides of every border, a strong white Green Line border with the Golan outside it, automatic stream name labels (about 14), the opening animation runs from the sources to the sea in 4.5 seconds (he rejected sea-to-source outright, 7.5 s was too long and 2.5 s too fast), the replay button stays, short method note.
 - Share images: `NODE_PATH=$(npm root -g) node src/streams/og.js` renders `streams/preview.png` (Hebrew) and `streams/card.png` (English home row) from the built page, so run `build.py site` first. `python3 src/streams/build.py` with no argument writes a local `draft.html`.
 
-## Geddes notes (in progress, not on the site)
+## Geddes notes
 
-- Working files in `src/geddes/` (see its `README.md`): Hebrew story on the Geddes plan block gardens, with a live pan-and-zoom map. `python3 src/geddes/build.py` writes a local `draft.html`. No `/geddes/` page yet; publishing needs Yonatan's go.
-- Yonatan's picks, do not undo: a real live map (he rejected a schematic grid outright), phone-map look (grey houses, white streets), green only for the gardens (green area plus a green pin marker and the name) and other colors for the blocks, community as the point of the article, a personal first-person angle.
+- Hebrew page, `dir="rtl"`, light design, headline font IBM Plex Sans Hebrew 700, body Heebo. Title חיפשתי גינה ללכת אליה עם הילדה. מצאתי כמה היא שווה, Yonatan's own. Personal first-person angle (becoming a father); this article is the exception to "no personal references".
+- Source: the 2022 municipal survey "עיר גינות" (Liberty-Shalev and Har-Noy). Facts with credit only, never its maps or images. Map from OpenStreetMap exports that are not in the repo. Everything is in `src/geddes/README.md`; the price test is in `src/geddes/PRICES.md`.
+- Counts: 64 blocks, 27 with a garden, 29 gardens. The survey lists 30: Jean Jaures is a street with trees and is not counted (Yonatan checked). Dvora Ofman is dated to the 1970s, not the survey table's 1946.
+- Prices: 12,179 apartment deals (odata.org.il copy of the Tax Authority deals), placed by parcel. Similar apartments within 50 m of a garden sold for 5.5% more per m2; beyond 50 m no gap. Always say "similar apartments" and never present it as proof of cause. The 220 thousand shekel figure is 5.5% of the median flat, an illustration. `python3 src/geddes/scripts/prices/model.py` rewrites `prices.json`.
+- Yonatan's picks, do not undo: a real live map (he rejected a schematic grid outright), phone-map look (grey houses, white streets), green only for the gardens (green area plus a small green pin and the name), one orange hue for the blocks in three strengths (garden, public building, nothing; never grey, never yellow with blue), the map on the first screen, the price section first under the map ("either you are on the garden or it does not count"), community as the point of the article.
+- Share images: `NODE_PATH=$(npm root -g) node src/geddes/og.js` renders `geddes/preview.png` (Hebrew) and `geddes/card.png` (English home row) from the built page, so run `build.py site` first. `python3 src/geddes/build.py` with no argument writes a local `draft.html`.
 
 ## Adding a new article
 
