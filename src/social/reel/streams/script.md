@@ -1,24 +1,27 @@
 # Streams reel: script and subtitles
 
-DRAFT. The two draft cuts (`streams-reel-draft-9x16.mp4`, `streams-reel-draft-4x5.mp4`, 40.9 seconds, silent, not in the repo) are timed to a guessed reading speed.
-Next steps, per the reel guidelines: Yonatan edits this script and records one voice memo, the line times in `SC` and `T` in `reel.js` are replaced with the pauses in his recording, and both cuts are rendered again with his voice.
+Voice cuts: `streams-reel-voice-9x16.mp4` (1080x1920) and `streams-reel-voice-4x5.mp4` (1080x1350), 40.8 seconds, Yonatan's own narration (recorded 3 Dec 2026), Hebrew subtitles burnt in.
+Line times were taken from the pauses in his recording, since there is no Hebrew transcription tool. The recording (`voice/narration.m4a`, 37.2 s) is kept out of the repo.
 
 The map, the colours, the stream names and the two drops are the article's own page (`streams/index.html`), filmed frame by frame.
 The reel says on screen, all the way through, that this is a calculation from elevation and not a measurement of water.
 
+OPEN: the recording has nine spoken stretches. The seventh line was recorded shorter than the script (about 3 seconds, the script line needs about 6). The subtitle shows the first half of the script line as a guess. Yonatan has to confirm what he actually said there, and that the other lines match.
+
 ## Narration
 
-| Time (draft) | On screen | Yonatan says (also the subtitle) |
+| Time in the recording | On screen | Subtitle |
 |---|---|---|
-| 0.3-5.2 | The empty map: border and cities | בסערה האחרונה, עם כל הגשם והשיטפונות, שאלתי את עצמי: לאן כל המים האלה הולכים? |
-| 5.4-10.4 | The streams draw themselves from the sources to the sea, 4.5 seconds | אז בניתי מפה של כל הנחלים בארץ. כל נחל צבוע לפי הים שהוא מגיע אליו. |
-| 10.6-14.2 | The full map, water moving | כחול זורם לים התיכון. ורוד זורם לים המלח. |
-| 14.4-19.6 | Everything but the pink dims, a big 46% | הכי הפתיע אותי: 46 אחוז מהשטח זורם פנימה, לים המלח, ולא מגיע לים. |
-| 19.8-23.6 | Colours back. A drop runs from Nazareth to the sea at Haifa | נצרת ועפולה רחוקות 9 קילומטרים. הגשם של נצרת מגיע לים התיכון. |
-| 23.8-28.0 | A drop runs from Afula down the Jordan to the Dead Sea | הגשם של עפולה מגיע לים המלח. |
-| 28.2-33.6 | Both routes stay on the map | רק שרוב הנחלים האלה יבשים כמעט כל השנה. זה חישוב לפי גובה פני השטח, לא מדידה של מים. |
-| 33.8-36.6 | The map | חפשו את היישוב שלכם, ותראו לאן הגשם שלכם הולך. |
-| 36.9-40.9 | End card, silent | לאן הולך הגשם שלכם? yonatanback.com/streams |
+| 0.9-6.9 | The streams start drawing themselves from the sources to the sea (the page's opening, slowed to run until 11.4) | בסערה האחרונה, עם כל הגשם והשיטפונות, שאלתי את עצמי: לאן כל המים האלה הולכים? |
+| 7.2-11.6 | The streams finish drawing | אז בניתי מפה של כל הנחלים בארץ. כל נחל צבוע לפי הים שהוא מגיע אליו |
+| 12.1-15.2 | The full map, water moving | כחול זורם לים התיכון. ורוד זורם לים המלח |
+| 15.6-21.3 | Everything but the pink dims, a big 46% | הכי הפתיע אותי: 46% מהשטח זורם פנימה, לים המלח, ולא מגיע לים |
+| 21.8-24.1 | Colours back, Nazareth and Afula ringed | נצרת ועפולה רחוקות 9 קילומטרים |
+| 24.4-26.3 | A drop runs from Nazareth to the sea at Haifa | הגשם של נצרת מגיע לים התיכון |
+| 26.8-28.8 | A drop runs from Afula down the Jordan to the Dead Sea | הגשם של עפולה מגיע לים המלח |
+| 29.7-32.8 | Both routes stay on the map | רק שרוב הנחלים האלה יבשים כמעט כל השנה (GUESS, to confirm) |
+| 33.6-36.4 | The map | חפשו את היישוב שלכם, ותראו לאן הגשם שלכם הולך |
+| 36.8-40.8 | End card, silent | לאן הולך הגשם שלכם? yonatanback.com/streams |
 
 ## The opening line
 

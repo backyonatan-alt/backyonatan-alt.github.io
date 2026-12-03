@@ -12,18 +12,22 @@ let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=
 const args=process.argv.slice(2),COVER=args.includes('cover'),FEED=args.includes('45'),H=FEED?1350:1920;
 const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
 // Lines: [start, end, subtitle]. The subtitle is what Yonatan says. {P} and {K} are filled from the page's own numbers.
-// DRAFT TIMING: these times are a guess at reading speed. Replace them with the pauses in his recording (see script.md).
+// TIMING: taken from the pauses in Yonatan's recording of 3 Dec 2026 (voice/narration.m4a, 37.2 s, kept out of the repo).
+// The video clock is the recording's clock. A new recording means new times here and in T.
+// Line 7 was recorded short. Its wording here is a guess until Yonatan confirms it (see script.md).
 const SC=[
- [0.3,5.2,'בסערה האחרונה, עם כל הגשם<br>והשיטפונות, שאלתי את עצמי:<br>לאן כל המים האלה הולכים?'],
- [5.4,10.4,'אז בניתי מפה של כל הנחלים בארץ.<br>כל נחל צבוע לפי הים שהוא מגיע אליו'],
- [10.6,14.2,'<em class="b">כחול</em> זורם לים התיכון.<br><em class="p">ורוד</em> זורם לים המלח'],
- [14.4,19.6,'הכי הפתיע אותי: <em class="p">{P} מהשטח</em><br>זורם פנימה, לים המלח,<br>ולא מגיע לים'],
- [19.8,23.6,'נצרת ועפולה רחוקות {K} קילומטרים.<br>הגשם של נצרת מגיע <em class="b">לים התיכון</em>'],
- [23.8,28.0,'הגשם של עפולה<br>מגיע <em class="p">לים המלח</em>'],
- [28.2,33.6,'רק שרוב הנחלים האלה יבשים<br>כמעט כל השנה. זה חישוב לפי<br>גובה פני השטח, לא מדידה של מים'],
- [33.8,36.6,'חפשו את היישוב שלכם, ותראו<br>לאן הגשם שלכם הולך']];
+ [0.75,6.95,'בסערה האחרונה, עם כל הגשם<br>והשיטפונות, שאלתי את עצמי:<br>לאן כל המים האלה הולכים?'],
+ [7.1,11.7,'אז בניתי מפה של כל הנחלים בארץ.<br>כל נחל צבוע לפי הים שהוא מגיע אליו'],
+ [12.0,15.3,'<em class="b">כחול</em> זורם לים התיכון.<br><em class="p">ורוד</em> זורם לים המלח'],
+ [15.48,21.45,'הכי הפתיע אותי: <em class="p">{P} מהשטח</em><br>זורם פנימה, לים המלח,<br>ולא מגיע לים'],
+ [21.7,24.2,'נצרת ועפולה רחוקות<br>{K} קילומטרים'],
+ [24.3,26.42,'הגשם של נצרת<br>מגיע <em class="b">לים התיכון</em>'],
+ [26.66,28.9,'הגשם של עפולה<br>מגיע <em class="p">לים המלח</em>'],
+ [29.62,32.92,'רק שרוב הנחלים האלה<br>יבשים כמעט כל השנה'],
+ [33.5,36.46,'חפשו את היישוב שלכם, ותראו<br>לאן הגשם שלכם הולך']];
 if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});   // the feed cut has a narrow text column: let the lines wrap on their own
-const T={fill:5.4,pink:14.4,back:19.8,drop1:20.4,drop2:23.8,END:36.9,DUR:40.9};
+// fill..fillEnd: the streams draw themselves under the first two lines (the page's 4.5 s opening, slowed to fit the narration)
+const T={fill:0.3,fillEnd:11.4,names:4.6,pink:15.5,back:21.55,drop1:24.35,drop2:26.72,END:36.8,DUR:40.8};
 // layout: 9:16 has the subtitles above a centred map; 4:5 has the map on the left and the subtitles beside it
 const L=FEED?{mw:500,mx:30,my:70,capTop:150,capR:40,capL:570,capF:47,tagTop:88,bigTop:640,bigR:40,bigF:150,srcTop:1206,srcR:40,srcL:570}
             :{mw:600,mx:240,my:440,capTop:176,capR:60,capL:60,capF:58,tagTop:112,bigTop:846,bigR:742,bigF:118,srcTop:392,srcR:60,srcL:60};
@@ -62,7 +66,8 @@ window.nums={pct:PCT,km:KM,nazareth:na.r,afula:af.r};
 $('rpct').textContent=PCT;SC.forEach(function(s){s[2]=s[2].replace('{P}',PCT).replace('{K}',KM)});
 var css0={},R=document.documentElement.style,st={fill:0,pink:0,back:0,d1:0,d2:0},BIG0=null,baked=null;
 ['--med','--red','--out'].forEach(function(k){css0[k]=R.getPropertyValue(k)});
-function redraw(){land();ptr=0;grow(order.length);drawTop();if(baked)bake(baked)}
+function rings(){var g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);[na,af].forEach(function(t){var q=xy(t.lat,t.lon);g.strokeStyle='rgba(6,10,19,.9)';g.lineWidth=3;g.beginPath();g.arc(q[0],q[1],5,0,7);g.stroke();g.strokeStyle='#fff';g.lineWidth=1.4;g.beginPath();g.arc(q[0],q[1],5,0,7);g.stroke()})}
+function redraw(){land();ptr=0;grow(order.length);drawTop();if(st.back)rings();if(baked)bake(baked)}
 // a finished drop line, kept on the label layer so the next drop can start
 function bake(tr){var g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.lineCap='round';g.lineJoin='round';g.beginPath();
  tr.pts.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1])});
@@ -71,15 +76,16 @@ function bake(tr){var g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.li
 var NAMES=STREAMS.splice(0,STREAMS.length);size();land();ptr=0;rev0=0;drawTop();
 // one frame of video at time t (seconds). Frames must be asked for in order.
 window.reel=function(t){
- __t=1000+t*1000;
+ // virtual page time: slowed while the streams draw themselves, real speed after that
+ var K=4.5/(T.fillEnd-T.fill);__t=1000+1000*(t<T.fill?0:t<T.fillEnd?(t-T.fill)*K:(T.fillEnd-T.fill)*K+(t-T.fillEnd));
  if(t>=T.fill&&!st.fill){st.fill=1;land();ptr=0;rev0=0}
- if(t>=T.fill+1.6&&NAMES.length){NAMES.forEach(function(s){STREAMS.push(s)});NAMES=[];drawTop()}
+ if(t>=T.names&&NAMES.length){NAMES.forEach(function(s){STREAMS.push(s)});NAMES=[];drawTop()}
  if(t>=T.pink&&!st.pink){st.pink=1;R.setProperty('--med','#1c3b57');R.setProperty('--red','#1d4a38');R.setProperty('--out','#2c313b');
   BIG0=BIG;var b={};for(var k in BIG)if(k.charAt(0)==='2')b[k]=BIG[k];BIG=b;redraw()}
  if(t>=T.back&&!st.back){st.back=1;for(var k in css0)R.setProperty(k,css0[k]);BIG=BIG0;
   LABELS.push(['נצרת',na.lat,na.lon],['עפולה',af.lat,af.lon]);redraw()}
- if(t>=T.drop1&&!st.d1){st.d1=1;drop(na.lat,na.lon,na.n);trail.dur=2500}
- if(t>=T.drop2&&!st.d2){st.d2=1;baked=trail;bake(baked);drop(af.lat,af.lon,af.n);trail.dur=3300}
+ if(t>=T.drop1&&!st.d1){st.d1=1;drop(na.lat,na.lon,na.n);trail.dur=2150}
+ if(t>=T.drop2&&!st.d2){st.d2=1;baked=trail;bake(baked);drop(af.lat,af.lon,af.n);trail.dur=3000}
  if(st.fill)frame(__t);
  var s=null;for(var i=0;i<SC.length;i++)if(t>=SC[i][0]&&t<SC[i][1])s=SC[i];
  if(s){$('rcap').innerHTML=s[2];$('rcap').style.opacity=ease((t-s[0])/0.3)*ease((s[1]-t)/0.25)}else $('rcap').style.opacity=0;

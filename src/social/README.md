@@ -57,11 +57,14 @@ Run: `NODE_PATH=$(npm root -g) node reel.js [45]` (needs @fontsource/heebo and @
 `node reel.js card` makes the still. Add times such as `2,9,15` to get preview stills. `script.md` has the subtitle lines.
 Posts are in `launch/block-posts.md`.
 
-## Streams reel (Hebrew, draft 2 Dec 2026)
+## Streams reel (Hebrew, voice cuts 3 Dec 2026)
 
-`reel/streams/reel.js` films the streams article's own page: it loads the built `streams/index.html`, swaps the page clock for a virtual one and draws every frame at an exact time. Scenes: the empty map, the streams drawing themselves from source to sea, the Dead Sea share (everything else dims, 46%), a drop from Nazareth and a drop from Afula, the "this is a calculation, most of these streams are dry" line, end card.
-Status: draft. `script.md` has the narration for Yonatan to edit and record; the line times in `reel.js` are a guess until then. The first line is his own reason: the storm, all the rain and the floods. The draft cuts (40.9 s, silent) are not in the repo.
+`reel/streams/reel.js` films the streams article's own page: it loads the built `streams/index.html`, swaps the page clock for a virtual one and draws every frame at an exact time. Scenes: the streams drawing themselves from source to sea under the first two lines (the page's 4.5 s opening slowed to about 11 s), the Dead Sea share (everything else dims, 46%), a drop from Nazareth and a drop from Afula, the "most of these streams are dry" line, end card. A line on screen says throughout that this is a calculation from elevation, not a measurement.
+- `streams-reel-voice-9x16.mp4` and `streams-reel-voice-4x5.mp4`: 40.8 s, Yonatan's own narration, subtitles burnt in. Not in the repo until he has watched them.
+- Line times (`SC`, `T` in `reel.js`) come from the pauses in his recording (`voice/narration.m4a`, kept out of the repo). The first line is his own reason for the story: the storm, all the rain and the floods.
+- Open: what he said in the seventh line (recorded shorter than the script). See `script.md`.
 Run: `python3 src/streams/build.py site`, then `NODE_PATH=$(npm root -g) node reel.js [45]` (needs @fontsource/heebo and @fontsource/ibm-plex-sans-hebrew), then
-`ffmpeg -framerate 30 -i f/%04d.jpg -f lavfi -i anullsrc=r=44100:cl=stereo -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -movflags +faststart out.mp4` (use `f45/` for the feed cut), or the voice line from the settlements reel once there is a recording.
-`node reel.js cover` makes `cover.jpg`. Add times such as `2,16,26` to get preview stills.
+`ffmpeg -framerate 30 -i f/%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 21 v.mp4` (use `f45/` for the feed cut) and
+`ffmpeg -i v.mp4 -i voice/narration.m4a -filter_complex "[1:a]highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -shortest -movflags +faststart out.mp4`.
+`node reel.js cover` makes `cover.jpg`. Add times such as `2,18,26` to get preview stills.
 Posts are in `launch/streams-posts.md`.

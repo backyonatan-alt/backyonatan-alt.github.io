@@ -10,3 +10,6 @@ src/social/reel/block/_*
 __pycache__/
 src/streams/draft.html
 src/social/reel/streams/streams-reel-draft-*.mp4
+src/social/reel/streams/voice/
+src/social/reel/streams/f*/
+src/social/reel/streams/p*.png
