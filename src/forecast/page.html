@@ -60,8 +60,8 @@ svg .ink{fill:var(--ink);font-weight:700}
 .play input{flex:1;min-width:80px;accent-color:var(--hi);direction:ltr}
 .ends{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted);margin:-4px 0 6px;padding:0 4px 0 92px}.ends b{font-weight:400;min-width:12px;text-align:center}.ends b.on{color:var(--hi);font-weight:700}#fm.dark .ends{color:#a9b4cc}
 .when{font-family:var(--display);font-weight:800;font-size:22px;margin:2px 0 6px}
-.ramp{display:flex;direction:ltr;margin:10px 0 4px;font-size:11px;color:var(--muted)}
-.ramp span{flex:1;text-align:left}.ramp i{display:block;height:10px;margin-bottom:2px}
+.ramp{direction:ltr;margin:10px 0 4px;font-size:11px;color:var(--muted)}
+.ramp i{display:block;height:10px;margin-bottom:2px;border-radius:2px}.ramp div{display:flex;justify-content:space-between}
 .dotk{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:#60a5d8;margin-left:5px;vertical-align:-1px}
 #fm.dark{background:#0e1730;color:#e9edf7;border-radius:14px;padding:16px 14px 14px;margin-left:-8px;margin-right:-8px}
 #fm.dark .st,#fm.dark .ramp{color:#a9b4cc}#fm.dark .st b{color:#fff}#fm.dark .maps h4.ai{color:#ff8a6b}
@@ -261,15 +261,16 @@ chart1();chart2();chart4();
 const GRID=/*GRID*/, MAP=/*MAP*/;
 const LOOK=new URLSearchParams(location.search).get('look')||'light';   // draft only: ?look=dark
 const STN={'Dec 26-29':'26-29 בדצמבר','Byron':'ביירון, 7-12 בדצמבר','Jan 12-13':'12-13 בינואר'};
-// rain classes: stepped on purpose, so a change of class is visible when the map plays
+// continuous colour ramp through these anchor amounts (mm). Strong contrast between anchors so change shows while it plays.
 const CUTS=[1,10,25,50,75,100,150];
 const RAMPS={light:[[246,243,236],[216,232,242],[164,205,231],[96,165,216],[44,120,190],[26,76,154],[60,42,140],[108,28,138]],
              dark:[[14,23,48],[24,48,96],[28,84,150],[32,132,196],[64,188,226],[150,226,244],[236,246,170],[255,255,255]]};
 const STOPS=RAMPS[LOOK], INK=LOOK=='dark'?'#e9edf7':'#1d2230', BG=LOOK=='dark'?'#0e1730':'#f6f3ec';
 if(LOOK=='dark')$('fm').classList.add('dark');
-function rgb(v){let i=0;while(i<CUTS.length&&v>=CUTS[i])i++;return STOPS[i]}
-const col=v=>'rgb('+rgb(v).join(',')+')';
-$('ramp').innerHTML=STOPS.map((c,i)=>'<span><i style="background:rgb('+c.join(',')+')"></i>'+(i==0?'0':CUTS[i-1])+'</span>').join('');
+const ANCH=[0].concat(CUTS);
+function rgb(v){v=Math.max(0,Math.min(150,v));let i=1;while(i<ANCH.length-1&&v>ANCH[i])i++;const t=(v-ANCH[i-1])/(ANCH[i]-ANCH[i-1]),c=STOPS[i-1],d=STOPS[i];return [c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t,c[2]+(d[2]-c[2])*t]}
+const col=v=>'rgb('+rgb(v).map(Math.round).join(',')+')';
+$('ramp').innerHTML='<i style="background:linear-gradient(90deg,'+STOPS.map((c,i)=>'rgb('+c.join(',')+') '+(i*100/7)+'%').join(',')+')"></i><div>'+ANCH.map(v=>'<span>'+v+'</span>').join('')+'</div>';
 const PX=lon=>(lon-MAP.P.lon0)*MAP.P.k*MAP.P.S, PY=lat=>(MAP.P.lat0-lat)*MAP.P.S;
 const NLA=16,NLO=7,LA0=29.5,LO0=34.25, MH=784, RW=158, RH=392;        // field is computed at 79x196 and scaled up
 const LAND=new Path2D(MAP.isr+MAP.pal);
@@ -317,9 +318,8 @@ function showFrame(){
   set('when',lead==7?'שבוע לפני הסערה':lead==1?'יום לפני הסערה':lead+' ימים לפני הסערה'); $('sl').value=pos;
 }
 function stop(){playing=false;$('pl').textContent='▶ נגן'}
-const MOVE=800,HOLD=700;let clock=0;
-function tick(ts){if(!playing)return;if(!last)last=ts;clock+=ts-last;last=ts;const i=Math.floor(clock/(MOVE+HOLD)),u=Math.min(1,(clock-i*(MOVE+HOLD))/MOVE);pos=Math.min(6,i+u*u*(3-2*u));showFrame();if(pos>=6){stop();return}requestAnimationFrame(tick)}
-function play(){if(playing){stop();return} if(pos>=6)pos=0; clock=Math.round(pos)*(MOVE+HOLD)+(pos>0?MOVE:0); playing=true;last=0;$('pl').textContent='❚❚ עצור';requestAnimationFrame(tick)}
+function tick(ts){if(!playing)return;if(!last)last=ts;pos=Math.min(6,pos+(ts-last)/1300);last=ts;showFrame();if(pos>=6){stop();return}requestAnimationFrame(tick)}
+function play(){if(playing){stop();return} if(pos>=6)pos=0; playing=true;last=0;$('pl').textContent='❚❚ עצור';requestAnimationFrame(tick)}
 function setStorm(k){stop();storm=k;pos=0;makeLattice();buildMap('ai');buildMap('ifs');showFrame();
   const a=stat('ai',7).share,b=stat('ifs',7).share,pp=x=>Math.round(100*x)+'%';
   set('tm','שבוע לפני הסערה, מודל ה-AI חזה '+pp(a)+' מהגשם שנמדד בתחנות. המודל הפיזיקלי חזה '+pp(b));

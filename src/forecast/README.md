@@ -71,6 +71,11 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   the stations with a bar (this replaced the average miss); playback moves and then holds on each day; days 7 to 1
   numbered under the slider, left to right. He has not confirmed it or picked light or dark yet.
 
+- Yonatan's pick (3 Dec 2026): he liked the smooth continuous flow better than the stepped classes with holds,
+  but with the stronger colours of the stepped version. So: continuous ramp through the same anchors
+  (light blue to deep blue to purple), continuous playback, no holds. Do not bring back steps or holds.
+  The share number and bar under each map and the numbered days stayed.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
