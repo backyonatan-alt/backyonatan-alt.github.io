@@ -89,6 +89,10 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   (Rosh Haniqra, Merom Golan Picman, Afula Nir HaEmek, Zefat Har Kenaan), and so does Qevuzat Yavne.
   Not checked: where each station sits. They are drawn at the town centre of the same name.
 
+- Hook (Yonatan's, 3 Dec 2026): the page opens with "הידעתם שכמעט כל תחזית מזג אוויר בעולם נשענת על אותו קומץ מודלים?"
+  then "בדקתי ארבעה מהם מול הגשם שירד כאן בחורף שעבר. אחד מהם הוא AI." He first wrote "the same four models";
+  that is not accurate (there are more global models, four were tested), so it says "קומץ". The map follows, then Byron.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
