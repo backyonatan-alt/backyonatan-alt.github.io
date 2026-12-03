@@ -17,7 +17,7 @@ LANG = {
   'en': dict(dir='ltr', url=U, out='../../flyers/index.html', img=U + 'preview.png', locale='en_US', back='../', alt=('he/', 'he', 'עברית'),
              T="Frequent Flyers", D="An NBA team flies 45,000 miles a season. Watch all 30 teams do it on one animated map, then see what the miles actually cost. Four seasons, 4,920 road games."),
   'he': dict(dir='rtl', url=U + 'he/', out='../../flyers/he/index.html', img=U + 'he/preview.png', locale='he_IL', back='../../he/', alt=('../', 'en', 'English'),
-             T="נוסעים מתמידים", D="קבוצת NBA טסה 45,000 מייל בעונה. צפו בכל 30 הקבוצות עושות את זה על מפה מונפשת אחת, ואז תראו כמה המיילים באמת עולים. ארבע עונות, 4,920 משחקי חוץ."),
+             T="נוסעים מתמידים", D="קבוצת NBA טסה 72,000 ק\"מ בעונה. צפו בכל 30 הקבוצות עושות את זה על מפה מונפשת אחת, ואז תראו כמה הטיסות באמת עולות. ארבע עונות, 4,920 משחקי חוץ."),
 }
 for lang, L in LANG.items():
     page = fill(src, STR[lang], lang, L['dir'], *L['alt'])

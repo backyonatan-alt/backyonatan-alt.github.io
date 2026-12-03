@@ -169,7 +169,7 @@ const D={{DATA}};
 const COST={{COST}};
 </script>
 <script>
-const L_=/*STR*/null;
+const L_=/*STR*/null,UF=L_.uf; // distance unit: miles on the English page, km on the Hebrew one
 (function(){
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,7 +269,7 @@ TEAMS.forEach(t=>{sel.add(new Option(t.name,t.id));sel2.add(new Option(t.name,t.
 function hud(){
   let miles=0,fl=0;const list=focus?[focus]:TEAMS;
   list.forEach(t=>t.g.forEach(g=>{if(g[1]<=tau){miles+=g[5];if(g[5]>0)fl++}}));
-  $('hDate').textContent=dateOf(Math.min(DAYS,Math.floor(tau)));$('hMiles').textContent=fmt(miles);$('hFlights').textContent=fmt(fl);$('day').value=tau;
+  $('hDate').textContent=dateOf(Math.min(DAYS,Math.floor(tau)));$('hMiles').textContent=fmt(miles*UF);$('hFlights').textContent=fmt(fl);$('day').value=tau;
 }
 function frame(){hero.size();hero.draw(tau,focus);hud()}
 function loop(now){
@@ -285,10 +285,10 @@ if(reduce)tau=DAYS+1;else playing=true;setPlay(playing);last=performance.now();r
 /* ---------- chapter 1: bars ---------- */
 (function(){
   const s=$('bars'),sorted=[...TEAMS].sort((a,b)=>b.miles-a.miles),W=900,L=60,R=70,rowH=23,top=24;
-  const x=d3.scaleLinear().domain([0,60000]).range([L,W-R]);
+  const x=d3.scaleLinear().domain([0,L_.xmax]).range([L,W-R]);
   let g='';
-  [10000,20000,30000,40000,50000].forEach(v=>{g+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+(top-6)+'" y2="'+(top+rowH*30)+'" stroke="#d8d6cc"/><text class="mono mu" x="'+x(v)+'" y="'+(top-10)+'" text-anchor="middle">'+(v/1000)+'k</text>'});
-  sorted.forEach((t,i)=>{const y=top+i*rowH;g+='<text class="mono" x="'+(L-8)+'" y="'+(y+15)+'" text-anchor="end">'+t.id+'</text><rect x="'+L+'" y="'+(y+3)+'" width="'+(x(t.miles)-L)+'" height="'+(rowH-7)+'" fill="'+col(t)+'"/><text class="mono" x="'+(x(t.miles)+6)+'" y="'+(y+15)+'" fill="#141a2a">'+fmt(t.miles)+'</text><text class="mono mu" x="'+(W-4)+'" y="'+(y+15)+'" text-anchor="end">'+t.tz+'</text>'});
+  L_.ticks.forEach(v=>{g+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+(top-6)+'" y2="'+(top+rowH*30)+'" stroke="#d8d6cc"/><text class="mono mu" x="'+x(v)+'" y="'+(top-10)+'" text-anchor="middle">'+(v/1000)+'k</text>'});
+  sorted.forEach((t,i)=>{const y=top+i*rowH;g+='<text class="mono" x="'+(L-8)+'" y="'+(y+15)+'" text-anchor="end">'+t.id+'</text><rect x="'+L+'" y="'+(y+3)+'" width="'+(x(t.miles*UF)-L)+'" height="'+(rowH-7)+'" fill="'+col(t)+'"/><text class="mono" x="'+(x(t.miles*UF)+6)+'" y="'+(y+15)+'" fill="#141a2a">'+fmt(t.miles*UF)+'</text><text class="mono mu" x="'+(W-4)+'" y="'+(y+15)+'" text-anchor="end">'+t.tz+'</text>'});
   g+='<text class="mono mu" x="'+(W-4)+'" y="'+(top-10)+'" text-anchor="end">TZ</text>';
   s.innerHTML=g;s.setAttribute('viewBox','0 0 '+W+' '+(top+rowH*30+6));
 })();
@@ -301,7 +301,7 @@ function frame2(){
   let miles=0,n=0,where='';T2.g.forEach(g=>{if(g[1]<=tau2){miles+=g[5];n++}});
   const g=T2.g[Math.max(0,s.i)];
   if(s.f){const nx=T2.g[s.i+1];where=L_.flying+CITYN[nx[0]]+(nx[2]?L_.homep:'')}else if(s.i<0)where=L_.start;else where=(g[2]?L_.vs:L_.at)+g[7]+' · '+CITYN[g[0]];
-  $('tDate').textContent=dateOf(Math.min(DAYS,Math.floor(tau2)));$('tMiles').textContent=fmt(miles);$('tGame').textContent=L_.of82.replace('{n}',n);$('tWhere').textContent=where;$('day2').value=tau2;
+  $('tDate').textContent=dateOf(Math.min(DAYS,Math.floor(tau2)));$('tMiles').textContent=fmt(miles*UF);$('tGame').textContent=L_.of82.replace('{n}',n);$('tWhere').textContent=where;$('day2').value=tau2;
 }
 function loop2(now){if(play2){tau2+=Math.min(.1,(now-last2)/1000)*6;if(tau2>=DAYS+1){tau2=DAYS+1;setPlay2(false)}frame2()}last2=now;requestAnimationFrame(loop2)}
 function setPlay2(p){play2=p;$('play2').textContent=p?L_.pause:tau2>=DAYS+1?L_.replay:L_.play}
@@ -311,7 +311,7 @@ requestAnimationFrame(loop2);
 function showTeam(id){
   const t=TEAMS.find(x=>x.id===id);T2=t;tau2=reduce?DAYS+1:0;setPlay2(!reduce);frame2();
   const road=t.g.filter(g=>!g[2]).length,home=t.g.length-road;
-  $('tiles').innerHTML='<div><b>'+fmt(t.miles)+'</b><span>'+L_.ti[0]+'</span></div><div><b>'+t.tz+'</b><span>'+L_.ti[1]+'</span></div><div><b>'+t.b2b+'</b><span>'+L_.ti[2]+'</span></div><div><b><bdi dir="ltr">'+fmt(t.maxleg[0])+' mi</bdi></b><span>'+L_.ti[3]+'<bdi dir="ltr">'+t.maxleg[1].replace('>','→')+'</bdi>'+'</span></div><div><b>'+Math.round(t.miles/road)+'</b><span>'+L_.ti[4]+'</span></div><div><b>'+home+' / '+road+'</b><span>'+L_.ti[5]+'</span></div>';
+  $('tiles').innerHTML='<div><b>'+fmt(t.miles*UF)+'</b><span>'+L_.ti[0]+'</span></div><div><b>'+t.tz+'</b><span>'+L_.ti[1]+'</span></div><div><b>'+t.b2b+'</b><span>'+L_.ti[2]+'</span></div><div><b><bdi dir="ltr">'+fmt(t.maxleg[0]*UF)+L_.mi+'</bdi></b><span>'+L_.ti[3]+'<bdi dir="ltr">'+t.maxleg[1].replace('>','→')+'</bdi>'+'</span></div><div><b>'+Math.round(t.miles*UF/road)+'</b><span>'+L_.ti[4]+'</span></div><div><b>'+home+' / '+road+'</b><span>'+L_.ti[5]+'</span></div>';
   $('cal').innerHTML=t.g.map(g=>'<i class="'+(g[2]?'':'a')+(g[4]===0?' b':'')+'" title="'+dateOf(g[1])+' '+(g[2]?L_.vs:L_.at)+g[7]+'"></i>').join('');
 }
 sel2.addEventListener('change',()=>showTeam(sel2.value));

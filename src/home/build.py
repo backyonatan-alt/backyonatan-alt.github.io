@@ -69,7 +69,7 @@ STORIES = [
        t_en='Frequent Flyers',
        b_en='An NBA team flies 45,000 miles a season. Watch all 30 do it on one animated map, then see what the miles actually cost.',
        t_he='נוסעים מתמידים',
-       b_he='קבוצת NBA טסה 45,000 מייל בעונה. צפו בכל 30 הקבוצות עושות את זה על מפה מונפשת אחת, ואז ראו כמה המיילים באמת עולים.'),
+       b_he='קבוצת NBA טסה 72,000 ק"מ בעונה. צפו בכל 30 הקבוצות עושות את זה על מפה מונפשת אחת, ואז ראו כמה הטיסות באמת עולות.'),
   dict(slug='dogfight', lang='en', langs=['en', 'he'], paths={'he': 'dogfight/he/'}, img_en='dogfight/preview.png', img_he='dogfight/he/preview.png',
        alt='Dogfight Ground School title card: a blue jet follows a red jet around a turn over the sea',
        t_en='Dogfight Ground School',

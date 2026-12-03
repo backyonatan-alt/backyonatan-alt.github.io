@@ -76,7 +76,7 @@ In both languages: settlements, streams, forecast, block, ships, cousins, dogfig
 
 ## Flyers notes
 
-- Two languages from one source: `strings.json` (`L_` in the page). Hebrew at `/flyers/he/`, no chapter numbers. Team and city names stay in English on both pages; distances stay in miles (the Hebrew text says a mile is 1.6 km). Maps, charts and sliders run left to right in both languages.
+- Two languages from one source: `strings.json` (`L_` in the page). Hebrew at `/flyers/he/`, no chapter numbers. Team and city names stay in English on both pages. Distances are miles on the English page and km on the Hebrew one: the data stays in miles and the page multiplies by `uf` from `strings.json`; the round figures in the Hebrew text are typed in km (72,000 a season, 92,000 Spurs, 57,000 Pistons, gap about 35,000). Maps, charts and sliders run left to right in both languages.
 - Data comes from ESPN schedules via sportsdataverse (GitHub release `espn_nba_schedules`, files `nba_schedule_<year>.csv`, year = season end). `src/flyers/travel.py <csv>` computes each team's arena-to-arena route, miles, time zone changes and per-game rest; `pool.py` pools four seasons and fits the logistic model behind chapter 3. `data.json` holds the 2024-25 routes, `cost.json` the pooled road-game splits.
 - Map: `map.json` is US states (us-atlas 10m, simplified) plus Canada and Mexico outlines (world-atlas 110m). Paris and Mexico City games sit off the map as edge labels. d3 v7 from cdnjs does the projection.
 - Hero animation shows each flight for about six days then fades it; the full-season hairball is a static figure in chapter 1. One color for all teams, amber for the picked team. East/West colors are used only in the bar chart.
