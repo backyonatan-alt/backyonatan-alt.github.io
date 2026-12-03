@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),RTL=document.documentElement.dir==='rtl';
 const KT=0.5144,G=9.81,VS=150*KT;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,25 +16,25 @@ function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;retu
     let g='<g class="grid">';
     for(let d=0;d<=25;d+=5)g+='<line x1="'+L+'" x2="'+(W-Rt)+'" y1="'+sy(d)+'" y2="'+sy(d)+'"/><text class="t-mu" x="'+(L-8)+'" y="'+(sy(d)+4)+'" text-anchor="end">'+d+'</text>';
     for(let v=200;v<=700;v+=100)g+='<text class="t-mu" x="'+sx(v)+'" y="'+(H-B+18)+'" text-anchor="middle">'+v+'</text>';
-    g+='</g><text class="t-mu" x="'+(W-Rt)+'" y="'+(H-8)+'" text-anchor="end">airspeed, knots</text><text class="t-mu" x="'+L+'" y="12">turn rate, degrees per second</text>';
+    g+='</g><text class="t-mu" x="'+(W-Rt)+'" y="'+(H-8)+'" text-anchor="end">{{c_x}}</text><text class="t-mu" x="'+L+'" y="12">{{c_y}}</text>';
     let p='';for(let v=x0;v<=x1;v+=5)p+=(p?'L':'M')+sx(v).toFixed(1)+','+sy(rateDeg(v)).toFixed(1);
     g+='<path d="'+p+'" class="s-me"/>';
-    g+='<line class="s-dim" x1="'+sx(450)+'" x2="'+sx(450)+'" y1="'+sy(rateDeg(450))+'" y2="'+sy(0)+'"/><text x="'+(sx(450)+6)+'" y="'+(sy(rateDeg(450))-8)+'">corner speed</text>';
-    g+='<circle class="f-bd" r="5" cx="'+sx(584)+'" cy="'+sy(rateDeg(584))+'"/><text class="t-bd" x="'+(sx(584)+8)+'" y="'+(sy(rateDeg(584))-8)+'">the screenshot</text>';
+    g+='<line class="s-dim" x1="'+sx(450)+'" x2="'+sx(450)+'" y1="'+sy(rateDeg(450))+'" y2="'+sy(0)+'"/><text x="'+(sx(450)+6)+'" y="'+(sy(rateDeg(450))-8)+'">{{c_corner}}</text>';
+    g+='<circle class="f-bd" r="5" cx="'+sx(584)+'" cy="'+sy(rateDeg(584))+'"/><text class="t-bd" x="'+(sx(584)+8)+'" y="'+(sy(rateDeg(584))-8)+'">{{c_shot}}</text>';
     g+='<line stroke="currentColor" stroke-width="1.5" x1="'+sx(k)+'" x2="'+sx(k)+'" y1="'+T+'" y2="'+sy(0)+'"/><circle class="f-ink" r="5" cx="'+sx(k)+'" cy="'+sy(rateDeg(k))+'"/>';
     $('chart').innerHTML=g;
   }
   function circ(r){
     const s=0.088,pr=Math.min(r*s,78),big=r*s>78;
     let g='<circle cx="85" cy="85" r="'+pr.toFixed(1)+'" class="s-me"'+(big?' stroke-dasharray="4 4"':'')+'/>';
-    g+='<text class="t-me" x="85" y="89" text-anchor="middle">your turn circle</text>';
-    g+='<line stroke="currentColor" stroke-width="3" x1="180" x2="180" y1="'+(160-2100*s).toFixed(1)+'" y2="160"/><text x="190" y="'+(164-1050*s).toFixed(1)+'">2.1 km</text>';
+    g+='<text class="t-me" x="85" y="89" text-anchor="middle">{{c_circ}}</text>';
+    g+='<line stroke="currentColor" stroke-width="3" x1="180" x2="180" y1="'+(160-2100*s).toFixed(1)+'" y2="160"/><text x="190" y="'+(164-1050*s).toFixed(1)+'">{{c_21}}</text>';
     $('circ').innerHTML=g;
   }
   function upd(){
     const k=+$('spd').value,v=k*KT,w=maxRate(v),r=v/w;
-    $('spdV').textContent=k;$('oRate').textContent=(w*180/Math.PI).toFixed(1)+'°/s';
-    $('oRad').textContent=Math.round(r/10)*10+' m';$('oT').textContent=(Math.PI/w).toFixed(1)+' s';
+    $('spdV').textContent=k;$('oRate').textContent=(w*180/Math.PI).toFixed(1)+'{{u_degs}}';
+    $('oRad').textContent=Math.round(r/10)*10+'{{u_m}}';$('oT').textContent=(Math.PI/w).toFixed(1)+'{{u_s}}';
     chart(k);circ(r);
   }
   $('spd').addEventListener('input',upd);upd();
@@ -48,7 +48,7 @@ function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;retu
 })();
 
 /* ================= 3D ================= */
-if(!window.THREE){document.querySelectorAll('.stage').forEach(s=>s.insertAdjacentHTML('beforeend','<p class="nogl">The 3D clip could not load in this browser.</p>'));return}
+if(!window.THREE){document.querySelectorAll('.stage').forEach(s=>s.insertAdjacentHTML('beforeend','<p class="nogl">{{nogl}}</p>'));return}
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
 const P={fog:0x9cc9ea,fogNF:[130,420],ground:0x2a6fa6,grid:0x9ccbe6,gridOp:.2,hemi:[0xffffff,0x4f86b5,.95],sun:.9,me:0x1556b0,bd:0xd23a24,body:0xb3bec6,under:0xe3e9ed,trailOp:.36,edgeMix:.8,shadow:.22,drop:0xffffff,cloud:[0xffffff,.5]};
 const JET=1.3,WING=3.05*JET;
@@ -125,40 +125,40 @@ function halfLoop(dir){ // dir 1 = Immelmann (up), -1 = Split-S (down)
     up:t=>{const [k,v]=seg(t);if(k===0){const ro=Math.PI*clamp((v-8)/(L1-12),0,1),e=(1-Math.cos(ro))/2*Math.PI;return V(0,Math.cos(e),Math.sin(e))}if(k===1)return V(-Math.sin(v),-Math.cos(v),0);return V(0,1,0)}};
 }
 const MV={
-  yoyo:{name:'High yo-yo',dur:10,g:45,alt:y=>6600+y*250,burn:{me:.3,bd:.65},
-    steps:['Ease the roll so your wings are about halfway to level.','Pull. The nose goes up and outside the turn, and speed drops.','As the bandit passes below your nose, roll back toward it and pull down onto its tail.'],at:[0,.24,.56],
+  yoyo:{name:'{{mv_yoyo}}',dur:10,g:45,alt:y=>6600+y*250,burn:{me:.3,bd:.65},
+    steps:['{{st_yoyo1}}','{{st_yoyo2}}','{{st_yoyo3}}'],at:[0,.24,.56],
     read:lin([[0,550,2],[.2,535,4.5],[.5,440,3],[.75,450,6],[1,460,5]]),
     cam:{t:[6,16,8],r:78,h:24,a0:.15,sw:1.3},
     jets:[{who:'bd',fn:t=>{const th=-.5+2.5*t;return V(30*Math.cos(th),12,30*Math.sin(th))}},
           {who:'me',fn:polar([[0,-1.3,31,12],[.2,-.55,33.5,13.5],[.38,.05,37,21],[.54,.55,37.5,27],[.7,1.0,35,24.5],[.85,1.35,32,18],[1,1.62,30,12.6]])}]},
-  lowyoyo:{name:'Low yo-yo',dur:10,g:45,alt:y=>6600+y*250,burn:{me:.8,bd:.6},
-    steps:['Roll a little past the bandit so your nose points below and ahead of it (lead).','Pull. You dive across the inside of the turn and gain speed.','Roll back, pull up to the bandit. Don\'t hold the dive long or you\'ll overshoot.'],at:[0,.28,.66],
+  lowyoyo:{name:'{{mv_lowyoyo}}',dur:10,g:45,alt:y=>6600+y*250,burn:{me:.8,bd:.6},
+    steps:['{{st_lowyoyo1}}','{{st_lowyoyo2}}','{{st_lowyoyo3}}'],at:[0,.28,.66],
     read:lin([[0,420,4],[.3,470,3],[.55,500,4],[.8,470,6.5],[1,455,5]]),
     cam:{t:[4,12,8],r:78,h:30,a0:.15,sw:1.3},
     jets:[{who:'bd',fn:t=>{const th=-.4+2.5*t;return V(30*Math.cos(th),16,30*Math.sin(th))}},
           {who:'me',fn:polar([[0,-1.3,31,16],[.18,-.75,30,14],[.35,-.25,26.5,9.5],[.52,.35,24,7],[.7,1.0,26,10],[.86,1.4,28.5,14],[1,1.68,29.6,15.6]])}]},
-  brk:{name:'Break turn',dur:10,g:45,alt:y=>7000+y*250,burn:{me:.5,bd:.9},flares:true,
-    steps:['Roll toward the side the attacker is on and pull as hard as you can. Drop a few flares.','Keep pulling. You\'re trading speed for angle on purpose.','When they flash past, reverse your roll and turn after them. Now you\'re the one behind.'],at:[0,.3,.6],
+  brk:{name:'{{mv_brk}}',dur:10,g:45,alt:y=>7000+y*250,burn:{me:.5,bd:.9},flares:true,
+    steps:['{{st_brk1}}','{{st_brk2}}','{{st_brk3}}'],at:[0,.3,.6],
     read:lin([[0,450,1],[.2,430,8],[.45,360,8],[.62,330,4],[1,340,6]]),
     cam:{t:[14,14,-2],r:90,h:40,a0:-1.35,sw:.75},
     jets:[{who:'bd',fn:xyz([[0,14,14,-95],[.2,10,14,-60],[.36,6,14,-30],[.5,4,14,-5],[.64,6,14,18],[.8,14,14,38],[1,30,14,55]])},
           {who:'me',fn:xyz([[0,0,14,-45],[.18,0,14,-24],[.3,2,14,-10],[.42,9,14,0],[.54,19,14,4],[.64,28,14,3],[.74,33,14,9],[.86,32,14,22],[1,28,14,40]])}]},
-  sciss:{name:'Scissors',dur:11,g:260,alt:y=>7000+y*250,burn:{me:.1,bd:.2},
-    steps:['Throttle back, airbrake out, and turn toward the bandit.','Each time you cross its path, reverse your roll and pull back toward it.','The moment it drifts ahead of your wing line, stop weaving and point at its tail.'],at:[0,.3,.72],
+  sciss:{name:'{{mv_sciss}}',dur:11,g:260,alt:y=>7000+y*250,burn:{me:.1,bd:.2},
+    steps:['{{st_sciss1}}','{{st_sciss2}}','{{st_sciss3}}'],at:[0,.3,.72],
     read:lin([[0,330,3],[.5,270,4],[1,240,3.5]]),
     cam:{t:[0,14,34],r:72,h:32,a0:-1.35,sw:.35},
     jets:[{who:'bd',fn:t=>V(9*Math.cos(2*Math.PI*1.5*t),14,-30+86*t)},
           {who:'me',fn:t=>V(-9*Math.cos(2*Math.PI*1.5*t),14,-30+66*t)}]},
-  immel:{name:'Immelmann',dur:8,g:45,alt:y=>6000+y*300,burn:{me:1},
-    steps:['Arrive fast, 450 knots or more. Burner on.','Pull straight up and over the top. Speed turns into height.','You are upside down and pointing the other way. Roll upright.'],at:[0,.27,.7],
+  immel:{name:'{{mv_immel}}',dur:8,g:45,alt:y=>6000+y*300,burn:{me:1},
+    steps:['{{st_immel1}}','{{st_immel2}}','{{st_immel3}}'],at:[0,.27,.7],
     read:lin([[0,480,1],[.27,475,5],[.5,380,5],[.7,300,2.5],[1,320,1]]),
     cam:{t:[-8,29,0],r:74,h:-2,a0:1.15,sw:.7},jets:[halfLoop(1)]},
-  splits:{name:'Split-S',dur:8,g:45,alt:y=>6000+y*300,burn:{me:.1},
-    steps:['You are slow and high. Throttle back.','Roll upside down.','Pull through the bottom half of a loop and level off, much faster, pointing the other way.'],at:[0,.1,.3],
+  splits:{name:'{{mv_splits}}',dur:8,g:45,alt:y=>6000+y*300,burn:{me:.1},
+    steps:['{{st_splits1}}','{{st_splits2}}','{{st_splits3}}'],at:[0,.1,.3],
     read:lin([[0,280,1],[.3,290,1],[.5,360,5],[.7,440,6],[1,470,2]]),
     cam:{t:[-8,20,0],r:74,h:2,a0:1.15,sw:.7},jets:[halfLoop(-1)]},
-  merge:{name:'The merge',dur:10,g:45,alt:y=>7000+y*250,burn:{me:.7,bd:.5},
-    steps:['Arrive at 450 kt. Pass close, don\'t turn early.','As the bandit passes your wing, roll toward it and pull maximum G.','Halfway around, look for it. If your nose is coming onto it first, you won the turn. Go to lag and settle in.'],at:[0,.3,.62],
+  merge:{name:'{{mv_merge}}',dur:10,g:45,alt:y=>7000+y*250,burn:{me:.7,bd:.5},
+    steps:['{{st_merge1}}','{{st_merge2}}','{{st_merge3}}'],at:[0,.3,.62],
     read:lin([[0,450,1],[.3,450,2],[.4,440,9],[.7,410,8],[1,400,7]]),
     cam:{t:[2,14,0],r:92,h:48,a0:.45,sw:.6},
     jets:[{who:'bd',fn:t=>{if(t<.3)return V(-4,14,45-150*t);const ps=(t-.3)/.7*Math.PI*.95;return V(18-22*Math.cos(ps),14,-5-22*Math.sin(ps))}},
@@ -201,7 +201,7 @@ function track(Pts,c){const g=new T.BufferGeometry().setFromPoints(Pts.map(p=>V(
 function dropLine(){const g=new T.BufferGeometry().setFromPoints([V(0,0,0),V(0,0,0)]);return new T.Line(g,new T.LineBasicMaterial({color:P.drop,transparent:true,opacity:.55}))}
 function shadow(){return new T.Mesh(new T.CircleGeometry(3.6,20).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:P.shadow,depthWrite:false}))}
 const M4=new T.Matrix4(),tmp=V(0,0,0);
-function place(st,el,p,dy){tmp.copy(p).project(st.cam);el.style.transform='translate('+((tmp.x*.5+.5)*st.w+12).toFixed(1)+'px,'+((-tmp.y*.5+.5)*st.h+dy).toFixed(1)+'px)'}
+function place(st,el,p,dy){tmp.copy(p).project(st.cam);const x=(tmp.x*.5+.5)*st.w;el.style.transform='translate('+(RTL?x-el.offsetWidth-12:x+12).toFixed(1)+'px,'+((-tmp.y*.5+.5)*st.h+dy).toFixed(1)+'px)'}
 function fmtT(sec,dur){return '0:'+String(Math.floor(sec)).padStart(2,'0')+' / 0:'+String(dur).padStart(2,'0')}
 
 /* ---------- hero: endless lag chase ---------- */
@@ -224,7 +224,7 @@ function fmtT(sec,dur){return '0:'+String(Math.floor(sec)).padStart(2,'0')+' / 0
     const th=t0*.42;pivots.forEach(([pv,ph])=>pv.rotation.y=-(th+ph));jets.forEach(j=>j.userData.burn(.55+.25*Math.random()));
     const wide=st.aspect>1.7,a=.9+t0*.05,r=(wide?92:98)*Math.max(1,1.35/st.aspect);
     st.cam.position.set(r*Math.cos(a),30,r*Math.sin(a));st.cam.lookAt(0,9,0);
-    if(wide)st.cam.setViewOffset(st.w,st.h,-st.w*.2,0,st.w,st.h);else st.cam.clearViewOffset();
+    if(wide)st.cam.setViewOffset(st.w,st.h,(RTL?.2:-.2)*st.w,0,st.w,st.h);else st.cam.clearViewOffset();
     st.dirty=true;
   };
 })();
@@ -232,11 +232,11 @@ function fmtT(sec,dur){return '0:'+String(Math.floor(sec)).padStart(2,'0')+' / 0
 /* ---------- maneuver clips ---------- */
 function buildClip(root){
   const keys=root.dataset.m.split(','),txt=root.closest('.move')||root.parentElement;
-  root.innerHTML='<figure class="stage"><canvas aria-label="3D animation of the maneuver"></canvas><div class="read" aria-hidden="true"><span>SPD KT<b class="rS"></b></span><span>ALT FT<b class="rA"></b></span><span>G<b class="rG"></b></span></div><span class="tag me">You</span><span class="tag bd">Bandit</span><span class="flag"></span></figure>'+
-    '<div class="ctl"><button type="button" class="pp">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Clip position"><span class="tm"></span></div>';
+  root.innerHTML='<figure class="stage"><canvas aria-label="{{aria_mv3d}}"></canvas><div class="read" aria-hidden="true"><span>{{r_spd}}<b class="rS"></b></span><span>{{r_alt}}<b class="rA"></b></span><span>G<b class="rG"></b></span></div><span class="tag me">{{tag_me}}</span><span class="tag bd">{{tag_bd}}</span><span class="flag"></span></figure>'+
+    '<div class="ctl"><button type="button" class="pp">{{pause}}</button><input type="range" min="0" max="1000" value="0" aria-label="{{aria_clip}}"><span class="tm"></span></div>';
   const q=s=>root.querySelector(s),steps=txt.querySelector('.steps'),pick=txt.querySelector('.pick');
   const st=Stage(q('canvas'));let cur=null,u=reduce?.8:0,playing=!reduce,hold=0;
-  function setPlay(p){playing=p;q('.pp').textContent=p?'Pause':'Play'}
+  function setPlay(p){playing=p;q('.pp').textContent=p?'{{pause}}':'{{play}}'}
   function load(key){
     if(cur)cur.objs.forEach(o=>{st.S.remove(o);o.traverse(c=>{if(c.geometry&&!Object.values(GEO).includes(c.geometry))c.geometry.dispose()})});
     const def=MV[key],objs=[],jets=[];
@@ -318,9 +318,9 @@ document.querySelectorAll('.clip[data-m]').forEach(buildClip);
     [rbA,rbB,trA,trB].forEach(o=>{if(o){st.S.remove(o);o.traverse(c=>{if(c.geometry)c.geometry.dispose()})}});
     rbA=ribbon(A.P,A.R,WING);rbA.userData.paint(P.me,.75);rbB=ribbon(B.P,B.R,WING);rbB.userData.paint(P.bd,.75);trA=track(A.P,P.me);trB=track(B.P,P.bd);st.S.add(rbA,rbB,trA,trB);
     const v=q('.verdict'),m=Math.round(run.minR/10)*10;
-    if(run.over||run.minR<150){v.className='verdict bad';v.textContent=(m<100?'Overshoot. You flew right through the bandit':'Overshoot. You got within '+m+' m')+' and out past its wing line. Now it can turn onto your tail.'}
-    else if(run.zone>=6){v.className='verdict good';v.textContent='Stable behind the bandit for '+Math.round(run.zone)+' s, closest '+m+' m. This is the missile shot.'}
-    else{v.className='verdict';v.textContent='Never closed. At '+kt+' kt you are slower than the bandit. Get speed first, then lag.'}
+    if(run.over||run.minR<150){v.className='verdict bad';v.textContent=(m<100?'{{v_thru}}':'{{v_within}}'+m+'{{u_m}}')+'{{v_past}}'}
+    else if(run.zone>=6){v.className='verdict good';v.textContent='{{v_good1}}'+Math.round(run.zone)+'{{v_good2}}'+m+'{{v_good3}}'}
+    else{v.className='verdict';v.textContent='{{v_never1}}'+kt+'{{v_never2}}'}
     u=reduce?.6:0;hold=0;st.dirty=true;
   }
   function pose(jet,S,i,fr){const p=S.P[i].clone().lerp(S.P[Math.min(S.P.length-1,i+1)],fr);jet.position.copy(p);M4.makeBasis(S.R[i],S.U[i],S.F[i]);jet.quaternion.setFromRotationMatrix(M4);return p}
@@ -332,11 +332,11 @@ document.querySelectorAll('.clip[data-m]').forEach(buildClip);
     [[sh1,d1,pa],[sh2,d2,pb]].forEach(([s,d,p])=>{s.position.set(p.x,.06,p.z);const a=d.geometry.attributes.position;a.setXYZ(0,p.x,p.y,p.z);a.setXYZ(1,p.x,0,p.z);a.needsUpdate=true});
     const a=-1.05+.55*u,r=150*Math.max(1,1.5/st.aspect);st.cam.position.set(12+r*Math.cos(a),ALT+80,-22+r*Math.sin(a));st.cam.lookAt(12,ALT,-22);st.cam.updateMatrixWorld();
     place(st,q('.tag.me'),pa,10);place(st,q('.tag.bd'),pb,-30);
-    const fl=q('.flag');fl.textContent=F.st==='zone'?'In the control zone':F.st==='over'?'Overshoot':'';fl.className='flag '+(F.st==='zone'?'good':F.st==='over'?'bad':'');
-    q('.rRng').textContent=Math.round(F.rng/10)*10+' m';q('.rAo').textContent=Math.round(F.ho*180/Math.PI)+'°';q('.tm').textContent=fmtT(F.t,32);q('input').value=Math.round(u*1000);
+    const fl=q('.flag');fl.textContent=F.st==='zone'?'{{flag_zone}}':F.st==='over'?'{{flag_over}}':'';fl.className='flag '+(F.st==='zone'?'good':F.st==='over'?'bad':'');
+    q('.rRng').textContent=Math.round(F.rng/10)*10+'{{u_m}}';q('.rAo').textContent=Math.round(F.ho*180/Math.PI)+'°';q('.tm').textContent=fmtT(F.t,32);q('input').value=Math.round(u*1000);
   }
   st.update=dt=>{if(playing){if(u>=1){hold+=dt;if(hold>2){u=0;hold=0}}else u=Math.min(1,u+dt/32);st.dirty=true}if(st.dirty)frame()};
-  function setPlay(p){playing=p;q('.pp').textContent=p?'Pause':'Play'}
+  function setPlay(p){playing=p;q('.pp').textContent=p?'{{pause}}':'{{play}}'}
   function seg(id,attr,set){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset[attr]);load();if(!reduce)setPlay(true)})}
   seg('modeSeg','mode',v=>mode=v);seg('spdSeg','kt',v=>kt=+v);
   q('.pp').addEventListener('click',()=>{if(!playing&&u>=1){u=0;hold=0}setPlay(!playing)});

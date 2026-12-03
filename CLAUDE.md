@@ -10,7 +10,7 @@ Live at https://yonatanback.com/
 | `/`, `/he/` | Home page in English and Hebrew, one row per article, language switch at the top | `src/home/build.py` (`STORIES`, newest first, with English and Hebrew title and blurb) | `python3 src/home/build.py` |
 | `/cousins/`, `/cousins/he/` | A Nation of Cousins (animated Jewish population map, English page plus a Hebrew version, title עם של בני דודים, RTL) | `src/cousins/` (`page.html`, `strings.json`, `app.js`, `data.js`) | `node src/cousins/build.js` |
 | `/moneyball/`, `/moreyball/`, `/expected-goals/` | Three sports analytics articles | `src/sports/sports-analytics-by-the-numbers.html` (one combined source) | `python3 src/sports/split.py` |
-| `/dogfight/` | Dogfight Ground School (beginner's air combat guide for any flight sim, with 3D clips) | `src/dogfight/` (`page.html`, `app.js`) | `python3 src/dogfight/build.py` |
+| `/dogfight/`, `/dogfight/he/` | Dogfight Ground School (English, plus a Hebrew version titled קרב אוויר למתחילים: beginner's air combat guide for any flight sim, with 3D clips) | `src/dogfight/` (`page.html`, `app.js`, `strings.json`) | `python3 src/dogfight/build.py` |
 | `/flyers/` | Frequent Flyers (NBA travel: animated route map, miles by team, does travel cost wins) | `src/flyers/` (`page.html`, `data.json`, `cost.json`, `map.json`) | `python3 src/flyers/build.py` |
 | `/windsurf/` | The Best Team Ever? Half of It. (Hebrew page, title הנבחרת הכי טובה שהייתה לנו? חצי ממנה., RTL: Israel's Olympic windsurfing team 1992-2026, women vs men, depth not just medals) | `src/windsurf/` (`page.html`, `data.json`; `data/*.csv` + `prep.py` make `data.json`) | `python3 src/windsurf/build.py` |
 | `/winter/` | One Day in Five (Hebrew page, title יום אחד מכל חמישה, RTL: how often a toddler in daycare gets sick in winter, a simulated gan of 16, Israeli RSV/flu weeks, US ages 0-4, study figures) | `src/winter/` (`page.html`, `data.json`; `data/*.csv` + `prep.py` make `data.json`) | `python3 src/winter/build.py` |
@@ -21,7 +21,7 @@ Live at https://yonatanback.com/
 | `/geddes/` | I Looked for a Garden for My Daughter. I Found What It Is Worth (Hebrew page, title חיפשתי גינה ללכת אליה עם הילדה. מצאתי כמה היא שווה, RTL: the block gardens of the 1925 Geddes plan for Tel Aviv, a live pan-and-zoom map of 64 blocks and 29 gardens, apartment prices by distance from a garden) | `src/geddes/` (`page.html`, `map_data.json`, `prices.json`; `scripts/` make the two data files) | `python3 src/geddes/build.py site` |
 | `/forecast/`, `/forecast/en/` | Who Knew It Would Rain? (Hebrew page, title מי ידע שיירד גשם?, RTL, plus an English version: four global weather models, one an AI, against the rain measured in Israel in winter 2025-26; a playable dark map of forecast rain from 7 days ahead to 1, average miss by days ahead, the whole winter in three cities) | `src/forecast/` (`page.html`, `strings.json`, `data.json`, `grid.json`; `prep.py` and `prep_grid.py` make the data from raw forecast files that are not in the repo) | `python3 src/forecast/build.py site` |
 
-Never hand-edit `cousins/index.html`, `cousins/he/index.html`, `settlements/en/index.html`, `streams/en/index.html`, `ships/en/index.html`, `dogfight/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `block/en/index.html`, `streams/index.html`, `geddes/index.html`, `forecast/index.html`, `forecast/en/index.html` or the three sports `index.html` files. They are build output and get overwritten.
+Never hand-edit `cousins/index.html`, `cousins/he/index.html`, `settlements/en/index.html`, `streams/en/index.html`, `ships/en/index.html`, `dogfight/index.html`, `dogfight/he/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `block/en/index.html`, `streams/index.html`, `geddes/index.html`, `forecast/index.html`, `forecast/en/index.html` or the three sports `index.html` files. They are build output and get overwritten.
 
 ## Rules for this site
 
@@ -47,7 +47,7 @@ Every article ships in Hebrew and English. New articles do it from day one. Olde
 - Home page: in `STORIES` set `langs=['he','en']` and `paths={'en': 'name/en/'}` (or `'he'`) so each home links to its own language and drops the language tag.
 - Translations are full translations, not summaries. Hebrew rules still apply (never שדה for field size, no chapter numbers). In English, add a short line where a Hebrew term needs explaining (kibbutz, moshav), and use everyday English spelling for place names.
 
-In both languages: settlements, streams, forecast, block, ships, cousins. Hebrew only: windsurf, winter, geddes. English only: moneyball, moreyball, expected-goals, dogfight, flyers.
+In both languages: settlements, streams, forecast, block, ships, cousins, dogfight. Hebrew only: windsurf, winter, geddes. English only: moneyball, moreyball, expected-goals, flyers.
 
 ## Cousins map notes
 
@@ -68,6 +68,9 @@ In both languages: settlements, streams, forecast, block, ships, cousins. Hebrew
 - The 3D clips use three.js r128 from cdnjs. Jets, paths and cameras are all in `app.js` (`MV` holds each maneuver: path functions, camera, steps, illustrative readouts). Each stage creates its WebGL context only while on screen, so the page stays under the browser's context limit.
 - Blue is always you, red is always the bandit. Speed, altitude and G in the readouts are illustrative numbers that follow the text, not a flight model.
 - No game names. The page is written for anyone who has tried a flight simulator.
+- Two languages from one source: English at `/dogfight/` (the original), Hebrew at `/dogfight/he/`. `page.html` and `app.js` hold `{{key}}` placeholders, `strings.json` holds `en` and `he`; `build.py` fills them (escaped for single-quoted JS strings inside `app.js`) and adds the Hebrew fonts (Rubik, Heebo) and the RTL CSS (`RTL_CSS` in `build.py`). Charts, sliders and the 3D keep left-to-right geometry in Hebrew; the readouts, the flag and the 3D tags are mirrored (`RTL` in `app.js`).
+- Hebrew text: masculine singular, Yonatan's pick. Title קרב אוויר למתחילים. Air combat terms follow the glossary Yonatan approved: האויב for the bandit, רדיפת ליד / רדיפה טהורה (פיור) / רדיפת לג, אוברשוט, מהירות קורנר, ברייק, מספריים, המרג׳, יו-יו גבוה/נמוך, אימלמן, ספליט S, וקטור העילוי, נורים. Use ׳ and ״, never ASCII quotes, in Hebrew strings. The HUD tile values stay in English like a real HUD; units stay knots, feet, meters.
+- Share images: `dogfight/preview.png` is the English one (do not replace it), `dogfight/he/preview.png` the Hebrew one. `python3 src/dogfight/og.py he` renders the Hebrew one from the built page's hero.
 
 ## Flyers notes
 

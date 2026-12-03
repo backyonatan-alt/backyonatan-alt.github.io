@@ -35,6 +35,7 @@ section{display:flex;flex-direction:column;gap:18px;min-width:0}
 .hero-txt a,.hero-txt nav{pointer-events:auto}
 .back{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none;border:1px solid currentColor;padding:8px 10px;align-self:flex-start;opacity:.9}
 .back:hover{background:var(--stage-on);color:var(--ink)}
+.topnav{display:flex;gap:8px;flex-wrap:wrap}
 .hero .eyebrow{background:var(--accent);color:var(--ink);padding:6px 8px;align-self:flex-start}
 .hero h1{font-size:clamp(58px,9.2vw,128px);line-height:.9;text-shadow:0 2px 0 rgba(12,35,64,.25)}
 .lede{font-size:clamp(18px,1.9vw,22px);line-height:1.4;max-width:32ch!important}
@@ -153,16 +154,16 @@ tr:last-child td{border-bottom:0}
 
 <header class="hero">
   <figure class="stage hero-stage">
-    <canvas id="cHero" aria-label="3D animation: a blue jet follows a red jet around a tight turn"></canvas>
-    <figcaption class="cap">Lag pursuit · live 3D</figcaption>
+    <canvas id="cHero" aria-label="{{aria_hero}}"></canvas>
+    <figcaption class="cap">{{hero_cap}}</figcaption>
   </figure>
   <div class="hero-txt">
-    <a class="back" href="../">&larr; All stories</a>
-    <span class="eyebrow">Air combat, explained</span>
-    <h1>Dogfight Ground School</h1>
-    <p class="lede">You don't get on a tail by pointing at the other jet. You get there by flying to where it <em>was</em>, at the speed where your jet turns best.</p>
-    <nav aria-label="Sections">
-      <a href="#debrief">Debrief</a><a href="#pursuit">Pursuit</a><a href="#speed">Speed</a><a href="#hands">Keyboard</a><a href="#moves">Maneuvers</a><a href="#weapons">Weapons</a><a href="#flow">Fight flow</a><a href="#drills">Drills</a>
+    <div class="topnav"><a class="back" href="{{back}}">&larr; All stories</a><a class="back" href="{{alt_href}}" lang="{{alt_lang}}" hreflang="{{alt_lang}}">{{alt_label}}</a></div>
+    <span class="eyebrow">{{eyebrow}}</span>
+    <h1>{{h1}}</h1>
+    <p class="lede">{{lede}}</p>
+    <nav aria-label="{{nav_aria}}">
+      <a href="#debrief">{{nav_debrief}}</a><a href="#pursuit">{{nav_pursuit}}</a><a href="#speed">{{nav_speed}}</a><a href="#hands">{{nav_hands}}</a><a href="#moves">{{nav_moves}}</a><a href="#weapons">{{nav_weapons}}</a><a href="#flow">{{nav_flow}}</a><a href="#drills">{{nav_drills}}</a>
     </nav>
   </div>
 </header>
@@ -170,66 +171,66 @@ tr:last-child td{border-bottom:0}
 <main class="wrap">
 
 <section class="brief" id="brief">
-  <span class="eyebrow">The story in brief</span>
-  <h2>Why does the jet you are chasing keep getting away?</h2>
-  <p>Anyone who has tried a flight simulator knows the moment. You spot the enemy, point your nose straight at it, and it slides off the screen. You turn harder. It gets further away. Pointing at the other jet is the natural thing to do, and it is the first thing fighter pilots are taught to unlearn.</p>
-  <p>A dogfight is a close turning fight between two aircraft. Air forces teach it under the name basic fighter maneuvers, or BFM. Under the jargon it is geometry. Every turning jet flies a circle, and the winner is the one who gets onto the other jet's circle, behind it, at the speed where their own jet turns best.</p>
-  <p>This page is the ground school nobody gave you. It covers the handful of ideas that turn a beginner into someone who can get on a tail and stay there: how to read the HUD, pursuit geometry, speed, six classic maneuvers, weapons, and drills you can fly in any simulator. Every maneuver has a 3D clip you can pause and scrub, and you can fly the chase yourself.</p>
-  <p class="meta">Eight sections · about 12 minutes · nine 3D clips · for any flight sim · the numbers come from a generic physics model, not from a real aircraft manual</p>
+  <span class="eyebrow">{{brief_eb}}</span>
+  <h2>{{brief_h}}</h2>
+  <p>{{brief_p1}}</p>
+  <p>{{brief_p2}}</p>
+  <p>{{brief_p3}}</p>
+  <p class="meta">{{brief_meta}}</p>
 </section>
 
 <section id="debrief">
-  <h2>Read the HUD first</h2>
-  <p>Every sim puts the same few numbers on the glass in front of you, and most beginners never look at them. This is a HUD frozen in the middle of a lost fight: 2.1 km behind an enemy jet that is getting away. The numbers already show why. Read them as if you were the pilot:</p>
+  <h2>{{hud_h}}</h2>
+  <p>{{hud_p}}</p>
   <div class="hud">
-    <div class="bad"><b>584</b><span>Airspeed in knots. Far too fast to turn. Target: about 450.</span></div>
-    <div class="bad"><b>G 2.0</b><span>You're barely pulling. At this speed and G your turn circle is about 5 km wide in radius.</span></div>
-    <div><b>M 0.92</b><span>Mach number. Same story as the airspeed.</span></div>
-    <div><b>THR 60%</b><span>Throttle. Fine, but the speed hasn't bled off yet.</span></div>
-    <div><b>R 2.1 KM</b><span>Range to the selected target. Close enough for a missile, if the angle were right.</span></div>
-    <div><b>325</b><span>Heading. The right tape (11,835) is altitude in feet.</span></div>
-    <div><b>MSL 4</b><span>Missiles left. Ammo is not the problem here. The setup is.</span></div>
+    <div class="bad"><b>584</b><span>{{hud1}}</span></div>
+    <div class="bad"><b>G 2.0</b><span>{{hud2}}</span></div>
+    <div><b>M 0.92</b><span>{{hud3}}</span></div>
+    <div><b>THR 60%</b><span>{{hud4}}</span></div>
+    <div><b>R 2.1 KM</b><span>{{hud5}}</span></div>
+    <div><b>325</b><span>{{hud6}}</span></div>
+    <div><b>MSL 4</b><span>{{hud7}}</span></div>
   </div>
-  <p>Three fixes, in order of payoff: <strong>slow to about 450 knots before you turn</strong>, <strong>pull hard when you do turn</strong> (7 to 9 G, not 2), and <strong>aim behind the bandit, not at it</strong>. The next two sections show why.</p>
+  <p>{{hud_fix}}</p>
 </section>
 
 <section id="pursuit">
-  <h2>Pursuit geometry</h2>
-  <p>A turning jet flies a circle. To sit on its tail you have to get onto that same circle, behind it. Where you put your nose decides whether that happens:</p>
+  <h2>{{pur_h}}</h2>
+  <p>{{pur_p}}</p>
   <ul>
-    <li><strong>Lead pursuit:</strong> nose ahead of the bandit. Closes distance fast and cuts the corner. Needed for a gun shot. Held too long, you fly out in front.</li>
-    <li><strong>Pure pursuit:</strong> nose on the bandit. Feels natural, used for a missile shot. With extra speed you end up flying through them.</li>
-    <li><strong>Lag pursuit:</strong> nose behind the bandit's tail. Closes slowly, keeps you behind, and lets you match their circle. <strong>This is the one most new pilots miss.</strong></li>
+    <li>{{pur_lead}}</li>
+    <li>{{pur_pure}}</li>
+    <li>{{pur_lag}}</li>
   </ul>
   <div class="panel" id="simPanel">
     <div class="split">
       <div class="clip">
-        <figure class="stage"><canvas id="cSim" aria-label="3D animation of a blue jet chasing a red jet that flies a circle"></canvas>
-          <div class="read" aria-hidden="true"><span>Range<b class="rRng">0 m</b></span><span>Angle off<b class="rAo">0°</b></span></div>
-          <span class="tag me">You</span><span class="tag bd">Bandit</span><span class="flag"></span>
+        <figure class="stage"><canvas id="cSim" aria-label="{{aria_sim}}"></canvas>
+          <div class="read" aria-hidden="true"><span>{{r_range}}<b class="rRng">0 m</b></span><span>{{r_ao}}<b class="rAo">0°</b></span></div>
+          <span class="tag me">{{tag_me}}</span><span class="tag bd">{{tag_bd}}</span><span class="flag"></span>
         </figure>
-        <div class="ctl"><button type="button" class="pp">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Clip position"><span class="tm">0:00 / 0:32</span></div>
+        <div class="ctl"><button type="button" class="pp">{{pause}}</button><input type="range" min="0" max="1000" value="0" aria-label="{{aria_clip}}"><span class="tm">0:00 / 0:32</span></div>
       </div>
       <div class="side">
-        <span class="lab">Where you point your nose</span>
+        <span class="lab">{{lab_nose}}</span>
         <div class="seg" id="modeSeg">
-          <button type="button" data-mode="lead" aria-pressed="false">Lead</button>
-          <button type="button" data-mode="pure" aria-pressed="true">Pure</button>
-          <button type="button" data-mode="lag" aria-pressed="false">Lag</button>
+          <button type="button" data-mode="lead" aria-pressed="false">{{b_lead}}</button>
+          <button type="button" data-mode="pure" aria-pressed="true">{{b_pure}}</button>
+          <button type="button" data-mode="lag" aria-pressed="false">{{b_lag}}</button>
         </div>
-        <span class="lab">Your speed (bandit holds 390 kt, 5 G)</span>
+        <span class="lab">{{lab_spd}}</span>
         <div class="seg" id="spdSeg">
-          <button type="button" data-kt="350" aria-pressed="false">350 kt</button>
-          <button type="button" data-kt="450" aria-pressed="true">450 kt</button>
-          <button type="button" data-kt="580" aria-pressed="false">580 kt</button>
+          <button type="button" data-kt="350" aria-pressed="false">350{{b350}}</button>
+          <button type="button" data-kt="450" aria-pressed="true">450{{b450}}</button>
+          <button type="button" data-kt="580" aria-pressed="false">580{{b580}}</button>
         </div>
         <p class="verdict"></p>
       </div>
     </div>
-    <p class="note foot"><span class="me">Blue is you</span>, <span class="bd">red is the bandit</span>. The dark line through the bandit is its 3-9 line (wingtip to wingtip). The green wedge is the control zone: behind the tail, close, nose roughly aligned. The yellow dot is where your nose is pointing. Get in front of the 3-9 line and you've swapped roles. Try pure at 450, then lag at 450.</p>
+    <p class="note foot">{{sim_note}}</p>
   </div>
   <figure>
-    <div class="scroll"><svg viewBox="0 0 360 240" width="560" role="img" aria-label="Fly to the point where the bandit started its turn, then turn onto its circle">
+    <div class="scroll"><svg viewBox="0 0 360 240" width="560" role="img" aria-label="{{aria_entry}}">
       <circle cx="230" cy="120" r="70" class="s-dim"/>
       <path d="M160,120 A70,70 0 0 1 230,50" class="s-bd"/>
       <polygon points="0,-8 6,7 0,3 -6,7" class="f-bd" transform="translate(232,50) rotate(90)"/>
@@ -237,124 +238,124 @@ tr:last-child td{border-bottom:0}
       <path d="M40,208 Q120,165 160,120 A70,70 0 0 1 192,61" class="s-me" marker-end="url(#ah-me)"/>
       <polygon points="0,-8 6,7 0,3 -6,7" class="f-me" transform="translate(40,208) rotate(60)"/>
       <circle cx="160" cy="120" r="6" class="f-sand"/>
-      <text x="150" y="112" text-anchor="end">Entry window</text>
-      <text x="150" y="127" text-anchor="end" class="t-mu">where they began the turn</text>
-      <text x="248" y="40" class="t-bd">Bandit</text>
-      <text x="56" y="226" class="t-me">You</text>
-      <text x="118" y="106" class="t-mu" transform="rotate(-39 118,106)">pointing straight at it</text>
-      <text x="230" y="124" text-anchor="middle" class="t-mu">their turn circle</text>
+      <text x="150" y="112" text-anchor="end">{{e_win}}</text>
+      <text x="150" y="127" text-anchor="end" class="t-mu">{{e_where}}</text>
+      <text x="248" y="40" class="t-bd">{{e_bd}}</text>
+      <text x="56" y="226" class="t-me">{{e_me}}</text>
+      <text x="118" y="106" class="t-mu" transform="rotate(-39 118,106)">{{e_point}}</text>
+      <text x="230" y="124" text-anchor="middle" class="t-mu">{{e_circ}}</text>
     </svg></div>
-    <figcaption>The entry window. Don't start your hard turn while you're outside the bandit's circle. Fly to the spot where they started turning (you'll see them slide across your windscreen), then pull. The dashed straight line is the natural mistake: flying straight at the bandit.</figcaption>
+    <figcaption>{{e_cap}}</figcaption>
   </figure>
 </section>
 
 <section id="speed">
-  <h2>Speed is your turn</h2>
-  <p>Too fast and the circle is huge. Too slow and the wings can't pull enough G. In between sits <strong>corner speed</strong>, the slowest speed where you can still pull maximum G. That is where the jet turns fastest and tightest at once. For an F-16-type jet it lands around 400 to 450 knots.</p>
+  <h2>{{spd_h}}</h2>
+  <p>{{spd_p}}</p>
   <div class="panel"><div class="chartbox">
     <figure>
-      <div class="scroll"><svg id="chart" viewBox="0 0 520 300" width="520" role="img" aria-label="Turn rate against airspeed, peaking at corner speed near 450 knots"></svg></div>
-      <figcaption>Best possible turn rate at each speed, pulling as hard as the jet allows (9 G limit, generic fighter model).</figcaption>
+      <div class="scroll"><svg id="chart" viewBox="0 0 520 300" width="520" role="img" aria-label="{{aria_chart}}"></svg></div>
+      <figcaption>{{chart_cap}}</figcaption>
     </figure>
     <div class="side">
-      <label class="lab" for="spd">Airspeed: <span id="spdV">450</span> kt</label>
+      <label class="lab" for="spd">{{l_air}}<span id="spdV">450</span>{{l_kt}}</label>
       <input type="range" id="spd" min="170" max="700" step="5" value="450">
       <div class="readrow" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-        <div><span class="lab">Turn rate</span><b id="oRate"></b></div>
-        <div><span class="lab">Radius</span><b id="oRad"></b></div>
-        <div><span class="lab">180° takes</span><b id="oT"></b></div>
+        <div><span class="lab">{{l_rate}}</span><b id="oRate"></b></div>
+        <div><span class="lab">{{l_rad}}</span><b id="oRad"></b></div>
+        <div><span class="lab">{{l_180}}</span><b id="oT"></b></div>
       </div>
-      <svg id="circ" viewBox="0 0 300 170" width="300" role="img" aria-label="Turn circle size at the chosen speed compared with a 2.1 kilometre range"></svg>
-      <p class="note">The bar is 2.1 km, the range in the screenshot. At 584 kt and 9 G the radius is about 1,030 m. At the 2 G in the screenshot it is about 5,300 m.</p>
+      <svg id="circ" viewBox="0 0 300 170" width="300" role="img" aria-label="{{aria_circ}}"></svg>
+      <p class="note">{{spd_note}}</p>
     </div>
   </div></div>
-  <p><strong>Pulling G costs speed.</strong> A hard turn bleeds knots every second. So the throttle rule in a turning fight is simple: above 480, throttle back or tap the airbrake. Between 400 and 480, leave it. Below 400, go full throttle and burner and keep pulling. Below 300, ease off the pull for two seconds with the nose slightly down and burner on, then turn again.</p>
-  <p><strong>Altitude is stored speed.</strong> Nose down gives you knots for free, nose up spends them. That is what the yo-yos below use.</p>
-  <p class="note">The numbers come from a standard physics model, not from any particular sim. Drill 2 measures where your jet's corner speed actually sits in yours.</p>
+  <p>{{spd_p2}}</p>
+  <p>{{spd_p3}}</p>
+  <p class="note">{{spd_note2}}</p>
 </section>
 
 <section id="hands">
-  <h2>Controls, whatever you fly on</h2>
-  <p>Keyboard, gamepad or a full stick: the inputs are the same eight things. Technique is about the order you use them in. Find each one in your sim's control list before you start.</p>
+  <h2>{{hands_h}}</h2>
+  <p>{{hands_p}}</p>
   <div class="keys">
-    <div><span><b>Roll, then pull</b></span><span class="note">Every turn is two steps. Roll until the bandit is at the top of your screen, stop rolling, then pull. The jet turns toward the top of its canopy (pilots call it the lift vector). Don't try to steer with the rudder.</span></div>
-    <div><span><b>Padlock or target view</b></span><span class="note">Select the bandit and keep your eyes on it. Lose sight, lose the fight. If the padlock view confuses you, cycle views until one keeps both jets on screen.</span></div>
-    <div><span><b>Throttle</b></span><span class="note">Set it before the turn, not during. Glance at the airspeed box on the left of the HUD every few seconds and hold 400 to 480 knots.</span></div>
-    <div><span><b>Afterburner</b></span><span class="note">Use it to climb, to recover below 400 knots, to run down a bandit that is flying straight, or to escape. Never while already above 500 in a turn.</span></div>
-    <div><span><b>Airbrake</b></span><span class="note">Short taps to stop an overshoot. It throws energy away, so a high yo-yo is the better fix when you have the room.</span></div>
-    <div><span><b>Rudder (yaw)</b></span><span class="note">Only for the last few degrees of a gun shot. Never to turn the jet.</span></div>
-    <div><span><b>Missile and gun</b></span><span class="note">See Weapons. Both need a steady nose, so stop rolling first.</span></div>
-    <div><span><b>Flares and radar</b></span><span class="note">Flares with a break turn when someone is behind you. Radar to find the next contact.</span></div>
+    <div><span><b>{{k1}}</b></span><span class="note">{{k1n}}</span></div>
+    <div><span><b>{{k2}}</b></span><span class="note">{{k2n}}</span></div>
+    <div><span><b>{{k3}}</b></span><span class="note">{{k3n}}</span></div>
+    <div><span><b>{{k4}}</b></span><span class="note">{{k4n}}</span></div>
+    <div><span><b>{{k5}}</b></span><span class="note">{{k5n}}</span></div>
+    <div><span><b>{{k6}}</b></span><span class="note">{{k6n}}</span></div>
+    <div><span><b>{{k7}}</b></span><span class="note">{{k7n}}</span></div>
+    <div><span><b>{{k8}}</b></span><span class="note">{{k8n}}</span></div>
   </div>
-  <p class="note">Which way is "pull" depends on your sim. On most, pulling the stick back (or the down arrow on a keyboard) raises the nose. "Pull" on this page always means nose toward the top of your canopy.</p>
+  <p class="note">{{hands_note}}</p>
 </section>
 
 <section id="moves">
-  <h2>Maneuvers</h2>
-  <p>Six moves cover almost every situation. Each one is the same roll-then-pull, aimed somewhere different. Every clip loops like a short video. Pause it, or drag the bar to any moment. The steps light up as the jet flies them.</p>
+  <h2>{{mv_h}}</h2>
+  <p>{{mv_p}}</p>
   <div class="moves">
-    <article class="move"><div class="clip" data-m="yoyo"></div><div class="txt"><h3>High yo-yo</h3><p class="when">You're behind a turning bandit but too fast. It's sliding across your windscreen and you're about to fly past. Going up slows you down and shrinks your circle without throwing energy away.</p><ol class="steps"></ol></div></article>
-    <article class="move"><div class="clip" data-m="lowyoyo"></div><div class="txt"><h3>Low yo-yo</h3><p class="when">You're behind but can't close. The bandit sits at the same range, turning as well as you. The dive adds speed and cuts across the inside of the bandit's circle.</p><ol class="steps"></ol></div></article>
-    <article class="move"><div class="clip" data-m="brk"></div><div class="txt"><h3>Break turn</h3><p class="when">A bandit or a missile is behind you. This is the first defensive move, always. Turning into the attacker makes the angle too sharp for them to follow, and they cross in front of your 3-9 line.</p><ol class="steps"></ol></div></article>
-    <article class="move"><div class="clip" data-m="sciss"></div><div class="txt"><h3>Scissors</h3><p class="when">After an overshoot you're side by side, both slow, both turning into each other. Each reversal is a race to go forward more slowly than the other jet.</p><ol class="steps"></ol></div></article>
-    <article class="move"><div class="clip" data-m="immel,splits"></div><div class="txt"><div class="seg pick" role="group" aria-label="Maneuver"></div><h3>Immelmann and Split-S</h3><p class="when">You need to reverse direction fast, right after a head-on pass or to escape. Both are half loops with a half roll to get upright again. Immelmann when you're fast (450+), Split-S when you're slow and high. Never Split-S below about 8,000 ft or above 450 kt. The loop down is big.</p><ol class="steps"></ol></div></article>
-    <article class="move"><div class="clip" data-m="merge"></div><div class="txt"><h3>The merge</h3><p class="when">You and the bandit pass head-on. Whoever turns better in the next 15 seconds gets the tail. Same G, different speed: the slower jet at corner speed gets its nose around first.</p><ol class="steps"></ol></div></article>
+    <article class="move"><div class="clip" data-m="yoyo"></div><div class="txt"><h3>{{yoyo_h}}</h3><p class="when">{{yoyo_w}}</p><ol class="steps"></ol></div></article>
+    <article class="move"><div class="clip" data-m="lowyoyo"></div><div class="txt"><h3>{{low_h}}</h3><p class="when">{{low_w}}</p><ol class="steps"></ol></div></article>
+    <article class="move"><div class="clip" data-m="brk"></div><div class="txt"><h3>{{brk_h}}</h3><p class="when">{{brk_w}}</p><ol class="steps"></ol></div></article>
+    <article class="move"><div class="clip" data-m="sciss"></div><div class="txt"><h3>{{sci_h}}</h3><p class="when">{{sci_w}}</p><ol class="steps"></ol></div></article>
+    <article class="move"><div class="clip" data-m="immel,splits"></div><div class="txt"><div class="seg pick" role="group" aria-label="{{aria_mv}}"></div><h3>{{imm_h}}</h3><p class="when">{{imm_w}}</p><ol class="steps"></ol></div></article>
+    <article class="move"><div class="clip" data-m="merge"></div><div class="txt"><h3>{{mrg_h}}</h3><p class="when">{{mrg_w}}</p><ol class="steps"></ol></div></article>
   </div>
 </section>
 
 <section id="weapons">
-  <h2>Weapons</h2>
-  <p><strong>Missile.</strong> A heat-seeker wants the bandit's tailpipe and a steady launch. Best shot: you're behind its 3-9 line, 1 to 3 km back, nose on it (pure pursuit), wings steady for a second. The screenshot range of 2.1 km is fine. What was missing is the angle.</p>
-  <p><strong>Gun.</strong> Inside about 600 m. Bullets take time to fly, so put your nose ahead of the bandit along its path (lead pursuit) and let it fly into the stream. Short bursts. Lead pursuit closes fast, so plan to pull up and away right after.</p>
-  <p><strong>The sequence that works:</strong> lag to get behind and stable, pure for the missile, and only if that fails, lead for the gun.</p>
+  <h2>{{wp_h}}</h2>
+  <p>{{wp_p1}}</p>
+  <p>{{wp_p2}}</p>
+  <p>{{wp_p3}}</p>
 </section>
 
 <section id="flow">
-  <h2>Fight flow</h2>
-  <p>What you see out the window tells you what to do next.</p>
+  <h2>{{fl_h}}</h2>
+  <p>{{fl_p}}</p>
   <div class="tblwrap"><table>
-    <thead><tr><th>You see</th><th>It means</th><th>Do this</th></tr></thead>
+    <thead><tr><th>{{th1}}</th><th>{{th2}}</th><th>{{th3}}</th></tr></thead>
     <tbody>
-      <tr><td>Bandit sliding fast across your screen</td><td>Too much angle or speed. Overshoot coming.</td><td>Point behind its tail (lag). If fast, high yo-yo.</td></tr>
-      <tr><td>Bandit fixed in one spot, getting bigger</td><td>Collision course. You're closing fast.</td><td>Fine for a quick gun burst. Otherwise ease to lag before you fly through.</td></tr>
-      <tr><td>You see its tailpipe, it barely moves</td><td>You're in the control zone.</td><td>Match speed, steady the nose, missile.</td></tr>
-      <tr><td>Same range, can't close</td><td>Matched turns.</td><td>Low yo-yo, or burner if below 400 kt.</td></tr>
-      <tr><td>Its nose is pointing at you</td><td>Neutral or head-on.</td><td>Set 450 kt and fly the merge.</td></tr>
-      <tr><td>It's behind you</td><td>You're defensive.</td><td>Break turn into it, flares. Never fly straight.</td></tr>
-      <tr><td>Speed under 300</td><td>Out of energy.</td><td>Release the pull, nose slightly down, burner, two seconds.</td></tr>
-      <tr><td>Speed over 520 in a turn</td><td>Circle too wide.</td><td>Throttle back, tap airbrake, or go up.</td></tr>
+      <tr><td>{{f1a}}</td><td>{{f1b}}</td><td>{{f1c}}</td></tr>
+      <tr><td>{{f2a}}</td><td>{{f2b}}</td><td>{{f2c}}</td></tr>
+      <tr><td>{{f3a}}</td><td>{{f3b}}</td><td>{{f3c}}</td></tr>
+      <tr><td>{{f4a}}</td><td>{{f4b}}</td><td>{{f4c}}</td></tr>
+      <tr><td>{{f5a}}</td><td>{{f5b}}</td><td>{{f5c}}</td></tr>
+      <tr><td>{{f6a}}</td><td>{{f6b}}</td><td>{{f6c}}</td></tr>
+      <tr><td>{{f7a}}</td><td>{{f7b}}</td><td>{{f7c}}</td></tr>
+      <tr><td>{{f8a}}</td><td>{{f8b}}</td><td>{{f8c}}</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="drills">
-  <h2>Drills</h2>
-  <p>Work down the list in order. One drill per session is enough. Ticks are saved in this browser.</p>
+  <h2>{{dr_h}}</h2>
+  <p>{{dr_p}}</p>
   <ol class="drills" id="drillList">
-    <li><input type="checkbox" id="d1"><label for="d1"><b>1. Speed gate</b><span>Fly level and hold 420 to 470 kt for a full minute using only throttle and airbrake. Then do it through gentle turns.</span></label></li>
-    <li><input type="checkbox" id="d2"><label for="d2"><b>2. Find your corner</b><span>Do a full 360° maximum-pull turn starting at 350, 450 and 550 kt. Count the seconds for each. The quickest one is your jet's corner speed in your sim. Note the G you reach.</span></label></li>
-    <li><input type="checkbox" id="d3"><label for="d3"><b>3. Lift vector</b><span>With a bandit selected, roll until it sits at the top of your screen, stop rolling, pull. Repeat twenty times until roll-stop-pull is one motion.</span></label></li>
-    <li><input type="checkbox" id="d4"><label for="d4"><b>4. Entry window</b><span>Against a turning bandit, keep your nose behind its tail and don't pull hard until you cross the path it flew. Goal: end up behind it with its tailpipe visible.</span></label></li>
-    <li><input type="checkbox" id="d5"><label for="d5"><b>5. High yo-yo</b><span>Arrive on purpose at 550 kt behind a turning bandit. Fix the overshoot by going up, not with the airbrake.</span></label></li>
-    <li><input type="checkbox" id="d6"><label for="d6"><b>6. Missile discipline</b><span>For one whole session, only fire from behind the 3-9 line, under 3 km, with a steady nose. Count hits per shot.</span></label></li>
-    <li><input type="checkbox" id="d7"><label for="d7"><b>7. Guns</b><span>From the control zone, close to 500 m, pull lead, fire a one-second burst, pull away upward.</span></label></li>
-    <li><input type="checkbox" id="d8"><label for="d8"><b>8. Break and reverse</b><span>Let a bandit get behind you. Break into it with flares, watch it overshoot, reverse, and get a shot.</span></label></li>
+    <li><input type="checkbox" id="d1"><label for="d1"><b>{{d1}}</b><span>{{d1n}}</span></label></li>
+    <li><input type="checkbox" id="d2"><label for="d2"><b>{{d2}}</b><span>{{d2n}}</span></label></li>
+    <li><input type="checkbox" id="d3"><label for="d3"><b>{{d3}}</b><span>{{d3n}}</span></label></li>
+    <li><input type="checkbox" id="d4"><label for="d4"><b>{{d4}}</b><span>{{d4n}}</span></label></li>
+    <li><input type="checkbox" id="d5"><label for="d5"><b>{{d5}}</b><span>{{d5n}}</span></label></li>
+    <li><input type="checkbox" id="d6"><label for="d6"><b>{{d6}}</b><span>{{d6n}}</span></label></li>
+    <li><input type="checkbox" id="d7"><label for="d7"><b>{{d7}}</b><span>{{d7n}}</span></label></li>
+    <li><input type="checkbox" id="d8"><label for="d8"><b>{{d8}}</b><span>{{d8n}}</span></label></li>
   </ol>
 </section>
 
 <section id="sources">
-  <h2>Sources</h2>
+  <h2>{{src_h}}</h2>
   <ul>
-    <li><a href="https://en.wikipedia.org/wiki/Basic_fighter_maneuvers">Basic fighter maneuvers (Wikipedia)</a>: pursuit curves, yo-yos, scissors, energy management</li>
-    <li><a href="https://en.wikipedia.org/wiki/Air_combat_manoeuvring">Air combat manoeuvring (Wikipedia)</a></li>
-    <li><a href="https://codex.uoaf.net/index.php/BFM_tactics">BFM tactics (UOAF Codex)</a>: turn circle entry, control zone, F-16 numbers</li>
-    <li><a href="https://vnfa2.tripod.com/F-16_Part4.html">BFM Mechanics, F-16 handbook excerpt</a>: corner velocity, turn rate and radius</li>
-    <li><a href="https://fa714ladder.tripod.com/bfm3.html">Introduction to Defensive BFM</a>: break turns and overshoots</li>
+    <li><a href="https://en.wikipedia.org/wiki/Basic_fighter_maneuvers">Basic fighter maneuvers (Wikipedia)</a>{{src1}}</li>
+    <li><a href="https://en.wikipedia.org/wiki/Air_combat_manoeuvring">Air combat manoeuvring (Wikipedia)</a>{{src2}}</li>
+    <li><a href="https://codex.uoaf.net/index.php/BFM_tactics">BFM tactics (UOAF Codex)</a>{{src3}}</li>
+    <li><a href="https://vnfa2.tripod.com/F-16_Part4.html">BFM Mechanics, F-16 handbook excerpt</a>{{src4}}</li>
+    <li><a href="https://fa714ladder.tripod.com/bfm3.html">Introduction to Defensive BFM</a>{{src5}}</li>
   </ul>
-  <p class="note">The 3D clips are drawn from the maneuver descriptions above. Speed, altitude and G in the readouts are illustrative numbers that follow the text, not a flight model.</p>
+  <p class="note">{{src_note}}</p>
 </section>
 
-<div class="end"><a href="../">&larr; All stories</a></div>
+<div class="end"><a href="{{back}}">&larr; All stories</a></div>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
