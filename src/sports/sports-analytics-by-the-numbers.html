@@ -170,66 +170,66 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 <div class="sport" data-sport="mlb" id="sport-mlb">
 <header class="hero"><div class="wrap">
   <nav class="series" aria-label="Sport"><span>By the numbers</span><button type="button" data-go="mlb" aria-current="page">Baseball</button><button type="button" data-go="nba">Basketball</button><button type="button" data-go="soc">Soccer</button></nav>
-  <div class="kicker">Oakland Athletics, 2002 season. A data investigation</div>
-  <h1>Money<span>ball</span><br>by the numbers</h1>
-  <p class="lede">The book and the film tell it as a story about a stubborn general manager. Underneath, it is a statistics problem with a clean answer. This page rebuilds that answer from the raw season data: every team, every salary, every game of 2002.</p>
+  <div class="kicker">{{mlb_001}}</div>
+  <h1>{{mlb_002}}</h1>
+  <p class="lede">{{mlb_003}}</p>
   <div class="board"><table>
-    <thead><tr><th>2002</th><th>Payroll</th><th>Wins</th><th>Cost per win</th></tr></thead>
+    <thead><tr><th>2002</th><th>{{mlb_004}}</th><th>{{mlb_005}}</th><th>{{mlb_006}}</th></tr></thead>
     <tbody id="mlb-board"></tbody>
   </table></div>
-  <nav class="innings" aria-label="Chapters">
-    <a href="#mlb-i1"><b>1</b>The problem</a><a href="#mlb-i2"><b>2</b>The target</a><a href="#mlb-i3"><b>3</b>What makes runs</a><a href="#mlb-i4"><b>4</b>Outs</a><a href="#mlb-i5"><b>5</b>Replacing Giambi</a><a href="#mlb-i6"><b>6</b>The market</a><a href="#mlb-i7"><b>7</b>The streak</a><a href="#mlb-i8"><b>8</b>What the film left out</a><a href="#mlb-i9"><b>9</b>Aftermath</a><a href="#mlb-x"><b>+</b>Dig in yourself</a>
+  <nav class="innings" aria-label="{{mlb_007_attr}}">
+    {{mlb_008}}
   </nav>
 </div></header>
 
 <main class="wrap">
 
 <section class="brief" id="mlb-brief">
-  <div class="inn-tag">The story in brief</div>
-  <h2>How did a team with a third of the Yankees’ payroll win just as many games?</h2>
-  <p>In 2002 the Oakland Athletics had the third-lowest payroll in baseball. They had just lost their stars Jason Giambi and Johnny Damon to richer clubs. They won 103 games anyway, exactly as many as the New York Yankees, who spent three times as much.</p>
-  <p>Michael Lewis told the story in the 2003 book <em>Moneyball</em>, and Brad Pitt played general manager Billy Beane in the 2011 film. The idea behind it was simple. Baseball was paying for the wrong statistics, so the skills that really win games were on sale.</p>
-  <p>This page checks that idea against the real numbers. It rebuilds the argument step by step from the season data, and it also looks at what the book and the film left out.</p>
-  <p class="meta">Nine chapters · about 15 minutes · every chart is interactive</p>
+  <div class="inn-tag">{{mlb_009}}</div>
+  <h2>{{mlb_010}}</h2>
+  <p>{{mlb_011}}</p>
+  <p>{{mlb_012}}</p>
+  <p>{{mlb_013}}</p>
+  <p class="meta">{{mlb_014}}</p>
 </section>
 
 <section class="inn" id="mlb-i1">
-  <div class="inn-head"><div class="inn-no">1</div><div><div class="inn-tag">First inning</div><h2>An unfair game</h2></div></div>
+  <div class="inn-head"><div class="inn-no">1</div><div><div class="inn-tag">{{mlb_015}}</div><h2>{{mlb_016}}</h2></div></div>
   <div class="prose">
-    <p>In 2002 the New York Yankees spent $125.9 million on players. Oakland spent $40.0 million, 28th of 30 teams. Both won 103 games.</p>
-    <p>Money did matter that year. Across the league, payroll and wins had a correlation of 0.44. Rich teams bought wins on average, and the bottom left of the chart is crowded with cheap teams that lost. Oakland sits alone in the top left corner. The question Michael Lewis asked is the right one: how does a team end up there, and do it three years running?</p>
+    <p>{{mlb_017}}</p>
+    <p>{{mlb_018}}</p>
     <div class="fig">
-      <div class="fig-title">Payroll against wins, all 30 teams, 2002</div>
-      <div class="fig-sub">Hover or tap a dot for the team.</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Oakland</span><span><i style="background:var(--s-b)"></i>NY Yankees</span><span><i style="background:var(--dot-strong)"></i>Other playoff teams</span><span><i style="background:var(--dot)"></i>Missed playoffs</span></div>
+      <div class="fig-title">{{mlb_019}}</div>
+      <div class="fig-sub">{{mlb_020}}</div>
+      <div class="legend">{{mlb_021}}</div>
       <div class="chart" id="mlb-c-pay"></div>
-      <div class="fig-note">Dashed line: least-squares fit. Payroll is the sum of player salaries in the Lahman database.</div>
+      <div class="fig-note">{{mlb_022}}</div>
     </div>
     <div class="stats" id="mlb-s1"></div>
-    <p>Beane's A's could not win an auction for a star. So the job was to find wins the auction was pricing wrongly. That needs two things: a model of what actually produces wins, and proof that the market pays for something else. The next five innings build both.</p>
+    <p>{{mlb_023}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-i2">
-  <div class="inn-head"><div class="inn-no">2</div><div><div class="inn-tag">Second inning</div><h2>Set the target in runs</h2></div></div>
+  <div class="inn-head"><div class="inn-no">2</div><div><div class="inn-tag">{{mlb_024}}</div><h2>{{mlb_025}}</h2></div></div>
   <div class="prose">
-    <p>Paul DePodesta (Peter Brand in the film) started from the end. In the book he works out that a team needs about <strong>95 wins</strong> to make the playoffs, that 95 wins takes outscoring opponents by about <strong>135 runs</strong>, and that the 2002 roster should score 800 to 820 and allow 650 to 670.</p>
-    <p>The tool behind this is Bill James's Pythagorean expectation. Wins are hard to predict directly. Runs are not, and runs convert to wins at a steady rate.</p>
-    <div class="formula">Win% ≈ RS² / (RS² + RA²)</div>
-    <p>I checked it on 1,038 team seasons from 1962 to 2002. The formula predicts a team's final win total with a typical error of 4.0 wins. A plain linear version works just as well: every extra <strong>9.6 runs</strong> of run differential is worth one win. Plug in DePodesta's +135 and you get 81 + 135 / 9.6 = 95.1 wins. His arithmetic holds exactly.</p>
+    <p>{{mlb_026}}</p>
+    <p>{{mlb_027}}</p>
+    <div class="formula">{{mlb_028}}</div>
+    <p>{{mlb_029}}</p>
     <div class="fig">
-      <div class="fig-title">Run differential against wins, every team season 1990 to 2002</div>
-      <div class="fig-sub">Wins scaled to a 162 game season. The 2002 A's and DePodesta's pre-season target are marked.</div>
+      <div class="fig-title">{{mlb_030}}</div>
+      <div class="fig-sub">{{mlb_031}}</div>
       <div class="chart" id="mlb-c-pyth"></div>
-      <div class="fig-note">Dashed line: wins = 81 + run differential / 9.56, fitted on 1962 to 2001.</div>
+      <div class="fig-note">{{mlb_032}}</div>
     </div>
-    <p>The actual 2002 A's scored <strong>800</strong> and allowed <strong>654</strong>. Both inside the predicted range. That differential is worth 97 wins. They won 103, so about six wins came from sequencing and luck, including a 20 game streak with several one-run finishes.</p>
+    <p>{{mlb_033}}</p>
     <div class="fig">
-      <div class="fig-title">Try it: the Pythagorean calculator</div>
+      <div class="fig-title">{{mlb_034}}</div>
       <div class="controls" id="mlb-py-presets"></div>
       <div class="sliders">
-        <div><label for="mlb-rs">Runs scored <b id="mlb-rs-v"></b></label><input type="range" id="mlb-rs" min="500" max="1000" step="1" value="800"></div>
-        <div><label for="mlb-ra">Runs allowed <b id="mlb-ra-v"></b></label><input type="range" id="mlb-ra" min="500" max="1000" step="1" value="654"></div>
+        <div><label for="mlb-rs">{{mlb_035}}</label><input type="range" id="mlb-rs" min="500" max="1000" step="1" value="800"></div>
+        <div><label for="mlb-ra">{{mlb_036}}</label><input type="range" id="mlb-ra" min="500" max="1000" step="1" value="654"></div>
       </div>
       <div class="readout" id="mlb-py-out"></div>
     </div>
@@ -237,600 +237,600 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 </section>
 
 <section class="inn" id="mlb-i3">
-  <div class="inn-head"><div class="inn-no">3</div><div><div class="inn-tag">Third inning</div><h2>What actually makes runs</h2></div></div>
+  <div class="inn-head"><div class="inn-no">3</div><div><div class="inn-tag">{{mlb_037}}</div><h2>{{mlb_038}}</h2></div></div>
   <div class="prose">
-    <p>If the target is 800 runs, the next question is which hitting statistic best predicts runs. Baseball had paid for batting average for a century. Switch between the statistics below and watch how tightly each one tracks scoring.</p>
+    <p>{{mlb_039}}</p>
     <div class="fig">
-      <div class="fig-title">Team statistic against runs scored per game, 1990 to 2002</div>
+      <div class="fig-title">{{mlb_040}}</div>
       <div class="controls" id="mlb-era-ctl"></div>
       <div class="chart" id="mlb-c-era"></div>
       <div class="readout" id="mlb-era-out"></div>
     </div>
-    <p>Over the full 1962 to 2001 sample (1,008 team seasons, everything a front office could have known before 2002), the correlations with runs per game are: batting average <span class="mono">.84</span>, on-base percentage <span class="mono">.90</span>, slugging <span class="mono">.93</span>, OBP plus slugging <span class="mono">.96</span>, stolen bases <span class="mono">.14</span>. Stolen bases, the thing scouts called "speed", tell you almost nothing about scoring.</p>
-    <p>Put on-base and slugging in one regression and you get a working run model:</p>
-    <div class="formula">Runs per game = −4.82 + 16.03 × OBP + 10.16 × SLG &nbsp; (R² = 0.93)</div>
-    <p>So a point of on-base percentage is worth about <strong>1.6 times</strong> a point of slugging. In the book DePodesta argues for three times. My regression on public data does not get that high, but the direction is the same and it is the part the market missed: OBP counts for more than slugging, and both beat batting average.</p>
+    <p>{{mlb_041}}</p>
+    <p>{{mlb_042}}</p>
+    <div class="formula">{{mlb_043}}</div>
+    <p>{{mlb_044}}</p>
     <div class="fig">
-      <div class="fig-title">Try it: build an offense</div>
-      <div class="fig-sub">The run model above, applied over 162 games. Wins assume Oakland's 654 runs allowed.</div>
+      <div class="fig-title">{{mlb_045}}</div>
+      <div class="fig-sub">{{mlb_046}}</div>
       <div class="sliders">
-        <div><label for="mlb-obp">Team OBP <b id="mlb-obp-v"></b></label><input type="range" id="mlb-obp" min="290" max="380" step="1" value="339"></div>
-        <div><label for="mlb-slg">Team SLG <b id="mlb-slg-v"></b></label><input type="range" id="mlb-slg" min="350" max="500" step="1" value="432"></div>
+        <div><label for="mlb-obp">{{mlb_047}}</label><input type="range" id="mlb-obp" min="290" max="380" step="1" value="339"></div>
+        <div><label for="mlb-slg">{{mlb_048}}</label><input type="range" id="mlb-slg" min="350" max="500" step="1" value="432"></div>
       </div>
       <div class="readout" id="mlb-off-out"></div>
-      <div class="fig-note">Start position is the real 2002 A's (.339 / .432). The model says 810 runs. They scored 800.</div>
+      <div class="fig-note">{{mlb_049}}</div>
     </div>
   </div>
 </section>
 
 <section class="inn" id="mlb-i4">
-  <div class="inn-head"><div class="inn-no">4</div><div><div class="inn-tag">Fourth inning</div><h2>Outs are the currency</h2></div></div>
+  <div class="inn-head"><div class="inn-no">4</div><div><div class="inn-tag">{{mlb_050}}</div><h2>{{mlb_051}}</h2></div></div>
   <div class="prose">
-    <p>Why does on-base percentage matter so much? Because an inning ends after three outs and nothing else. OBP is simply the share of plate appearances that do not make an out. This is also why the A's almost never bunted or stole: both risk or spend outs.</p>
-    <p>The run expectancy table makes this concrete. It gives the average number of runs a team scored from each situation to the end of the inning, measured over every MLB game from 1999 to 2002. Click the bases and set the outs.</p>
+    <p>{{mlb_052}}</p>
+    <p>{{mlb_053}}</p>
     <div class="fig">
-      <div class="fig-title">Run expectancy explorer</div>
+      <div class="fig-title">{{mlb_054}}</div>
       <div class="re">
         <div>
-          <svg viewBox="0 0 240 220" aria-label="Baseball diamond. Click a base to put a runner on it.">
+          <svg viewBox="0 0 240 220" aria-label="{{mlb_055_attr}}">
             <path d="M120 200 L30 110 L120 20 L210 110 Z" fill="none" stroke="var(--dot-strong)" stroke-width="2"/>
-            <rect class="base" data-b="2" x="106" y="6" width="28" height="28" transform="rotate(45 120 20)" tabindex="0" role="button" aria-label="Second base"/>
-            <rect class="base" data-b="4" x="16" y="96" width="28" height="28" transform="rotate(45 30 110)" tabindex="0" role="button" aria-label="Third base"/>
-            <rect class="base" data-b="1" x="196" y="96" width="28" height="28" transform="rotate(45 210 110)" tabindex="0" role="button" aria-label="First base"/>
+            <rect class="base" data-b="2" x="106" y="6" width="28" height="28" transform="rotate(45 120 20)" tabindex="0" role="button" aria-label="{{mlb_056_attr}}"/>
+            <rect class="base" data-b="4" x="16" y="96" width="28" height="28" transform="rotate(45 30 110)" tabindex="0" role="button" aria-label="{{mlb_057_attr}}"/>
+            <rect class="base" data-b="1" x="196" y="96" width="28" height="28" transform="rotate(45 210 110)" tabindex="0" role="button" aria-label="{{mlb_058_attr}}"/>
             <path d="M108 192 h24 v10 l-12 10 l-12 -10 z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
           </svg>
           <div class="controls" id="mlb-outs" style="justify-content:center"></div>
         </div>
         <div class="re-out">
-          <div class="readout" style="margin-top:0"><div><small id="mlb-re-state"></small><div class="big" id="mlb-re-val"></div><small>expected runs, rest of inning</small></div></div>
+          <div class="readout" style="margin-top:0"><div><small id="mlb-re-state"></small><div class="big" id="mlb-re-val"></div>{{mlb_059}}</div></div>
           <div class="play" id="mlb-re-bunt"></div>
           <div class="play" id="mlb-re-steal"></div>
         </div>
       </div>
       <div class="scroll" style="margin-top:14px"><table class="data heat" id="mlb-re-table"></table></div>
-      <div class="fig-note">Source: Tom Tango's run expectancy matrix, 1999 to 2002. League averages, so a weak hitter bunting loses a little less than shown.</div>
+      <div class="fig-note">{{mlb_060}}</div>
     </div>
-    <p>With a runner on first and nobody out, a team expects 0.953 runs. A successful sacrifice bunt moves it to a runner on second with one out: 0.725. The "productive" play costs a quarter of a run. A steal of second has to succeed about 74% of the time just to break even. The 2002 A's stole <strong>46 bases</strong>, the fewest in baseball, and drew 609 walks, sixth most.</p>
+    <p>{{mlb_061}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-i5">
-  <div class="inn-head"><div class="inn-no">5</div><div><div class="inn-tag">Fifth inning</div><h2>Replacing Giambi in the aggregate</h2></div></div>
+  <div class="inn-head"><div class="inn-no">5</div><div><div class="inn-tag">{{mlb_062}}</div><h2>{{mlb_063}}</h2></div></div>
   <div class="prose">
-    <p>After 2001 Oakland lost Jason Giambi (to the Yankees for seven years and $120 million), Johnny Damon and closer Jason Isringhausen. No single affordable player could replace Giambi's .477 on-base percentage. The move in the book and the film: stop trying. Replace the <em>average</em> of three lineup spots instead.</p>
+    <p>{{mlb_064}}</p>
     <div class="fig">
-      <div class="fig-title">Three lineup spots, before and after</div>
-      <div class="fig-sub">On-base percentage, from the season batting lines. Bars start at zero.</div>
+      <div class="fig-title">{{mlb_065}}</div>
+      <div class="fig-sub">{{mlb_066}}</div>
       <div class="swap" id="mlb-swap"></div>
-      <div class="fig-note">Jeremy Giambi was traded to Philadelphia for John Mabry in late May 2002 (Mabry: .322 OBP, .523 SLG in 211 PA). Justice's $7.0M is his listed salary; per the book the Yankees were covering half of it.</div>
+      <div class="fig-note">{{mlb_067}}</div>
     </div>
-    <p>The three outgoing spots averaged a .364 OBP, exactly the figure quoted in the book. The three replacements averaged .380. Hatteberg, a catcher who could no longer throw, was taught first base and got on base at a .374 clip for $900,000. Giambi earned $10.4 million in New York that year.</p>
-    <p>The bullpen got the same treatment. Isringhausen's 34 saves left; Billy Koch arrived by trade and saved 44. Chad Bradford, the submarine pitcher nobody wanted because of how he looked, threw 75 games with a 3.11 ERA for $235,000.</p>
+    <p>{{mlb_068}}</p>
+    <p>{{mlb_069}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-i6">
-  <div class="inn-head"><div class="inn-no">6</div><div><div class="inn-tag">Sixth inning</div><h2>The market had the price wrong</h2></div></div>
+  <div class="inn-head"><div class="inn-no">6</div><div><div class="inn-tag">{{mlb_070}}</div><h2>{{mlb_071}}</h2></div></div>
   <div class="prose">
-    <p>A model is only an edge if everyone else is pricing by a different one. Here is every 2002 hitter with at least 350 plate appearances: what he produced, and what he was paid. Find the cheap dots on the right.</p>
+    <p>{{mlb_072}}</p>
     <div class="fig">
-      <div class="fig-title">2002 hitters: production against salary</div>
+      <div class="fig-title">{{mlb_073}}</div>
       <div class="controls" id="mlb-hit-ctl"></div>
-      <div style="margin-top:10px"><label for="mlb-q" class="src" style="display:block;margin-bottom:4px">Find a player</label><input type="search" id="mlb-q" placeholder="e.g. Bonds, Jeter, Hatteberg" autocomplete="off"></div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Oakland</span><span><i style="background:var(--s-b)"></i>Search match</span><span><i style="background:var(--dot)"></i>Everyone else (235 hitters)</span></div>
+      <div style="margin-top:10px"><label for="mlb-q" class="src" style="display:block;margin-bottom:4px">{{mlb_074}}</label><input type="search" id="mlb-q" placeholder="{{mlb_075_attr}}" autocomplete="off"></div>
+      <div class="legend">{{mlb_076}}</div>
       <div class="chart" id="mlb-c-hit"></div>
-      <div class="fig-note">Salary on a log scale. Much of the spread is service time: players in their first three years earn near the minimum whatever they hit.</div>
+      <div class="fig-note">{{mlb_077}}</div>
     </div>
-    <p>To test the pricing properly I ran the regression economists Jahn Hakes and Raymond Sauer made famous: explain each hitter's salary from his previous season's on-base percentage and slugging, controlling for playing time and contract status. The coefficient is what the market paid for each skill.</p>
+    <p>{{mlb_078}}</p>
     <div class="fig">
-      <div class="fig-title">What teams paid for on-base percentage and for slugging, by season</div>
-      <div class="fig-sub">Salary increase associated with 10 extra points of the statistic. Vertical bars show one standard error.</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>On-base percentage</span><span><i style="background:var(--s-b)"></i>Slugging</span></div>
+      <div class="fig-title">{{mlb_079}}</div>
+      <div class="fig-sub">{{mlb_080}}</div>
+      <div class="legend">{{mlb_081}}</div>
       <div class="chart" id="mlb-c-hs"></div>
-      <div class="fig-note">My replication on Lahman salaries, about 350 hitters a year with 130+ PA. The shaded span is after the book came out in 2003. Estimates are noisy; 2000 is an outlier.</div>
+      <div class="fig-note">{{mlb_082}}</div>
     </div>
-    <p>In four of the five seasons before the book, the market paid close to nothing for on-base percentage once slugging was accounted for, even though OBP is the more valuable skill. From 2003 to 2006 the price of OBP was three to four percent of salary per 10 points, every year. Hakes and Sauer's published study found the same correction and concluded the inefficiency was real and that it closed once the knowledge spread. Beane was buying a dollar for fifty cents, and then the sale ended.</p>
+    <p>{{mlb_083}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-i7">
-  <div class="inn-head"><div class="inn-no">7</div><div><div class="inn-tag">Seventh inning</div><h2>The season and the streak</h2></div></div>
+  <div class="inn-head"><div class="inn-no">7</div><div><div class="inn-tag">{{mlb_084}}</div><h2>{{mlb_085}}</h2></div></div>
   <div class="prose">
-    <p>The film's low point is real. On May 23 the A's were <strong>20 and 26</strong>. From there they went <strong>83 and 33</strong>, a .716 pace. The streak ran from August 13 to September 4: 20 straight wins, an American League record at the time, outscoring opponents 141 to 65.</p>
+    <p>{{mlb_086}}</p>
     <div class="fig">
-      <div class="fig-title">Games above .500 through the 2002 season, AL West contenders</div>
-      <div class="fig-sub">Every game from the Retrosheet game logs. The gold band is the 20 game streak.</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Oakland</span><span><i style="background:var(--s-b)"></i>Anaheim</span><span><i style="background:var(--s-c)"></i>Seattle</span></div>
+      <div class="fig-title">{{mlb_087}}</div>
+      <div class="fig-sub">{{mlb_088}}</div>
+      <div class="legend">{{mlb_089}}</div>
       <div class="chart" id="mlb-c-season"></div>
     </div>
     <div class="fig">
-      <div class="fig-title">The 20 wins, game by game</div>
+      <div class="fig-title">{{mlb_090}}</div>
       <div class="strip" id="mlb-strip"></div>
-      <div class="fig-note">Game 20: Oakland led Kansas City 11 to 0, gave all of it back, and won 12 to 11 on Scott Hatteberg's pinch-hit home run in the ninth.</div>
+      <div class="fig-note">{{mlb_091}}</div>
     </div>
-    <p>One caution the numbers themselves offer. A 97 win team by run differential will occasionally win 20 in a row and finish with 103. The streak is the most cinematic part of the season and the least analytical. The method shows up in the 800 and the 654, which landed where DePodesta said they would.</p>
+    <p>{{mlb_092}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-i8">
-  <div class="inn-head"><div class="inn-no">8</div><div><div class="inn-tag">Eighth inning</div><h2>What the film left out</h2></div></div>
+  <div class="inn-head"><div class="inn-no">8</div><div><div class="inn-tag">{{mlb_093}}</div><h2>{{mlb_094}}</h2></div></div>
   <div class="prose">
-    <p>The movie gives you Hatteberg, Justice and Bradford. It barely mentions the players who produced most of the value. Oakland allowed the sixth fewest runs in baseball, and three young starters did most of that for almost no money.</p>
+    <p>{{mlb_095}}</p>
     <div class="stats" id="mlb-s8"></div>
     <div class="fig">
-      <div class="fig-title">2002 A's pitchers</div>
+      <div class="fig-title">{{mlb_096}}</div>
       <div class="scroll"><table class="data" id="mlb-t-pit"></table></div>
     </div>
     <div class="fig">
-      <div class="fig-title">2002 A's hitters by Runs Created</div>
-      <div class="fig-sub">Bill James's basic formula: (H + BB) × TB / (AB + BB).</div>
+      <div class="fig-title">{{mlb_097}}</div>
+      <div class="fig-sub">{{mlb_098}}</div>
       <div id="mlb-rc"></div>
-      <div class="fig-note">Tagged players are the bargain pickups featured in the book. Tejada was the AL MVP; Zito won the Cy Young Award.</div>
+      <div class="fig-note">{{mlb_099}}</div>
     </div>
-    <p>Miguel Tejada and Eric Chavez created 220 runs between them for $5.75 million. Zito, Hudson and Mulder went 57 and 21 across 675 innings for $1.97 million combined. All five were developed by the club and were still years from free agency, so their pay was capped by the league's rules.</p>
-    <p>That is the honest reading of the data. The biggest inefficiency Oakland exploited was cheap pre-free-agency talent, much of it drafted and developed with traditional scouting. The OBP bargains were real, and they were the margin on top.</p>
+    <p>{{mlb_100}}</p>
+    <p>{{mlb_101}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-i9">
-  <div class="inn-head"><div class="inn-no">9</div><div><div class="inn-tag">Ninth inning</div><h2>Aftermath</h2></div></div>
+  <div class="inn-head"><div class="inn-no">9</div><div><div class="inn-tag">{{mlb_102}}</div><h2>{{mlb_103}}</h2></div></div>
   <div class="prose">
-    <p>Oakland lost the 2002 Division Series to Minnesota in five games. It was the third of four straight years they lost a first-round series three games to two. That looks like a flaw in the method until you do the arithmetic: a team that wins 55% of its games against a given opponent wins a best-of-five only 59% of the time. Short series are close to coin flips, and 162 games are not.</p>
+    <p>{{mlb_104}}</p>
     <div class="fig">
-      <div class="fig-title">Cost per win: Oakland against the league average</div>
-      <div class="fig-sub">Payroll divided by wins, 1995 to 2016.</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Oakland</span><span><i style="background:var(--dot-strong)"></i>MLB average</span></div>
+      <div class="fig-title">{{mlb_105}}</div>
+      <div class="fig-sub">{{mlb_106}}</div>
+      <div class="legend">{{mlb_107}}</div>
       <div class="chart" id="mlb-c-cpw"></div>
     </div>
     <div class="fig">
-      <div class="fig-title">Oakland, season by season</div>
+      <div class="fig-title">{{mlb_108}}</div>
       <div class="scroll"><table class="data" id="mlb-t-years"></table></div>
     </div>
-    <p>From 2000 to 2003 the A's averaged 98 wins while ranking 23rd to 29th in payroll, paying about half the league rate per win. Then the edge was copied. Boston hired Bill James in November 2002, tried to hire Beane, hired Theo Epstein instead, and won the 2004 World Series with a large payroll and the same ideas. By 2007 Oakland was paying the league rate per win.</p>
-    <p>The lasting lesson is the procedure. Define the outcome (wins). Find what drives it (runs, then outs). Measure what the market pays for instead. Buy the difference, and expect the difference to close.</p>
+    <p>{{mlb_109}}</p>
+    <p>{{mlb_110}}</p>
   </div>
 </section>
 
 <section class="inn" id="mlb-x">
-  <div class="inn-head"><div class="inn-no">+</div><div><div class="inn-tag">Extra innings</div><h2>Dig in yourself</h2></div></div>
+  <div class="inn-head"><div class="inn-no">+</div><div><div class="inn-tag">{{mlb_111}}</div><h2>{{mlb_112}}</h2></div></div>
   <div class="prose">
-    <h3>The formulas</h3>
-    <div class="formula">OBP = (H + BB + HBP) / (AB + BB + HBP + SF)</div>
-    <div class="formula">SLG = Total bases / AB &nbsp;&nbsp; OPS = OBP + SLG</div>
-    <div class="formula">Pythagorean Win% = RS² / (RS² + RA²) &nbsp;&nbsp; (best fit exponent on 1962–2002: 1.85)</div>
-    <div class="formula">Runs Created = (H + BB) × TB / (AB + BB)</div>
-    <h3>Five things to test</h3>
+    <h3>{{mlb_113}}</h3>
+    <div class="formula">{{mlb_114}}</div>
+    <div class="formula">{{mlb_115}}</div>
+    <div class="formula">{{mlb_116}}</div>
+    <div class="formula">{{mlb_117}}</div>
+    <h3>{{mlb_118}}</h3>
     <ol class="ul">
-      <li>Redo the third inning for the last ten seasons. Does OBP still beat batting average by the same margin now that strikeouts and home runs dominate?</li>
-      <li>Find the 2002 teams that beat or missed their Pythagorean record by the most (Minnesota +7, Boston −8). Check their record in one-run games.</li>
-      <li>Rebuild the run expectancy table for a recent season and recompute the steal break-even rate. The 2023 rule changes moved it.</li>
-      <li>Look up the 2002 draft, the one in the book. Nick Swisher played 1,527 MLB games and Joe Blanton won 101. Jeremy Brown, the catcher the scouts laughed at, played 5.</li>
-      <li>Pick any current low-payroll winner and ask what the market underprices today. Defense, pitch framing and pitch design have all had their turn.</li>
+      <li>{{mlb_119}}</li>
+      <li>{{mlb_120}}</li>
+      <li>{{mlb_121}}</li>
+      <li>{{mlb_122}}</li>
+      <li>{{mlb_123}}</li>
     </ol>
-    <h3>Where the data lives</h3>
+    <h3>{{mlb_124}}</h3>
     <ul class="ul">
-      <li><a href="https://www.baseball-reference.com/teams/OAK/2002.shtml" target="_blank" rel="noopener">Baseball-Reference: 2002 Oakland A's</a>. Every player, game and split for the season.</li>
-      <li><a href="https://sabr.org/lahman-database/" target="_blank" rel="noopener">Lahman Baseball Database</a>. Free season tables back to 1871. The team, batting, pitching and salary numbers here come from it.</li>
-      <li><a href="https://www.retrosheet.org/gamelogs/index.html" target="_blank" rel="noopener">Retrosheet game logs</a>. One row per game. The source of the seventh inning.</li>
-      <li><a href="https://tangotiger.net/RE9902.html" target="_blank" rel="noopener">Tom Tango's run expectancy matrix, 1999 to 2002</a>.</li>
-      <li><a href="https://www.fangraphs.com/" target="_blank" rel="noopener">FanGraphs</a> and <a href="https://baseballsavant.mlb.com/" target="_blank" rel="noopener">Baseball Savant</a>. Modern leaderboards, wOBA, WAR and pitch tracking.</li>
-      <li><a href="https://econpapers.repec.org/RePEc:aea:jecper:v:20:y:2006:i:3:p:173-186" target="_blank" rel="noopener">Hakes and Sauer (2006), "An Economic Evaluation of the Moneyball Hypothesis"</a>. The academic test of the book.</li>
+      <li>{{mlb_125}}</li>
+      <li>{{mlb_126}}</li>
+      <li>{{mlb_127}}</li>
+      <li>{{mlb_128}}</li>
+      <li>{{mlb_129}}</li>
+      <li>{{mlb_130}}</li>
     </ul>
   </div>
 </section>
 
 <footer>
-  <p class="src">Method: all figures computed from the Lahman database (teams, batting, pitching, salaries) and the Retrosheet 2002 game log. Correlations and regressions are ordinary least squares on team seasons 1962 to 2001 unless a chart says otherwise. Salary totals cover players listed in the Lahman salary table and can differ slightly from other payroll sources. Retrosheet data is used under its terms: the information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.</p>
+  <p class="src">{{mlb_131}}</p>
 </footer>
 </main>
 
 
-<div class="wrap" style="padding-bottom:50px"><div class="inn-tag">Keep reading</div><div class="nextup"><button type="button" data-go="nba">Basketball →</button><button type="button" data-go="soc">Soccer →</button></div></div></div>
+<div class="wrap" style="padding-bottom:50px"><div class="inn-tag">{{mlb_132}}</div><div class="nextup"><button type="button" data-go="nba">{{mlb_133}}</button><button type="button" data-go="soc">{{mlb_134}}</button></div></div></div>
 <div class="sport" data-sport="nba" id="sport-nba" hidden>
 <header class="hero"><div class="wrap">
   <nav class="series" aria-label="Sport"><span>By the numbers</span><button type="button" data-go="mlb">Baseball</button><button type="button" data-go="nba" aria-current="page">Basketball</button><button type="button" data-go="soc">Soccer</button></nav>
-  <div class="kicker">NBA, 2004 to 2026. A data investigation</div>
-  <h1>Morey<span>ball</span><br>by the numbers</h1>
-  <p class="lede">Baseball's revolution was about who to pay. Basketball's was about where to stand. In twenty years the league moved its shots to two places on the floor, and the evidence is 4.4 million shot locations. This page rebuilds the argument from them.</p>
+  <div class="kicker">{{nba_001}}</div>
+  <h1>{{nba_002}}</h1>
+  <p class="lede">{{nba_003}}</p>
   <div class="board"><table>
-    <thead><tr><th>League</th><th>Mid-range share</th><th>Three share</th><th>Points / 100 poss.</th></tr></thead>
+    <thead><tr><th>{{nba_004}}</th><th>{{nba_005}}</th><th>{{nba_006}}</th><th>{{nba_007}}</th></tr></thead>
     <tbody id="nba-board"></tbody>
   </table></div>
-  <nav class="innings" aria-label="Chapters">
-    <a href="#nba-c1"><b>1</b>The map</a><a href="#nba-c2"><b>2</b>The arithmetic</a><a href="#nba-c3"><b>3</b>The long arc</a><a href="#nba-c4"><b>4</b>What wins</a><a href="#nba-c5"><b>5</b>Houston</a><a href="#nba-c6"><b>6</b>The market corrects</a><a href="#nba-c7"><b>7</b>The players</a><a href="#nba-c8"><b>8</b>Variance</a><a href="#nba-x"><b>+</b>Dig in yourself</a>
+  <nav class="innings" aria-label="{{nba_008_attr}}">
+    {{nba_009}}
   </nav>
 </div></header>
 
 <main class="wrap">
 
 <section class="brief" id="nba-brief">
-  <div class="inn-tag">The story in brief</div>
-  <h2>Why did the mid-range jump shot almost disappear?</h2>
-  <p>Twenty years ago more than a third of all NBA shots were mid-range jumpers, the shot Michael Jordan and Kobe Bryant built careers on. Today it is one shot in ten. Threes went the other way, from under a fifth of shots to over two fifths.</p>
-  <p>The change is often called Moreyball, after Daryl Morey, who ran the Houston Rockets from 2007 to 2020. He built a team around a piece of arithmetic. A three-pointer is worth 50% more than a two, and a long two goes in barely more often than a three.</p>
-  <p>This page follows that arithmetic through 4.4 million shots: where the league shoots from, what actually wins games, the team that went first, and what happened when everyone else copied it.</p>
-  <p class="meta">Eight chapters · about 15 minutes · every chart is interactive</p>
+  <div class="inn-tag">{{nba_010}}</div>
+  <h2>{{nba_011}}</h2>
+  <p>{{nba_012}}</p>
+  <p>{{nba_013}}</p>
+  <p>{{nba_014}}</p>
+  <p class="meta">{{nba_015}}</p>
 </section>
 
 <section class="inn" id="nba-c1">
-  <div class="inn-head"><div class="inn-no">1</div><div><div class="inn-tag">Every shot, 22 seasons</div><h2>The map changed</h2></div></div>
+  <div class="inn-head"><div class="inn-no">1</div><div><div class="inn-tag">{{nba_016}}</div><h2>{{nba_017}}</h2></div></div>
   <div class="prose">
-    <p>Each square below is a two foot patch of floor. Its size is how often the league shot from there. Its color is how many points those shots returned. Drag the season, or press play, and watch the middle of the floor empty out.</p>
+    <p>{{nba_018}}</p>
     <div class="fig">
-      <div class="fig-title">Where the NBA shoots from, and what each spot is worth</div>
-      <div class="row"><button type="button" id="nba-play" class="pbtn">Play</button><input type="range" id="nba-season" min="2004" max="2025" step="1" value="2004" style="flex:1;min-width:160px" aria-label="Season"><b class="mono" id="nba-season-v" style="font-size:20px"></b></div>
+      <div class="fig-title">{{nba_019}}</div>
+      <div class="row"><button type="button" id="nba-play" class="pbtn">{{nba_020}}</button><input type="range" id="nba-season" min="2004" max="2025" step="1" value="2004" style="flex:1;min-width:160px" aria-label="{{nba_021_attr}}"><b class="mono" id="nba-season-v" style="font-size:20px"></b></div>
       <div class="two">
-        <div><svg id="nba-court" class="court" viewBox="0 0 500 360" style="width:100%;height:auto;display:block" role="img" aria-label="Half court shot map"></svg>
-          <div class="legend"><span><i style="background:var(--s-c)"></i>Below 1 point per shot</span><span><i style="background:var(--dot)"></i>About 1.0</span><span><i style="background:var(--s-a)"></i>Above 1</span></div></div>
+        <div><svg id="nba-court" class="court" viewBox="0 0 500 360" style="width:100%;height:auto;display:block" role="img" aria-label="{{nba_022_attr}}"></svg>
+          <div class="legend">{{nba_023}}</div></div>
         <div><div class="kv" id="nba-court-kv"></div></div>
       </div>
-      <div class="fig-note">Regular season shots, NBA stats shot location data. Squares with under 25 attempts in a season are hidden. The rim squares are capped in size so the rest stays readable.</div>
+      <div class="fig-note">{{nba_024}}</div>
     </div>
-    <p>In 2003-04 the most common shot in basketball was the long two: <strong>36%</strong> of all attempts came from mid-range. By 2024-25 it was <strong>10%</strong>. Three-pointers went from 19% of shots to 42%. The rim held steady. Nobody changed the rules in between. Teams just did the arithmetic.</p>
+    <p>{{nba_025}}</p>
   </div>
 </section>
 
 <section class="inn" id="nba-c2">
-  <div class="inn-head"><div class="inn-no">2</div><div><div class="inn-tag">Expected value</div><h2>The arithmetic of a shot</h2></div></div>
+  <div class="inn-head"><div class="inn-no">2</div><div><div class="inn-tag">{{nba_026}}</div><h2>{{nba_027}}</h2></div></div>
   <div class="prose">
-    <p>A shot is a bet. Its value is the chance it goes in times the points it pays. Plot that by distance and the whole revolution is in one picture.</p>
+    <p>{{nba_028}}</p>
     <div class="fig">
-      <div class="fig-title">Points per shot by distance from the basket</div>
-      <div class="fig-sub">League wide, every shot of the season. Hover for field goal percentage.</div>
+      <div class="fig-title">{{nba_029}}</div>
+      <div class="fig-sub">{{nba_030}}</div>
       <div class="legend"><span><i style="background:var(--s-a)"></i>2024-25</span><span><i style="background:var(--dot-strong)"></i>2003-04</span></div>
       <div class="chart" id="nba-c-dist"></div>
-      <div class="fig-note">The jump at 22 to 24 feet is the three-point line (22 ft in the corners, 23.75 ft above the break).</div>
+      <div class="fig-note">{{nba_031}}</div>
     </div>
-    <p>Accuracy falls fast in the first few feet and then goes nearly flat. In 2024-25 a 20 foot shot went in 37% of the time and a 24 foot shot, behind the line, 38%. So the step back costs no accuracy and adds 50% to the payout. The mid-range jumper is the worst bet on the floor, and the corner three, the shortest three there is, is one of the best.</p>
+    <p>{{nba_032}}</p>
     <div class="fig">
-      <div class="fig-title">The five zones, then and now</div>
+      <div class="fig-title">{{nba_033}}</div>
       <div class="scroll"><table class="data" id="nba-t-zones"></table></div>
     </div>
     <div class="fig">
-      <div class="fig-title">Try it: the break-even line</div>
-      <div class="fig-sub">Set a shooter's accuracy from two and from three.</div>
+      <div class="fig-title">{{nba_034}}</div>
+      <div class="fig-sub">{{nba_035}}</div>
       <div class="sliders">
-        <div><label for="nba-p2">Two-point accuracy <b id="nba-p2-v"></b></label><input type="range" id="nba-p2" min="30" max="70" step="1" value="42"></div>
-        <div><label for="nba-p3">Three-point accuracy <b id="nba-p3-v"></b></label><input type="range" id="nba-p3" min="20" max="50" step="1" value="36"></div>
+        <div><label for="nba-p2">{{nba_036}}</label><input type="range" id="nba-p2" min="30" max="70" step="1" value="42"></div>
+        <div><label for="nba-p3">{{nba_037}}</label><input type="range" id="nba-p3" min="20" max="50" step="1" value="36"></div>
       </div>
       <div class="readout" id="nba-be-out"></div>
-      <div class="fig-note">Start position: league mid-range (42%) against league threes (36%), 2024-25.</div>
+      <div class="fig-note">{{nba_038}}</div>
     </div>
     <div class="fig">
-      <div class="fig-title">Where the shots went: share of attempts by distance</div>
+      <div class="fig-title">{{nba_039}}</div>
       <div class="legend"><span><i style="background:var(--dot-strong)"></i>2003-04</span><span><i style="background:var(--s-a)"></i>2024-25</span></div>
       <div class="chart" id="nba-c-share"></div>
-      <div class="fig-note">The 2003-04 data logged most shots at the rim as exactly 0 feet, which is why that one bar is so tall.</div>
+      <div class="fig-note">{{nba_040}}</div>
     </div>
   </div>
 </section>
 
 <section class="inn" id="nba-c3">
-  <div class="inn-head"><div class="inn-no">3</div><div><div class="inn-tag">1980 to 2026</div><h2>Forty years to read one line</h2></div></div>
+  <div class="inn-head"><div class="inn-no">3</div><div><div class="inn-tag">{{nba_041}}</div><h2>{{nba_042}}</h2></div></div>
   <div class="prose">
-    <p>The three-point line arrived in 1979-80. That first season teams used it on <strong>3%</strong> of their shots. For three decades it was treated as a specialist's weapon. The math above was available the whole time.</p>
+    <p>{{nba_043}}</p>
     <div class="fig">
-      <div class="fig-title">Share of all field goal attempts that are threes</div>
-      <div class="fig-sub">League average by season. The band marks 1994-95 to 1996-97, when the line was moved in to 22 feet.</div>
+      <div class="fig-title">{{nba_044}}</div>
+      <div class="fig-sub">{{nba_045}}</div>
       <div class="chart" id="nba-c-ar"></div>
     </div>
     <div class="fig">
-      <div class="fig-title">Shot diet by zone, 2004 to 2025</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Threes</span><span><i style="background:var(--s-b)"></i>At the rim</span><span><i style="background:var(--s-c)"></i>Mid-range</span><span><i style="background:var(--s-d)"></i>Other paint</span></div>
+      <div class="fig-title">{{nba_046}}</div>
+      <div class="legend">{{nba_047}}</div>
       <div class="chart" id="nba-c-zones"></div>
     </div>
-    <p>The lines cross in 2014-15: that is the first season the league took more threes than mid-range shots. The change also reached the players who were never supposed to shoot. Centers took 2% of their shots from three in 2004. Now it is 24%.</p>
+    <p>{{nba_048}}</p>
     <div class="fig">
-      <div class="fig-title">Threes as a share of shots, by position</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Shooting guards</span><span><i style="background:var(--s-b)"></i>Power forwards</span><span><i style="background:var(--s-c)"></i>Centers</span></div>
+      <div class="fig-title">{{nba_049}}</div>
+      <div class="legend">{{nba_050}}</div>
       <div class="chart" id="nba-c-pos"></div>
     </div>
   </div>
 </section>
 
 <section class="inn" id="nba-c4">
-  <div class="inn-head"><div class="inn-no">4</div><div><div class="inn-tag">The model</div><h2>What actually wins games</h2></div></div>
+  <div class="inn-head"><div class="inn-no">4</div><div><div class="inn-tag">{{nba_051}}</div><h2>{{nba_052}}</h2></div></div>
   <div class="prose">
-    <p>Baseball had Bill James. Basketball had Dean Oliver, whose 2004 book <em>Basketball on Paper</em> did two things. It counted the game in <strong>possessions</strong> instead of minutes, so fast and slow teams could be compared. And it reduced winning to four factors: shooting, turnovers, rebounding and free throws.</p>
-    <div class="formula">eFG% = (FG + 0.5 × 3PM) / FGA &nbsp;&nbsp; a made three counts as one and a half makes</div>
-    <p>Oliver's estimate of their importance was 40 / 25 / 20 / 15. I ran the regression on 1,314 team seasons from 1980 to 2026. The four factors, measured for a team and its opponents, explain <strong>98.5%</strong> of the variation in point differential. The weights come out close to his, with shooting even more dominant.</p>
+    <p>{{nba_053}}</p>
+    <div class="formula">{{nba_054}}</div>
+    <p>{{nba_055}}</p>
     <div class="fig">
-      <div class="fig-title">The four factors: Oliver's weights against the regression</div>
+      <div class="fig-title">{{nba_056}}</div>
       <div id="nba-ff"></div>
-      <div class="fig-note">Regression weights are standardized coefficients for a team and its opponents combined, scaled to sum to 100.</div>
+      <div class="fig-note">{{nba_057}}</div>
     </div>
     <div class="fig">
-      <div class="fig-title">Which team statistic tracks offense? 657 team seasons, 2004 to 2025</div>
+      <div class="fig-title">{{nba_058}}</div>
       <div class="controls" id="nba-tm-ctl"></div>
       <div class="chart" id="nba-c-tm"></div>
       <div class="readout" id="nba-tm-out"></div>
     </div>
-    <p>Shooting efficiency is most of offense. That is why shot selection matters so much: it is the cheapest way to raise eFG% without finding better shooters.</p>
-    <p>The Pythagorean idea carries over too. In baseball the best exponent was 1.85. In basketball it is <strong>14.2</strong>, because a game has about 200 scoring chances and the better team almost always wins. Each point of average margin is worth <strong>2.6 wins</strong> over 82 games, and the formula misses a team's win total by only 3.0 on average.</p>
+    <p>{{nba_059}}</p>
+    <p>{{nba_060}}</p>
     <div class="fig">
-      <div class="fig-title">Net rating against wins, 2004 to 2025</div>
-      <div class="fig-sub">Points scored minus points allowed per 100 possessions. Wins scaled to 82 games.</div>
+      <div class="fig-title">{{nba_061}}</div>
+      <div class="fig-sub">{{nba_062}}</div>
       <div class="chart" id="nba-c-net"></div>
     </div>
     <div class="fig">
-      <div class="fig-title">Try it: basketball's Pythagorean calculator</div>
+      <div class="fig-title">{{nba_063}}</div>
       <div class="sliders">
-        <div><label for="nba-pf">Points per game <b id="nba-pf-v"></b></label><input type="range" id="nba-pf" min="95" max="125" step="0.5" value="112"></div>
-        <div><label for="nba-pa">Points allowed per game <b id="nba-pa-v"></b></label><input type="range" id="nba-pa" min="95" max="125" step="0.5" value="104"></div>
+        <div><label for="nba-pf">{{nba_064}}</label><input type="range" id="nba-pf" min="95" max="125" step="0.5" value="112"></div>
+        <div><label for="nba-pa">{{nba_065}}</label><input type="range" id="nba-pa" min="95" max="125" step="0.5" value="104"></div>
       </div>
       <div class="readout" id="nba-py-out"></div>
-      <div class="fig-note">Win% = PF^14.2 / (PF^14.2 + PA^14.2). Start position is close to the 2017-18 Rockets (112.4 for, 103.9 against, 65 wins).</div>
+      <div class="fig-note">{{nba_066}}</div>
     </div>
   </div>
 </section>
 
 <section class="inn" id="nba-c5">
-  <div class="inn-head"><div class="inn-no">5</div><div><div class="inn-tag">Houston Rockets, 2007 to 2020</div><h2>The team that went first</h2></div></div>
+  <div class="inn-head"><div class="inn-no">5</div><div><div class="inn-tag">{{nba_067}}</div><h2>{{nba_068}}</h2></div></div>
   <div class="prose">
-    <p>Daryl Morey became Houston's general manager in 2007 with a background in statistics and consulting and no playing career. His Rockets took the shot chart to its logical end: threes, layups and free throws, and as close to nothing else as a team could manage. People called it Moreyball.</p>
+    <p>{{nba_069}}</p>
     <div class="fig">
-      <div class="fig-title">Mid-range share of shots: every team, every season</div>
-      <div class="fig-sub">Each dot is a team. Houston is highlighted.</div>
+      <div class="fig-title">{{nba_070}}</div>
+      <div class="fig-sub">{{nba_071}}</div>
       <div class="chart" id="nba-c-hou"></div>
-      <div class="fig-note">Houston reached a 15% mid-range share in 2012-13. The league average did not get there until 2018-19.</div>
+      <div class="fig-note">{{nba_072}}</div>
     </div>
     <div class="fig">
-      <div class="fig-title">Houston, season by season</div>
+      <div class="fig-title">{{nba_073}}</div>
       <div class="scroll"><table class="data" id="nba-t-hou"></table></div>
     </div>
-    <p>In one summer, between 2012 and 2013, Houston cut its mid-range share in half. By 2017-18 the Rockets took half their shots from three, won <strong>65 games</strong>, and had the league's best record. In 2018-19 only 5.5% of their shots were mid-range jumpers. The rest of the league was six years behind in 2013 and has been closing the gap ever since.</p>
+    <p>{{nba_074}}</p>
   </div>
 </section>
 
 <section class="inn" id="nba-c6">
-  <div class="inn-head"><div class="inn-no">6</div><div><div class="inn-tag">The edge closes</div><h2>The market corrects</h2></div></div>
+  <div class="inn-head"><div class="inn-no">6</div><div><div class="inn-tag">{{nba_075}}</div><h2>{{nba_076}}</h2></div></div>
   <div class="prose">
-    <p>Moneyball's edge lasted until everyone copied it. The same test works here. If shot selection is an edge, teams that take more threes should have better offenses than teams in the same season that take fewer. Here is that correlation, year by year.</p>
+    <p>{{nba_077}}</p>
     <div class="fig">
-      <div class="fig-title">Does shot diet still separate good offenses from bad ones?</div>
-      <div class="fig-sub">Within-season correlation between a team's shot share and its offensive rating. Three-season rolling average.</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Three-point share</span><span><i style="background:var(--s-c)"></i>Mid-range share</span></div>
+      <div class="fig-title">{{nba_078}}</div>
+      <div class="fig-sub">{{nba_079}}</div>
+      <div class="legend">{{nba_080}}</div>
       <div class="chart" id="nba-c-corr"></div>
     </div>
-    <p>In 2012-13 the signal peaked: teams that shot more threes had clearly better offenses (r = 0.60) and teams that lived in the mid-range had worse ones (r = −0.60). Since 2022 the three-point signal has faded to less than half its peak, and the mid-range penalty has disappeared and turned slightly positive. Every team has roughly the same shot chart now, so the chart no longer tells them apart. What separates teams again is who can make the shots.</p>
+    <p>{{nba_081}}</p>
     <div class="fig">
-      <div class="fig-title">League offense: points per 100 possessions</div>
+      <div class="fig-title">{{nba_082}}</div>
       <div class="chart" id="nba-c-ortg"></div>
     </div>
-    <p>The strategy did not stop working. It became the baseline. League offense rose from 103 points per 100 possessions in 2004 to 116 in 2026, the most efficient basketball ever played, and three-point accuracy held at 36% even as volume more than doubled.</p>
+    <p>{{nba_083}}</p>
   </div>
 </section>
 
 <section class="inn" id="nba-c7">
-  <div class="inn-head"><div class="inn-no">7</div><div><div class="inn-tag">Who adapted</div><h2>The players</h2></div></div>
+  <div class="inn-head"><div class="inn-no">7</div><div><div class="inn-tag">{{nba_084}}</div><h2>{{nba_085}}</h2></div></div>
   <div class="prose">
-    <p>Each dot is a player with at least 1,200 minutes. Right means more of his shots are threes. Up means he scores more efficiently. Switch seasons and the whole cloud slides right.</p>
+    <p>{{nba_086}}</p>
     <div class="fig">
-      <div class="fig-title">Three-point rate against scoring efficiency</div>
+      <div class="fig-title">{{nba_087}}</div>
       <div class="controls" id="nba-pl-ctl"></div>
-      <div style="margin-top:10px"><label for="nba-q" class="src" style="display:block;margin-bottom:4px">Find a player</label><input type="search" id="nba-q" placeholder="e.g. Curry, Duncan, Jokic" autocomplete="off"></div>
+      <div style="margin-top:10px"><label for="nba-q" class="src" style="display:block;margin-bottom:4px">{{nba_088}}</label><input type="search" id="nba-q" placeholder="{{nba_089_attr}}" autocomplete="off"></div>
       <div class="chart" id="nba-c-pl"></div>
-      <div class="fig-note">True shooting % = points / (2 × (FGA + 0.44 × FTA)). It counts threes and free throws at their real value. Labels mark the season's leaders in win shares.</div>
+      <div class="fig-note">{{nba_090}}</div>
     </div>
     <div class="fig">
-      <div class="fig-title">The league leader in three-point attempts per game</div>
-      <div class="fig-sub">Hover for the player. Minimum 50 games.</div>
+      <div class="fig-title">{{nba_091}}</div>
+      <div class="fig-sub">{{nba_092}}</div>
       <div class="chart" id="nba-c-lead"></div>
     </div>
-    <p>Until 2015 no league leader had taken nine threes a night. Then Stephen Curry took 11.2 in 2015-16 and made 45% of them, and James Harden took 13.2 in 2018-19 for Houston. The ceiling moved by half in four seasons.</p>
+    <p>{{nba_093}}</p>
   </div>
 </section>
 
 <section class="inn" id="nba-c8">
-  <div class="inn-head"><div class="inn-no">8</div><div><div class="inn-tag">The catch</div><h2>Living with variance</h2></div></div>
+  <div class="inn-head"><div class="inn-no">8</div><div><div class="inn-tag">{{nba_094}}</div><h2>{{nba_095}}</h2></div></div>
   <div class="prose">
-    <p>The three is the better bet on average. It is also the streakier one. Here is every team's three-point percentage in every single game of two seasons.</p>
+    <p>{{nba_096}}</p>
     <div class="fig">
-      <div class="fig-title">Single-game three-point percentage, every team game</div>
-      <div class="legend"><span><i style="background:var(--dot-strong)"></i>2003-04 (16 attempts a game)</span><span><i style="background:var(--s-a)"></i>2024-25 (38 attempts a game)</span></div>
+      <div class="fig-title">{{nba_097}}</div>
+      <div class="legend">{{nba_098}}</div>
       <div class="chart" id="nba-c-g3"></div>
-      <div class="fig-note">Share of team games in each 2.5 point band. Games with at least 10 attempts.</div>
+      <div class="fig-note">{{nba_099}}</div>
     </div>
-    <p>More attempts make each night more predictable: the spread has narrowed. But it is still wide. In 2024-25 one team game in ten finished under 26% from three, and one in ten over 46%. On 38 attempts that is a swing of more than 20 points from shooting luck alone.</p>
+    <p>{{nba_100}}</p>
     <div class="fig">
-      <div class="fig-title">Try it: how often does a good shooting team go cold?</div>
+      <div class="fig-title">{{nba_101}}</div>
       <div class="sliders">
-        <div><label for="nba-bn">Three-point attempts <b id="nba-bn-v"></b></label><input type="range" id="nba-bn" min="15" max="55" step="1" value="44"></div>
-        <div><label for="nba-bp">True accuracy <b id="nba-bp-v"></b></label><input type="range" id="nba-bp" min="30" max="42" step="0.5" value="36"></div>
+        <div><label for="nba-bn">{{nba_102}}</label><input type="range" id="nba-bn" min="15" max="55" step="1" value="44"></div>
+        <div><label for="nba-bp">{{nba_103}}</label><input type="range" id="nba-bp" min="30" max="42" step="0.5" value="36"></div>
       </div>
       <div class="readout" id="nba-bn-out"></div>
-      <div class="fig-note">Binomial model: each shot independent. Start position is Houston in Game 7 of the 2018 conference finals: 44 attempts by a 36% team.</div>
+      <div class="fig-note">{{nba_104}}</div>
     </div>
-    <p>That start position is the most famous night in this story. Houston led Golden State three games to two, then in Game 7 missed <strong>27 threes in a row</strong> and finished 7 for 44. The model above says a night that cold happens about three times in a thousand games. It happened in the one that mattered. It is the same lesson as Oakland's playoff exits: a method that wins over 82 games can lose to a bad night.</p>
-    <p>And the mid-range is not dead. In 2024-25 teams that took more mid-range shots had slightly better offenses, not worse. Defenses now guard the rim and the line, and the players who can score from the space in between are valuable again. The edge moves to wherever the market is not looking.</p>
+    <p>{{nba_105}}</p>
+    <p>{{nba_106}}</p>
   </div>
 </section>
 
 <section class="inn" id="nba-x">
-  <div class="inn-head"><div class="inn-no">+</div><div><div class="inn-tag">Overtime</div><h2>Dig in yourself</h2></div></div>
+  <div class="inn-head"><div class="inn-no">+</div><div><div class="inn-tag">{{nba_107}}</div><h2>{{nba_108}}</h2></div></div>
   <div class="prose">
-    <h3>The formulas</h3>
-    <div class="formula">Points per shot = FG% × shot value</div>
-    <div class="formula">eFG% = (FG + 0.5 × 3PM) / FGA</div>
-    <div class="formula">TS% = PTS / (2 × (FGA + 0.44 × FTA))</div>
-    <div class="formula">Possessions ≈ FGA − ORB + TOV + 0.44 × FTA</div>
-    <div class="formula">Offensive rating = 100 × PTS / possessions</div>
-    <h3>Five things to test</h3>
+    <h3>{{nba_109}}</h3>
+    <div class="formula">{{nba_110}}</div>
+    <div class="formula">{{nba_111}}</div>
+    <div class="formula">{{nba_112}}</div>
+    <div class="formula">{{nba_113}}</div>
+    <div class="formula">{{nba_114}}</div>
+    <h3>{{nba_115}}</h3>
     <ol class="ul">
-      <li>Pull one team's shot chart for this season and compute its expected points from league-average accuracy by zone. Is the offense good because of where it shoots or how well?</li>
-      <li>Check the corner three. It is the shortest three and has the highest return. Which teams get the most of them, and who on the roster is creating them?</li>
-      <li>Redo the fourth chapter for the playoffs only. Do the four factors keep the same weights when defenses tighten?</li>
-      <li>Find the best mid-range shooters of the last three seasons. At what accuracy does a long two beat a league-average three? (The calculator above answers it: 54%.)</li>
-      <li>Track free throw rate. It is the smallest of the four factors and the one rule changes move the most.</li>
+      <li>{{nba_116}}</li>
+      <li>{{nba_117}}</li>
+      <li>{{nba_118}}</li>
+      <li>{{nba_119}}</li>
+      <li>{{nba_120}}</li>
     </ol>
-    <h3>Where the data lives</h3>
+    <h3>{{nba_121}}</h3>
     <ul class="ul">
-      <li><a href="https://www.basketball-reference.com/" target="_blank" rel="noopener">Basketball-Reference</a>. Every team and player season, four factors, shooting by distance.</li>
-      <li><a href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA.com/stats</a>. Official shot charts and tracking data.</li>
-      <li><a href="https://github.com/DomSamangy/NBA_Shots_04_25" target="_blank" rel="noopener">NBA shots 2004 to 2025 (Dom Samangy)</a>. The 4.4 million shot locations used here.</li>
-      <li><a href="https://github.com/sumitrodatta/bball-reference-datasets" target="_blank" rel="noopener">Basketball-Reference datasets (Sumitro Datta)</a>. Team and player tables used here.</li>
-      <li><a href="https://www.basketball-reference.com/about/factors.html" target="_blank" rel="noopener">Dean Oliver's four factors</a>, explained.</li>
-      <li><a href="https://cleaningtheglass.com/" target="_blank" rel="noopener">Cleaning the Glass</a> and <a href="https://www.pbpstats.com/" target="_blank" rel="noopener">PBP Stats</a>. Possession-level analysis with garbage time removed.</li>
+      <li>{{nba_122}}</li>
+      <li>{{nba_123}}</li>
+      <li>{{nba_124}}</li>
+      <li>{{nba_125}}</li>
+      <li>{{nba_126}}</li>
+      <li>{{nba_127}}</li>
     </ul>
   </div>
 </section>
 
 <footer>
-  <p class="src">Method: shot locations cover regular seasons 2003-04 to 2024-25 (4.4 million shots). Team and player tables run to 2025-26. Zones follow the NBA's definitions; mid-range means two-point shots outside the paint. Correlations and regressions are ordinary least squares. The 2011-12, 2019-20 and 2020-21 seasons were shortened and are scaled to 82 games where wins are shown.</p>
+  <p class="src">{{nba_128}}</p>
 </footer>
 </main>
 
-<div class="wrap" style="padding-bottom:50px"><div class="inn-tag">Keep reading</div><div class="nextup"><button type="button" data-go="soc">Soccer →</button><button type="button" data-go="mlb">Baseball →</button></div></div></div>
+<div class="wrap" style="padding-bottom:50px"><div class="inn-tag">{{nba_129}}</div><div class="nextup"><button type="button" data-go="soc">{{nba_130}}</button><button type="button" data-go="mlb">{{nba_131}}</button></div></div></div>
 <div class="sport" data-sport="soc" id="sport-soc" hidden>
 <header class="hero"><div class="wrap">
   <nav class="series" aria-label="Sport"><span>By the numbers</span><button type="button" data-go="mlb">Baseball</button><button type="button" data-go="nba">Basketball</button><button type="button" data-go="soc" aria-current="page">Soccer</button></nav>
-  <div class="kicker">Europe's five big leagues, 1993 to 2026. A data investigation</div>
-  <h1>Expected <span>goals</span><br>by the numbers</h1>
-  <p class="lede">Soccer was the last big sport to be measured, for a good reason: almost nothing happens. A match has under three goals, so the scoreline is a noisy signal. The revolution was learning to count chances instead. This page rebuilds it from 337,000 shots and 58,000 results.</p>
+  <div class="kicker">{{soc_001}}</div>
+  <h1>{{soc_002}}</h1>
+  <p class="lede">{{soc_003}}</p>
   <div class="board"><table>
-    <thead><tr><th>Premier League 2015-16</th><th>Squad value</th><th>Value rank</th><th>Points</th></tr></thead>
+    <thead><tr><th>{{soc_004}}</th><th>{{soc_005}}</th><th>{{soc_006}}</th><th>{{soc_007}}</th></tr></thead>
     <tbody id="soc-board"></tbody>
   </table></div>
-  <nav class="innings" aria-label="Chapters">
-    <a href="#soc-c1"><b>1</b>Money</a><a href="#soc-c2"><b>2</b>Noise</a><a href="#soc-c3"><b>3</b>What xG is</a><a href="#soc-c4"><b>4</b>Does it predict?</a><a href="#soc-c5"><b>5</b>The table lies</a><a href="#soc-c6"><b>6</b>Finishing</a><a href="#soc-c7"><b>7</b>Shot selection</a><a href="#soc-c8"><b>8</b>The clubs</a><a href="#soc-x"><b>+</b>Dig in yourself</a>
+  <nav class="innings" aria-label="{{soc_008_attr}}">
+    {{soc_009}}
   </nav>
 </div></header>
 
 <main class="wrap">
 
 <section class="brief" id="soc-brief">
-  <div class="inn-tag">The story in brief</div>
-  <h2>Leicester City won the Premier League at 5,000 to 1. Skill, or luck?</h2>
-  <p>Soccer is a low-scoring game. A match has fewer than three goals on average, so one deflection can decide a result and a lucky run can decide a season. The league table mixes up the teams that played well with the teams that got the breaks.</p>
-  <p>Expected goals, or xG, was built to separate the two. It gives every shot a chance of scoring, based on where and how it was taken, and adds those chances up. A team that keeps creating good chances will usually win in the long run, even when the scoreboard says otherwise.</p>
-  <p>This page explains how xG works, tests whether it really predicts anything, and looks at the clubs that used it to beat richer rivals. It draws on 337,000 shots and 58,000 match results from Europe’s five big leagues.</p>
-  <p class="meta">Eight chapters · about 15 minutes · every chart is interactive</p>
+  <div class="inn-tag">{{soc_010}}</div>
+  <h2>{{soc_011}}</h2>
+  <p>{{soc_012}}</p>
+  <p>{{soc_013}}</p>
+  <p>{{soc_014}}</p>
+  <p class="meta">{{soc_015}}</p>
 </section>
 
 <section class="inn" id="soc-c1">
-  <div class="inn-head"><div class="inn-no">1</div><div><div class="inn-tag">The unfair game, again</div><h2>Money decides most of it</h2></div></div>
+  <div class="inn-head"><div class="inn-no">1</div><div><div class="inn-tag">{{soc_016}}</div><h2>{{soc_017}}</h2></div></div>
   <div class="prose">
-    <p>Start where Moneyball started. In the 2002 baseball season payroll and wins had a correlation of 0.44. European soccer has no salary cap, no draft and no playoffs to scramble the order, and it shows. Across 1,274 team seasons in the five big leagues, squad market value against points has a correlation of <strong>0.83</strong>.</p>
+    <p>{{soc_018}}</p>
     <div class="fig">
-      <div class="fig-title">Squad value against points, 2010-11 to 2022-23</div>
-      <div class="fig-sub">Value is relative to the league average that season (1× is an average squad). Points scaled to 38 games.</div>
+      <div class="fig-title">{{soc_019}}</div>
+      <div class="fig-sub">{{soc_020}}</div>
       <div class="controls" id="soc-mv-ctl"></div>
-      <div style="margin-top:10px"><label for="soc-q" class="src" style="display:block;margin-bottom:4px">Find a club</label><input type="search" id="soc-q" placeholder="e.g. Leicester, Atalanta" autocomplete="off"></div>
+      <div style="margin-top:10px"><label for="soc-q" class="src" style="display:block;margin-bottom:4px">{{soc_021}}</label><input type="search" id="soc-q" placeholder="{{soc_022_attr}}" autocomplete="off"></div>
       <div class="chart" id="soc-c-mv"></div>
-      <div class="fig-note">Squad values are Transfermarkt estimates, used here as a stand-in for wage bills, which are not public for most clubs. Horizontal axis is a log scale.</div>
+      <div class="fig-note">{{soc_023}}</div>
     </div>
     <div class="stats" id="soc-s1"></div>
-    <p>Of 65 league titles in this period, 61 went to one of the three most valuable squads. That is the wall a small club is up against. The dot far above the line is Leicester City in 2015-16: the eleventh most valuable squad in England, 31 points better than its budget predicts, and champions.</p>
+    <p>{{soc_024}}</p>
     <div class="fig">
-      <div class="fig-title">The ten seasons that beat their budget by the most</div>
-      <div class="fig-sub">Squads outside their league's top five by value.</div>
+      <div class="fig-title">{{soc_025}}</div>
+      <div class="fig-sub">{{soc_026}}</div>
       <div class="scroll"><table class="data" id="soc-t-over"></table></div>
     </div>
-    <p>So the question is the same one Oakland asked. If you cannot outspend the league, what is it pricing wrongly?</p>
+    <p>{{soc_027}}</p>
   </div>
 </section>
 
 <section class="inn" id="soc-c2">
-  <div class="inn-head"><div class="inn-no">2</div><div><div class="inn-tag">Why soccer is hard to measure</div><h2>A game of rare events</h2></div></div>
+  <div class="inn-head"><div class="inn-no">2</div><div><div class="inn-tag">{{soc_028}}</div><h2>{{soc_029}}</h2></div></div>
   <div class="prose">
-    <p>A basketball game has about 200 scoring events. A soccer match has 2.75. When goals are that rare, they behave almost like random arrivals, and the distribution of goals per team per match sits very close to a Poisson curve.</p>
+    <p>{{soc_030}}</p>
     <div class="fig">
-      <div class="fig-title">Goals scored by one team in one match, 2010 to 2026</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Actual share of 57,786 team matches</span><span><i style="background:var(--s-b)"></i>Poisson model, mean 1.38</span></div>
+      <div class="fig-title">{{soc_031}}</div>
+      <div class="legend">{{soc_032}}</div>
       <div class="chart" id="soc-c-pois"></div>
     </div>
     <div class="stats" id="soc-s2"></div>
-    <p>This is the core problem. The team that takes more shots wins less than half the time. One deflection decides a match, and a run of them can decide a season. Points are a slow, noisy measure of how good a team is.</p>
+    <p>{{soc_033}}</p>
     <div class="fig">
-      <div class="fig-title">Try it: how often does the better team fail to win?</div>
-      <div class="fig-sub">Set the quality of chances each side creates. Goals are drawn from a Poisson model.</div>
+      <div class="fig-title">{{soc_034}}</div>
+      <div class="fig-sub">{{soc_035}}</div>
       <div class="sliders">
-        <div><label for="soc-xa">Team A expected goals <b id="soc-xa-v"></b></label><input type="range" id="soc-xa" min="0.2" max="3.5" step="0.05" value="1.8"></div>
-        <div><label for="soc-xb">Team B expected goals <b id="soc-xb-v"></b></label><input type="range" id="soc-xb" min="0.2" max="3.5" step="0.05" value="1.0"></div>
+        <div><label for="soc-xa">{{soc_036}}</label><input type="range" id="soc-xa" min="0.2" max="3.5" step="0.05" value="1.8"></div>
+        <div><label for="soc-xb">{{soc_037}}</label><input type="range" id="soc-xb" min="0.2" max="3.5" step="0.05" value="1.0"></div>
       </div>
       <div class="readout" id="soc-sim-out"></div>
-      <div class="fig-note">Start position: a side creating 1.8 goals of chances against one creating 1.0. That is a big gap in quality.</div>
+      <div class="fig-note">{{soc_038}}</div>
     </div>
-    <p>There is one natural experiment in the results. In 2020-21 stadiums were empty, and home advantage shrank more than in any season on record.</p>
+    <p>{{soc_039}}</p>
     <div class="fig">
-      <div class="fig-title">Home wins, away wins and draws by season, five leagues</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Home win</span><span><i style="background:var(--s-b)"></i>Away win</span><span><i style="background:var(--dot-strong)"></i>Draw</span></div>
+      <div class="fig-title">{{soc_040}}</div>
+      <div class="legend">{{soc_041}}</div>
       <div class="chart" id="soc-c-home"></div>
-      <div class="fig-note">The band marks 2020-21, played almost entirely without crowds.</div>
+      <div class="fig-note">{{soc_042}}</div>
     </div>
   </div>
 </section>
 
 <section class="inn" id="soc-c3">
-  <div class="inn-head"><div class="inn-no">3</div><div><div class="inn-tag">The on-base percentage of soccer</div><h2>What expected goals is</h2></div></div>
+  <div class="inn-head"><div class="inn-no">3</div><div><div class="inn-tag">{{soc_043}}</div><h2>{{soc_044}}</h2></div></div>
   <div class="prose">
-    <p>If goals are too rare to trust, count something that happens more often and leads to them. A match has about 25 shots. Expected goals, or xG, gives each shot the probability that an average player scores from that position. Add them up and you have a measure of the chances a team created, with the luck of the finish removed.</p>
-    <p>The map below is that probability measured directly: 333,000 non-penalty shots from eight seasons, grouped into two metre squares. Hover or tap a square.</p>
+    <p>{{soc_045}}</p>
+    <p>{{soc_046}}</p>
     <div class="fig">
-      <div class="fig-title">Share of shots scored, by location</div>
+      <div class="fig-title">{{soc_047}}</div>
       <div class="two">
-        <div><svg id="soc-pitch" class="court" viewBox="0 0 544 336" style="width:100%;height:auto;display:block" role="img" aria-label="Attacking third of a pitch, colored by conversion rate"></svg>
-          <div class="legend"><span><i style="background:color-mix(in srgb,var(--s-a) 12%,var(--surface));border:1px solid var(--line)"></i>Almost never</span><span><i style="background:color-mix(in srgb,var(--s-a) 55%,var(--surface))"></i>1 in 5</span><span><i style="background:var(--s-a)"></i>1 in 2 or better</span></div></div>
+        <div><svg id="soc-pitch" class="court" viewBox="0 0 544 336" style="width:100%;height:auto;display:block" role="img" aria-label="{{soc_048_attr}}"></svg>
+          <div class="legend">{{soc_049}}</div></div>
         <div><div class="kv" id="soc-pitch-kv"></div></div>
       </div>
-      <div class="fig-note">Understat shot data, 2014-15 to 2021-22, five leagues. Squares with fewer than 40 shots are blank. The goal is at the top.</div>
+      <div class="fig-note">{{soc_050}}</div>
     </div>
-    <p>Location does most of the work. A shot from inside the six yard box scores one time in three. From the edge of the penalty area it is one in fourteen. From 25 metres it is about one in thirty-three. A full model adds more: the body part, the type of pass before it, whether it came from a set piece.</p>
+    <p>{{soc_051}}</p>
     <div class="fig">
-      <div class="fig-title">Conversion rate by distance from goal</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Open-play shots with the foot</span><span><i style="background:var(--s-b)"></i>Headers</span></div>
+      <div class="fig-title">{{soc_052}}</div>
+      <div class="legend">{{soc_053}}</div>
       <div class="chart" id="soc-c-dist"></div>
-      <div class="fig-note">At the same distance a header is worth half as much as a shot with the foot, or less.</div>
+      <div class="fig-note">{{soc_054}}</div>
     </div>
     <div class="fig">
-      <div class="fig-title">By type of chance</div>
+      <div class="fig-title">{{soc_055}}</div>
       <div class="scroll"><table class="data" id="soc-t-sit"></table></div>
     </div>
-    <p>Does the number mean what it says? Group every shot by its xG and compare with how often those shots actually went in. If the model is honest the points sit on the diagonal.</p>
+    <p>{{soc_056}}</p>
     <div class="fig">
-      <div class="fig-title">Calibration: predicted against actual scoring rate</div>
+      <div class="fig-title">{{soc_057}}</div>
       <div class="chart" id="soc-c-cal"></div>
-      <div class="fig-note">Each dot is a band of shots with similar xG. Dashed line: perfect calibration.</div>
+      <div class="fig-note">{{soc_058}}</div>
     </div>
-    <p>The term goes back to a 1993 academic paper, and Opta's Sam Green published the first widely used shot model in 2012. Within a few years every serious club had one.</p>
+    <p>{{soc_059}}</p>
   </div>
 </section>
 
 <section class="inn" id="soc-c4">
-  <div class="inn-head"><div class="inn-no">4</div><div><div class="inn-tag">The test that matters</div><h2>Does it predict anything?</h2></div></div>
+  <div class="inn-head"><div class="inn-no">4</div><div><div class="inn-tag">{{soc_060}}</div><h2>{{soc_061}}</h2></div></div>
   <div class="prose">
-    <p>Bill James earned trust by showing that on-base percentage predicted runs better than batting average did. The equivalent test here: take what a team has done so far in a season, and see how well it predicts the points they win in the rest of it.</p>
+    <p>{{soc_062}}</p>
     <div class="fig">
-      <div class="fig-title">How well does each measure predict the rest of the season?</div>
-      <div class="fig-sub">Correlation with points per game in all remaining matches, by number of matches played. 664 team seasons.</div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>xG difference</span><span><i style="background:var(--s-b)"></i>Goal difference</span><span><i style="background:var(--dot-strong)"></i>Points</span></div>
+      <div class="fig-title">{{soc_063}}</div>
+      <div class="fig-sub">{{soc_064}}</div>
+      <div class="legend">{{soc_065}}</div>
       <div class="chart" id="soc-c-ks"></div>
-      <div class="fig-note">Non-penalty xG difference per match. Seasons of 34 or more matches, 2014-15 to 2020-21.</div>
+      <div class="fig-note">{{soc_066}}</div>
     </div>
-    <p>xG difference wins at every point in the season. The gap is largest early: after only <strong>six matches</strong>, xG difference predicts the rest of the season (r = 0.70) better than the league table does after <strong>nineteen</strong> (r = 0.68). A club that reads xG knows by October what the table will admit in January.</p>
+    <p>{{soc_067}}</p>
     <div class="fig">
-      <div class="fig-title">First half of the season as a predictor of second-half points</div>
+      <div class="fig-title">{{soc_068}}</div>
       <div id="soc-half"></div>
     </div>
-    <p>It works at match level too. The side with more shots won 48% of matches. The side with the higher xG won <strong>60%</strong> and lost 15%. When the xG gap was a full goal or more, it won 77% and lost 6%.</p>
+    <p>{{soc_069}}</p>
   </div>
 </section>
 
 <section class="inn" id="soc-c5">
-  <div class="inn-head"><div class="inn-no">5</div><div><div class="inn-tag">Expected points</div><h2>The table lies</h2></div></div>
+  <div class="inn-head"><div class="inn-no">5</div><div><div class="inn-tag">{{soc_070}}</div><h2>{{soc_071}}</h2></div></div>
   <div class="prose">
-    <p>Take every match, use the xG of each shot to work out the chance of each result, and award expected points. Add them up and you get the table that chance quality says a season deserved. Pick a league and a season.</p>
+    <p>{{soc_072}}</p>
     <div class="fig">
-      <div class="fig-title">Actual table against expected points</div>
-      <div class="row"><label for="soc-tl">League</label><select id="soc-tl"></select><label for="soc-ty">Season</label><select id="soc-ty"></select></div>
+      <div class="fig-title">{{soc_073}}</div>
+      <div class="row"><label for="soc-tl">{{soc_074}}</label><select id="soc-tl"></select><label for="soc-ty">{{soc_075}}</label><select id="soc-ty"></select></div>
       <div class="scroll" style="margin-top:12px"><table class="data" id="soc-t-table"></table></div>
-      <div class="fig-note">xPts: expected points from shot-by-shot xG. Diff: points minus xPts, colored when a team is 8 or more points above (orange) or below (green) expectation. xRank: position by expected points.</div>
+      <div class="fig-note">{{soc_076}}</div>
     </div>
-    <p>Try the Premier League in 2015-16. Leicester's 81 points came with 68.7 expected: a genuinely good team, fourth by chance quality, that also ran twelve points hot. Then try 2020-21 and find Brighton: 16th in the table, <strong>5th</strong> by expected points. Two seasons later they finished sixth.</p>
-    <p>The difference between points and expected points is mostly luck, and luck does not carry over.</p>
+    <p>{{soc_077}}</p>
+    <p>{{soc_078}}</p>
     <div class="fig">
-      <div class="fig-title">Over-performing xG this season, and what happened next</div>
-      <div class="fig-sub">Each dot is a team in consecutive seasons. 506 pairs.</div>
+      <div class="fig-title">{{soc_079}}</div>
+      <div class="fig-sub">{{soc_080}}</div>
       <div class="chart" id="soc-c-luck"></div>
     </div>
     <div class="stats" id="soc-s5"></div>
@@ -838,108 +838,109 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 </section>
 
 <section class="inn" id="soc-c6">
-  <div class="inn-head"><div class="inn-no">6</div><div><div class="inn-tag">What the scouts overpay for</div><h2>Finishing is mostly noise</h2></div></div>
+  <div class="inn-head"><div class="inn-no">6</div><div><div class="inn-tag">{{soc_081}}</div><h2>{{soc_082}}</h2></div></div>
   <div class="prose">
-    <p>Here is soccer's version of batting average. The transfer market pays for goals. But a striker's goals come from two things: how many good chances he gets (his xG) and how well he finishes them (goals minus xG). Only one of those is a stable skill.</p>
+    <p>{{soc_083}}</p>
     <div class="fig">
-      <div class="fig-title">One season against the next, 1,298 player pairs</div>
+      <div class="fig-title">{{soc_084}}</div>
       <div class="controls" id="soc-fin-ctl"></div>
       <div class="chart" id="soc-c-fin"></div>
       <div class="readout" id="soc-fin-out"></div>
-      <div class="fig-note">Players with 1,500+ minutes and 30+ shots in both seasons. Per 90 minutes, penalties excluded.</div>
+      <div class="fig-note">{{soc_085}}</div>
     </div>
-    <p>Getting chances repeats almost perfectly from year to year (r = 0.83). Finishing above or below xG barely repeats at all (r = 0.03). A forward who scored 20 from 13 expected goals is far more likely to score 13 next year than 20. Next season's goals are better predicted by this season's xG (r = 0.75) than by this season's goals (r = 0.67).</p>
-    <p>So the Moneyball trade in soccer is: buy the player who gets chances and has been unlucky, sell the one on a hot streak. There are exceptions, and over eight seasons the data finds them. They are exactly who you would guess.</p>
+    <p>{{soc_086}}</p>
+    <p>{{soc_087}}</p>
     <div class="fig">
-      <div class="fig-title">Career finishing, 2014-15 to 2021-22</div>
+      <div class="fig-title">{{soc_088}}</div>
       <div class="scroll"><table class="data" id="soc-t-car"></table></div>
-      <div class="fig-note">Non-penalty goals against non-penalty xG, players with 25+ xG. The largest over- and under-performers.</div>
+      <div class="fig-note">{{soc_089}}</div>
     </div>
   </div>
 </section>
 
 <section class="inn" id="soc-c7">
-  <div class="inn-head"><div class="inn-no">7</div><div><div class="inn-tag">Soccer's three-point revolution, in reverse</div><h2>Stop shooting from there</h2></div></div>
+  <div class="inn-head"><div class="inn-no">7</div><div><div class="inn-tag">{{soc_090}}</div><h2>{{soc_091}}</h2></div></div>
   <div class="prose">
-    <p>The NBA learned to shoot from further out. Soccer learned the opposite. A shot from outside the box scores <strong>3.7%</strong> of the time. A shot inside it scores <strong>14.3%</strong>. And a speculative shot ends the attack. Once clubs could see those numbers, players were coached to pass up the long shot and work the ball closer.</p>
+    <p>{{soc_092}}</p>
     <div class="fig">
-      <div class="fig-title">Share of shots taken from outside the penalty area</div>
+      <div class="fig-title">{{soc_093}}</div>
       <div class="controls" id="soc-tr-ctl"></div>
       <div class="chart" id="soc-c-trend"></div>
-      <div class="fig-note">Non-penalty shots. The 2021-22 point covers the first half of that season.</div>
+      <div class="fig-note">{{soc_094}}</div>
     </div>
     <div class="stats" id="soc-s7"></div>
-    <p>It is a slower change than basketball's because there is no rule that pays a bonus at a fixed line. But the direction is the same in all five leagues: fewer hopeful efforts, better chances.</p>
+    <p>{{soc_095}}</p>
   </div>
 </section>
 
 <section class="inn" id="soc-c8">
-  <div class="inn-head"><div class="inn-no">8</div><div><div class="inn-tag">Who got there first</div><h2>The clubs that read the numbers</h2></div></div>
+  <div class="inn-head"><div class="inn-no">8</div><div><div class="inn-tag">{{soc_096}}</div><h2>{{soc_097}}</h2></div></div>
   <div class="prose">
-    <p>Soccer's analytics pioneers did not come from baseball. They came from betting, where a better model of team strength is worth money every weekend.</p>
+    <p>{{soc_098}}</p>
     <ul class="ul">
-      <li><strong>Brentford and Midtjylland.</strong> Matthew Benham started in betting in 2001, founded the statistical research firm Smartodds in 2004, and became Brentford's majority owner in 2012. In 2014 he bought into Denmark's FC Midtjylland, who won their first league title the following season. Brentford reached the Premier League in 2021, their first top-flight season in 74 years, on one of the smallest budgets in the division.</li>
-      <li><strong>Brighton.</strong> Tony Bloom, who had hired Benham two decades earlier, runs his own betting consultancy and has owned Brighton since 2009. The club's method is recruitment: buy undervalued players from overlooked leagues, sell them on at a profit, repeat.</li>
-      <li><strong>Liverpool.</strong> This is the direct line to Moneyball. John Henry, the Red Sox owner who tried to hire Billy Beane in 2002, bought Liverpool in 2010. The club built a research department under physicist Ian Graham. By Graham's account the analysts pushed for Mohamed Salah in 2017 when the manager preferred another target. Liverpool won the Champions League in 2019 and the league in 2020.</li>
+      <li>{{soc_099}}</li>
+      <li>{{soc_100}}</li>
+      <li>{{soc_101}}</li>
     </ul>
     <div class="fig">
-      <div class="fig-title">Club explorer: points against expected points</div>
-      <div class="row"><label for="soc-club">Club</label><select id="soc-club"></select></div>
-      <div class="legend"><span><i style="background:var(--s-a)"></i>Points</span><span><i style="background:var(--s-b)"></i>Expected points</span></div>
+      <div class="fig-title">{{soc_102}}</div>
+      <div class="row"><label for="soc-club">{{soc_103}}</label><select id="soc-club"></select></div>
+      <div class="legend">{{soc_104}}</div>
       <div class="chart" id="soc-c-club"></div>
       <div class="readout" id="soc-club-out"></div>
     </div>
-    <p>Two honest limits. First, xG is not the whole truth. Atlético Madrid beat their expected points by 15 or more in four separate seasons and Juventus did it repeatedly. Teams that defend a lead deep, or have an elite goalkeeper, can beat a model that only sees where shots came from. Second, this edge is closing the way the others did. Every top club now has an analytics department, and the public can see xG on the broadcast.</p>
-    <p>The pattern across all three sports is the same. Find what actually produces winning, measure it better than the market does, act before the market catches up.</p>
+    <p>{{soc_105}}</p>
+    <p>{{soc_106}}</p>
   </div>
 </section>
 
 <section class="inn" id="soc-x">
-  <div class="inn-head"><div class="inn-no">+</div><div><div class="inn-tag">Extra time</div><h2>Dig in yourself</h2></div></div>
+  <div class="inn-head"><div class="inn-no">+</div><div><div class="inn-tag">{{soc_107}}</div><h2>{{soc_108}}</h2></div></div>
   <div class="prose">
-    <h3>The formulas</h3>
-    <div class="formula">xG of a shot = P(goal | location, body part, situation, ...)</div>
-    <div class="formula">Team xG = sum of the xG of its shots</div>
-    <div class="formula">P(k goals) = λ^k × e^−λ / k! &nbsp;&nbsp; Poisson, with λ = expected goals</div>
-    <div class="formula">xPts = 3 × P(win) + 1 × P(draw), from each match's shots</div>
-    <h3>Five things to test</h3>
+    <h3>{{soc_109}}</h3>
+    <div class="formula">{{soc_110}}</div>
+    <div class="formula">{{soc_111}}</div>
+    <div class="formula">{{soc_112}}</div>
+    <div class="formula">{{soc_113}}</div>
+    <h3>{{soc_114}}</h3>
     <ol class="ul">
-      <li>Open your own league's table and its xG table side by side after ten matches. Write down who is over-performing. Check again at the end of the season.</li>
-      <li>Find a striker on a hot streak (goals well above xG) and one on a cold one with the same xG per 90. Compare their transfer values.</li>
-      <li>Split xG into set pieces and open play. Some clubs, Brentford among them, have treated set pieces as an underpriced source of goals.</li>
-      <li>Look at pressing. PPDA (opposition passes allowed per defensive action) measures how hard a team presses. Does it predict xG against?</li>
-      <li>Redo chapter one for the latest season. Is money explaining more of the table now, or less?</li>
+      <li>{{soc_115}}</li>
+      <li>{{soc_116}}</li>
+      <li>{{soc_117}}</li>
+      <li>{{soc_118}}</li>
+      <li>{{soc_119}}</li>
     </ol>
-    <h3>Where the data lives</h3>
+    <h3>{{soc_120}}</h3>
     <ul class="ul">
-      <li><a href="https://understat.com/" target="_blank" rel="noopener">Understat</a>. Shot-level xG for the big five leagues since 2014. The shots used here.</li>
-      <li><a href="https://fbref.com/" target="_blank" rel="noopener">FBref</a>. Team and player statistics with xG for dozens of leagues.</li>
-      <li><a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener">StatsBomb open data</a>. Free event data for selected competitions, every pass and shot.</li>
-      <li><a href="https://www.football-data.co.uk/" target="_blank" rel="noopener">football-data.co.uk</a>. Results and shot counts back to 1993. The results used here.</li>
-      <li><a href="https://www.transfermarkt.com/" target="_blank" rel="noopener">Transfermarkt</a>. Squad market values and transfer fees.</li>
-      <li><a href="https://en.wikipedia.org/wiki/Expected_goals" target="_blank" rel="noopener">Expected goals: history and method</a>.</li>
+      <li>{{soc_121}}</li>
+      <li>{{soc_122}}</li>
+      <li>{{soc_123}}</li>
+      <li>{{soc_124}}</li>
+      <li>{{soc_125}}</li>
+      <li>{{soc_126}}</li>
     </ul>
-    <h3>Three books</h3>
+    <h3>{{soc_127}}</h3>
     <ul class="ul">
-      <li><em>Soccernomics</em>, Simon Kuper and Stefan Szymanski. The case that wages explain the table.</li>
-      <li><em>The Numbers Game</em>, Chris Anderson and David Sally. Why soccer is about half luck.</li>
-      <li><em>How to Win the Premier League</em>, Ian Graham. Liverpool's research department from the inside.</li>
+      <li>{{soc_128}}</li>
+      <li>{{soc_129}}</li>
+      <li>{{soc_130}}</li>
     </ul>
   </div>
 </section>
 
 <footer>
-  <p class="src">Method: results cover the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 from 1993-94 to 2025-26 (football-data.co.uk). Shot data is Understat, 2014-15 to mid 2021-22; season tables and predictive tests use the seven complete seasons. Squad values are Transfermarkt, 2010-11 to 2022-23. Expected points use the exact distribution of goals implied by each shot's xG. Ligue 1 2019-20 was cut short and is scaled per match. Correlations are Pearson.</p>
+  <p class="src">{{soc_131}}</p>
 </footer>
 </main>
 
-<div class="wrap" style="padding-bottom:50px"><div class="inn-tag">Keep reading</div><div class="nextup"><button type="button" data-go="mlb">Baseball →</button><button type="button" data-go="nba">Basketball →</button></div></div></div>
+<div class="wrap" style="padding-bottom:50px"><div class="inn-tag">{{soc_132}}</div><div class="nextup"><button type="button" data-go="mlb">{{soc_133}}</button><button type="button" data-go="nba">{{soc_134}}</button></div></div></div>
 <script>
+const L_=/*JS*/null,TF=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>L_.iso&&/^[+\-\u2212±.]\d|^[+\-\u2212±]\./.test(String(a[i]))?'\u2066'+a[i]+'\u2069':a[i]);
 const $=(s,e=document)=>e.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const S=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e};
-const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'M':'$'+Math.round(v/1e3)+'K';
-const f3=v=>v.toFixed(3).replace(/^0/,'');
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+L_.M:'$'+Math.round(v/1e3)+L_.K;
+const f3=v=>{const x=v.toFixed(3).replace(/^0/,'');return L_.iso?'\u2066'+x+'\u2069':x};
 const ABBR={NYA:'NYY',SFN:'SF',SLN:'STL',LAN:'LAD',NYN:'NYM',CHA:'CWS',CHN:'CHC',KCA:'KC',SDN:'SD',TBA:'TB',FLO:'FLA',ANA:'ANA'};
 const ab=t=>ABBR[t]||t;
 const tip=$('#tip');
@@ -1025,119 +1026,119 @@ const T=D.teams,oak=T.find(t=>t.t==='OAK'),nyy=T.find(t=>t.t==='NYA');
 const totPay=T.reduce((a,t)=>a+t.pay,0),totW=T.reduce((a,t)=>a+t.W,0);
 $('#board').innerHTML=`<tr class="oak"><td>OAK</td><td>${money(oak.pay)}</td><td>${oak.W}</td><td>${money(oak.pay/oak.W)}</td></tr>
 <tr><td>NYY</td><td>${money(nyy.pay)}</td><td>${nyy.W}</td><td>${money(nyy.pay/nyy.W)}</td></tr>
-<tr><td>MLB avg</td><td>${money(totPay/30)}</td><td>${(totW/30).toFixed(0)}</td><td>${money(totPay/totW)}</td></tr>`;
+<tr><td>${L_.mlbavg}</td><td>${money(totPay/30)}</td><td>${(totW/30).toFixed(0)}</td><td>${money(totPay/totW)}</td></tr>`;
 const payFit=ols(T.map(t=>t.pay/1e6),T.map(t=>t.W));
 const LABS={OAK:'r',NYA:'l',MIN:'r',TBA:'r',TEX:'b',ANA:'t',ATL:'t',BOS:'r',DET:'r',NYN:'b'};
-scatter($('#c-pay'),()=>({xdom:[25,135],ydom:[50,108],xlab:'Payroll, $ millions',ylab:'Wins',xfmt:v=>'$'+v,fit:payFit,aria:'Scatter of 2002 payroll against wins for 30 teams',
+scatter($('#c-pay'),()=>({xdom:[25,135],ydom:[50,108],xlab:L_.x_pay,ylab:L_.wins,xfmt:v=>'$'+v,fit:payFit,aria:L_.aria_pay,
   pts:T.map(t=>({x:t.pay/1e6,y:t.W,cls:t.t==='OAK'?'hi':t.t==='NYA'?'alt':t.po?'po':'',z:t.t==='OAK'?3:t.t==='NYA'?2:0,lab:LABS[t.t]?(t.t==='OAK'?'Oakland':ab(t.t)):null,side:LABS[t.t],
-    tip:`<b>${t.n}</b><br>${t.W}-${t.L}${t.po?' · playoffs':''}<br>Payroll ${money(t.pay)}<br>${money(t.pay/t.W)} per win`}))}));
-$('#s1').innerHTML=`<div class="stat"><b>${money(oak.pay/oak.W)}</b><span>Oakland's payroll per win</span></div>
-<div class="stat"><b>${money(totPay/totW)}</b><span>League average per win</span></div>
-<div class="stat"><b>${money(nyy.pay/nyy.W)}</b><span>Yankees per win, for the same 103</span></div>
-<div class="stat"><b>${payFit.r.toFixed(2)}</b><span>Correlation of payroll and wins in 2002</span></div>`;
+    tip:`<b>${t.n}</b><br>${t.W}-${t.L}${t.po?L_.po:''}<br>${L_.payroll} ${money(t.pay)}<br>${money(t.pay/t.W)} ${L_.perwin}`}))}));
+$('#s1').innerHTML=`<div class="stat"><b>${money(oak.pay/oak.W)}</b><span>${L_.s1a}</span></div>
+<div class="stat"><b>${money(totPay/totW)}</b><span>${L_.s1b}</span></div>
+<div class="stat"><b>${money(nyy.pay/nyy.W)}</b><span>${L_.s1c}</span></div>
+<div class="stat"><b>${payFit.r.toFixed(2)}</b><span>${L_.s1d}</span></div>`;
 
 /* ---------- inning 2 ---------- */
 const E=D.era.map(r=>({y:r[0],t:r[1],AVG:r[2],OBP:r[3],SLG:r[4],OPS:+(r[3]+r[4]).toFixed(3),SBG:r[5],HRG:r[6],RG:r[7],W:r[8],L:r[9],R:r[10],RA:r[11]}));
-scatter($('#c-pyth'),()=>({xdom:[-360,320],ydom:[40,120],xlab:'Run differential per 162 games',ylab:'Wins',fit:{a:81,b:0.10462},aria:'Run differential against wins',
+scatter($('#c-pyth'),()=>({xdom:[-360,320],ydom:[40,120],xlab:L_.x_rd,ylab:L_.wins,fit:{a:81,b:0.10462},aria:L_.aria_rd,
   xfmt:v=>(v>0?'+':'')+v,
   pts:E.map(e=>{const g=e.W+e.L,rd=(e.R-e.RA)/g*162,w=e.W/g*162,o=e.t==='OAK'&&e.y===2002;return{x:rd,y:w,cls:o?'hi':'',z:o?3:0,r:o?6:3,lab:o?'2002 A\'s':null,side:'l',
-    tip:`<b>${e.y} ${ab(e.t)}</b><br>${e.W}-${e.L}<br>Scored ${e.R}, allowed ${e.RA}<br>Differential ${e.R-e.RA>0?'+':''}${e.R-e.RA}`}})
-   .concat([{x:135,y:95,cls:'alt',z:2,lab:'Target: +135, 95 W',side:'r',tip:'<b>DePodesta\'s target</b><br>+135 runs for 95 wins'}])}));
+    tip:`<b>${e.y} ${ab(e.t)}</b><br>${e.W}-${e.L}<br>${TF(L_.tp_sa,e.R,e.RA)}<br>${L_.diff} ${e.R-e.RA>0?'+':''}${e.R-e.RA}`}})
+   .concat([{x:135,y:95,cls:'alt',z:2,lab:L_.tg_lab,side:'r',tip:L_.tg_tip}])}));
 const rs=$('#rs'),ra=$('#ra');
 function py(){const a=+rs.value,b=+ra.value,p=a*a/(a*a+b*b),lin=81+(a-b)*0.10462;$('#rs-v').textContent=a;$('#ra-v').textContent=b;
-  $('#py-out').innerHTML=`<div><small>Pythagorean wins</small><div class="big">${(p*162).toFixed(1)}</div></div><div><small>Win pct</small><div class="big">${f3(p)}</div></div><div><small>Run differential</small><div class="big">${a-b>0?'+':''}${a-b}</div></div><div><small>Linear rule (9.6 runs a win)</small><div class="big">${lin.toFixed(1)}</div></div>`}
+  $('#py-out').innerHTML=`<div><small>${L_.py1}</small><div class="big">${(p*162).toFixed(1)}</div></div><div><small>${L_.winpct}</small><div class="big">${f3(p)}</div></div><div><small>${L_.py3}</small><div class="big">${a-b>0?'+':''}${a-b}</div></div><div><small>${L_.py4}</small><div class="big">${lin.toFixed(1)}</div></div>`}
 rs.oninput=ra.oninput=py;
-const PRE=[["2002 A's",800,654],['DePodesta projection',810,660],['2002 Yankees',897,697],['2002 Angels',851,644],['2002 Tigers',575,864]];
+const PRE=[["2002 A's",800,654],[L_.dpproj,810,660],['2002 Yankees',897,697],['2002 Angels',851,644],['2002 Tigers',575,864]];
 const pp=$('#py-presets');PRE.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=()=>{rs.value=p[1];ra.value=p[2];py()};pp.appendChild(b)});py();
 
 /* ---------- inning 3 ---------- */
-const STATS={AVG:['Batting average',f3],OBP:['On-base percentage',f3],SLG:['Slugging',f3],OPS:['OBP + slugging',f3],HRG:['Home runs per game',v=>v.toFixed(2)],SBG:['Stolen bases per game',v=>v.toFixed(2)]};
+const STATS={AVG:[L_.st_avg,f3],OBP:[L_.st_obp,f3],SLG:[L_.st_slg,f3],OPS:[L_.st_ops,f3],HRG:[L_.st_hrg,v=>v.toFixed(2)],SBG:[L_.st_sbg,v=>v.toFixed(2)]};
 let stat='AVG';
 const eraGet=()=>{const xs=E.map(e=>e[stat]),ys=E.map(e=>e.RG),fit=ols(xs,ys),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.05;
-  $('#era-out').innerHTML=`<div><small>Correlation with runs (r)</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>Share of scoring explained (r²)</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
-  return{xdom:[lo-pad,hi+pad],ydom:[3,6.6],xlab:STATS[stat][0],ylab:'Runs / game',xfmt:STATS[stat][1],yfmt:v=>v.toFixed(1),fit,aria:STATS[stat][0]+' against runs per game',
+  $('#era-out').innerHTML=`<div><small>${L_.era1}</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>${L_.era2}</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
+  return{xdom:[lo-pad,hi+pad],ydom:[3,6.6],xlab:STATS[stat][0],ylab:L_.rg,xfmt:STATS[stat][1],yfmt:v=>v.toFixed(1),fit,aria:TF(L_.aria_era,STATS[stat][0]),
    pts:E.map(e=>{const o=e.t==='OAK'&&e.y===2002;return{x:e[stat],y:e.RG,r:o?6:3,cls:o?'hi':'',z:o?3:0,lab:o?'2002 A\'s':null,side:'t',
-    tip:`<b>${e.y} ${ab(e.t)}</b><br>${STATS[stat][0]}: ${STATS[stat][1](e[stat])}<br>${e.RG.toFixed(2)} runs per game<br>AVG/OBP/SLG ${f3(e.AVG)}/${f3(e.OBP)}/${f3(e.SLG)}`}})}};
+    tip:`<b>${e.y} ${ab(e.t)}</b><br>${STATS[stat][0]}: ${STATS[stat][1](e[stat])}<br>${e.RG.toFixed(2)} ${L_.rpg}<br>AVG/OBP/SLG ${f3(e.AVG)}/${f3(e.OBP)}/${f3(e.SLG)}`}})}};
 scatter($('#c-era'),eraGet);
-pills($('#era-ctl'),[['AVG','Batting avg'],['OBP','On-base %'],['SLG','Slugging'],['OPS','OPS'],['HRG','Home runs'],['SBG','Stolen bases']],stat,k=>{stat=k;$('#c-era')._redraw()});
+pills($('#era-ctl'),[['AVG',L_.pl_avg],['OBP',L_.pl_obp],['SLG',L_.st_slg],['OPS','OPS'],['HRG',L_.pl_hr],['SBG',L_.pl_sb]],stat,k=>{stat=k;$('#c-era')._redraw()});
 const obp=$('#obp'),slg=$('#slg');
 function off(){const a=obp.value/1000,b=slg.value/1000,r=(-4.823+16.032*a+10.155*b)*162,w=81+(r-654)*0.10462,base=(-4.823+16.032*.339+10.155*.432)*162;
   $('#obp-v').textContent=f3(a);$('#slg-v').textContent=f3(b);
-  $('#off-out').innerHTML=`<div><small>Runs scored</small><div class="big">${Math.round(r)}</div></div><div><small>Against real A's model</small><div class="big">${r-base>=0?'+':''}${Math.round(r-base)}</div></div><div><small>Expected wins</small><div class="big">${w.toFixed(1)}</div></div>`}
+  $('#off-out').innerHTML=`<div><small>${L_.off1}</small><div class="big">${Math.round(r)}</div></div><div><small>${L_.off2}</small><div class="big">${r-base>=0?'+':''}${Math.round(r-base)}</div></div><div><small>${L_.off3}</small><div class="big">${w.toFixed(1)}</div></div>`}
 obp.oninput=slg.oninput=off;off();
 
 /* ---------- inning 4 ---------- */
 const RE=[[.555,.297,.117],[.953,.573,.251],[1.189,.725,.344],[1.573,.971,.466],[1.482,.983,.387],[1.904,1.243,.538],[2.052,1.467,.634],[2.417,1.650,.815]];
-const BN=['Bases empty','Runner on 1st','Runner on 2nd','Runners on 1st and 2nd','Runner on 3rd','Runners on 1st and 3rd','Runners on 2nd and 3rd','Bases loaded'];
+const BN=L_.bn;
 const ORDER=[0,1,2,4,3,5,6,7];let bases=1,outs=0;
 function reDraw(){
   root.querySelectorAll('.base').forEach(b=>b.classList.toggle('on',!!(bases&+b.dataset.b)));
-  const v=RE[bases][outs];$('#re-state').textContent=`${BN[bases]}, ${outs} out`;$('#re-val').textContent=v.toFixed(3);
-  const sg=(d)=>`<b class="${d<0?'neg':'pos'}">${d>0?'+':''}${d.toFixed(3)} runs</b>`;
-  let bh='<strong>Sacrifice bunt.</strong> ';
-  if(bases&&!(bases&4)&&outs<2){const nb=bases<<1,nv=RE[nb][outs+1];bh+=`Runners move up, one out made: ${BN[nb].toLowerCase()}, ${outs+1} out = ${nv.toFixed(3)}. Change: ${sg(nv-v)}.`}
-  else bh+='<span class="src">Set a runner on 1st or 2nd (none on 3rd) with fewer than 2 outs.</span>';
+  const v=RE[bases][outs];$('#re-state').textContent=TF(L_.re_state,BN[bases],outs);$('#re-val').textContent=v.toFixed(3);
+  const sg=(d)=>`<b class="${d<0?'neg':'pos'}">${d>0?'+':''}${d.toFixed(3)} ${L_.runs}</b>`;
+  let bh='<strong>'+L_.bunt+'</strong> ';
+  if(bases&&!(bases&4)&&outs<2){const nb=bases<<1,nv=RE[nb][outs+1];bh+=TF(L_.bunt_ok,BN[nb].toLowerCase(),outs+1,nv.toFixed(3),sg(nv-v))}
+  else bh+='<span class="src">'+L_.bunt_no+'</span>';
   $('#re-bunt').innerHTML=bh;
-  let sh='<strong>Steal of second.</strong> ';
+  let sh='<strong>'+L_.steal+'</strong> ';
   if((bases&1)&&!(bases&2)){const ok=RE[(bases&~1)|2][outs],bad=outs<2?RE[bases&~1][outs+1]:0,be=(v-bad)/(ok-bad);
-    sh+=`Safe: ${ok.toFixed(3)} (${sg(ok-v)}). Caught: ${bad.toFixed(3)} (${sg(bad-v)}). Break-even success rate: <b>${Math.round(be*100)}%</b>.`}
-  else sh+='<span class="src">Needs a runner on 1st with 2nd open.</span>';
+    sh+=TF(L_.steal_ok,ok.toFixed(3),sg(ok-v),bad.toFixed(3),sg(bad-v),Math.round(be*100))}
+  else sh+='<span class="src">'+L_.steal_no+'</span>';
   $('#re-steal').innerHTML=sh;
-  $('#re-table').innerHTML='<thead><tr><th>Bases</th><th>0 out</th><th>1 out</th><th>2 out</th></tr></thead><tbody>'+ORDER.map(b=>`<tr><td>${BN[b]}</td>`+[0,1,2].map(o=>`<td class="cell${b===bases&&o===outs?' sel':''}" data-b="${b}" data-o="${o}" style="background:color-mix(in srgb,var(--s-a) ${Math.round(RE[b][o]/2.417*55)}%,transparent)">${RE[b][o].toFixed(3)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('#re-table').innerHTML='<thead><tr>'+L_.th_re+'</tr></thead><tbody>'+ORDER.map(b=>`<tr><td>${BN[b]}</td>`+[0,1,2].map(o=>`<td class="cell${b===bases&&o===outs?' sel':''}" data-b="${b}" data-o="${o}" style="background:color-mix(in srgb,var(--s-a) ${Math.round(RE[b][o]/2.417*55)}%,transparent)">${RE[b][o].toFixed(3)}</td>`).join('')+'</tr>').join('')+'</tbody>';
   [...$('#outs').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===outs));
 }
 root.querySelectorAll('.base').forEach(b=>{const t=()=>{bases^=+b.dataset.b;reDraw()};b.addEventListener('click',t);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
-pills($('#outs'),[[0,'0 out'],[1,'1 out'],[2,'2 out']],0,k=>{outs=k;reDraw()});
+pills($('#outs'),[[0,TF(L_.nout,0)],[1,TF(L_.nout,1)],[2,TF(L_.nout,2)]],0,k=>{outs=k;reDraw()});
 $('#re-table').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){bases=+c.dataset.b;outs=+c.dataset.o;reDraw()}});
 reDraw();
 
 /* ---------- inning 5 ---------- */
-const OUT=[['Jason Giambi','1B, to Yankees',.477,'$4.1M'],['Johnny Damon','CF, to Red Sox',.324,'$7.1M'],['Olmedo Saenz','DH, the weak spot',.291,'$0.3M']];
-const IN=[['Scott Hatteberg','1B, from Red Sox',.374,'$0.9M'],['David Justice','OF/DH, from Yankees',.376,'$7.0M'],['Jeremy Giambi','OF/DH, 187 PA',.390,'$1.1M']];
-const sw=(title,rows,cls)=>`<div><h4>${title}</h4>`+rows.map(r=>`<div class="barrow" style="grid-template-columns:minmax(120px,170px) 1fr 50px"><div><strong>${r[0]}</strong><div class="src" style="font-size:12px">${r[1]} · ${r[3]}</div></div><div><div class="bar ${cls}" style="width:${r[2]/.5*100}%"></div></div><div class="v">${f3(r[2])}</div></div>`).join('')+`<div class="avg">Average OBP ${f3(rows.reduce((a,r)=>a+r[2],0)/3)}</div></div>`;
-$('#swap').innerHTML=sw('Out: 2001 lines',OUT,'n')+sw('In: 2002 lines',IN,'');
+const OUT=[['Jason Giambi',L_.sw[0],.477,'$4.1'+L_.M],['Johnny Damon',L_.sw[1],.324,'$7.1'+L_.M],['Olmedo Saenz',L_.sw[2],.291,'$0.3'+L_.M]];
+const IN=[['Scott Hatteberg',L_.sw[3],.374,'$0.9'+L_.M],['David Justice',L_.sw[4],.376,'$7.0'+L_.M],['Jeremy Giambi',L_.sw[5],.390,'$1.1'+L_.M]];
+const sw=(title,rows,cls)=>`<div><h4>${title}</h4>`+rows.map(r=>`<div class="barrow" style="grid-template-columns:minmax(120px,170px) 1fr 50px"><div><strong>${r[0]}</strong><div class="src" style="font-size:12px">${r[1]} · ${r[3]}</div></div><div><div class="bar ${cls}" style="width:${r[2]/.5*100}%"></div></div><div class="v">${f3(r[2])}</div></div>`).join('')+`<div class="avg">${L_.avgobp} ${f3(rows.reduce((a,r)=>a+r[2],0)/3)}</div></div>`;
+$('#swap').innerHTML=sw(L_.sw_out,OUT,'n')+sw(L_.sw_in,IN,'');
 
 /* ---------- inning 6 ---------- */
 const HIT=D.hit.map(r=>({n:r[0],t:r[1],PA:r[2],AVG:r[3],OBP:r[4],SLG:r[5],HR:r[6],BB:r[7],sal:r[8]}));
 let hstat='OBP',q='';
 const HL={'Scott Hatteberg':'b','David Justice':'t','Miguel Tejada':'t','Eric Chavez':'b'};
 scatter($('#c-hit'),()=>{const xs=HIT.map(h=>h[hstat]),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.04;
-  return{xdom:[lo-pad,hi+pad],ydom:[180000,26000000],ylog:true,yticks:[200000,500000,1e6,2e6,5e6,1e7,2e7],yfmt:v=>v>=1e6?'$'+v/1e6+'M':'$'+v/1e3+'K',ml:56,xfmt:f3,xlab:STATS[hstat][0],ylab:'2002 salary',aria:'Hitter production against salary',
+  return{xdom:[lo-pad,hi+pad],ydom:[180000,26000000],ylog:true,yticks:[200000,500000,1e6,2e6,5e6,1e7,2e7],yfmt:v=>v>=1e6?'$'+v/1e6+L_.Ma:'$'+v/1e3+L_.Ka,ml:56,xfmt:f3,xlab:STATS[hstat][0],ylab:L_.y_sal,aria:L_.aria_hit,
    pts:HIT.map(h=>{const o=h.t==='OAK',m=q&&h.n.toLowerCase().includes(q);return{x:h[hstat],y:h.sal,cls:m?'alt':o?'hi':'',z:m?4:o?3:0,r:m?7:o?5:3,lab:m?h.n:(o&&HL[h.n]&&!q?h.n.split(' ').slice(1).join(' '):null),side:m?'t':HL[h.n],
-    tip:`<b>${h.n}</b> · ${ab(h.t)}<br>${money(h.sal)}<br>AVG/OBP/SLG ${f3(h.AVG)}/${f3(h.OBP)}/${f3(h.SLG)}<br>${h.HR} HR, ${h.BB} BB, ${h.PA} PA`}})}});
-pills($('#hit-ctl'),[['OBP','On-base %'],['AVG','Batting avg'],['SLG','Slugging']],hstat,k=>{hstat=k;$('#c-hit')._redraw()});
+    tip:`<b>${h.n}</b> · ${ab(h.t)}<br>${money(h.sal)}<br>AVG/OBP/SLG ${f3(h.AVG)}/${f3(h.OBP)}/${f3(h.SLG)}<br>${TF(L_.tp_hbp,h.HR,h.BB,h.PA)}`}})}});
+pills($('#hit-ctl'),[['OBP',L_.pl_obp],['AVG',L_.pl_avg],['SLG',L_.st_slg]],hstat,k=>{hstat=k;$('#c-hit')._redraw()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();$('#c-hit')._redraw()});
-lines($('#c-hs'),()=>({xdom:[1997.5,2008.5],ydom:[-2,6],zero:true,xticks:innerWidth<480?[1998,2002,2006]:D.hs.map(h=>h.y),yfmt:v=>(v>0?'+':'')+v+'%',band:[2002.5,2008.5],ylab:'Salary change',
+lines($('#c-hs'),()=>({xdom:[1997.5,2008.5],ydom:[-2,6],zero:true,xticks:innerWidth<480?[1998,2002,2006]:D.hs.map(h=>h.y),yfmt:v=>(v>0?'+':'')+v+'%',band:[2002.5,2008.5],ylab:L_.y_salch,
   series:[{cls:'a',dots:1,err:1,pts:D.hs.map(h=>[h.y,h.obp,h.obp_se])},{cls:'b',dots:1,err:1,pts:D.hs.map(h=>[h.y,h.slg,h.slg_se])}],
-  tip:(i)=>{const h=D.hs[i];return `<b>${h.y} salaries</b><br>+10 pts OBP: ${h.obp>0?'+':''}${h.obp.toFixed(1)}% (±${h.obp_se.toFixed(1)})<br>+10 pts SLG: ${h.slg>0?'+':''}${h.slg.toFixed(1)}% (±${h.slg_se.toFixed(1)})<br>${h.n} hitters`}}));
+  tip:(i)=>{const h=D.hs[i];return `<b>${TF(L_.tp_sal,h.y)}</b><br>${L_.p10obp} ${h.obp>0?'+':''}${h.obp.toFixed(1)}% (±${h.obp_se.toFixed(1)})<br>${L_.p10slg} ${h.slg>0?'+':''}${h.slg.toFixed(1)}% (±${h.slg_se.toFixed(1)})<br>${TF(L_.tp_hitters,h.n)}`}}));
 
 /* ---------- inning 7 ---------- */
 const cum=k=>{let v=0;return D.log[k].map((g,i)=>{v+=g[3]>g[4]?1:-1;return[i+1,v]})};
 const OL=D.log.OAK,si=OL.findIndex(g=>g[0]==='20020813'),ei=OL.findIndex(g=>g[0]==='20020904');
-const dt=s=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'][+s.slice(4,6)-1]+' '+(+s.slice(6));
+const dt=s=>TF(L_.date,L_.mon[+s.slice(4,6)-1],+s.slice(6));
 const SER={OAK:cum('OAK'),ANA:cum('ANA'),SEA:cum('SEA')};
 const rec=(k,i)=>{let w=0;for(let j=0;j<=i&&j<D.log[k].length;j++)if(D.log[k][j][3]>D.log[k][j][4])w++;const n=Math.min(i+1,D.log[k].length);return w+'-'+(n-w)};
-lines($('#c-season'),()=>({xdom:[1,162],ydom:[-10,48],zero:true,xticks:[1,40,80,120,162],xlab:'Game number',ylab:'Games over .500',mr:44,band:[si+.5,ei+1.5],yfmt:v=>(v>0?'+':'')+v,
+lines($('#c-season'),()=>({xdom:[1,162],ydom:[-10,48],zero:true,xticks:[1,40,80,120,162],xlab:L_.x_game,ylab:L_.y_o500,mr:44,band:[si+.5,ei+1.5],yfmt:v=>(v>0?'+':'')+v,
   series:[{cls:'c',pts:SER.SEA,end:'SEA'},{cls:'b',pts:SER.ANA,end:'ANA'},{cls:'a',pts:SER.OAK,end:'OAK'}],
-  notes:[{x:46,y:-9,t:'May 23: 20-26'}],
-  tip:(i)=>{const g=OL[i];return `<b>Game ${i+1} · ${dt(g[0])}</b><br>OAK ${g[3]>g[4]?'W':'L'} ${g[3]}-${g[4]} ${g[2]?'vs':'at'} ${ab(g[1])}<br>OAK ${rec('OAK',i)} · ANA ${rec('ANA',i)} · SEA ${rec('SEA',i)}`}}));
-$('#strip').innerHTML=OL.slice(si,ei+1).map((g,i)=>`<div class="g">#${i+1} ${dt(g[0])}<b>${g[3]}-${g[4]}</b>${g[2]?'vs':'at'} ${ab(g[1])}</div>`).join('');
+  notes:[{x:46,y:-9,t:L_.may23}],
+  tip:(i)=>{const g=OL[i];return `<b>${TF(L_.gameno,i+1)} · ${dt(g[0])}</b><br>OAK ${g[3]>g[4]?L_.W:L_.L} ${g[3]}-${g[4]} ${g[2]?L_.vs:L_.at} ${ab(g[1])}<br>OAK ${rec('OAK',i)} · ANA ${rec('ANA',i)} · SEA ${rec('SEA',i)}`}}));
+$('#strip').innerHTML=OL.slice(si,ei+1).map((g,i)=>`<div class="g">#${i+1} ${dt(g[0])}<b>${g[3]}-${g[4]}</b>${g[2]?L_.vs:L_.at} ${ab(g[1])}</div>`).join('');
 
 /* ---------- inning 8 ---------- */
 const big=D.pit02.slice(0,3),bw=big.reduce((a,p)=>a+p.W,0),bl=big.reduce((a,p)=>a+p.L,0),bs=big.reduce((a,p)=>a+p.sal,0);
-$('#s8').innerHTML=`<div class="stat"><b>${bw}-${bl}</b><span>Zito, Hudson and Mulder combined record</span></div><div class="stat"><b>${money(bs)}</b><span>Their combined 2002 salary</span></div><div class="stat"><b>3.68</b><span>Team ERA, third best in baseball</span></div><div class="stat"><b>${oak.RA}</b><span>Runs allowed, against a target of 650 to 670</span></div>`;
-$('#t-pit').innerHTML='<thead><tr><th>Pitcher</th><th>W-L</th><th>ERA</th><th>IP</th><th>SO</th><th>SV</th><th>Salary</th></tr></thead><tbody>'+D.pit02.slice(0,8).map(p=>`<tr><td>${p.n}${p.n==='Chad Bradford'?'<span class="tagp">Book pickup</span>':''}</td><td>${p.W}-${p.L}</td><td>${p.ERA.toFixed(2)}</td><td>${p.IP.toFixed(1)}</td><td>${p.SO}</td><td>${p.SV||''}</td><td>${p.sal?money(p.sal):'n/a'}</td></tr>`).join('')+'</tbody>';
+$('#s8').innerHTML=`<div class="stat"><b>${bw}-${bl}</b><span>${L_.s8a}</span></div><div class="stat"><b>${money(bs)}</b><span>${L_.s8b}</span></div><div class="stat"><b>3.68</b><span>${L_.s8c}</span></div><div class="stat"><b>${oak.RA}</b><span>${L_.s8d}</span></div>`;
+$('#t-pit').innerHTML='<thead><tr>'+L_.th_pit+'</tr></thead><tbody>'+D.pit02.slice(0,8).map(p=>`<tr><td>${p.n}${p.n==='Chad Bradford'?'<span class="tagp">'+L_.pickup+'</span>':''}</td><td>${p.W}-${p.L}</td><td>${p.ERA.toFixed(2)}</td><td>${p.IP.toFixed(1)}</td><td>${p.SO}</td><td>${p.SV||''}</td><td>${p.sal?money(p.sal):L_.na}</td></tr>`).join('')+'</tbody>';
 const PICK=['Scott Hatteberg','David Justice','Jeremy Giambi','John Mabry'];
 const rcs=[...D.bat02].sort((a,b)=>b.RC-a.RC).slice(0,12),rmax=rcs[0].RC;
-$('#rc').innerHTML=rcs.map(b=>`<div class="barrow"><div>${b.n}${PICK.includes(b.n)?'<span class="tagp">Book pickup</span>':''}<div class="src" style="font-size:12px;font-family:var(--mono)">${f3(b.AVG)}/${f3(b.OBP)}/${f3(b.SLG)} · ${b.sal?money(b.sal):'min.'}</div></div><div><div class="bar ${PICK.includes(b.n)?'':'n'}" style="width:${b.RC/rmax*100}%"></div></div><div class="v">${b.RC.toFixed(0)}</div></div>`).join('');
+$('#rc').innerHTML=rcs.map(b=>`<div class="barrow"><div>${b.n}${PICK.includes(b.n)?'<span class="tagp">'+L_.pickup+'</span>':''}<div class="src" style="font-size:12px;font-family:var(--mono)">${f3(b.AVG)}/${f3(b.OBP)}/${f3(b.SLG)} · ${b.sal?money(b.sal):L_.min}</div></div><div><div class="bar ${PICK.includes(b.n)?'':'n'}" style="width:${b.RC/rmax*100}%"></div></div><div class="v">${b.RC.toFixed(0)}</div></div>`).join('');
 
 /* ---------- inning 9 ---------- */
 const YR=D.years;
-lines($('#c-cpw'),()=>({xdom:[1995,2016],ydom:[0,1.7],xticks:innerWidth<480?[1995,2002,2009,2016]:[1995,1998,2002,2005,2008,2012,2016],yfmt:v=>'$'+v.toFixed(1)+'M',ml:54,mr:40,ylab:'$ per win',band:[1999.5,2003.5],
+lines($('#c-cpw'),()=>({xdom:[1995,2016],ydom:[0,1.7],xticks:innerWidth<480?[1995,2002,2009,2016]:[1995,1998,2002,2005,2008,2012,2016],yfmt:v=>'$'+v.toFixed(1)+L_.Ma,ml:54,mr:40,ylab:L_.y_cpw,band:[1999.5,2003.5],
   series:[{cls:'n',pts:YR.map(y=>[y.y,y.lgcpw/1e6]),end:'MLB'},{cls:'a',pts:YR.map(y=>[y.y,y.cpw/1e6]),end:'OAK'}],
-  notes:[{x:2001.5,y:1.55,t:'2000 to 2003'}],
-  tip:i=>{const y=YR[i];return `<b>${y.y}</b><br>OAK ${money(y.cpw)} per win<br>MLB ${money(y.lgcpw)} per win<br>A's: ${y.oakW}-${y.oakL}, payroll rank ${y.oakRank} of ${y.n}`}}));
-$('#t-years').innerHTML='<thead><tr><th>Season</th><th>Record</th><th>Payroll</th><th>Rank</th><th>$ / win</th><th>MLB $ / win</th><th>Playoffs</th></tr></thead><tbody>'+YR.filter(y=>y.y>=1998&&y.y<=2007).map(y=>`<tr><td>${y.y}</td><td>${y.oakW}-${y.oakL}</td><td>${money(y.oakPay)}</td><td>${y.oakRank} of ${y.n}</td><td>${money(y.cpw)}</td><td>${money(y.lgcpw)}</td><td>${y.oakPO?'Yes':''}</td></tr>`).join('')+'</tbody>';
+  notes:[{x:2001.5,y:1.55,t:L_.n0003}],
+  tip:i=>{const y=YR[i];return `<b>${y.y}</b><br>OAK ${money(y.cpw)} ${L_.perwin}<br>MLB ${money(y.lgcpw)} ${L_.perwin}<br>${TF(L_.tp_rank,y.oakW+'-'+y.oakL,y.oakRank,y.n)}`}}));
+$('#t-years').innerHTML='<thead><tr>'+L_.th_yrs+'</tr></thead><tbody>'+YR.filter(y=>y.y>=1998&&y.y<=2007).map(y=>`<tr><td>${y.y}</td><td>${y.oakW}-${y.oakL}</td><td>${money(y.oakPay)}</td><td>${TF(L_.of,y.oakRank,y.n)}</td><td>${money(y.cpw)}</td><td>${money(y.lgcpw)}</td><td>${y.oakPO?L_.yes:''}</td></tr>`).join('')+'</tbody>';
 
 })();
 (function(){const root=document.getElementById("sport-nba"),$=(s,e=root)=>e.querySelector(s.replace(/#/g,"#nba-")),cssv=n=>getComputedStyle(root).getPropertyValue(n).trim();
@@ -1145,7 +1146,7 @@ const D={"g3_2004":{"hist":[4,0,6,18,22,40,51,77,116,62,189,146,122,165,137,137,
 const Z=D.zones,LG=D.lg,lgy=y=>LG.find(l=>l.y===y);
 const three=y=>Z[y].ab3[0]+Z[y].c3[0];
 const sn=y=>(y-1)+'-'+String(y).slice(2);
-$('#board').innerHTML=[2004,2025].map((y,i)=>`<tr class="${i?'oak':''}"><td>${sn(y)}</td><td>${pct(Z[y].mid[0])}</td><td>${pct(three(y))}</td><td>${lgy(y).ortg.toFixed(1)}</td></tr>`).join('')+`<tr><td>Change</td><td>${((Z[2025].mid[0]-Z[2004].mid[0])*100).toFixed(0)} pts</td><td>+${((three(2025)-three(2004))*100).toFixed(0)} pts</td><td>+${(lgy(2025).ortg-lgy(2004).ortg).toFixed(1)}</td></tr>`;
+$('#board').innerHTML=[2004,2025].map((y,i)=>`<tr class="${i?'oak':''}"><td>${sn(y)}</td><td>${pct(Z[y].mid[0])}</td><td>${pct(three(y))}</td><td>${lgy(y).ortg.toFixed(1)}</td></tr>`).join('')+`<tr><td>${L_.change}</td><td>${((Z[2025].mid[0]-Z[2004].mid[0])*100).toFixed(0)} ${L_.pts}</td><td>+${((three(2025)-three(2004))*100).toFixed(0)} ${L_.pts}</td><td>+${(lgy(2025).ortg-lgy(2004).ortg).toFixed(1)}</td></tr>`;
 
 /* ---------- 1 court ---------- */
 const court=$('#court'),cells=[];
@@ -1165,107 +1166,108 @@ function drawCourt(){
   cells.forEach(r=>{const at=a[r._i];if(at<25){r.setAttribute('width',0);r.setAttribute('height',0);r._t=null;return}
     const f=at/n,s=Math.max(3,19*Math.sqrt(Math.min(1,f/0.012))),pps=p[r._i]/at,t=Math.max(-1,Math.min(1,(pps-1)/0.3));
     r.setAttribute('x',r._cx-s/2);r.setAttribute('y',r._cy-s/2);r.setAttribute('width',s);r.setAttribute('height',s);
-    r.setAttribute('fill',t<0?mixc(mid,lo,-t):mixc(mid,hi,t));r._t=`<b>${pps.toFixed(2)} points per shot</b><br>${at.toLocaleString()} attempts<br>${pct(f,2)} of all shots`});
+    r.setAttribute('fill',t<0?mixc(mid,lo,-t):mixc(mid,hi,t));r._t=`<b>${TF(L_.tp_pps,pps.toFixed(2))}</b><br>${TF(L_.tp_att,at.toLocaleString())}<br>${TF(L_.tp_ofall,pct(f,2))}`});
   $('#season-v').textContent=sn(season);const z=Z[season];
   const row=(l,k)=>`<span>${l}</span><b>${pct(k[0])}</b>`;
-  $('#court-kv').innerHTML=`<span><strong>Share of shots</strong></span><b></b>`+row('Threes',[three(season)])+row('Corner threes',z.c3)+row('At the rim',z.ra)+row('Other paint',z.paint)+row('Mid-range',z.mid)+
-   `<span style="margin-top:10px"><strong>Points per shot</strong></span><b></b><span>Corner three</span><b>${z.c3[1].toFixed(2)}</b><span>Above-the-break three</span><b>${z.ab3[1].toFixed(2)}</b><span>At the rim</span><b>${z.ra[1].toFixed(2)}</b><span>Mid-range</span><b>${z.mid[1].toFixed(2)}</b>`+
-   `<span style="margin-top:10px"><strong>League</strong></span><b></b><span>Points per 100 possessions</span><b>${lgy(season).ortg.toFixed(1)}</b><span>Effective FG%</span><b>${pct(lgy(season).efg,1)}</b>`;
+  $('#court-kv').innerHTML=`<span><strong>${L_.k_share}</strong></span><b></b>`+row(L_.threes,[three(season)])+row(L_.k_c3s,z.c3)+row(L_.z_ra,z.ra)+row(L_.z_paint,z.paint)+row(L_.z_mid,z.mid)+
+   `<span style="margin-top:10px"><strong>${L_.k_pps}</strong></span><b></b><span>${L_.z_c3}</span><b>${z.c3[1].toFixed(2)}</b><span>${L_.z_ab3}</span><b>${z.ab3[1].toFixed(2)}</b><span>${L_.z_ra}</span><b>${z.ra[1].toFixed(2)}</b><span>${L_.z_mid}</span><b>${z.mid[1].toFixed(2)}</b>`+
+   `<span style="margin-top:10px"><strong>${L_.k_lg}</strong></span><b></b><span>${L_.k_p100}</span><b>${lgy(season).ortg.toFixed(1)}</b><span>${L_.efg}</span><b>${pct(lgy(season).efg,1)}</b>`;
 }
 const sl=$('#season');sl.oninput=()=>{season=+sl.value;drawCourt()};
-const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='Play'};
-$('#play').onclick=()=>{if(timer)return stop();if(season>=2025)season=2003;$('#play').textContent='Pause';timer=setInterval(()=>{season++;sl.value=season;drawCourt();if(season>=2025)stop()},450)};
+const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent=L_.play};
+$('#play').onclick=()=>{if(timer)return stop();if(season>=2025)season=2003;$('#play').textContent=L_.pause;timer=setInterval(()=>{season++;sl.value=season;drawCourt();if(season>=2025)stop()},450)};
 court.addEventListener('pointermove',e=>{const t=e.target._t;t?showTip(t,e.clientX,e.clientY):hideTip()});court.addEventListener('pointerdown',e=>{const t=e.target._t;t?showTip(t,e.clientX,e.clientY):hideTip()});court.addEventListener('pointerleave',hideTip);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawCourt);
 drawCourt();
 
 /* ---------- 2 arithmetic ---------- */
 const dd=y=>D.dist[y];
-lines($('#c-dist'),()=>({xdom:[0,27],ydom:[0.6,1.6],xlab:'Distance from basket, feet',ylab:'Points / shot',yfmt:v=>v.toFixed(1),band:[22,24],mr:20,
-  series:[{cls:'n',pts:dd(2004).slice(0,28).map((r,i)=>[i,r[2]/r[0]])},{cls:'a',pts:dd(2025).slice(0,28).map((r,i)=>[i,r[2]/r[0]])}],
-  tip:i=>{const a=dd(2025)[i],b=dd(2004)[i];return `<b>${i} feet</b><br>2024-25: ${pct(a[1]/a[0])} made, ${(a[2]/a[0]).toFixed(2)} pts/shot<br>2003-04: ${pct(b[1]/b[0])} made, ${(b[2]/b[0]).toFixed(2)} pts/shot`}}));
-const ZN=[['ra','At the rim'],['paint','Other paint'],['mid','Mid-range'],['c3','Corner three'],['ab3','Above-the-break three']];
-$('#t-zones').innerHTML='<thead><tr><th>Zone</th><th>Share 2004</th><th>Share 2025</th><th>FG% 2025</th><th>Pts/shot 2004</th><th>Pts/shot 2025</th></tr></thead><tbody>'+ZN.map(([k,l])=>`<tr><td>${l}</td><td>${pct(Z[2004][k][0],1)}</td><td>${pct(Z[2025][k][0],1)}</td><td>${pct(Z[2025][k][2],1)}</td><td>${Z[2004][k][1].toFixed(2)}</td><td>${Z[2025][k][1].toFixed(2)}</td></tr>`).join('')+'</tbody>';
+const UF=L_.uf,ft=i=>UF===1?String(i):(i*UF).toFixed(1);
+lines($('#c-dist'),()=>({xdom:[0,27*UF],ydom:[0.6,1.6],xlab:L_.x_dist,ylab:L_.y_pps,yfmt:v=>v.toFixed(1),band:[22*UF,24*UF],mr:20,
+  series:[{cls:'n',pts:dd(2004).slice(0,28).map((r,i)=>[i*UF,r[2]/r[0]])},{cls:'a',pts:dd(2025).slice(0,28).map((r,i)=>[i*UF,r[2]/r[0]])}],
+  tip:i=>{const a=dd(2025)[i],b=dd(2004)[i];return `<b>${TF(L_.tp_ft,ft(i))}</b><br>2024-25: ${TF(L_.tp_made,pct(a[1]/a[0]),(a[2]/a[0]).toFixed(2))}<br>2003-04: ${TF(L_.tp_made,pct(b[1]/b[0]),(b[2]/b[0]).toFixed(2))}`}}));
+const ZN=[['ra',L_.z_ra],['paint',L_.z_paint],['mid',L_.z_mid],['c3',L_.z_c3],['ab3',L_.z_ab3]];
+$('#t-zones').innerHTML='<thead><tr>'+L_.th_zones+'</tr></thead><tbody>'+ZN.map(([k,l])=>`<tr><td>${l}</td><td>${pct(Z[2004][k][0],1)}</td><td>${pct(Z[2025][k][0],1)}</td><td>${pct(Z[2025][k][2],1)}</td><td>${Z[2004][k][1].toFixed(2)}</td><td>${Z[2025][k][1].toFixed(2)}</td></tr>`).join('')+'</tbody>';
 const p2=$('#p2'),p3=$('#p3');
 function be(){const a=p2.value/100,b=p3.value/100;$('#p2-v').textContent=pct(a);$('#p3-v').textContent=pct(b);
-  $('#be-out').innerHTML=`<div><small>Two: points per shot</small><div class="big">${(a*2).toFixed(2)}</div></div><div><small>Three: points per shot</small><div class="big">${(b*3).toFixed(2)}</div></div><div><small>Per 100 shots, the three is worth</small><div class="big">${(b*3-a*2)>=0?'+':''}${((b*3-a*2)*100).toFixed(0)}</div></div><div><small>Two-point % needed to match</small><div class="big">${pct(b*1.5)}</div></div>`}
+  $('#be-out').innerHTML=`<div><small>${L_.be1}</small><div class="big">${(a*2).toFixed(2)}</div></div><div><small>${L_.be2}</small><div class="big">${(b*3).toFixed(2)}</div></div><div><small>${L_.be3}</small><div class="big">${(b*3-a*2)>=0?'+':''}${((b*3-a*2)*100).toFixed(0)}</div></div><div><small>${L_.be4}</small><div class="big">${pct(b*1.5)}</div></div>`}
 p2.oninput=p3.oninput=be;be();
 const tot=y=>dd(y).reduce((s,r)=>s+r[0],0);
-bars($('#c-share'),()=>{const t4=tot(2004),t5=tot(2025);return{cats:dd(2004).map((_,i)=>String(i)),ydom:[0,0.28],yfmt:v=>pct(v),xlab:'Distance from basket, feet',ylab:'',
+bars($('#c-share'),()=>{const t4=tot(2004),t5=tot(2025);return{cats:dd(2004).map((_,i)=>ft(i)),ydom:[0,0.28],yfmt:v=>pct(v),xlab:L_.x_dist,ylab:'',
   series:[{cls:'n',vals:dd(2004).map(r=>r[0]/t4)},{cls:'a',vals:dd(2025).map(r=>r[0]/t5)}],
-  tip:i=>`<b>${i} feet</b><br>2003-04: ${pct(dd(2004)[i][0]/t4,1)} of shots<br>2024-25: ${pct(dd(2025)[i][0]/t5,1)} of shots`}});
+  tip:i=>`<b>${TF(L_.tp_ft,ft(i))}</b><br>2003-04: ${TF(L_.tp_ofshots,pct(dd(2004)[i][0]/t4,1))}<br>2024-25: ${TF(L_.tp_ofshots,pct(dd(2025)[i][0]/t5,1))}`}});
 
 /* ---------- 3 long arc ---------- */
-lines($('#c-ar'),()=>({xdom:[1980,2026],ydom:[0,0.45],yfmt:v=>pct(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],band:[1994.5,1997.5],ylab:'3PA / FGA',
-  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ar])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${pct(l.ar,1)} of shots are threes<br>League makes ${pct(l.p3,1)} of them`}}));
+lines($('#c-ar'),()=>({xdom:[1980,2026],ydom:[0,0.45],yfmt:v=>pct(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],band:[1994.5,1997.5],ylab:L_.y_ar,
+  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ar])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${TF(L_.tp_are3,pct(l.ar,1))}<br>${TF(L_.tp_lgmk,pct(l.p3,1))}`}}));
 const YS=Object.keys(Z).map(Number);
-lines($('#c-zones'),()=>({xdom:[2004,2025],ydom:[0,0.45],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:'Share of shots',
+lines($('#c-zones'),()=>({xdom:[2004,2025],ydom:[0,0.45],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:L_.k_share,
   series:[{cls:'d',pts:YS.map(y=>[y,Z[y].paint[0]])},{cls:'c',pts:YS.map(y=>[y,Z[y].mid[0]])},{cls:'b',pts:YS.map(y=>[y,Z[y].ra[0]])},{cls:'a',pts:YS.map(y=>[y,three(y)])}],
-  tip:i=>{const y=YS[i];return `<b>${sn(y)}</b><br>Threes ${pct(three(y),1)}<br>At the rim ${pct(Z[y].ra[0],1)}<br>Mid-range ${pct(Z[y].mid[0],1)}<br>Other paint ${pct(Z[y].paint[0],1)}`}}));
+  tip:i=>{const y=YS[i];return `<b>${sn(y)}</b><br>${L_.threes} ${pct(three(y),1)}<br>${L_.z_ra} ${pct(Z[y].ra[0],1)}<br>${L_.z_mid} ${pct(Z[y].mid[0],1)}<br>${L_.z_paint} ${pct(Z[y].paint[0],1)}`}}));
 const PA=D.posar;
-lines($('#c-pos'),()=>({xdom:[1980,2026],ydom:[0,0.55],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1990,2000,2010,2020,2026],ylab:'3PA / FGA',
+lines($('#c-pos'),()=>({xdom:[1980,2026],ydom:[0,0.55],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1990,2000,2010,2020,2026],ylab:L_.y_ar,
   series:[{cls:'a',pts:PA.SG},{cls:'b',pts:PA.PF},{cls:'c',pts:PA.C}],
-  tip:i=>`<b>${sn(PA.C[i][0])}</b><br>Shooting guards ${pct(PA.SG[i][1],1)}<br>Power forwards ${pct(PA.PF[i][1],1)}<br>Centers ${pct(PA.C[i][1],1)}`}));
+  tip:i=>`<b>${sn(PA.C[i][0])}</b><br>${L_.sg} ${pct(PA.SG[i][1],1)}<br>${L_.pf} ${pct(PA.PF[i][1],1)}<br>${L_.c} ${pct(PA.C[i][1],1)}`}));
 
 /* ---------- 4 what wins ---------- */
-const FW=D.ff.weights,OW=[.40,.25,.20,.15],FN=['Shooting (eFG%)','Turnovers','Rebounding','Free throws'];
-$('#ff').innerHTML=FN.map((n,i)=>`<div class="barrow" style="grid-template-columns:minmax(110px,170px) 1fr 96px"><div>${n}</div><div style="display:flex;flex-direction:column;gap:3px"><div class="bar n" style="width:${OW[i]/.5*100}%"></div><div class="bar" style="width:${FW[i]/.5*100}%"></div></div><div class="v">${pct(OW[i])} / ${pct(FW[i])}</div></div>`).join('')+'<div class="legend"><span><i style="background:var(--dot-strong)"></i>Oliver</span><span><i style="background:var(--s-a)"></i>Regression, 1980 to 2026</span></div>';
+const FW=D.ff.weights,OW=[.40,.25,.20,.15],FN=L_.fn;
+$('#ff').innerHTML=FN.map((n,i)=>`<div class="barrow" style="grid-template-columns:minmax(110px,170px) 1fr 96px"><div>${n}</div><div style="display:flex;flex-direction:column;gap:3px"><div class="bar n" style="width:${OW[i]/.5*100}%"></div><div class="bar" style="width:${FW[i]/.5*100}%"></div></div><div class="v">${pct(OW[i])} / ${pct(FW[i])}</div></div>`).join('')+'<div class="legend"><span><i style="background:var(--dot-strong)"></i>'+L_.oliver+'</span><span><i style="background:var(--s-a)"></i>'+L_.regr+'</span></div>';
 const T=D.teams.map(r=>({y:r[0],t:r[1],w:r[2],l:r[3],ortg:r[4],drtg:r[5],net:r[6],efg:r[7],tov:r[8],orb:r[9],ftr:r[10],ar:r[11],mid:r[12],three:r[13],ra:r[14],c3:r[15],pace:r[16],po:r[17]}));
-const TS={efg:['Effective FG%',v=>pct(v,0)],tov:['Turnover %',v=>v.toFixed(0)+'%'],orb:['Offensive rebound %',v=>v.toFixed(0)+'%'],ftr:['Free throws per FGA',v=>v.toFixed(2)],three:['Three share of shots',v=>pct(v)],mid:['Mid-range share of shots',v=>pct(v)],pace:['Pace (possessions per game)',v=>v.toFixed(0)]};
+const TS={efg:[L_.efg,v=>pct(v,0)],tov:[L_.ts_tov,v=>v.toFixed(0)+'%'],orb:[L_.ts_orb,v=>v.toFixed(0)+'%'],ftr:[L_.ts_ftr,v=>v.toFixed(2)],three:[L_.ts_three,v=>pct(v)],mid:[L_.ts_mid,v=>pct(v)],pace:[L_.ts_pace,v=>v.toFixed(0)]};
 let ts='efg';
 scatter($('#c-tm'),()=>{const xs=T.map(t=>t[ts]),ys=T.map(t=>t.ortg),fit=ols(xs,ys),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.05;
-  $('#tm-out').innerHTML=`<div><small>Correlation with offensive rating (r)</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>Variation explained (r²)</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
-  return{xdom:[lo-pad,hi+pad],ydom:[94,124],xlab:TS[ts][0],ylab:'Points / 100 poss.',xfmt:TS[ts][1],fit,
-   pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t[ts],y:t.ortg,r:h?6:3,cls:h?'hi':'',z:h?3:0,lab:h?"2018 Rockets":null,side:'t',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>${TS[ts][0]}: ${TS[ts][1](t[ts])}<br>Offensive rating ${t.ortg.toFixed(1)}`}})}});
-pills($('#tm-ctl'),[['efg','Shooting'],['tov','Turnovers'],['orb','Off. rebounds'],['ftr','Free throws'],['three','Three share'],['mid','Mid-range share'],['pace','Pace']],ts,k=>{ts=k;$('#c-tm')._redraw()});
+  $('#tm-out').innerHTML=`<div><small>${L_.tm1}</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>${L_.tm2}</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
+  return{xdom:[lo-pad,hi+pad],ydom:[94,124],xlab:TS[ts][0],ylab:L_.y_p100,xfmt:TS[ts][1],fit,
+   pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t[ts],y:t.ortg,r:h?6:3,cls:h?'hi':'',z:h?3:0,lab:h?"2018 Rockets":null,side:'t',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>${TS[ts][0]}: ${TS[ts][1](t[ts])}<br>${L_.ortg} ${t.ortg.toFixed(1)}`}})}});
+pills($('#tm-ctl'),[['efg',L_.pt_efg],['tov',L_.fn[1]],['orb',L_.pt_orb],['ftr',L_.fn[3]],['three',L_.pt_three],['mid',L_.pt_mid],['pace',L_.pt_pace]],ts,k=>{ts=k;$('#c-tm')._redraw()});
 const w82=t=>t.w/(t.w+t.l)*82,netFit=ols(T.map(t=>t.net),T.map(w82));
-scatter($('#c-net'),()=>({xdom:[-14,14],ydom:[5,78],xlab:'Net rating',ylab:'Wins',xfmt:v=>(v>0?'+':'')+v,fit:netFit,
-  pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t.net,y:w82(t),r:h?6:3,cls:h?'hi':t.po?'po':'',z:h?3:0,lab:h?'2018 Rockets':null,side:'l',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}${t.po?' · playoffs':''}<br>Net rating ${t.net>0?'+':''}${t.net.toFixed(1)}`}})}));
+scatter($('#c-net'),()=>({xdom:[-14,14],ydom:[5,78],xlab:L_.net,ylab:L_.wins,xfmt:v=>(v>0?'+':'')+v,fit:netFit,
+  pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t.net,y:w82(t),r:h?6:3,cls:h?'hi':t.po?'po':'',z:h?3:0,lab:h?'2018 Rockets':null,side:'l',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}${t.po?L_.po:''}<br>${L_.net} ${t.net>0?'+':''}${t.net.toFixed(1)}`}})}));
 const pf=$('#pf'),pa=$('#pa');
 function py(){const a=+pf.value,b=+pa.value,p=Math.pow(a,14.2)/(Math.pow(a,14.2)+Math.pow(b,14.2));$('#pf-v').textContent=a.toFixed(1);$('#pa-v').textContent=b.toFixed(1);
-  $('#py-out').innerHTML=`<div><small>Expected wins of 82</small><div class="big">${(p*82).toFixed(1)}</div></div><div><small>Win pct</small><div class="big">${f3(p)}</div></div><div><small>Margin per game</small><div class="big">${a-b>=0?'+':''}${(a-b).toFixed(1)}</div></div><div><small>Linear rule (2.6 wins a point)</small><div class="big">${(41+2.585*(a-b)).toFixed(1)}</div></div>`}
+  $('#py-out').innerHTML=`<div><small>${L_.py1}</small><div class="big">${(p*82).toFixed(1)}</div></div><div><small>${L_.winpct}</small><div class="big">${f3(p)}</div></div><div><small>${L_.py3}</small><div class="big">${a-b>=0?'+':''}${(a-b).toFixed(1)}</div></div><div><small>${L_.py4}</small><div class="big">${(41+2.585*(a-b)).toFixed(1)}</div></div>`}
 pf.oninput=pa.oninput=py;pf.value=112.5;pa.value=104;py();
 
 /* ---------- 5 Houston ---------- */
 const HOU=T.filter(t=>t.t==='HOU').sort((a,b)=>a.y-b.y);
 const avgMid=YS.map(y=>[y,Z[y].mid[0]]);
-scatter($('#c-hou'),()=>({xdom:[2003.3,2025.7],ydom:[0,0.52],xlab:'Season',ylab:'Mid-range share',yfmt:v=>pct(v),xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],xfmt:v=>String(v),
+scatter($('#c-hou'),()=>({xdom:[2003.3,2025.7],ydom:[0,0.52],xlab:L_.season,ylab:L_.pt_mid,yfmt:v=>pct(v),xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],xfmt:v=>String(v),
   paths:[{cls:'n',pts:avgMid},{cls:'a',pts:HOU.map(t=>[t.y,t.mid])}],
-  pts:T.map(t=>{const h=t.t==='HOU';return{x:t.y,y:t.mid,r:h?5:3,cls:h?'hi':'',z:h?3:0,lab:h&&t.y===2013?'Houston':null,side:'b',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>Mid-range ${pct(t.mid,1)} of shots<br>Threes ${pct(t.three,1)}`}})}));
-$('#t-hou').innerHTML='<thead><tr><th>Season</th><th>Record</th><th>Mid-range</th><th>Threes</th><th>At rim</th><th>Off. rating</th><th>League rank</th></tr></thead><tbody>'+HOU.filter(t=>t.y>=2011&&t.y<=2020).map(t=>{const rk=T.filter(u=>u.y===t.y&&u.ortg>t.ortg).length+1;return `<tr><td>${sn(t.y)}</td><td>${t.w}-${t.l}</td><td>${pct(t.mid,1)}</td><td>${pct(t.three,1)}</td><td>${pct(t.ra,1)}</td><td>${t.ortg.toFixed(1)}</td><td>${rk}</td></tr>`}).join('')+'</tbody>';
+  pts:T.map(t=>{const h=t.t==='HOU';return{x:t.y,y:t.mid,r:h?5:3,cls:h?'hi':'',z:h?3:0,lab:h&&t.y===2013?'Houston':null,side:'b',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>${TF(L_.tp_midof,pct(t.mid,1))}<br>${L_.threes} ${pct(t.three,1)}`}})}));
+$('#t-hou').innerHTML='<thead><tr>'+L_.th_hou+'</tr></thead><tbody>'+HOU.filter(t=>t.y>=2011&&t.y<=2020).map(t=>{const rk=T.filter(u=>u.y===t.y&&u.ortg>t.ortg).length+1;return `<tr><td>${sn(t.y)}</td><td>${t.w}-${t.l}</td><td>${pct(t.mid,1)}</td><td>${pct(t.three,1)}</td><td>${pct(t.ra,1)}</td><td>${t.ortg.toFixed(1)}</td><td>${rk}</td></tr>`}).join('')+'</tbody>';
 
 /* ---------- 6 market ---------- */
 const cr=(k)=>YS.map(y=>{const g=T.filter(t=>t.y===y);return ols(g.map(t=>t[k]),g.map(t=>t.ortg)).r});
 const roll=a=>a.map((_,i)=>{const s=a.slice(Math.max(0,i-1),i+2);return s.reduce((x,y)=>x+y,0)/s.length});
 const c3=cr('three'),cm=cr('mid'),r3=roll(c3),rm=roll(cm);
-lines($('#c-corr'),()=>({xdom:[2004,2025],ydom:[-0.6,0.6],zero:true,yfmt:v=>(v>0?'+':'')+v.toFixed(1),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:'Correlation (r)',
+lines($('#c-corr'),()=>({xdom:[2004,2025],ydom:[-0.6,0.6],zero:true,yfmt:v=>(v>0?'+':'')+v.toFixed(1),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:L_.corr,
   series:[{cls:'c',pts:YS.map((y,i)=>[y,rm[i]])},{cls:'a',pts:YS.map((y,i)=>[y,r3[i]])}],
-  tip:i=>`<b>${sn(YS[i])}</b><br>Three share vs offense: ${c3[i].toFixed(2)} (rolling ${r3[i].toFixed(2)})<br>Mid-range vs offense: ${cm[i].toFixed(2)} (rolling ${rm[i].toFixed(2)})`}));
-lines($('#c-ortg'),()=>({xdom:[1980,2026],ydom:[100,118],yfmt:v=>String(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:'Points / 100 poss.',
-  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ortg])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${l.ortg.toFixed(1)} points per 100 possessions<br>eFG% ${pct(l.efg,1)} · pace ${l.pace.toFixed(1)}`}}));
+  tip:i=>`<b>${sn(YS[i])}</b><br>${TF(L_.tp_c3,c3[i].toFixed(2),r3[i].toFixed(2))}<br>${TF(L_.tp_cm,cm[i].toFixed(2),rm[i].toFixed(2))}`}));
+lines($('#c-ortg'),()=>({xdom:[1980,2026],ydom:[100,118],yfmt:v=>String(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:L_.y_p100,
+  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ortg])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${TF(L_.tp_p100,l.ortg.toFixed(1))}<br>${TF(L_.tp_efgp,pct(l.efg,1),l.pace.toFixed(1))}`}}));
 
 /* ---------- 7 players ---------- */
 let py_='2026',q='';
 scatter($('#c-pl'),()=>{const P=D.players[py_].map(r=>({n:r[0],t:r[1],pos:r[2],mp:r[3],ts:r[4],ar:r[5],ws:r[6]}));const top=[...P].sort((a,b)=>b.ws-a.ws).slice(0,4).map(p=>p.n);
-  return{xdom:[-0.02,0.95],ydom:[0.42,0.78],xlab:'Share of shots that are threes',ylab:'True shooting %',xfmt:v=>pct(v),yfmt:v=>pct(v),
+  return{xdom:[-0.02,0.95],ydom:[0.42,0.78],xlab:L_.x_ar,ylab:L_.y_ts,xfmt:v=>pct(v),yfmt:v=>pct(v),
    pts:P.map(p=>{const m=q&&p.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q),t=top.includes(p.n);return{x:p.ar,y:p.ts,r:m?7:t?5:3,cls:m?'alt':t?'hi':'',z:m?4:t?3:0,lab:m?p.n:(t&&!q?p.n.split(' ').slice(-1)[0]:null),side:m?'t':['t','b','r','l'][top.indexOf(p.n)]||'t',
-    tip:`<b>${p.n}</b> · ${p.t} · ${p.pos}<br>True shooting ${pct(p.ts,1)}<br>${pct(p.ar,0)} of shots are threes<br>${p.mp.toLocaleString()} minutes, ${p.ws} win shares`}})}});
+    tip:`<b>${p.n}</b> · ${p.t} · ${p.pos}<br>${L_.tshoot} ${pct(p.ts,1)}<br>${TF(L_.tp_are3,pct(p.ar,0))}<br>${TF(L_.tp_min,p.mp.toLocaleString(),p.ws)}`}})}});
 pills($('#pl-ctl'),[['2004','2003-04'],['2015','2014-15'],['2026','2025-26']],py_,k=>{py_=k;$('#c-pl')._redraw()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();$('#c-pl')._redraw()});
 const LD=D.leaders;
-lines($('#c-lead'),()=>({xdom:[1980,2026],ydom:[0,14],xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:'3PA / game',
-  series:[{cls:'a',dots:1,pts:LD.map(l=>[l[0],l[2]])}],tip:i=>`<b>${sn(LD[i][0])}</b><br>${LD[i][1]}<br>${LD[i][2].toFixed(1)} attempts a game, ${pct(LD[i][3],1)} made`}));
+lines($('#c-lead'),()=>({xdom:[1980,2026],ydom:[0,14],xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:L_.y_3pg,
+  series:[{cls:'a',dots:1,pts:LD.map(l=>[l[0],l[2]])}],tip:i=>`<b>${sn(LD[i][0])}</b><br>${LD[i][1]}<br>${TF(L_.tp_apg,LD[i][2].toFixed(1),pct(LD[i][3],1))}`}));
 
 /* ---------- 8 variance ---------- */
 const G4=D.g3_2004,G5=D.g3_2025,cats=G4.hist.map((_,i)=>(i*2.5).toFixed(0)+'%');
-bars($('#c-g3'),()=>({cats,every:innerWidth<480?8:4,ydom:[0,0.14],yfmt:v=>pct(v),xlab:'Team three-point % in one game',ylab:'Share of games',
+bars($('#c-g3'),()=>({cats,every:innerWidth<480?8:4,ydom:[0,0.14],yfmt:v=>pct(v),xlab:L_.x_g3,ylab:L_.y_shg,
   series:[{cls:'n',vals:G4.hist.map(v=>v/G4.n)},{cls:'a',vals:G5.hist.map(v=>v/G5.n)}],
-  tip:i=>`<b>${(i*2.5).toFixed(1)}% to ${(i*2.5+2.5).toFixed(1)}%</b><br>2003-04: ${pct(G4.hist[i]/G4.n,1)} of games<br>2024-25: ${pct(G5.hist[i]/G5.n,1)} of games`}));
+  tip:i=>`<b>${TF(L_.tp_range,(i*2.5).toFixed(1),(i*2.5+2.5).toFixed(1))}</b><br>2003-04: ${TF(L_.tp_ofg,pct(G4.hist[i]/G4.n,1))}<br>2024-25: ${TF(L_.tp_ofg,pct(G5.hist[i]/G5.n,1))}`}));
 const bn=$('#bn'),bp=$('#bp');
 function binom(){const n=+bn.value,p=bp.value/100;$('#bn-v').textContent=n;$('#bp-v').textContent=(p*100).toFixed(1)+'%';
   const pm=[];let c=1;for(let k=0;k<=n;k++){pm.push(c*Math.pow(p,k)*Math.pow(1-p,n-k));c=c*(n-k)/(k+1)}
   const cdf=x=>pm.slice(0,Math.floor(x)+1).reduce((a,b)=>a+b,0),cold=cdf(n*0.25),hot=1-cdf(Math.ceil(n*0.45)-1),g7=cdf(n*7/44);
-  $('#bn-out').innerHTML=`<div><small>Expected makes</small><div class="big">${(n*p).toFixed(1)}</div></div><div><small>Typical swing (1 SD)</small><div class="big">±${(Math.sqrt(n*p*(1-p))*3).toFixed(1)} pts</div></div><div><small>Shoots 25% or worse</small><div class="big">${pct(cold,1)}</div></div><div><small>Shoots 45% or better</small><div class="big">${pct(hot,1)}</div></div><div><small>As cold as 7 for 44</small><div class="big">${pct(g7,2)}</div></div>`}
+  $('#bn-out').innerHTML=`<div><small>${L_.bn1}</small><div class="big">${(n*p).toFixed(1)}</div></div><div><small>${L_.bn2}</small><div class="big">±${(Math.sqrt(n*p*(1-p))*3).toFixed(1)} ${L_.pts}</div></div><div><small>${L_.bn3}</small><div class="big">${pct(cold,1)}</div></div><div><small>${L_.bn4}</small><div class="big">${pct(hot,1)}</div></div><div><small>${L_.bn5}</small><div class="big">${pct(g7,2)}</div></div>`}
 bn.oninput=bp.oninput=binom;binom();
 
 })();
@@ -1274,9 +1276,9 @@ const D={"home":[[1993,1834,0.4706,0.3048,0.2246,2.546],[1994,1834,0.4836,0.283,
 const sl=y=>y+'-'+String((y+1)%100).padStart(2,'0');
 const MV=D.mv.map(r=>({lg:r[0],y:r[1],t:r[2],val:r[3],rel:r[4],vr:r[5],pts:r[6],p38:r[7]*38,rank:r[8],res:r[9]}));
 const TB=D.tables.map(r=>({lg:r[0],y:r[1],t:r[2],n:r[3],p:r[4],xp:r[5],gf:r[6],ga:r[7],xg:r[8],xga:r[9],rank:r[10],xrank:r[11]}));
-const eur=v=>v>=1000?'€'+(v/1000).toFixed(2)+'bn':'€'+Math.round(v)+'M';
+const eur=v=>v>=1000?'€'+(v/1000).toFixed(2)+L_.bn:'€'+Math.round(v)+L_.M;
 const LGS=['Premier League','LaLiga','Bundesliga','Serie A','Ligue 1'],LGN={LaLiga:'La Liga'};
-const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+const ord=n=>L_.ordplain?String(n):n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
 /* hero */
 const b15=k=>MV.find(m=>m.lg==='Premier League'&&m.y===2015&&m.t===k);
 $('#board').innerHTML=[['Leicester','Leicester City',1],['Chelsea','Chelsea',0],['Man City','Manchester City',0]].map(([k,n,h])=>{const m=b15(k);return `<tr class="${h?'oak':''}"><td>${n}</td><td>${eur(m.val)}</td><td>${ord(m.vr)}</td><td>${m.pts}</td></tr>`}).join('');
@@ -1285,37 +1287,37 @@ $('#board').innerHTML=[['Leicester','Leicester City',1],['Chelsea','Chelsea',0],
 let mlg='All',q='';
 const MB=D.money.b;
 scatter($('#c-mv'),()=>{const P=MV.filter(m=>mlg==='All'||m.lg===mlg);
-  return{xdom:[0.1,7],xlog:true,xticks:[0.125,0.25,0.5,1,2,4],xfmt:v=>v+'×',ydom:[8,106],xlab:'Squad value relative to league average',ylab:'Points',fitfn:x=>(MB[1]+MB[0]*Math.log(x))*38,
+  return{xdom:[0.1,7],xlog:true,xticks:[0.125,0.25,0.5,1,2,4],xfmt:v=>v+'×',ydom:[8,106],xlab:L_.x_val,ylab:L_.points,fitfn:x=>(MB[1]+MB[0]*Math.log(x))*38,
    pts:P.map(m=>{const L=m.t==='Leicester'&&m.y===2015,hit=q&&m.t.toLowerCase().includes(q);return{x:m.rel,y:m.p38,r:hit?5:L?6:3,cls:hit?'alt':L?'hi':m.rank===1?'po':'',z:hit?3:L?4:m.rank===1?1:0,lab:L&&!q?'Leicester 2015-16':null,side:'l',
-    tip:`<b>${m.t} ${sl(m.y)}</b><br>${LGN[m.lg]||m.lg}<br>${m.pts} points, finished ${ord(m.rank)}<br>Squad value ${eur(m.val)} (${ord(m.vr)})<br>${m.res>=0?'+':''}${m.res.toFixed(0)} points against budget`}})}});
-pills($('#mv-ctl'),[['All','All five'],...LGS.map(l=>[l,LGN[l]||l])],mlg,k=>{mlg=k;$('#c-mv')._redraw()});
+    tip:`<b>${m.t} ${sl(m.y)}</b><br>${LGN[m.lg]||m.lg}<br>${TF(L_.tp_fin,m.pts,ord(m.rank))}<br>${TF(L_.tp_sv,eur(m.val),ord(m.vr))}<br>${TF(L_.tp_bud,(m.res>=0?'+':'')+m.res.toFixed(0))}`}})}});
+pills($('#mv-ctl'),[['All',L_.all5],...LGS.map(l=>[l,LGN[l]||l])],mlg,k=>{mlg=k;$('#c-mv')._redraw()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();$('#c-mv')._redraw()});
 const M=D.money;
-$('#s1').innerHTML=`<div class="stat"><b>${M.r.toFixed(2)}</b><span>Correlation of squad value and points</span></div><div class="stat"><b>${pct(M.champ_top3)}</b><span>Of champions had a top-three squad value</span></div><div class="stat"><b>${pct(M.champ_top1)}</b><span>Of champions had the most valuable squad</span></div><div class="stat"><b>0.44</b><span>The same correlation in baseball, 2002</span></div>`;
-$('#t-over').innerHTML='<thead><tr><th>Club</th><th>Season</th><th>League</th><th>Value rank</th><th>Finished</th><th>Points</th><th>vs budget</th></tr></thead><tbody>'+[...MV].filter(m=>m.vr>=6).sort((a,b)=>b.res-a.res).slice(0,10).map(m=>`<tr><td>${m.t}</td><td>${sl(m.y)}</td><td>${LGN[m.lg]||m.lg}</td><td>${ord(m.vr)}</td><td>${ord(m.rank)}</td><td>${m.pts}</td><td>+${m.res.toFixed(0)}</td></tr>`).join('')+'</tbody>';
+$('#s1').innerHTML=`<div class="stat"><b>${M.r.toFixed(2)}</b><span>${L_.s1a}</span></div><div class="stat"><b>${pct(M.champ_top3)}</b><span>${L_.s1b}</span></div><div class="stat"><b>${pct(M.champ_top1)}</b><span>${L_.s1c}</span></div><div class="stat"><b>0.44</b><span>${L_.s1d}</span></div>`;
+$('#t-over').innerHTML='<thead><tr>'+L_.th_over+'</tr></thead><tbody>'+[...MV].filter(m=>m.vr>=6).sort((a,b)=>b.res-a.res).slice(0,10).map(m=>`<tr><td>${m.t}</td><td>${sl(m.y)}</td><td>${LGN[m.lg]||m.lg}</td><td>${ord(m.vr)}</td><td>${ord(m.rank)}</td><td>${m.pts}</td><td>+${m.res.toFixed(0)}</td></tr>`).join('')+'</tbody>';
 
 /* ---------- 2 noise ---------- */
 const PO=D.pois;
-bars($('#c-pois'),()=>({cats:['0','1','2','3','4','5','6','7'],every:1,ydom:[0,0.38],yfmt:v=>pct(v),xlab:'Goals',ylab:'Share of team matches',series:[{cls:'a',vals:PO.obs}],lines:[{cls:'b',vals:PO.exp}],
-  tip:i=>`<b>${i} goal${i===1?'':'s'}</b><br>Actual: ${pct(PO.obs[i],1)}<br>Poisson: ${pct(PO.exp[i],1)}`}));
+bars($('#c-pois'),()=>({cats:['0','1','2','3','4','5','6','7'],every:1,ydom:[0,0.38],yfmt:v=>pct(v),xlab:L_.goals,ylab:L_.y_stm,series:[{cls:'a',vals:PO.obs}],lines:[{cls:'b',vals:PO.exp}],
+  tip:i=>`<b>${TF(i===1?L_.goal1:L_.goaln,i)}</b><br>${L_.actual} ${pct(PO.obs[i],1)}<br>${L_.poisson} ${pct(PO.exp[i],1)}`}));
 const SW=D.shots_win;
-$('#s2').innerHTML=`<div class="stat"><b>${PO.gpg.toFixed(2)}</b><span>Goals per match, both teams</span></div><div class="stat"><b>${pct(PO.draw)}</b><span>Of matches end level</span></div><div class="stat"><b>${pct(PO.one)}</b><span>End level or with a one goal margin</span></div><div class="stat"><b>${pct(SW.win)}</b><span>Win rate of the side with more shots (${pct(SW.lose)} lose)</span></div>`;
+$('#s2').innerHTML=`<div class="stat"><b>${PO.gpg.toFixed(2)}</b><span>${L_.s2a}</span></div><div class="stat"><b>${pct(PO.draw)}</b><span>${L_.s2b}</span></div><div class="stat"><b>${pct(PO.one)}</b><span>${L_.s2c}</span></div><div class="stat"><b>${pct(SW.win)}</b><span>${TF(L_.s2d,pct(SW.lose))}</span></div>`;
 const pois=(l,k)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
 const xa=$('#xa'),xb=$('#xb');
 function sim(){const a=+xa.value,b=+xb.value;let w=0,d=0,l=0;for(let i=0;i<=12;i++)for(let j=0;j<=12;j++){const p=pois(a,i)*pois(b,j);i>j?w+=p:i===j?d+=p:l+=p}
   $('#xa-v').textContent=a.toFixed(2);$('#xb-v').textContent=b.toFixed(2);
-  $('#sim-out').innerHTML=`<div><small>Team A wins</small><div class="big">${pct(w)}</div></div><div><small>Draw</small><div class="big">${pct(d)}</div></div><div><small>Team B wins</small><div class="big">${pct(l)}</div></div><div><small>A's expected points</small><div class="big">${(3*w+d).toFixed(2)}</div></div>`}
+  $('#sim-out').innerHTML=`<div><small>${L_.sim1}</small><div class="big">${pct(w)}</div></div><div><small>${L_.sim2}</small><div class="big">${pct(d)}</div></div><div><small>${L_.sim3}</small><div class="big">${pct(l)}</div></div><div><small>${L_.sim4}</small><div class="big">${(3*w+d).toFixed(2)}</div></div>`}
 xa.oninput=xb.oninput=sim;sim();
 const HM=D.home;
-lines($('#c-home'),()=>({xdom:[1993,2025],ydom:[0.2,0.52],yfmt:v=>pct(v),xticks:innerWidth<480?[1993,2004,2015,2025]:[1993,1998,2003,2008,2013,2018,2025],xfmt:v=>sl(v),band:[2019.5,2020.5],mr:34,ylab:'Share of matches',
+lines($('#c-home'),()=>({xdom:[1993,2025],ydom:[0.2,0.52],yfmt:v=>pct(v),xticks:innerWidth<480?[1993,2004,2015,2025]:[1993,1998,2003,2008,2013,2018,2025],xfmt:v=>sl(v),band:[2019.5,2020.5],mr:34,ylab:L_.y_shm,
   series:[{cls:'n',pts:HM.map(h=>[h[0],h[3]])},{cls:'b',pts:HM.map(h=>[h[0],h[4]])},{cls:'a',pts:HM.map(h=>[h[0],h[2]])}],
-  tip:i=>{const h=HM[i];return `<b>${sl(h[0])}</b><br>Home wins ${pct(h[2],1)}<br>Draws ${pct(h[3],1)}<br>Away wins ${pct(h[4],1)}<br>${h[5].toFixed(2)} goals per match`}}));
+  tip:i=>{const h=HM[i];return `<b>${sl(h[0])}</b><br>${L_.homew} ${pct(h[2],1)}<br>${L_.draws} ${pct(h[3],1)}<br>${L_.awayw} ${pct(h[4],1)}<br>${TF(L_.tp_gpm,h[5].toFixed(2))}`}}));
 
 /* ---------- 3 xG ---------- */
 const pitch=$('#pitch'),PN=D.pitch[0],PG=D.pitch[1],U=8,TOP=12;
 for(let gx=0;gx<20;gx++)for(let gy=0;gy<34;gy++){const i=gx*34+gy,n=PN[i];if(n<40)continue;const c=PG[i]/n,t=Math.min(1,Math.pow(c/0.5,0.55));
   const r=S('rect',{x:gy*16+.5,y:TOP+gx*16+.5,width:15,height:15,rx:2,style:`fill:color-mix(in srgb,var(--s-a) ${Math.round(8+t*92)}%,var(--surface))`},pitch);
-  const dist=Math.hypot(gx*2+1,(gy-17)*2+1);r._t=`<b>${pct(c,c<0.1?1:0)} scored</b><br>${n.toLocaleString()} shots, ${PG[i].toLocaleString()} goals<br>About ${dist.toFixed(0)} m from goal`;r._c=c;r._n=n;r._g=PG[i];r._d=dist}
+  const dist=Math.hypot(gx*2+1,(gy-17)*2+1);r._t=`<b>${TF(L_.tp_scored,pct(c,c<0.1?1:0))}</b><br>${TF(L_.tp_shg,n.toLocaleString(),PG[i].toLocaleString())}<br>${TF(L_.tp_about,dist.toFixed(0))}`;r._c=c;r._n=n;r._g=PG[i];r._d=dist}
 (function(){const g=S('g',{},pitch),cx=272;
   S('line',{x1:0,x2:544,y1:TOP,y2:TOP},g);
   S('rect',{class:'cl',x:cx-20.16*U,y:TOP,width:40.32*U,height:16.5*U},g);
@@ -1323,61 +1325,61 @@ for(let gx=0;gx<20;gx++)for(let gy=0;gy<34;gy++){const i=gx*34+gy,n=PN[i];if(n<4
   S('rect',{class:'cl',x:cx-3.66*U,y:2,width:7.32*U,height:TOP-2},g);
   S('circle',{cx,cy:TOP+11*U,r:2.5,style:'fill:var(--dot-strong)'},g);
   const a=Math.acos(5.5/9.15),dx=9.15*U*Math.sin(a);S('path',{fill:'none',d:`M${cx-dx} ${TOP+16.5*U} A${9.15*U} ${9.15*U} 0 0 0 ${cx+dx} ${TOP+16.5*U}`},g)})();
-const pkv=t=>{$('#pitch-kv').innerHTML=t||`<span><strong>All non-penalty shots</strong></span><b></b><span>Shots</span><b>${(D.nshots-D.sit.Penalty[0]).toLocaleString()}</b><span>Scored</span><b>${pct(D.conv,1)}</b><span>Inside the box</span><b>14.3%</b><span>Outside the box</span><b>3.7%</b><span>Penalties</span><b>${pct(D.sit.Penalty[1],1)}</b><span style="margin-top:10px;grid-column:1/3">Hover or tap a square for that spot.</span>`};
+const pkv=t=>{$('#pitch-kv').innerHTML=t||`<span><strong>${L_.k_allnp}</strong></span><b></b><span>${L_.shots}</span><b>${(D.nshots-D.sit.Penalty[0]).toLocaleString()}</b><span>${L_.scored}</span><b>${pct(D.conv,1)}</b><span>${L_.inbox}</span><b>14.3%</b><span>${L_.outbox}</span><b>3.7%</b><span>${L_.pens}</span><b>${pct(D.sit.Penalty[1],1)}</b><span style="margin-top:10px;grid-column:1/3">${L_.k_hover}</span>`};
 pkv();
-const ph=e=>{const r=e.target;if(r._t){showTip(r._t,e.clientX,e.clientY);pkv(`<span><strong>This square</strong></span><b></b><span>Scored</span><b>${pct(r._c,1)}</b><span>Shots</span><b>${r._n.toLocaleString()}</b><span>Goals</span><b>${r._g.toLocaleString()}</b><span>Distance</span><b>${r._d.toFixed(0)} m</b><span>Shots per goal</span><b>${(1/r._c).toFixed(1)}</b>`)}else hideTip()};
+const ph=e=>{const r=e.target;if(r._t){showTip(r._t,e.clientX,e.clientY);pkv(`<span><strong>${L_.k_sq}</strong></span><b></b><span>${L_.scored}</span><b>${pct(r._c,1)}</b><span>${L_.shots}</span><b>${r._n.toLocaleString()}</b><span>${L_.goals}</span><b>${r._g.toLocaleString()}</b><span>${L_.dist}</span><b>${r._d.toFixed(0)} ${L_.m}</b><span>${L_.spg}</span><b>${(1/r._c).toFixed(1)}</b>`)}else hideTip()};
 pitch.addEventListener('pointermove',ph);pitch.addEventListener('pointerdown',ph);pitch.addEventListener('pointerleave',()=>{hideTip();pkv()});
 const BF=D.bydist.foot.filter(r=>r[0]>=3&&r[0]<=30),BH=new Map(D.bydist.head.map(r=>[r[0],r]));
-lines($('#c-dist'),()=>({xdom:[3,30],ydom:[0,0.7],yfmt:v=>pct(v),xlab:'Distance from goal, metres',ylab:'Share scored',mr:20,
+lines($('#c-dist'),()=>({xdom:[3,30],ydom:[0,0.7],yfmt:v=>pct(v),xlab:L_.x_dg,ylab:L_.y_shs,mr:20,
   series:[{cls:'a',pts:BF.map(r=>[r[0],r[2]])},{cls:'b',pts:D.bydist.head.map(r=>[r[0],r[2]])}],
-  tip:i=>{const f=BF[i],h=BH.get(f[0]);return `<b>${f[0]} to ${f[0]+1} m</b><br>Foot, open play: ${pct(f[2],1)} of ${f[1].toLocaleString()}`+(h?`<br>Headers: ${pct(h[2],1)} of ${h[1].toLocaleString()}`:'')}}));
-const SIT=[['Penalty','Penalty'],['OpenPlay','Open play'],['SetPiece','Set piece (indirect)'],['FromCorner','From a corner'],['DirectFreekick','Direct free kick']];
-$('#t-sit').innerHTML='<thead><tr><th>Situation</th><th>Shots</th><th>Scored</th><th>Average xG</th><th>Shots per goal</th></tr></thead><tbody>'+SIT.map(([k,l])=>{const s=D.sit[k];return `<tr><td>${l}</td><td>${s[0].toLocaleString()}</td><td>${pct(s[1],1)}</td><td>${s[2].toFixed(3)}</td><td>${(1/s[1]).toFixed(1)}</td></tr>`}).join('')+'</tbody>';
-scatter($('#c-cal'),()=>({xdom:[0,0.9],ydom:[0,0.9],xlab:'Model xG',ylab:'Actually scored',xfmt:v=>pct(v),yfmt:v=>pct(v),fit:{a:0,b:1},h:Math.min(420,$('#c-cal').clientWidth*0.7),
-  pts:D.cal.map(c=>({x:c[1],y:c[2],r:6,cls:'hi',tip:`<b>Shots with xG near ${pct(c[1],1)}</b><br>${pct(c[2],1)} were scored<br>${c[0].toLocaleString()} shots`}))}));
+  tip:i=>{const f=BF[i],h=BH.get(f[0]);return `<b>${TF(L_.tp_mr,f[0],f[0]+1)}</b><br>${TF(L_.tp_foot,pct(f[2],1),f[1].toLocaleString())}`+(h?`<br>${TF(L_.tp_head,pct(h[2],1),h[1].toLocaleString())}`:'')}}));
+const SIT=[['Penalty',L_.sit[0]],['OpenPlay',L_.sit[1]],['SetPiece',L_.sit[2]],['FromCorner',L_.sit[3]],['DirectFreekick',L_.sit[4]]];
+$('#t-sit').innerHTML='<thead><tr>'+L_.th_sit+'</tr></thead><tbody>'+SIT.map(([k,l])=>{const s=D.sit[k];return `<tr><td>${l}</td><td>${s[0].toLocaleString()}</td><td>${pct(s[1],1)}</td><td>${s[2].toFixed(3)}</td><td>${(1/s[1]).toFixed(1)}</td></tr>`}).join('')+'</tbody>';
+scatter($('#c-cal'),()=>({xdom:[0,0.9],ydom:[0,0.9],xlab:L_.x_mxg,ylab:L_.y_act,xfmt:v=>pct(v),yfmt:v=>pct(v),fit:{a:0,b:1},h:Math.min(420,$('#c-cal').clientWidth*0.7),
+  pts:D.cal.map(c=>({x:c[1],y:c[2],r:6,cls:'hi',tip:`<b>${TF(L_.tp_near,pct(c[1],1))}</b><br>${TF(L_.tp_were,pct(c[2],1))}<br>${TF(L_.tp_shots,c[0].toLocaleString())}`}))}));
 
 /* ---------- 4 predict ---------- */
 const KS=D.ks;
-lines($('#c-ks'),()=>({xdom:[4,28],ydom:[0.45,0.8],yfmt:v=>v.toFixed(2),xticks:KS.map(k=>k[0]),xlab:'Matches played',ylab:'Correlation (r)',mr:20,
+lines($('#c-ks'),()=>({xdom:[4,28],ydom:[0.45,0.8],yfmt:v=>v.toFixed(2),xticks:KS.map(k=>k[0]),xlab:L_.x_mp,ylab:L_.corr,mr:20,
   series:[{cls:'n',dots:1,pts:KS.map(k=>[k[0],k[1]])},{cls:'b',dots:1,pts:KS.map(k=>[k[0],k[2]])},{cls:'a',dots:1,pts:KS.map(k=>[k[0],k[3]])}],
-  tip:i=>`<b>After ${KS[i][0]} matches</b><br>xG difference: r = ${KS[i][3].toFixed(2)}<br>Goal difference: r = ${KS[i][2].toFixed(2)}<br>Points: r = ${KS[i][1].toFixed(2)}`}));
+  tip:i=>`<b>${TF(L_.tp_after,KS[i][0])}</b><br>${L_.hf[0]}: r = ${KS[i][3].toFixed(2)}<br>${L_.hf[1]}: r = ${KS[i][2].toFixed(2)}<br>${L_.hf[3]}: r = ${KS[i][1].toFixed(2)}`}));
 const HF=D.half;
-$('#half').innerHTML=[['xG difference','xgd',''],['Goal difference','gd','n'],['Shot difference','sd','n'],['Points','ppg','n']].map(([l,k,c])=>`<div class="barrow"><div>${l}</div><div><div class="bar ${c}" style="width:${HF[k].ppg2*100}%"></div></div><div class="v">${HF[k].ppg2.toFixed(2)}</div></div>`).join('')+`<div class="fig-note">Correlation with second-half points per game, ${HF.n} team seasons. Bars start at zero.</div>`;
+$('#half').innerHTML=[[L_.hf[0],'xgd',''],[L_.hf[1],'gd','n'],[L_.hf[2],'sd','n'],[L_.hf[3],'ppg','n']].map(([l,k,c])=>`<div class="barrow"><div>${l}</div><div><div class="bar ${c}" style="width:${HF[k].ppg2*100}%"></div></div><div class="v">${HF[k].ppg2.toFixed(2)}</div></div>`).join('')+`<div class="fig-note">${TF(L_.half_note,HF.n)}</div>`;
 
 /* ---------- 5 table ---------- */
 const tl=$('#tl'),ty=$('#ty');
 tl.innerHTML=LGS.map(l=>`<option value="${l}">${LGN[l]||l}</option>`).join('');ty.innerHTML=[2014,2015,2016,2017,2018,2019,2020].map(y=>`<option value="${y}"${y===2015?' selected':''}>${sl(y)}</option>`).join('');
 function table(){const rows=TB.filter(t=>t.lg===tl.value&&t.y===+ty.value).sort((a,b)=>a.rank-b.rank);
-  $('#t-table').innerHTML='<thead><tr><th>#</th><th>Club</th><th>Pts</th><th>xPts</th><th>Diff</th><th>Goals</th><th>xG</th><th>Against</th><th>xGA</th><th>xRank</th></tr></thead><tbody>'+rows.map(t=>{const d=t.p-t.xp,mv=t.rank-t.xrank;return `<tr><td>${t.rank}</td><td>${t.t}</td><td><strong>${t.p}</strong></td><td>${t.xp.toFixed(1)}</td><td class="${d>=8?'dn':d<=-8?'up':''}">${d>=0?'+':''}${d.toFixed(1)}</td><td>${t.gf}</td><td>${t.xg.toFixed(1)}</td><td>${t.ga}</td><td>${t.xga.toFixed(1)}</td><td>${t.xrank}</td></tr>`}).join('')+'</tbody>'}
+  $('#t-table').innerHTML='<thead><tr>'+L_.th_tab+'</tr></thead><tbody>'+rows.map(t=>{const d=t.p-t.xp,mv=t.rank-t.xrank;return `<tr><td>${t.rank}</td><td>${t.t}</td><td><strong>${t.p}</strong></td><td>${t.xp.toFixed(1)}</td><td class="${d>=8?'dn':d<=-8?'up':''}">${d>=0?'+':''}${d.toFixed(1)}</td><td>${t.gf}</td><td>${t.xg.toFixed(1)}</td><td>${t.ga}</td><td>${t.xga.toFixed(1)}</td><td>${t.xrank}</td></tr>`}).join('')+'</tbody>'}
 tl.onchange=ty.onchange=table;table();
 const LP=D.luckpairs,lf=ols(LP.map(p=>p[3]),LP.map(p=>p[4]));
-scatter($('#c-luck'),()=>({xdom:[-26,28],ydom:[-42,42],xlab:'Points minus expected points, this season',ylab:'Change in points next season',xfmt:v=>(v>0?'+':'')+v,yfmt:v=>(v>0?'+':'')+v,fit:lf,
+scatter($('#c-luck'),()=>({xdom:[-26,28],ydom:[-42,42],xlab:L_.x_luck,ylab:L_.y_luck,xfmt:v=>(v>0?'+':'')+v,yfmt:v=>(v>0?'+':'')+v,fit:lf,
   pts:LP.map(p=>{const L=p[2]==='Leicester'&&p[1]===2015,B=p[2]==='Liverpool'&&p[1]===2019;return{x:p[3],y:p[4],r:L||B?6:3,cls:L||B?'hi':'',z:L||B?3:0,lab:L?'Leicester 2015-16':B?'Liverpool 2019-20':null,side:'l',
-    tip:`<b>${p[2]} ${sl(p[1])}</b><br>${p[3]>=0?'+':''}${p[3].toFixed(1)} points against xPts<br>Next season: ${p[4]>=0?'+':''}${p[4].toFixed(0)} points`}})}));
+    tip:`<b>${p[2]} ${sl(p[1])}</b><br>${TF(L_.tp_vsx,(p[3]>=0?'+':'')+p[3].toFixed(1))}<br>${TF(L_.tp_next,(p[4]>=0?'+':'')+p[4].toFixed(0))}`}})}));
 const Y=D.yty;
-$('#s5').innerHTML=`<div class="stat"><b>${Y.luck.toFixed(2)}</b><span>Year to year correlation of luck (points minus xPts)</span></div><div class="stat"><b>${Y.xp.toFixed(2)}</b><span>Year to year correlation of expected points</span></div><div class="stat"><b>${pct(Y.top_fell)}</b><span>Of teams 8+ points above xPts dropped the next season</span></div><div class="stat"><b>${Y.top_change.toFixed(0)}</b><span>Their average change in points</span></div>`;
+$('#s5').innerHTML=`<div class="stat"><b>${Y.luck.toFixed(2)}</b><span>${L_.s5a}</span></div><div class="stat"><b>${Y.xp.toFixed(2)}</b><span>${L_.s5b}</span></div><div class="stat"><b>${pct(Y.top_fell)}</b><span>${L_.s5c}</span></div><div class="stat"><b>${Y.top_change.toFixed(0)}</b><span>${L_.s5d}</span></div>`;
 
 /* ---------- 6 finishing ---------- */
 const FP=D.finpairs;let fm='fin';
 scatter($('#c-fin'),()=>{const ix=fm==='fin'?2:4,xs=FP.map(p=>p[ix]),ys=FP.map(p=>p[ix+1]),fit=ols(xs,ys),dom=fm==='fin'?[-0.42,0.42]:[0,1.15];
-  $('#fin-out').innerHTML=`<div><small>Year to year correlation (r)</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>Share that carries over (r²)</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
-  const lab=fm==='fin'?'Goals minus xG per 90':'xG per 90';
-  return{xdom:dom,ydom:dom,xlab:lab+', this season',ylab:'Next season',xfmt:v=>v.toFixed(1),yfmt:v=>v.toFixed(1),fit,
+  $('#fin-out').innerHTML=`<div><small>${L_.fin1}</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>${L_.fin2}</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
+  const lab=fm==='fin'?L_.fin_a:L_.fin_b;
+  return{xdom:dom,ydom:dom,xlab:TF(L_.thisseason,lab),ylab:L_.nextseason,xfmt:v=>v.toFixed(1),yfmt:v=>v.toFixed(1),fit,
    pts:FP.map(p=>({x:p[ix],y:p[ix+1],r:3,tip:`<b>${p[0]}</b><br>${sl(p[1])}: ${p[ix]>0&&fm==='fin'?'+':''}${p[ix].toFixed(2)}<br>${sl(p[1]+1)}: ${p[ix+1]>0&&fm==='fin'?'+':''}${p[ix+1].toFixed(2)}`}))}});
-pills($('#fin-ctl'),[['fin','Finishing (goals minus xG)'],['x','Getting chances (xG)']],fm,k=>{fm=k;$('#c-fin')._redraw()});
+pills($('#fin-ctl'),[['fin',L_.pf_fin],['x',L_.pf_x]],fm,k=>{fm=k;$('#c-fin')._redraw()});
 const CA=D.career.map(c=>({n:c[0],g:c[1],xg:c[2],sh:c[3],s:c[4],d:c[1]-c[2]})).sort((a,b)=>b.d-a.d);
 const crow=c=>`<tr><td>${c.n}</td><td>${c.g}</td><td>${c.xg.toFixed(1)}</td><td class="${c.d>=0?'up':'dn'}">${c.d>=0?'+':''}${c.d.toFixed(1)}</td><td>${c.sh.toLocaleString()}</td><td>${(c.g/c.xg).toFixed(2)}</td></tr>`;
-$('#t-car').innerHTML='<thead><tr><th>Player</th><th>Goals</th><th>xG</th><th>Diff</th><th>Shots</th><th>Goals per xG</th></tr></thead><tbody>'+CA.slice(0,8).map(crow).join('')+'<tr><td colspan="6" style="text-align:center;color:var(--muted)">…</td></tr>'+CA.slice(-5).map(crow).join('')+'</tbody>';
+$('#t-car').innerHTML='<thead><tr>'+L_.th_car+'</tr></thead><tbody>'+CA.slice(0,8).map(crow).join('')+'<tr><td colspan="6" style="text-align:center;color:var(--muted)">…</td></tr>'+CA.slice(-5).map(crow).join('')+'</tbody>';
 
 /* ---------- 7 selection ---------- */
 const TR=D.trend,TA=D.trend_all;let tlg='All';
 lines($('#c-trend'),()=>{const sel=tlg==='All'?null:TR.filter(t=>t[0]===tlg);
-  return{xdom:[2014,2021],ydom:[0.32,0.5],yfmt:v=>pct(v),xticks:innerWidth<480?[2014,2017,2021]:TA.map(t=>t[0]),xfmt:v=>sl(v),mr:64,ylab:'Outside the box',
-   series:sel?[{cls:'n',pts:TA.map(t=>[t[0],t[2]]),end:'All'},{cls:'a',dots:1,pts:sel.map(t=>[t[1],t[3]]),end:(LGN[tlg]||tlg).split(' ')[0]}]:[{cls:'a',dots:1,pts:TA.map(t=>[t[0],t[2]]),end:'All five'}],
-   tip:i=>{const t=TA[i],s=sel&&sel[i];return `<b>${sl(t[0])}</b><br>All five: ${pct(t[2],1)} from outside the box<br>Average distance ${t[1].toFixed(1)} m, xG per shot ${t[3].toFixed(3)}`+(s?`<br>${LGN[tlg]||tlg}: ${pct(s[3],1)}, ${s[2].toFixed(1)} m`:'')}}});
-pills($('#tr-ctl'),[['All','All five'],...LGS.map(l=>[l,LGN[l]||l])],tlg,k=>{tlg=k;$('#c-trend')._redraw()});
+  return{xdom:[2014,2021],ydom:[0.32,0.5],yfmt:v=>pct(v),xticks:innerWidth<480?[2014,2017,2021]:TA.map(t=>t[0]),xfmt:v=>sl(v),mr:64,ylab:L_.outbox,
+   series:sel?[{cls:'n',pts:TA.map(t=>[t[0],t[2]]),end:L_.all},{cls:'a',dots:1,pts:sel.map(t=>[t[1],t[3]]),end:(LGN[tlg]||tlg).split(' ')[0]}]:[{cls:'a',dots:1,pts:TA.map(t=>[t[0],t[2]]),end:L_.all5}],
+   tip:i=>{const t=TA[i],s=sel&&sel[i];return `<b>${sl(t[0])}</b><br>${TF(L_.tp_all5,pct(t[2],1))}<br>${TF(L_.tp_avgd,t[1].toFixed(1),t[3].toFixed(3))}`+(s?`<br>${LGN[tlg]||tlg}: ${pct(s[3],1)}, ${s[2].toFixed(1)} ${L_.m}`:'')}}});
+pills($('#tr-ctl'),[['All',L_.all5],...LGS.map(l=>[l,LGN[l]||l])],tlg,k=>{tlg=k;$('#c-trend')._redraw()});
 const t0=TA[0],t1=TA[6];
-$('#s7').innerHTML=`<div class="stat"><b>${pct(t0[2])} → ${pct(t1[2])}</b><span>Shots from outside the box, ${sl(t0[0])} to ${sl(t1[0])}</span></div><div class="stat"><b>${t0[1].toFixed(1)} → ${t1[1].toFixed(1)} m</b><span>Average shot distance</span></div><div class="stat"><b>${t0[3].toFixed(3)} → ${t1[3].toFixed(3)}</b><span>Average xG per shot</span></div>`;
+$('#s7').innerHTML=`<div class="stat"><b>${pct(t0[2])} → ${pct(t1[2])}</b><span>${TF(L_.s7a,sl(t0[0]),sl(t1[0]))}</span></div><div class="stat"><b>${t0[1].toFixed(1)} → ${t1[1].toFixed(1)} ${L_.m}</b><span>${L_.s7b}</span></div><div class="stat"><b>${t0[3].toFixed(3)} → ${t1[3].toFixed(3)}</b><span>${L_.s7c}</span></div>`;
 
 /* ---------- 8 clubs ---------- */
 const cnt={};TB.forEach(t=>{const k=t.lg+'|'+t.t;cnt[k]=(cnt[k]||0)+1});
@@ -1385,10 +1387,10 @@ const clubs=Object.keys(cnt).filter(k=>cnt[k]>=4).sort((a,b)=>a.split('|')[1].lo
 const cs=$('#club');cs.innerHTML=clubs.map(k=>`<option value="${k}"${k==='Premier League|Liverpool'?' selected':''}>${k.split('|')[1]}</option>`).join('');
 lines($('#c-club'),()=>{const [lg,t]=cs.value.split('|'),R=TB.filter(x=>x.lg===lg&&x.t===t).sort((a,b)=>a.y-b.y),s=v=>v.p/v.n*38,sx=v=>v.xp/v.n*38;
   const tp=R.reduce((a,v)=>a+s(v),0),tx=R.reduce((a,v)=>a+sx(v),0);
-  $('#club-out').innerHTML=`<div><small>Average points</small><div class="big">${(tp/R.length).toFixed(0)}</div></div><div><small>Average expected points</small><div class="big">${(tx/R.length).toFixed(0)}</div></div><div><small>Points above xPts per season</small><div class="big">${tp-tx>=0?'+':''}${((tp-tx)/R.length).toFixed(1)}</div></div>`;
-  return{xdom:[2014,2020],ydom:[10,105],xticks:innerWidth<480?[2014,2017,2020]:[2014,2015,2016,2017,2018,2019,2020],xfmt:v=>sl(v),mr:34,ylab:'Points per 38',
+  $('#club-out').innerHTML=`<div><small>${L_.cl1}</small><div class="big">${(tp/R.length).toFixed(0)}</div></div><div><small>${L_.cl2}</small><div class="big">${(tx/R.length).toFixed(0)}</div></div><div><small>${L_.cl3}</small><div class="big">${tp-tx>=0?'+':''}${((tp-tx)/R.length).toFixed(1)}</div></div>`;
+  return{xdom:[2014,2020],ydom:[10,105],xticks:innerWidth<480?[2014,2017,2020]:[2014,2015,2016,2017,2018,2019,2020],xfmt:v=>sl(v),mr:34,ylab:L_.y_p38,
    series:[{cls:'b',dots:1,pts:R.map(v=>[v.y,sx(v)])},{cls:'a',dots:1,pts:R.map(v=>[v.y,s(v)])}],
-   tip:i=>{const v=R[i];return `<b>${v.t} ${sl(v.y)}</b><br>${v.p} points, finished ${ord(v.rank)}<br>${v.xp.toFixed(1)} expected points (${ord(v.xrank)})<br>Goals ${v.gf}, xG ${v.xg.toFixed(1)}<br>Against ${v.ga}, xGA ${v.xga.toFixed(1)}`}}});
+   tip:i=>{const v=R[i];return `<b>${v.t} ${sl(v.y)}</b><br>${TF(L_.tp_fin,v.p,ord(v.rank))}<br>${TF(L_.tp_xp,v.xp.toFixed(1),ord(v.xrank))}<br>${TF(L_.tp_gxg,v.gf,v.xg.toFixed(1))}<br>${TF(L_.tp_agx,v.ga,v.xga.toFixed(1))}`}}});
 cs.onchange=()=>$('#c-club')._redraw();
 
 })();

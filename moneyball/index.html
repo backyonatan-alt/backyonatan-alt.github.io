@@ -6,17 +6,23 @@
 <title>Moneyball by the Numbers</title>
 <meta name="description" content="The 2002 Oakland Athletics rebuilt from the raw season data: every team, every salary, every game. Nine interactive chapters on how a poor team bought wins cheaply.">
 <link rel="canonical" href="https://yonatanback.com/moneyball/">
+<link rel="alternate" hreflang="he" href="https://yonatanback.com/moneyball/he/">
+<link rel="alternate" hreflang="en" href="https://yonatanback.com/moneyball/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yonatanback.com/moneyball/">
 <meta property="og:title" content="Moneyball by the Numbers">
 <meta property="og:description" content="The 2002 Oakland Athletics rebuilt from the raw season data: every team, every salary, every game. Nine interactive chapters on how a poor team bought wins cheaply.">
 <meta property="og:image" content="https://yonatanback.com/moneyball/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Moneyball by the Numbers">
 <meta name="twitter:description" content="The 2002 Oakland Athletics rebuilt from the raw season data: every team, every salary, every game. Nine interactive chapters on how a poor team bought wins cheaply.">
 <meta name="twitter:image" content="https://yonatanback.com/moneyball/preview.png">
 <meta name="theme-color" content="#0b4a35">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%230b4a35%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%23efb21e%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -189,15 +195,12 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 [hidden]{display:none!important}
 @media (max-width:520px){.hero{padding-block:22px 26px}.hero .lede{font-size:17px}.board table{min-width:0}.board th,.board td{padding:8px 7px}.board td{font-size:15px}.board th{font-size:9.5px;letter-spacing:.05em}.series{margin-bottom:18px}.innings{font-size:12px}}
 </style>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 </head>
 <body style="margin:0">
 <div id="tip" hidden></div>
 <div class="sport" data-sport="mlb" id="sport-mlb">
 <header class="hero"><div class="wrap">
-  <nav class="series" aria-label="Site"><a href="../">&larr; All stories</a></nav>
+  <nav class="series" aria-label="Site"><a href="../">&larr; All stories</a><a href="he/" lang="he" hreflang="he">עברית</a></nav>
   <div class="kicker">Oakland Athletics, 2002 season. A data investigation</div>
   <h1>Money<span>ball</span><br>by the numbers</h1>
   <p class="lede">The book and the film tell it as a story about a stubborn general manager. Underneath, it is a statistics problem with a clean answer. This page rebuilds that answer from the raw season data: every team, every salary, every game of 2002.</p>
@@ -455,11 +458,12 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 
 <div class="wrap" style="padding-bottom:50px"><div class="nextup"><a class="home" href="../">&larr; All stories</a></div></div></div>
 <script>
+const L_={"M": "M", "K": "K", "Ma": "M", "Ka": "K", "iso": false, "mlbavg": "MLB avg", "x_pay": "Payroll, $ millions", "wins": "Wins", "aria_pay": "Scatter of 2002 payroll against wins for 30 teams", "po": " · playoffs", "payroll": "Payroll", "perwin": "per win", "s1a": "Oakland's payroll per win", "s1b": "League average per win", "s1c": "Yankees per win, for the same 103", "s1d": "Correlation of payroll and wins in 2002", "x_rd": "Run differential per 162 games", "aria_rd": "Run differential against wins", "tp_sa": "Scored {0}, allowed {1}", "diff": "Differential", "tg_lab": "Target: +135, 95 W", "tg_tip": "<b>DePodesta's target<\/b><br>+135 runs for 95 wins", "py1": "Pythagorean wins", "winpct": "Win pct", "py3": "Run differential", "py4": "Linear rule (9.6 runs a win)", "dpproj": "DePodesta projection", "st_avg": "Batting average", "st_obp": "On-base percentage", "st_slg": "Slugging", "st_ops": "OBP + slugging", "st_hrg": "Home runs per game", "st_sbg": "Stolen bases per game", "era1": "Correlation with runs (r)", "era2": "Share of scoring explained (r²)", "rg": "Runs / game", "aria_era": "{0} against runs per game", "rpg": "runs per game", "pl_avg": "Batting avg", "pl_obp": "On-base %", "pl_hr": "Home runs", "pl_sb": "Stolen bases", "off1": "Runs scored", "off2": "Against real A's model", "off3": "Expected wins", "bn": ["Bases empty", "Runner on 1st", "Runner on 2nd", "Runners on 1st and 2nd", "Runner on 3rd", "Runners on 1st and 3rd", "Runners on 2nd and 3rd", "Bases loaded"], "re_state": "{0}, {1} out", "runs": "runs", "bunt": "Sacrifice bunt.", "bunt_ok": "Runners move up, one out made: {0}, {1} out = {2}. Change: {3}.", "bunt_no": "Set a runner on 1st or 2nd (none on 3rd) with fewer than 2 outs.", "steal": "Steal of second.", "steal_ok": "Safe: {0} ({1}). Caught: {2} ({3}). Break-even success rate: <b>{4}%<\/b>.", "steal_no": "Needs a runner on 1st with 2nd open.", "th_re": "<th>Bases<\/th><th>0 out<\/th><th>1 out<\/th><th>2 out<\/th>", "nout": "{0} out", "sw": ["1B, to Yankees", "CF, to Red Sox", "DH, the weak spot", "1B, from Red Sox", "OF/DH, from Yankees", "OF/DH, 187 PA"], "avgobp": "Average OBP", "sw_out": "Out: 2001 lines", "sw_in": "In: 2002 lines", "y_sal": "2002 salary", "aria_hit": "Hitter production against salary", "tp_hbp": "{0} HR, {1} BB, {2} PA", "y_salch": "Salary change", "tp_sal": "{0} salaries", "p10obp": "+10 pts OBP:", "p10slg": "+10 pts SLG:", "tp_hitters": "{0} hitters", "date": "{0} {1}", "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"], "x_game": "Game number", "y_o500": "Games over .500", "may23": "May 23: 20-26", "gameno": "Game {0}", "W": "W", "L": "L", "vs": "vs", "at": "at", "s8a": "Zito, Hudson and Mulder combined record", "s8b": "Their combined 2002 salary", "s8c": "Team ERA, third best in baseball", "s8d": "Runs allowed, against a target of 650 to 670", "th_pit": "<th>Pitcher<\/th><th>W-L<\/th><th>ERA<\/th><th>IP<\/th><th>SO<\/th><th>SV<\/th><th>Salary<\/th>", "pickup": "Book pickup", "na": "n/a", "min": "min.", "y_cpw": "$ per win", "n0003": "2000 to 2003", "tp_rank": "A's: {0}, payroll rank {1} of {2}", "th_yrs": "<th>Season<\/th><th>Record<\/th><th>Payroll<\/th><th>Rank<\/th><th>$ / win<\/th><th>MLB $ / win<\/th><th>Playoffs<\/th>", "of": "{0} of {1}", "yes": "Yes"},TF=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>L_.iso&&/^[+\-\u2212±.]\d|^[+\-\u2212±]\./.test(String(a[i]))?'\u2066'+a[i]+'\u2069':a[i]);
 const $=(s,e=document)=>e.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const S=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e};
-const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'M':'$'+Math.round(v/1e3)+'K';
-const f3=v=>v.toFixed(3).replace(/^0/,'');
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+L_.M:'$'+Math.round(v/1e3)+L_.K;
+const f3=v=>{const x=v.toFixed(3).replace(/^0/,'');return L_.iso?'\u2066'+x+'\u2069':x};
 const ABBR={NYA:'NYY',SFN:'SF',SLN:'STL',LAN:'LAD',NYN:'NYM',CHA:'CWS',CHN:'CHC',KCA:'KC',SDN:'SD',TBA:'TB',FLO:'FLA',ANA:'ANA'};
 const ab=t=>ABBR[t]||t;
 const tip=$('#tip');
@@ -545,119 +549,119 @@ const T=D.teams,oak=T.find(t=>t.t==='OAK'),nyy=T.find(t=>t.t==='NYA');
 const totPay=T.reduce((a,t)=>a+t.pay,0),totW=T.reduce((a,t)=>a+t.W,0);
 $('#board').innerHTML=`<tr class="oak"><td>OAK</td><td>${money(oak.pay)}</td><td>${oak.W}</td><td>${money(oak.pay/oak.W)}</td></tr>
 <tr><td>NYY</td><td>${money(nyy.pay)}</td><td>${nyy.W}</td><td>${money(nyy.pay/nyy.W)}</td></tr>
-<tr><td>MLB avg</td><td>${money(totPay/30)}</td><td>${(totW/30).toFixed(0)}</td><td>${money(totPay/totW)}</td></tr>`;
+<tr><td>${L_.mlbavg}</td><td>${money(totPay/30)}</td><td>${(totW/30).toFixed(0)}</td><td>${money(totPay/totW)}</td></tr>`;
 const payFit=ols(T.map(t=>t.pay/1e6),T.map(t=>t.W));
 const LABS={OAK:'r',NYA:'l',MIN:'r',TBA:'r',TEX:'b',ANA:'t',ATL:'t',BOS:'r',DET:'r',NYN:'b'};
-scatter($('#c-pay'),()=>({xdom:[25,135],ydom:[50,108],xlab:'Payroll, $ millions',ylab:'Wins',xfmt:v=>'$'+v,fit:payFit,aria:'Scatter of 2002 payroll against wins for 30 teams',
+scatter($('#c-pay'),()=>({xdom:[25,135],ydom:[50,108],xlab:L_.x_pay,ylab:L_.wins,xfmt:v=>'$'+v,fit:payFit,aria:L_.aria_pay,
   pts:T.map(t=>({x:t.pay/1e6,y:t.W,cls:t.t==='OAK'?'hi':t.t==='NYA'?'alt':t.po?'po':'',z:t.t==='OAK'?3:t.t==='NYA'?2:0,lab:LABS[t.t]?(t.t==='OAK'?'Oakland':ab(t.t)):null,side:LABS[t.t],
-    tip:`<b>${t.n}</b><br>${t.W}-${t.L}${t.po?' · playoffs':''}<br>Payroll ${money(t.pay)}<br>${money(t.pay/t.W)} per win`}))}));
-$('#s1').innerHTML=`<div class="stat"><b>${money(oak.pay/oak.W)}</b><span>Oakland's payroll per win</span></div>
-<div class="stat"><b>${money(totPay/totW)}</b><span>League average per win</span></div>
-<div class="stat"><b>${money(nyy.pay/nyy.W)}</b><span>Yankees per win, for the same 103</span></div>
-<div class="stat"><b>${payFit.r.toFixed(2)}</b><span>Correlation of payroll and wins in 2002</span></div>`;
+    tip:`<b>${t.n}</b><br>${t.W}-${t.L}${t.po?L_.po:''}<br>${L_.payroll} ${money(t.pay)}<br>${money(t.pay/t.W)} ${L_.perwin}`}))}));
+$('#s1').innerHTML=`<div class="stat"><b>${money(oak.pay/oak.W)}</b><span>${L_.s1a}</span></div>
+<div class="stat"><b>${money(totPay/totW)}</b><span>${L_.s1b}</span></div>
+<div class="stat"><b>${money(nyy.pay/nyy.W)}</b><span>${L_.s1c}</span></div>
+<div class="stat"><b>${payFit.r.toFixed(2)}</b><span>${L_.s1d}</span></div>`;
 
 /* ---------- inning 2 ---------- */
 const E=D.era.map(r=>({y:r[0],t:r[1],AVG:r[2],OBP:r[3],SLG:r[4],OPS:+(r[3]+r[4]).toFixed(3),SBG:r[5],HRG:r[6],RG:r[7],W:r[8],L:r[9],R:r[10],RA:r[11]}));
-scatter($('#c-pyth'),()=>({xdom:[-360,320],ydom:[40,120],xlab:'Run differential per 162 games',ylab:'Wins',fit:{a:81,b:0.10462},aria:'Run differential against wins',
+scatter($('#c-pyth'),()=>({xdom:[-360,320],ydom:[40,120],xlab:L_.x_rd,ylab:L_.wins,fit:{a:81,b:0.10462},aria:L_.aria_rd,
   xfmt:v=>(v>0?'+':'')+v,
   pts:E.map(e=>{const g=e.W+e.L,rd=(e.R-e.RA)/g*162,w=e.W/g*162,o=e.t==='OAK'&&e.y===2002;return{x:rd,y:w,cls:o?'hi':'',z:o?3:0,r:o?6:3,lab:o?'2002 A\'s':null,side:'l',
-    tip:`<b>${e.y} ${ab(e.t)}</b><br>${e.W}-${e.L}<br>Scored ${e.R}, allowed ${e.RA}<br>Differential ${e.R-e.RA>0?'+':''}${e.R-e.RA}`}})
-   .concat([{x:135,y:95,cls:'alt',z:2,lab:'Target: +135, 95 W',side:'r',tip:'<b>DePodesta\'s target</b><br>+135 runs for 95 wins'}])}));
+    tip:`<b>${e.y} ${ab(e.t)}</b><br>${e.W}-${e.L}<br>${TF(L_.tp_sa,e.R,e.RA)}<br>${L_.diff} ${e.R-e.RA>0?'+':''}${e.R-e.RA}`}})
+   .concat([{x:135,y:95,cls:'alt',z:2,lab:L_.tg_lab,side:'r',tip:L_.tg_tip}])}));
 const rs=$('#rs'),ra=$('#ra');
 function py(){const a=+rs.value,b=+ra.value,p=a*a/(a*a+b*b),lin=81+(a-b)*0.10462;$('#rs-v').textContent=a;$('#ra-v').textContent=b;
-  $('#py-out').innerHTML=`<div><small>Pythagorean wins</small><div class="big">${(p*162).toFixed(1)}</div></div><div><small>Win pct</small><div class="big">${f3(p)}</div></div><div><small>Run differential</small><div class="big">${a-b>0?'+':''}${a-b}</div></div><div><small>Linear rule (9.6 runs a win)</small><div class="big">${lin.toFixed(1)}</div></div>`}
+  $('#py-out').innerHTML=`<div><small>${L_.py1}</small><div class="big">${(p*162).toFixed(1)}</div></div><div><small>${L_.winpct}</small><div class="big">${f3(p)}</div></div><div><small>${L_.py3}</small><div class="big">${a-b>0?'+':''}${a-b}</div></div><div><small>${L_.py4}</small><div class="big">${lin.toFixed(1)}</div></div>`}
 rs.oninput=ra.oninput=py;
-const PRE=[["2002 A's",800,654],['DePodesta projection',810,660],['2002 Yankees',897,697],['2002 Angels',851,644],['2002 Tigers',575,864]];
+const PRE=[["2002 A's",800,654],[L_.dpproj,810,660],['2002 Yankees',897,697],['2002 Angels',851,644],['2002 Tigers',575,864]];
 const pp=$('#py-presets');PRE.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=()=>{rs.value=p[1];ra.value=p[2];py()};pp.appendChild(b)});py();
 
 /* ---------- inning 3 ---------- */
-const STATS={AVG:['Batting average',f3],OBP:['On-base percentage',f3],SLG:['Slugging',f3],OPS:['OBP + slugging',f3],HRG:['Home runs per game',v=>v.toFixed(2)],SBG:['Stolen bases per game',v=>v.toFixed(2)]};
+const STATS={AVG:[L_.st_avg,f3],OBP:[L_.st_obp,f3],SLG:[L_.st_slg,f3],OPS:[L_.st_ops,f3],HRG:[L_.st_hrg,v=>v.toFixed(2)],SBG:[L_.st_sbg,v=>v.toFixed(2)]};
 let stat='AVG';
 const eraGet=()=>{const xs=E.map(e=>e[stat]),ys=E.map(e=>e.RG),fit=ols(xs,ys),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.05;
-  $('#era-out').innerHTML=`<div><small>Correlation with runs (r)</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>Share of scoring explained (r²)</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
-  return{xdom:[lo-pad,hi+pad],ydom:[3,6.6],xlab:STATS[stat][0],ylab:'Runs / game',xfmt:STATS[stat][1],yfmt:v=>v.toFixed(1),fit,aria:STATS[stat][0]+' against runs per game',
+  $('#era-out').innerHTML=`<div><small>${L_.era1}</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>${L_.era2}</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
+  return{xdom:[lo-pad,hi+pad],ydom:[3,6.6],xlab:STATS[stat][0],ylab:L_.rg,xfmt:STATS[stat][1],yfmt:v=>v.toFixed(1),fit,aria:TF(L_.aria_era,STATS[stat][0]),
    pts:E.map(e=>{const o=e.t==='OAK'&&e.y===2002;return{x:e[stat],y:e.RG,r:o?6:3,cls:o?'hi':'',z:o?3:0,lab:o?'2002 A\'s':null,side:'t',
-    tip:`<b>${e.y} ${ab(e.t)}</b><br>${STATS[stat][0]}: ${STATS[stat][1](e[stat])}<br>${e.RG.toFixed(2)} runs per game<br>AVG/OBP/SLG ${f3(e.AVG)}/${f3(e.OBP)}/${f3(e.SLG)}`}})}};
+    tip:`<b>${e.y} ${ab(e.t)}</b><br>${STATS[stat][0]}: ${STATS[stat][1](e[stat])}<br>${e.RG.toFixed(2)} ${L_.rpg}<br>AVG/OBP/SLG ${f3(e.AVG)}/${f3(e.OBP)}/${f3(e.SLG)}`}})}};
 scatter($('#c-era'),eraGet);
-pills($('#era-ctl'),[['AVG','Batting avg'],['OBP','On-base %'],['SLG','Slugging'],['OPS','OPS'],['HRG','Home runs'],['SBG','Stolen bases']],stat,k=>{stat=k;$('#c-era')._redraw()});
+pills($('#era-ctl'),[['AVG',L_.pl_avg],['OBP',L_.pl_obp],['SLG',L_.st_slg],['OPS','OPS'],['HRG',L_.pl_hr],['SBG',L_.pl_sb]],stat,k=>{stat=k;$('#c-era')._redraw()});
 const obp=$('#obp'),slg=$('#slg');
 function off(){const a=obp.value/1000,b=slg.value/1000,r=(-4.823+16.032*a+10.155*b)*162,w=81+(r-654)*0.10462,base=(-4.823+16.032*.339+10.155*.432)*162;
   $('#obp-v').textContent=f3(a);$('#slg-v').textContent=f3(b);
-  $('#off-out').innerHTML=`<div><small>Runs scored</small><div class="big">${Math.round(r)}</div></div><div><small>Against real A's model</small><div class="big">${r-base>=0?'+':''}${Math.round(r-base)}</div></div><div><small>Expected wins</small><div class="big">${w.toFixed(1)}</div></div>`}
+  $('#off-out').innerHTML=`<div><small>${L_.off1}</small><div class="big">${Math.round(r)}</div></div><div><small>${L_.off2}</small><div class="big">${r-base>=0?'+':''}${Math.round(r-base)}</div></div><div><small>${L_.off3}</small><div class="big">${w.toFixed(1)}</div></div>`}
 obp.oninput=slg.oninput=off;off();
 
 /* ---------- inning 4 ---------- */
 const RE=[[.555,.297,.117],[.953,.573,.251],[1.189,.725,.344],[1.573,.971,.466],[1.482,.983,.387],[1.904,1.243,.538],[2.052,1.467,.634],[2.417,1.650,.815]];
-const BN=['Bases empty','Runner on 1st','Runner on 2nd','Runners on 1st and 2nd','Runner on 3rd','Runners on 1st and 3rd','Runners on 2nd and 3rd','Bases loaded'];
+const BN=L_.bn;
 const ORDER=[0,1,2,4,3,5,6,7];let bases=1,outs=0;
 function reDraw(){
   root.querySelectorAll('.base').forEach(b=>b.classList.toggle('on',!!(bases&+b.dataset.b)));
-  const v=RE[bases][outs];$('#re-state').textContent=`${BN[bases]}, ${outs} out`;$('#re-val').textContent=v.toFixed(3);
-  const sg=(d)=>`<b class="${d<0?'neg':'pos'}">${d>0?'+':''}${d.toFixed(3)} runs</b>`;
-  let bh='<strong>Sacrifice bunt.</strong> ';
-  if(bases&&!(bases&4)&&outs<2){const nb=bases<<1,nv=RE[nb][outs+1];bh+=`Runners move up, one out made: ${BN[nb].toLowerCase()}, ${outs+1} out = ${nv.toFixed(3)}. Change: ${sg(nv-v)}.`}
-  else bh+='<span class="src">Set a runner on 1st or 2nd (none on 3rd) with fewer than 2 outs.</span>';
+  const v=RE[bases][outs];$('#re-state').textContent=TF(L_.re_state,BN[bases],outs);$('#re-val').textContent=v.toFixed(3);
+  const sg=(d)=>`<b class="${d<0?'neg':'pos'}">${d>0?'+':''}${d.toFixed(3)} ${L_.runs}</b>`;
+  let bh='<strong>'+L_.bunt+'</strong> ';
+  if(bases&&!(bases&4)&&outs<2){const nb=bases<<1,nv=RE[nb][outs+1];bh+=TF(L_.bunt_ok,BN[nb].toLowerCase(),outs+1,nv.toFixed(3),sg(nv-v))}
+  else bh+='<span class="src">'+L_.bunt_no+'</span>';
   $('#re-bunt').innerHTML=bh;
-  let sh='<strong>Steal of second.</strong> ';
+  let sh='<strong>'+L_.steal+'</strong> ';
   if((bases&1)&&!(bases&2)){const ok=RE[(bases&~1)|2][outs],bad=outs<2?RE[bases&~1][outs+1]:0,be=(v-bad)/(ok-bad);
-    sh+=`Safe: ${ok.toFixed(3)} (${sg(ok-v)}). Caught: ${bad.toFixed(3)} (${sg(bad-v)}). Break-even success rate: <b>${Math.round(be*100)}%</b>.`}
-  else sh+='<span class="src">Needs a runner on 1st with 2nd open.</span>';
+    sh+=TF(L_.steal_ok,ok.toFixed(3),sg(ok-v),bad.toFixed(3),sg(bad-v),Math.round(be*100))}
+  else sh+='<span class="src">'+L_.steal_no+'</span>';
   $('#re-steal').innerHTML=sh;
-  $('#re-table').innerHTML='<thead><tr><th>Bases</th><th>0 out</th><th>1 out</th><th>2 out</th></tr></thead><tbody>'+ORDER.map(b=>`<tr><td>${BN[b]}</td>`+[0,1,2].map(o=>`<td class="cell${b===bases&&o===outs?' sel':''}" data-b="${b}" data-o="${o}" style="background:color-mix(in srgb,var(--s-a) ${Math.round(RE[b][o]/2.417*55)}%,transparent)">${RE[b][o].toFixed(3)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('#re-table').innerHTML='<thead><tr>'+L_.th_re+'</tr></thead><tbody>'+ORDER.map(b=>`<tr><td>${BN[b]}</td>`+[0,1,2].map(o=>`<td class="cell${b===bases&&o===outs?' sel':''}" data-b="${b}" data-o="${o}" style="background:color-mix(in srgb,var(--s-a) ${Math.round(RE[b][o]/2.417*55)}%,transparent)">${RE[b][o].toFixed(3)}</td>`).join('')+'</tr>').join('')+'</tbody>';
   [...$('#outs').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===outs));
 }
 root.querySelectorAll('.base').forEach(b=>{const t=()=>{bases^=+b.dataset.b;reDraw()};b.addEventListener('click',t);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
-pills($('#outs'),[[0,'0 out'],[1,'1 out'],[2,'2 out']],0,k=>{outs=k;reDraw()});
+pills($('#outs'),[[0,TF(L_.nout,0)],[1,TF(L_.nout,1)],[2,TF(L_.nout,2)]],0,k=>{outs=k;reDraw()});
 $('#re-table').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){bases=+c.dataset.b;outs=+c.dataset.o;reDraw()}});
 reDraw();
 
 /* ---------- inning 5 ---------- */
-const OUT=[['Jason Giambi','1B, to Yankees',.477,'$4.1M'],['Johnny Damon','CF, to Red Sox',.324,'$7.1M'],['Olmedo Saenz','DH, the weak spot',.291,'$0.3M']];
-const IN=[['Scott Hatteberg','1B, from Red Sox',.374,'$0.9M'],['David Justice','OF/DH, from Yankees',.376,'$7.0M'],['Jeremy Giambi','OF/DH, 187 PA',.390,'$1.1M']];
-const sw=(title,rows,cls)=>`<div><h4>${title}</h4>`+rows.map(r=>`<div class="barrow" style="grid-template-columns:minmax(120px,170px) 1fr 50px"><div><strong>${r[0]}</strong><div class="src" style="font-size:12px">${r[1]} · ${r[3]}</div></div><div><div class="bar ${cls}" style="width:${r[2]/.5*100}%"></div></div><div class="v">${f3(r[2])}</div></div>`).join('')+`<div class="avg">Average OBP ${f3(rows.reduce((a,r)=>a+r[2],0)/3)}</div></div>`;
-$('#swap').innerHTML=sw('Out: 2001 lines',OUT,'n')+sw('In: 2002 lines',IN,'');
+const OUT=[['Jason Giambi',L_.sw[0],.477,'$4.1'+L_.M],['Johnny Damon',L_.sw[1],.324,'$7.1'+L_.M],['Olmedo Saenz',L_.sw[2],.291,'$0.3'+L_.M]];
+const IN=[['Scott Hatteberg',L_.sw[3],.374,'$0.9'+L_.M],['David Justice',L_.sw[4],.376,'$7.0'+L_.M],['Jeremy Giambi',L_.sw[5],.390,'$1.1'+L_.M]];
+const sw=(title,rows,cls)=>`<div><h4>${title}</h4>`+rows.map(r=>`<div class="barrow" style="grid-template-columns:minmax(120px,170px) 1fr 50px"><div><strong>${r[0]}</strong><div class="src" style="font-size:12px">${r[1]} · ${r[3]}</div></div><div><div class="bar ${cls}" style="width:${r[2]/.5*100}%"></div></div><div class="v">${f3(r[2])}</div></div>`).join('')+`<div class="avg">${L_.avgobp} ${f3(rows.reduce((a,r)=>a+r[2],0)/3)}</div></div>`;
+$('#swap').innerHTML=sw(L_.sw_out,OUT,'n')+sw(L_.sw_in,IN,'');
 
 /* ---------- inning 6 ---------- */
 const HIT=D.hit.map(r=>({n:r[0],t:r[1],PA:r[2],AVG:r[3],OBP:r[4],SLG:r[5],HR:r[6],BB:r[7],sal:r[8]}));
 let hstat='OBP',q='';
 const HL={'Scott Hatteberg':'b','David Justice':'t','Miguel Tejada':'t','Eric Chavez':'b'};
 scatter($('#c-hit'),()=>{const xs=HIT.map(h=>h[hstat]),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.04;
-  return{xdom:[lo-pad,hi+pad],ydom:[180000,26000000],ylog:true,yticks:[200000,500000,1e6,2e6,5e6,1e7,2e7],yfmt:v=>v>=1e6?'$'+v/1e6+'M':'$'+v/1e3+'K',ml:56,xfmt:f3,xlab:STATS[hstat][0],ylab:'2002 salary',aria:'Hitter production against salary',
+  return{xdom:[lo-pad,hi+pad],ydom:[180000,26000000],ylog:true,yticks:[200000,500000,1e6,2e6,5e6,1e7,2e7],yfmt:v=>v>=1e6?'$'+v/1e6+L_.Ma:'$'+v/1e3+L_.Ka,ml:56,xfmt:f3,xlab:STATS[hstat][0],ylab:L_.y_sal,aria:L_.aria_hit,
    pts:HIT.map(h=>{const o=h.t==='OAK',m=q&&h.n.toLowerCase().includes(q);return{x:h[hstat],y:h.sal,cls:m?'alt':o?'hi':'',z:m?4:o?3:0,r:m?7:o?5:3,lab:m?h.n:(o&&HL[h.n]&&!q?h.n.split(' ').slice(1).join(' '):null),side:m?'t':HL[h.n],
-    tip:`<b>${h.n}</b> · ${ab(h.t)}<br>${money(h.sal)}<br>AVG/OBP/SLG ${f3(h.AVG)}/${f3(h.OBP)}/${f3(h.SLG)}<br>${h.HR} HR, ${h.BB} BB, ${h.PA} PA`}})}});
-pills($('#hit-ctl'),[['OBP','On-base %'],['AVG','Batting avg'],['SLG','Slugging']],hstat,k=>{hstat=k;$('#c-hit')._redraw()});
+    tip:`<b>${h.n}</b> · ${ab(h.t)}<br>${money(h.sal)}<br>AVG/OBP/SLG ${f3(h.AVG)}/${f3(h.OBP)}/${f3(h.SLG)}<br>${TF(L_.tp_hbp,h.HR,h.BB,h.PA)}`}})}});
+pills($('#hit-ctl'),[['OBP',L_.pl_obp],['AVG',L_.pl_avg],['SLG',L_.st_slg]],hstat,k=>{hstat=k;$('#c-hit')._redraw()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();$('#c-hit')._redraw()});
-lines($('#c-hs'),()=>({xdom:[1997.5,2008.5],ydom:[-2,6],zero:true,xticks:innerWidth<480?[1998,2002,2006]:D.hs.map(h=>h.y),yfmt:v=>(v>0?'+':'')+v+'%',band:[2002.5,2008.5],ylab:'Salary change',
+lines($('#c-hs'),()=>({xdom:[1997.5,2008.5],ydom:[-2,6],zero:true,xticks:innerWidth<480?[1998,2002,2006]:D.hs.map(h=>h.y),yfmt:v=>(v>0?'+':'')+v+'%',band:[2002.5,2008.5],ylab:L_.y_salch,
   series:[{cls:'a',dots:1,err:1,pts:D.hs.map(h=>[h.y,h.obp,h.obp_se])},{cls:'b',dots:1,err:1,pts:D.hs.map(h=>[h.y,h.slg,h.slg_se])}],
-  tip:(i)=>{const h=D.hs[i];return `<b>${h.y} salaries</b><br>+10 pts OBP: ${h.obp>0?'+':''}${h.obp.toFixed(1)}% (±${h.obp_se.toFixed(1)})<br>+10 pts SLG: ${h.slg>0?'+':''}${h.slg.toFixed(1)}% (±${h.slg_se.toFixed(1)})<br>${h.n} hitters`}}));
+  tip:(i)=>{const h=D.hs[i];return `<b>${TF(L_.tp_sal,h.y)}</b><br>${L_.p10obp} ${h.obp>0?'+':''}${h.obp.toFixed(1)}% (±${h.obp_se.toFixed(1)})<br>${L_.p10slg} ${h.slg>0?'+':''}${h.slg.toFixed(1)}% (±${h.slg_se.toFixed(1)})<br>${TF(L_.tp_hitters,h.n)}`}}));
 
 /* ---------- inning 7 ---------- */
 const cum=k=>{let v=0;return D.log[k].map((g,i)=>{v+=g[3]>g[4]?1:-1;return[i+1,v]})};
 const OL=D.log.OAK,si=OL.findIndex(g=>g[0]==='20020813'),ei=OL.findIndex(g=>g[0]==='20020904');
-const dt=s=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'][+s.slice(4,6)-1]+' '+(+s.slice(6));
+const dt=s=>TF(L_.date,L_.mon[+s.slice(4,6)-1],+s.slice(6));
 const SER={OAK:cum('OAK'),ANA:cum('ANA'),SEA:cum('SEA')};
 const rec=(k,i)=>{let w=0;for(let j=0;j<=i&&j<D.log[k].length;j++)if(D.log[k][j][3]>D.log[k][j][4])w++;const n=Math.min(i+1,D.log[k].length);return w+'-'+(n-w)};
-lines($('#c-season'),()=>({xdom:[1,162],ydom:[-10,48],zero:true,xticks:[1,40,80,120,162],xlab:'Game number',ylab:'Games over .500',mr:44,band:[si+.5,ei+1.5],yfmt:v=>(v>0?'+':'')+v,
+lines($('#c-season'),()=>({xdom:[1,162],ydom:[-10,48],zero:true,xticks:[1,40,80,120,162],xlab:L_.x_game,ylab:L_.y_o500,mr:44,band:[si+.5,ei+1.5],yfmt:v=>(v>0?'+':'')+v,
   series:[{cls:'c',pts:SER.SEA,end:'SEA'},{cls:'b',pts:SER.ANA,end:'ANA'},{cls:'a',pts:SER.OAK,end:'OAK'}],
-  notes:[{x:46,y:-9,t:'May 23: 20-26'}],
-  tip:(i)=>{const g=OL[i];return `<b>Game ${i+1} · ${dt(g[0])}</b><br>OAK ${g[3]>g[4]?'W':'L'} ${g[3]}-${g[4]} ${g[2]?'vs':'at'} ${ab(g[1])}<br>OAK ${rec('OAK',i)} · ANA ${rec('ANA',i)} · SEA ${rec('SEA',i)}`}}));
-$('#strip').innerHTML=OL.slice(si,ei+1).map((g,i)=>`<div class="g">#${i+1} ${dt(g[0])}<b>${g[3]}-${g[4]}</b>${g[2]?'vs':'at'} ${ab(g[1])}</div>`).join('');
+  notes:[{x:46,y:-9,t:L_.may23}],
+  tip:(i)=>{const g=OL[i];return `<b>${TF(L_.gameno,i+1)} · ${dt(g[0])}</b><br>OAK ${g[3]>g[4]?L_.W:L_.L} ${g[3]}-${g[4]} ${g[2]?L_.vs:L_.at} ${ab(g[1])}<br>OAK ${rec('OAK',i)} · ANA ${rec('ANA',i)} · SEA ${rec('SEA',i)}`}}));
+$('#strip').innerHTML=OL.slice(si,ei+1).map((g,i)=>`<div class="g">#${i+1} ${dt(g[0])}<b>${g[3]}-${g[4]}</b>${g[2]?L_.vs:L_.at} ${ab(g[1])}</div>`).join('');
 
 /* ---------- inning 8 ---------- */
 const big=D.pit02.slice(0,3),bw=big.reduce((a,p)=>a+p.W,0),bl=big.reduce((a,p)=>a+p.L,0),bs=big.reduce((a,p)=>a+p.sal,0);
-$('#s8').innerHTML=`<div class="stat"><b>${bw}-${bl}</b><span>Zito, Hudson and Mulder combined record</span></div><div class="stat"><b>${money(bs)}</b><span>Their combined 2002 salary</span></div><div class="stat"><b>3.68</b><span>Team ERA, third best in baseball</span></div><div class="stat"><b>${oak.RA}</b><span>Runs allowed, against a target of 650 to 670</span></div>`;
-$('#t-pit').innerHTML='<thead><tr><th>Pitcher</th><th>W-L</th><th>ERA</th><th>IP</th><th>SO</th><th>SV</th><th>Salary</th></tr></thead><tbody>'+D.pit02.slice(0,8).map(p=>`<tr><td>${p.n}${p.n==='Chad Bradford'?'<span class="tagp">Book pickup</span>':''}</td><td>${p.W}-${p.L}</td><td>${p.ERA.toFixed(2)}</td><td>${p.IP.toFixed(1)}</td><td>${p.SO}</td><td>${p.SV||''}</td><td>${p.sal?money(p.sal):'n/a'}</td></tr>`).join('')+'</tbody>';
+$('#s8').innerHTML=`<div class="stat"><b>${bw}-${bl}</b><span>${L_.s8a}</span></div><div class="stat"><b>${money(bs)}</b><span>${L_.s8b}</span></div><div class="stat"><b>3.68</b><span>${L_.s8c}</span></div><div class="stat"><b>${oak.RA}</b><span>${L_.s8d}</span></div>`;
+$('#t-pit').innerHTML='<thead><tr>'+L_.th_pit+'</tr></thead><tbody>'+D.pit02.slice(0,8).map(p=>`<tr><td>${p.n}${p.n==='Chad Bradford'?'<span class="tagp">'+L_.pickup+'</span>':''}</td><td>${p.W}-${p.L}</td><td>${p.ERA.toFixed(2)}</td><td>${p.IP.toFixed(1)}</td><td>${p.SO}</td><td>${p.SV||''}</td><td>${p.sal?money(p.sal):L_.na}</td></tr>`).join('')+'</tbody>';
 const PICK=['Scott Hatteberg','David Justice','Jeremy Giambi','John Mabry'];
 const rcs=[...D.bat02].sort((a,b)=>b.RC-a.RC).slice(0,12),rmax=rcs[0].RC;
-$('#rc').innerHTML=rcs.map(b=>`<div class="barrow"><div>${b.n}${PICK.includes(b.n)?'<span class="tagp">Book pickup</span>':''}<div class="src" style="font-size:12px;font-family:var(--mono)">${f3(b.AVG)}/${f3(b.OBP)}/${f3(b.SLG)} · ${b.sal?money(b.sal):'min.'}</div></div><div><div class="bar ${PICK.includes(b.n)?'':'n'}" style="width:${b.RC/rmax*100}%"></div></div><div class="v">${b.RC.toFixed(0)}</div></div>`).join('');
+$('#rc').innerHTML=rcs.map(b=>`<div class="barrow"><div>${b.n}${PICK.includes(b.n)?'<span class="tagp">'+L_.pickup+'</span>':''}<div class="src" style="font-size:12px;font-family:var(--mono)">${f3(b.AVG)}/${f3(b.OBP)}/${f3(b.SLG)} · ${b.sal?money(b.sal):L_.min}</div></div><div><div class="bar ${PICK.includes(b.n)?'':'n'}" style="width:${b.RC/rmax*100}%"></div></div><div class="v">${b.RC.toFixed(0)}</div></div>`).join('');
 
 /* ---------- inning 9 ---------- */
 const YR=D.years;
-lines($('#c-cpw'),()=>({xdom:[1995,2016],ydom:[0,1.7],xticks:innerWidth<480?[1995,2002,2009,2016]:[1995,1998,2002,2005,2008,2012,2016],yfmt:v=>'$'+v.toFixed(1)+'M',ml:54,mr:40,ylab:'$ per win',band:[1999.5,2003.5],
+lines($('#c-cpw'),()=>({xdom:[1995,2016],ydom:[0,1.7],xticks:innerWidth<480?[1995,2002,2009,2016]:[1995,1998,2002,2005,2008,2012,2016],yfmt:v=>'$'+v.toFixed(1)+L_.Ma,ml:54,mr:40,ylab:L_.y_cpw,band:[1999.5,2003.5],
   series:[{cls:'n',pts:YR.map(y=>[y.y,y.lgcpw/1e6]),end:'MLB'},{cls:'a',pts:YR.map(y=>[y.y,y.cpw/1e6]),end:'OAK'}],
-  notes:[{x:2001.5,y:1.55,t:'2000 to 2003'}],
-  tip:i=>{const y=YR[i];return `<b>${y.y}</b><br>OAK ${money(y.cpw)} per win<br>MLB ${money(y.lgcpw)} per win<br>A's: ${y.oakW}-${y.oakL}, payroll rank ${y.oakRank} of ${y.n}`}}));
-$('#t-years').innerHTML='<thead><tr><th>Season</th><th>Record</th><th>Payroll</th><th>Rank</th><th>$ / win</th><th>MLB $ / win</th><th>Playoffs</th></tr></thead><tbody>'+YR.filter(y=>y.y>=1998&&y.y<=2007).map(y=>`<tr><td>${y.y}</td><td>${y.oakW}-${y.oakL}</td><td>${money(y.oakPay)}</td><td>${y.oakRank} of ${y.n}</td><td>${money(y.cpw)}</td><td>${money(y.lgcpw)}</td><td>${y.oakPO?'Yes':''}</td></tr>`).join('')+'</tbody>';
+  notes:[{x:2001.5,y:1.55,t:L_.n0003}],
+  tip:i=>{const y=YR[i];return `<b>${y.y}</b><br>OAK ${money(y.cpw)} ${L_.perwin}<br>MLB ${money(y.lgcpw)} ${L_.perwin}<br>${TF(L_.tp_rank,y.oakW+'-'+y.oakL,y.oakRank,y.n)}`}}));
+$('#t-years').innerHTML='<thead><tr>'+L_.th_yrs+'</tr></thead><tbody>'+YR.filter(y=>y.y>=1998&&y.y<=2007).map(y=>`<tr><td>${y.y}</td><td>${y.oakW}-${y.oakL}</td><td>${money(y.oakPay)}</td><td>${TF(L_.of,y.oakRank,y.n)}</td><td>${money(y.cpw)}</td><td>${money(y.lgcpw)}</td><td>${y.oakPO?L_.yes:''}</td></tr>`).join('')+'</tbody>';
 
 })();
 </script>

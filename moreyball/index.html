@@ -6,17 +6,23 @@
 <title>Moreyball by the Numbers</title>
 <meta name="description" content="How the NBA moved its shots to two places on the floor in twenty years, rebuilt from 4.4 million shot locations.">
 <link rel="canonical" href="https://yonatanback.com/moreyball/">
+<link rel="alternate" hreflang="he" href="https://yonatanback.com/moreyball/he/">
+<link rel="alternate" hreflang="en" href="https://yonatanback.com/moreyball/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yonatanback.com/moreyball/">
 <meta property="og:title" content="Moreyball by the Numbers">
 <meta property="og:description" content="How the NBA moved its shots to two places on the floor in twenty years, rebuilt from 4.4 million shot locations.">
 <meta property="og:image" content="https://yonatanback.com/moreyball/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Moreyball by the Numbers">
 <meta name="twitter:description" content="How the NBA moved its shots to two places on the floor in twenty years, rebuilt from 4.4 million shot locations.">
 <meta name="twitter:image" content="https://yonatanback.com/moreyball/preview.png">
 <meta name="theme-color" content="#0b4a35">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%230b4a35%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%23efb21e%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -189,15 +195,12 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 [hidden]{display:none!important}
 @media (max-width:520px){.hero{padding-block:22px 26px}.hero .lede{font-size:17px}.board table{min-width:0}.board th,.board td{padding:8px 7px}.board td{font-size:15px}.board th{font-size:9.5px;letter-spacing:.05em}.series{margin-bottom:18px}.innings{font-size:12px}}
 </style>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 </head>
 <body style="margin:0">
 <div id="tip" hidden></div>
 <div class="sport" data-sport="nba" id="sport-nba">
 <header class="hero"><div class="wrap">
-  <nav class="series" aria-label="Site"><a href="../">&larr; All stories</a></nav>
+  <nav class="series" aria-label="Site"><a href="../">&larr; All stories</a><a href="he/" lang="he" hreflang="he">עברית</a></nav>
   <div class="kicker">NBA, 2004 to 2026. A data investigation</div>
   <h1>Morey<span>ball</span><br>by the numbers</h1>
   <p class="lede">Baseball's revolution was about who to pay. Basketball's was about where to stand. In twenty years the league moved its shots to two places on the floor, and the evidence is 4.4 million shot locations. This page rebuilds the argument from them.</p>
@@ -451,11 +454,12 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 
 <div class="wrap" style="padding-bottom:50px"><div class="nextup"><a class="home" href="../">&larr; All stories</a></div></div></div>
 <script>
+const L_={"M": "M", "K": "K", "Ma": "M", "Ka": "K", "iso": false, "change": "Change", "pts": "pts", "tp_pps": "{0} points per shot", "tp_att": "{0} attempts", "tp_ofall": "{0} of all shots", "k_share": "Share of shots", "threes": "Threes", "k_c3s": "Corner threes", "z_ra": "At the rim", "z_paint": "Other paint", "z_mid": "Mid-range", "k_pps": "Points per shot", "z_c3": "Corner three", "z_ab3": "Above-the-break three", "k_lg": "League", "k_p100": "Points per 100 possessions", "efg": "Effective FG%", "play": "Play", "pause": "Pause", "uf": 1, "x_dist": "Distance from basket, feet", "y_pps": "Points / shot", "tp_ft": "{0} feet", "tp_made": "{0} made, {1} pts/shot", "th_zones": "<th>Zone<\/th><th>Share 2004<\/th><th>Share 2025<\/th><th>FG% 2025<\/th><th>Pts/shot 2004<\/th><th>Pts/shot 2025<\/th>", "be1": "Two: points per shot", "be2": "Three: points per shot", "be3": "Per 100 shots, the three is worth", "be4": "Two-point % needed to match", "tp_ofshots": "{0} of shots", "y_ar": "3PA / FGA", "tp_are3": "{0} of shots are threes", "tp_lgmk": "League makes {0} of them", "sg": "Shooting guards", "pf": "Power forwards", "c": "Centers", "fn": ["Shooting (eFG%)", "Turnovers", "Rebounding", "Free throws"], "oliver": "Oliver", "regr": "Regression, 1980 to 2026", "ts_tov": "Turnover %", "ts_orb": "Offensive rebound %", "ts_ftr": "Free throws per FGA", "ts_three": "Three share of shots", "ts_mid": "Mid-range share of shots", "ts_pace": "Pace (possessions per game)", "tm1": "Correlation with offensive rating (r)", "tm2": "Variation explained (r²)", "y_p100": "Points / 100 poss.", "ortg": "Offensive rating", "pt_efg": "Shooting", "pt_orb": "Off. rebounds", "pt_three": "Three share", "pt_mid": "Mid-range share", "pt_pace": "Pace", "net": "Net rating", "wins": "Wins", "po": " · playoffs", "py1": "Expected wins of 82", "winpct": "Win pct", "py3": "Margin per game", "py4": "Linear rule (2.6 wins a point)", "season": "Season", "tp_midof": "Mid-range {0} of shots", "th_hou": "<th>Season<\/th><th>Record<\/th><th>Mid-range<\/th><th>Threes<\/th><th>At rim<\/th><th>Off. rating<\/th><th>League rank<\/th>", "corr": "Correlation (r)", "tp_c3": "Three share vs offense: {0} (rolling {1})", "tp_cm": "Mid-range vs offense: {0} (rolling {1})", "tp_p100": "{0} points per 100 possessions", "tp_efgp": "eFG% {0} · pace {1}", "x_ar": "Share of shots that are threes", "y_ts": "True shooting %", "tshoot": "True shooting", "tp_min": "{0} minutes, {1} win shares", "y_3pg": "3PA / game", "tp_apg": "{0} attempts a game, {1} made", "x_g3": "Team three-point % in one game", "y_shg": "Share of games", "tp_range": "{0}% to {1}%", "tp_ofg": "{0} of games", "bn1": "Expected makes", "bn2": "Typical swing (1 SD)", "bn3": "Shoots 25% or worse", "bn4": "Shoots 45% or better", "bn5": "As cold as 7 for 44"},TF=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>L_.iso&&/^[+\-\u2212±.]\d|^[+\-\u2212±]\./.test(String(a[i]))?'\u2066'+a[i]+'\u2069':a[i]);
 const $=(s,e=document)=>e.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const S=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e};
-const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'M':'$'+Math.round(v/1e3)+'K';
-const f3=v=>v.toFixed(3).replace(/^0/,'');
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+L_.M:'$'+Math.round(v/1e3)+L_.K;
+const f3=v=>{const x=v.toFixed(3).replace(/^0/,'');return L_.iso?'\u2066'+x+'\u2069':x};
 const ABBR={NYA:'NYY',SFN:'SF',SLN:'STL',LAN:'LAD',NYN:'NYM',CHA:'CWS',CHN:'CHC',KCA:'KC',SDN:'SD',TBA:'TB',FLO:'FLA',ANA:'ANA'};
 const ab=t=>ABBR[t]||t;
 const tip=$('#tip');
@@ -539,7 +543,7 @@ const D={"g3_2004":{"hist":[4,0,6,18,22,40,51,77,116,62,189,146,122,165,137,137,
 const Z=D.zones,LG=D.lg,lgy=y=>LG.find(l=>l.y===y);
 const three=y=>Z[y].ab3[0]+Z[y].c3[0];
 const sn=y=>(y-1)+'-'+String(y).slice(2);
-$('#board').innerHTML=[2004,2025].map((y,i)=>`<tr class="${i?'oak':''}"><td>${sn(y)}</td><td>${pct(Z[y].mid[0])}</td><td>${pct(three(y))}</td><td>${lgy(y).ortg.toFixed(1)}</td></tr>`).join('')+`<tr><td>Change</td><td>${((Z[2025].mid[0]-Z[2004].mid[0])*100).toFixed(0)} pts</td><td>+${((three(2025)-three(2004))*100).toFixed(0)} pts</td><td>+${(lgy(2025).ortg-lgy(2004).ortg).toFixed(1)}</td></tr>`;
+$('#board').innerHTML=[2004,2025].map((y,i)=>`<tr class="${i?'oak':''}"><td>${sn(y)}</td><td>${pct(Z[y].mid[0])}</td><td>${pct(three(y))}</td><td>${lgy(y).ortg.toFixed(1)}</td></tr>`).join('')+`<tr><td>${L_.change}</td><td>${((Z[2025].mid[0]-Z[2004].mid[0])*100).toFixed(0)} ${L_.pts}</td><td>+${((three(2025)-three(2004))*100).toFixed(0)} ${L_.pts}</td><td>+${(lgy(2025).ortg-lgy(2004).ortg).toFixed(1)}</td></tr>`;
 
 /* ---------- 1 court ---------- */
 const court=$('#court'),cells=[];
@@ -559,107 +563,108 @@ function drawCourt(){
   cells.forEach(r=>{const at=a[r._i];if(at<25){r.setAttribute('width',0);r.setAttribute('height',0);r._t=null;return}
     const f=at/n,s=Math.max(3,19*Math.sqrt(Math.min(1,f/0.012))),pps=p[r._i]/at,t=Math.max(-1,Math.min(1,(pps-1)/0.3));
     r.setAttribute('x',r._cx-s/2);r.setAttribute('y',r._cy-s/2);r.setAttribute('width',s);r.setAttribute('height',s);
-    r.setAttribute('fill',t<0?mixc(mid,lo,-t):mixc(mid,hi,t));r._t=`<b>${pps.toFixed(2)} points per shot</b><br>${at.toLocaleString()} attempts<br>${pct(f,2)} of all shots`});
+    r.setAttribute('fill',t<0?mixc(mid,lo,-t):mixc(mid,hi,t));r._t=`<b>${TF(L_.tp_pps,pps.toFixed(2))}</b><br>${TF(L_.tp_att,at.toLocaleString())}<br>${TF(L_.tp_ofall,pct(f,2))}`});
   $('#season-v').textContent=sn(season);const z=Z[season];
   const row=(l,k)=>`<span>${l}</span><b>${pct(k[0])}</b>`;
-  $('#court-kv').innerHTML=`<span><strong>Share of shots</strong></span><b></b>`+row('Threes',[three(season)])+row('Corner threes',z.c3)+row('At the rim',z.ra)+row('Other paint',z.paint)+row('Mid-range',z.mid)+
-   `<span style="margin-top:10px"><strong>Points per shot</strong></span><b></b><span>Corner three</span><b>${z.c3[1].toFixed(2)}</b><span>Above-the-break three</span><b>${z.ab3[1].toFixed(2)}</b><span>At the rim</span><b>${z.ra[1].toFixed(2)}</b><span>Mid-range</span><b>${z.mid[1].toFixed(2)}</b>`+
-   `<span style="margin-top:10px"><strong>League</strong></span><b></b><span>Points per 100 possessions</span><b>${lgy(season).ortg.toFixed(1)}</b><span>Effective FG%</span><b>${pct(lgy(season).efg,1)}</b>`;
+  $('#court-kv').innerHTML=`<span><strong>${L_.k_share}</strong></span><b></b>`+row(L_.threes,[three(season)])+row(L_.k_c3s,z.c3)+row(L_.z_ra,z.ra)+row(L_.z_paint,z.paint)+row(L_.z_mid,z.mid)+
+   `<span style="margin-top:10px"><strong>${L_.k_pps}</strong></span><b></b><span>${L_.z_c3}</span><b>${z.c3[1].toFixed(2)}</b><span>${L_.z_ab3}</span><b>${z.ab3[1].toFixed(2)}</b><span>${L_.z_ra}</span><b>${z.ra[1].toFixed(2)}</b><span>${L_.z_mid}</span><b>${z.mid[1].toFixed(2)}</b>`+
+   `<span style="margin-top:10px"><strong>${L_.k_lg}</strong></span><b></b><span>${L_.k_p100}</span><b>${lgy(season).ortg.toFixed(1)}</b><span>${L_.efg}</span><b>${pct(lgy(season).efg,1)}</b>`;
 }
 const sl=$('#season');sl.oninput=()=>{season=+sl.value;drawCourt()};
-const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='Play'};
-$('#play').onclick=()=>{if(timer)return stop();if(season>=2025)season=2003;$('#play').textContent='Pause';timer=setInterval(()=>{season++;sl.value=season;drawCourt();if(season>=2025)stop()},450)};
+const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent=L_.play};
+$('#play').onclick=()=>{if(timer)return stop();if(season>=2025)season=2003;$('#play').textContent=L_.pause;timer=setInterval(()=>{season++;sl.value=season;drawCourt();if(season>=2025)stop()},450)};
 court.addEventListener('pointermove',e=>{const t=e.target._t;t?showTip(t,e.clientX,e.clientY):hideTip()});court.addEventListener('pointerdown',e=>{const t=e.target._t;t?showTip(t,e.clientX,e.clientY):hideTip()});court.addEventListener('pointerleave',hideTip);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawCourt);
 drawCourt();
 
 /* ---------- 2 arithmetic ---------- */
 const dd=y=>D.dist[y];
-lines($('#c-dist'),()=>({xdom:[0,27],ydom:[0.6,1.6],xlab:'Distance from basket, feet',ylab:'Points / shot',yfmt:v=>v.toFixed(1),band:[22,24],mr:20,
-  series:[{cls:'n',pts:dd(2004).slice(0,28).map((r,i)=>[i,r[2]/r[0]])},{cls:'a',pts:dd(2025).slice(0,28).map((r,i)=>[i,r[2]/r[0]])}],
-  tip:i=>{const a=dd(2025)[i],b=dd(2004)[i];return `<b>${i} feet</b><br>2024-25: ${pct(a[1]/a[0])} made, ${(a[2]/a[0]).toFixed(2)} pts/shot<br>2003-04: ${pct(b[1]/b[0])} made, ${(b[2]/b[0]).toFixed(2)} pts/shot`}}));
-const ZN=[['ra','At the rim'],['paint','Other paint'],['mid','Mid-range'],['c3','Corner three'],['ab3','Above-the-break three']];
-$('#t-zones').innerHTML='<thead><tr><th>Zone</th><th>Share 2004</th><th>Share 2025</th><th>FG% 2025</th><th>Pts/shot 2004</th><th>Pts/shot 2025</th></tr></thead><tbody>'+ZN.map(([k,l])=>`<tr><td>${l}</td><td>${pct(Z[2004][k][0],1)}</td><td>${pct(Z[2025][k][0],1)}</td><td>${pct(Z[2025][k][2],1)}</td><td>${Z[2004][k][1].toFixed(2)}</td><td>${Z[2025][k][1].toFixed(2)}</td></tr>`).join('')+'</tbody>';
+const UF=L_.uf,ft=i=>UF===1?String(i):(i*UF).toFixed(1);
+lines($('#c-dist'),()=>({xdom:[0,27*UF],ydom:[0.6,1.6],xlab:L_.x_dist,ylab:L_.y_pps,yfmt:v=>v.toFixed(1),band:[22*UF,24*UF],mr:20,
+  series:[{cls:'n',pts:dd(2004).slice(0,28).map((r,i)=>[i*UF,r[2]/r[0]])},{cls:'a',pts:dd(2025).slice(0,28).map((r,i)=>[i*UF,r[2]/r[0]])}],
+  tip:i=>{const a=dd(2025)[i],b=dd(2004)[i];return `<b>${TF(L_.tp_ft,ft(i))}</b><br>2024-25: ${TF(L_.tp_made,pct(a[1]/a[0]),(a[2]/a[0]).toFixed(2))}<br>2003-04: ${TF(L_.tp_made,pct(b[1]/b[0]),(b[2]/b[0]).toFixed(2))}`}}));
+const ZN=[['ra',L_.z_ra],['paint',L_.z_paint],['mid',L_.z_mid],['c3',L_.z_c3],['ab3',L_.z_ab3]];
+$('#t-zones').innerHTML='<thead><tr>'+L_.th_zones+'</tr></thead><tbody>'+ZN.map(([k,l])=>`<tr><td>${l}</td><td>${pct(Z[2004][k][0],1)}</td><td>${pct(Z[2025][k][0],1)}</td><td>${pct(Z[2025][k][2],1)}</td><td>${Z[2004][k][1].toFixed(2)}</td><td>${Z[2025][k][1].toFixed(2)}</td></tr>`).join('')+'</tbody>';
 const p2=$('#p2'),p3=$('#p3');
 function be(){const a=p2.value/100,b=p3.value/100;$('#p2-v').textContent=pct(a);$('#p3-v').textContent=pct(b);
-  $('#be-out').innerHTML=`<div><small>Two: points per shot</small><div class="big">${(a*2).toFixed(2)}</div></div><div><small>Three: points per shot</small><div class="big">${(b*3).toFixed(2)}</div></div><div><small>Per 100 shots, the three is worth</small><div class="big">${(b*3-a*2)>=0?'+':''}${((b*3-a*2)*100).toFixed(0)}</div></div><div><small>Two-point % needed to match</small><div class="big">${pct(b*1.5)}</div></div>`}
+  $('#be-out').innerHTML=`<div><small>${L_.be1}</small><div class="big">${(a*2).toFixed(2)}</div></div><div><small>${L_.be2}</small><div class="big">${(b*3).toFixed(2)}</div></div><div><small>${L_.be3}</small><div class="big">${(b*3-a*2)>=0?'+':''}${((b*3-a*2)*100).toFixed(0)}</div></div><div><small>${L_.be4}</small><div class="big">${pct(b*1.5)}</div></div>`}
 p2.oninput=p3.oninput=be;be();
 const tot=y=>dd(y).reduce((s,r)=>s+r[0],0);
-bars($('#c-share'),()=>{const t4=tot(2004),t5=tot(2025);return{cats:dd(2004).map((_,i)=>String(i)),ydom:[0,0.28],yfmt:v=>pct(v),xlab:'Distance from basket, feet',ylab:'',
+bars($('#c-share'),()=>{const t4=tot(2004),t5=tot(2025);return{cats:dd(2004).map((_,i)=>ft(i)),ydom:[0,0.28],yfmt:v=>pct(v),xlab:L_.x_dist,ylab:'',
   series:[{cls:'n',vals:dd(2004).map(r=>r[0]/t4)},{cls:'a',vals:dd(2025).map(r=>r[0]/t5)}],
-  tip:i=>`<b>${i} feet</b><br>2003-04: ${pct(dd(2004)[i][0]/t4,1)} of shots<br>2024-25: ${pct(dd(2025)[i][0]/t5,1)} of shots`}});
+  tip:i=>`<b>${TF(L_.tp_ft,ft(i))}</b><br>2003-04: ${TF(L_.tp_ofshots,pct(dd(2004)[i][0]/t4,1))}<br>2024-25: ${TF(L_.tp_ofshots,pct(dd(2025)[i][0]/t5,1))}`}});
 
 /* ---------- 3 long arc ---------- */
-lines($('#c-ar'),()=>({xdom:[1980,2026],ydom:[0,0.45],yfmt:v=>pct(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],band:[1994.5,1997.5],ylab:'3PA / FGA',
-  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ar])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${pct(l.ar,1)} of shots are threes<br>League makes ${pct(l.p3,1)} of them`}}));
+lines($('#c-ar'),()=>({xdom:[1980,2026],ydom:[0,0.45],yfmt:v=>pct(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],band:[1994.5,1997.5],ylab:L_.y_ar,
+  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ar])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${TF(L_.tp_are3,pct(l.ar,1))}<br>${TF(L_.tp_lgmk,pct(l.p3,1))}`}}));
 const YS=Object.keys(Z).map(Number);
-lines($('#c-zones'),()=>({xdom:[2004,2025],ydom:[0,0.45],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:'Share of shots',
+lines($('#c-zones'),()=>({xdom:[2004,2025],ydom:[0,0.45],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:L_.k_share,
   series:[{cls:'d',pts:YS.map(y=>[y,Z[y].paint[0]])},{cls:'c',pts:YS.map(y=>[y,Z[y].mid[0]])},{cls:'b',pts:YS.map(y=>[y,Z[y].ra[0]])},{cls:'a',pts:YS.map(y=>[y,three(y)])}],
-  tip:i=>{const y=YS[i];return `<b>${sn(y)}</b><br>Threes ${pct(three(y),1)}<br>At the rim ${pct(Z[y].ra[0],1)}<br>Mid-range ${pct(Z[y].mid[0],1)}<br>Other paint ${pct(Z[y].paint[0],1)}`}}));
+  tip:i=>{const y=YS[i];return `<b>${sn(y)}</b><br>${L_.threes} ${pct(three(y),1)}<br>${L_.z_ra} ${pct(Z[y].ra[0],1)}<br>${L_.z_mid} ${pct(Z[y].mid[0],1)}<br>${L_.z_paint} ${pct(Z[y].paint[0],1)}`}}));
 const PA=D.posar;
-lines($('#c-pos'),()=>({xdom:[1980,2026],ydom:[0,0.55],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1990,2000,2010,2020,2026],ylab:'3PA / FGA',
+lines($('#c-pos'),()=>({xdom:[1980,2026],ydom:[0,0.55],yfmt:v=>pct(v),mr:20,xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1990,2000,2010,2020,2026],ylab:L_.y_ar,
   series:[{cls:'a',pts:PA.SG},{cls:'b',pts:PA.PF},{cls:'c',pts:PA.C}],
-  tip:i=>`<b>${sn(PA.C[i][0])}</b><br>Shooting guards ${pct(PA.SG[i][1],1)}<br>Power forwards ${pct(PA.PF[i][1],1)}<br>Centers ${pct(PA.C[i][1],1)}`}));
+  tip:i=>`<b>${sn(PA.C[i][0])}</b><br>${L_.sg} ${pct(PA.SG[i][1],1)}<br>${L_.pf} ${pct(PA.PF[i][1],1)}<br>${L_.c} ${pct(PA.C[i][1],1)}`}));
 
 /* ---------- 4 what wins ---------- */
-const FW=D.ff.weights,OW=[.40,.25,.20,.15],FN=['Shooting (eFG%)','Turnovers','Rebounding','Free throws'];
-$('#ff').innerHTML=FN.map((n,i)=>`<div class="barrow" style="grid-template-columns:minmax(110px,170px) 1fr 96px"><div>${n}</div><div style="display:flex;flex-direction:column;gap:3px"><div class="bar n" style="width:${OW[i]/.5*100}%"></div><div class="bar" style="width:${FW[i]/.5*100}%"></div></div><div class="v">${pct(OW[i])} / ${pct(FW[i])}</div></div>`).join('')+'<div class="legend"><span><i style="background:var(--dot-strong)"></i>Oliver</span><span><i style="background:var(--s-a)"></i>Regression, 1980 to 2026</span></div>';
+const FW=D.ff.weights,OW=[.40,.25,.20,.15],FN=L_.fn;
+$('#ff').innerHTML=FN.map((n,i)=>`<div class="barrow" style="grid-template-columns:minmax(110px,170px) 1fr 96px"><div>${n}</div><div style="display:flex;flex-direction:column;gap:3px"><div class="bar n" style="width:${OW[i]/.5*100}%"></div><div class="bar" style="width:${FW[i]/.5*100}%"></div></div><div class="v">${pct(OW[i])} / ${pct(FW[i])}</div></div>`).join('')+'<div class="legend"><span><i style="background:var(--dot-strong)"></i>'+L_.oliver+'</span><span><i style="background:var(--s-a)"></i>'+L_.regr+'</span></div>';
 const T=D.teams.map(r=>({y:r[0],t:r[1],w:r[2],l:r[3],ortg:r[4],drtg:r[5],net:r[6],efg:r[7],tov:r[8],orb:r[9],ftr:r[10],ar:r[11],mid:r[12],three:r[13],ra:r[14],c3:r[15],pace:r[16],po:r[17]}));
-const TS={efg:['Effective FG%',v=>pct(v,0)],tov:['Turnover %',v=>v.toFixed(0)+'%'],orb:['Offensive rebound %',v=>v.toFixed(0)+'%'],ftr:['Free throws per FGA',v=>v.toFixed(2)],three:['Three share of shots',v=>pct(v)],mid:['Mid-range share of shots',v=>pct(v)],pace:['Pace (possessions per game)',v=>v.toFixed(0)]};
+const TS={efg:[L_.efg,v=>pct(v,0)],tov:[L_.ts_tov,v=>v.toFixed(0)+'%'],orb:[L_.ts_orb,v=>v.toFixed(0)+'%'],ftr:[L_.ts_ftr,v=>v.toFixed(2)],three:[L_.ts_three,v=>pct(v)],mid:[L_.ts_mid,v=>pct(v)],pace:[L_.ts_pace,v=>v.toFixed(0)]};
 let ts='efg';
 scatter($('#c-tm'),()=>{const xs=T.map(t=>t[ts]),ys=T.map(t=>t.ortg),fit=ols(xs,ys),lo=Math.min(...xs),hi=Math.max(...xs),pad=(hi-lo)*.05;
-  $('#tm-out').innerHTML=`<div><small>Correlation with offensive rating (r)</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>Variation explained (r²)</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
-  return{xdom:[lo-pad,hi+pad],ydom:[94,124],xlab:TS[ts][0],ylab:'Points / 100 poss.',xfmt:TS[ts][1],fit,
-   pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t[ts],y:t.ortg,r:h?6:3,cls:h?'hi':'',z:h?3:0,lab:h?"2018 Rockets":null,side:'t',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>${TS[ts][0]}: ${TS[ts][1](t[ts])}<br>Offensive rating ${t.ortg.toFixed(1)}`}})}});
-pills($('#tm-ctl'),[['efg','Shooting'],['tov','Turnovers'],['orb','Off. rebounds'],['ftr','Free throws'],['three','Three share'],['mid','Mid-range share'],['pace','Pace']],ts,k=>{ts=k;$('#c-tm')._redraw()});
+  $('#tm-out').innerHTML=`<div><small>${L_.tm1}</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>${L_.tm2}</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
+  return{xdom:[lo-pad,hi+pad],ydom:[94,124],xlab:TS[ts][0],ylab:L_.y_p100,xfmt:TS[ts][1],fit,
+   pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t[ts],y:t.ortg,r:h?6:3,cls:h?'hi':'',z:h?3:0,lab:h?"2018 Rockets":null,side:'t',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>${TS[ts][0]}: ${TS[ts][1](t[ts])}<br>${L_.ortg} ${t.ortg.toFixed(1)}`}})}});
+pills($('#tm-ctl'),[['efg',L_.pt_efg],['tov',L_.fn[1]],['orb',L_.pt_orb],['ftr',L_.fn[3]],['three',L_.pt_three],['mid',L_.pt_mid],['pace',L_.pt_pace]],ts,k=>{ts=k;$('#c-tm')._redraw()});
 const w82=t=>t.w/(t.w+t.l)*82,netFit=ols(T.map(t=>t.net),T.map(w82));
-scatter($('#c-net'),()=>({xdom:[-14,14],ydom:[5,78],xlab:'Net rating',ylab:'Wins',xfmt:v=>(v>0?'+':'')+v,fit:netFit,
-  pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t.net,y:w82(t),r:h?6:3,cls:h?'hi':t.po?'po':'',z:h?3:0,lab:h?'2018 Rockets':null,side:'l',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}${t.po?' · playoffs':''}<br>Net rating ${t.net>0?'+':''}${t.net.toFixed(1)}`}})}));
+scatter($('#c-net'),()=>({xdom:[-14,14],ydom:[5,78],xlab:L_.net,ylab:L_.wins,xfmt:v=>(v>0?'+':'')+v,fit:netFit,
+  pts:T.map(t=>{const h=t.t==='HOU'&&t.y===2018;return{x:t.net,y:w82(t),r:h?6:3,cls:h?'hi':t.po?'po':'',z:h?3:0,lab:h?'2018 Rockets':null,side:'l',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}${t.po?L_.po:''}<br>${L_.net} ${t.net>0?'+':''}${t.net.toFixed(1)}`}})}));
 const pf=$('#pf'),pa=$('#pa');
 function py(){const a=+pf.value,b=+pa.value,p=Math.pow(a,14.2)/(Math.pow(a,14.2)+Math.pow(b,14.2));$('#pf-v').textContent=a.toFixed(1);$('#pa-v').textContent=b.toFixed(1);
-  $('#py-out').innerHTML=`<div><small>Expected wins of 82</small><div class="big">${(p*82).toFixed(1)}</div></div><div><small>Win pct</small><div class="big">${f3(p)}</div></div><div><small>Margin per game</small><div class="big">${a-b>=0?'+':''}${(a-b).toFixed(1)}</div></div><div><small>Linear rule (2.6 wins a point)</small><div class="big">${(41+2.585*(a-b)).toFixed(1)}</div></div>`}
+  $('#py-out').innerHTML=`<div><small>${L_.py1}</small><div class="big">${(p*82).toFixed(1)}</div></div><div><small>${L_.winpct}</small><div class="big">${f3(p)}</div></div><div><small>${L_.py3}</small><div class="big">${a-b>=0?'+':''}${(a-b).toFixed(1)}</div></div><div><small>${L_.py4}</small><div class="big">${(41+2.585*(a-b)).toFixed(1)}</div></div>`}
 pf.oninput=pa.oninput=py;pf.value=112.5;pa.value=104;py();
 
 /* ---------- 5 Houston ---------- */
 const HOU=T.filter(t=>t.t==='HOU').sort((a,b)=>a.y-b.y);
 const avgMid=YS.map(y=>[y,Z[y].mid[0]]);
-scatter($('#c-hou'),()=>({xdom:[2003.3,2025.7],ydom:[0,0.52],xlab:'Season',ylab:'Mid-range share',yfmt:v=>pct(v),xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],xfmt:v=>String(v),
+scatter($('#c-hou'),()=>({xdom:[2003.3,2025.7],ydom:[0,0.52],xlab:L_.season,ylab:L_.pt_mid,yfmt:v=>pct(v),xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],xfmt:v=>String(v),
   paths:[{cls:'n',pts:avgMid},{cls:'a',pts:HOU.map(t=>[t.y,t.mid])}],
-  pts:T.map(t=>{const h=t.t==='HOU';return{x:t.y,y:t.mid,r:h?5:3,cls:h?'hi':'',z:h?3:0,lab:h&&t.y===2013?'Houston':null,side:'b',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>Mid-range ${pct(t.mid,1)} of shots<br>Threes ${pct(t.three,1)}`}})}));
-$('#t-hou').innerHTML='<thead><tr><th>Season</th><th>Record</th><th>Mid-range</th><th>Threes</th><th>At rim</th><th>Off. rating</th><th>League rank</th></tr></thead><tbody>'+HOU.filter(t=>t.y>=2011&&t.y<=2020).map(t=>{const rk=T.filter(u=>u.y===t.y&&u.ortg>t.ortg).length+1;return `<tr><td>${sn(t.y)}</td><td>${t.w}-${t.l}</td><td>${pct(t.mid,1)}</td><td>${pct(t.three,1)}</td><td>${pct(t.ra,1)}</td><td>${t.ortg.toFixed(1)}</td><td>${rk}</td></tr>`}).join('')+'</tbody>';
+  pts:T.map(t=>{const h=t.t==='HOU';return{x:t.y,y:t.mid,r:h?5:3,cls:h?'hi':'',z:h?3:0,lab:h&&t.y===2013?'Houston':null,side:'b',tip:`<b>${sn(t.y)} ${t.t}</b><br>${t.w}-${t.l}<br>${TF(L_.tp_midof,pct(t.mid,1))}<br>${L_.threes} ${pct(t.three,1)}`}})}));
+$('#t-hou').innerHTML='<thead><tr>'+L_.th_hou+'</tr></thead><tbody>'+HOU.filter(t=>t.y>=2011&&t.y<=2020).map(t=>{const rk=T.filter(u=>u.y===t.y&&u.ortg>t.ortg).length+1;return `<tr><td>${sn(t.y)}</td><td>${t.w}-${t.l}</td><td>${pct(t.mid,1)}</td><td>${pct(t.three,1)}</td><td>${pct(t.ra,1)}</td><td>${t.ortg.toFixed(1)}</td><td>${rk}</td></tr>`}).join('')+'</tbody>';
 
 /* ---------- 6 market ---------- */
 const cr=(k)=>YS.map(y=>{const g=T.filter(t=>t.y===y);return ols(g.map(t=>t[k]),g.map(t=>t.ortg)).r});
 const roll=a=>a.map((_,i)=>{const s=a.slice(Math.max(0,i-1),i+2);return s.reduce((x,y)=>x+y,0)/s.length});
 const c3=cr('three'),cm=cr('mid'),r3=roll(c3),rm=roll(cm);
-lines($('#c-corr'),()=>({xdom:[2004,2025],ydom:[-0.6,0.6],zero:true,yfmt:v=>(v>0?'+':'')+v.toFixed(1),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:'Correlation (r)',
+lines($('#c-corr'),()=>({xdom:[2004,2025],ydom:[-0.6,0.6],zero:true,yfmt:v=>(v>0?'+':'')+v.toFixed(1),mr:20,xticks:innerWidth<480?[2004,2011,2018,2025]:[2004,2007,2010,2013,2016,2019,2022,2025],ylab:L_.corr,
   series:[{cls:'c',pts:YS.map((y,i)=>[y,rm[i]])},{cls:'a',pts:YS.map((y,i)=>[y,r3[i]])}],
-  tip:i=>`<b>${sn(YS[i])}</b><br>Three share vs offense: ${c3[i].toFixed(2)} (rolling ${r3[i].toFixed(2)})<br>Mid-range vs offense: ${cm[i].toFixed(2)} (rolling ${rm[i].toFixed(2)})`}));
-lines($('#c-ortg'),()=>({xdom:[1980,2026],ydom:[100,118],yfmt:v=>String(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:'Points / 100 poss.',
-  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ortg])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${l.ortg.toFixed(1)} points per 100 possessions<br>eFG% ${pct(l.efg,1)} · pace ${l.pace.toFixed(1)}`}}));
+  tip:i=>`<b>${sn(YS[i])}</b><br>${TF(L_.tp_c3,c3[i].toFixed(2),r3[i].toFixed(2))}<br>${TF(L_.tp_cm,cm[i].toFixed(2),rm[i].toFixed(2))}`}));
+lines($('#c-ortg'),()=>({xdom:[1980,2026],ydom:[100,118],yfmt:v=>String(v),xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:L_.y_p100,
+  series:[{cls:'a',pts:LG.map(l=>[l.y,l.ortg])}],tip:i=>{const l=LG[i];return `<b>${sn(l.y)}</b><br>${TF(L_.tp_p100,l.ortg.toFixed(1))}<br>${TF(L_.tp_efgp,pct(l.efg,1),l.pace.toFixed(1))}`}}));
 
 /* ---------- 7 players ---------- */
 let py_='2026',q='';
 scatter($('#c-pl'),()=>{const P=D.players[py_].map(r=>({n:r[0],t:r[1],pos:r[2],mp:r[3],ts:r[4],ar:r[5],ws:r[6]}));const top=[...P].sort((a,b)=>b.ws-a.ws).slice(0,4).map(p=>p.n);
-  return{xdom:[-0.02,0.95],ydom:[0.42,0.78],xlab:'Share of shots that are threes',ylab:'True shooting %',xfmt:v=>pct(v),yfmt:v=>pct(v),
+  return{xdom:[-0.02,0.95],ydom:[0.42,0.78],xlab:L_.x_ar,ylab:L_.y_ts,xfmt:v=>pct(v),yfmt:v=>pct(v),
    pts:P.map(p=>{const m=q&&p.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q),t=top.includes(p.n);return{x:p.ar,y:p.ts,r:m?7:t?5:3,cls:m?'alt':t?'hi':'',z:m?4:t?3:0,lab:m?p.n:(t&&!q?p.n.split(' ').slice(-1)[0]:null),side:m?'t':['t','b','r','l'][top.indexOf(p.n)]||'t',
-    tip:`<b>${p.n}</b> · ${p.t} · ${p.pos}<br>True shooting ${pct(p.ts,1)}<br>${pct(p.ar,0)} of shots are threes<br>${p.mp.toLocaleString()} minutes, ${p.ws} win shares`}})}});
+    tip:`<b>${p.n}</b> · ${p.t} · ${p.pos}<br>${L_.tshoot} ${pct(p.ts,1)}<br>${TF(L_.tp_are3,pct(p.ar,0))}<br>${TF(L_.tp_min,p.mp.toLocaleString(),p.ws)}`}})}});
 pills($('#pl-ctl'),[['2004','2003-04'],['2015','2014-15'],['2026','2025-26']],py_,k=>{py_=k;$('#c-pl')._redraw()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();$('#c-pl')._redraw()});
 const LD=D.leaders;
-lines($('#c-lead'),()=>({xdom:[1980,2026],ydom:[0,14],xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:'3PA / game',
-  series:[{cls:'a',dots:1,pts:LD.map(l=>[l[0],l[2]])}],tip:i=>`<b>${sn(LD[i][0])}</b><br>${LD[i][1]}<br>${LD[i][2].toFixed(1)} attempts a game, ${pct(LD[i][3],1)} made`}));
+lines($('#c-lead'),()=>({xdom:[1980,2026],ydom:[0,14],xticks:innerWidth<480?[1980,1995,2010,2026]:[1980,1985,1990,1995,2000,2005,2010,2015,2020,2026],ylab:L_.y_3pg,
+  series:[{cls:'a',dots:1,pts:LD.map(l=>[l[0],l[2]])}],tip:i=>`<b>${sn(LD[i][0])}</b><br>${LD[i][1]}<br>${TF(L_.tp_apg,LD[i][2].toFixed(1),pct(LD[i][3],1))}`}));
 
 /* ---------- 8 variance ---------- */
 const G4=D.g3_2004,G5=D.g3_2025,cats=G4.hist.map((_,i)=>(i*2.5).toFixed(0)+'%');
-bars($('#c-g3'),()=>({cats,every:innerWidth<480?8:4,ydom:[0,0.14],yfmt:v=>pct(v),xlab:'Team three-point % in one game',ylab:'Share of games',
+bars($('#c-g3'),()=>({cats,every:innerWidth<480?8:4,ydom:[0,0.14],yfmt:v=>pct(v),xlab:L_.x_g3,ylab:L_.y_shg,
   series:[{cls:'n',vals:G4.hist.map(v=>v/G4.n)},{cls:'a',vals:G5.hist.map(v=>v/G5.n)}],
-  tip:i=>`<b>${(i*2.5).toFixed(1)}% to ${(i*2.5+2.5).toFixed(1)}%</b><br>2003-04: ${pct(G4.hist[i]/G4.n,1)} of games<br>2024-25: ${pct(G5.hist[i]/G5.n,1)} of games`}));
+  tip:i=>`<b>${TF(L_.tp_range,(i*2.5).toFixed(1),(i*2.5+2.5).toFixed(1))}</b><br>2003-04: ${TF(L_.tp_ofg,pct(G4.hist[i]/G4.n,1))}<br>2024-25: ${TF(L_.tp_ofg,pct(G5.hist[i]/G5.n,1))}`}));
 const bn=$('#bn'),bp=$('#bp');
 function binom(){const n=+bn.value,p=bp.value/100;$('#bn-v').textContent=n;$('#bp-v').textContent=(p*100).toFixed(1)+'%';
   const pm=[];let c=1;for(let k=0;k<=n;k++){pm.push(c*Math.pow(p,k)*Math.pow(1-p,n-k));c=c*(n-k)/(k+1)}
   const cdf=x=>pm.slice(0,Math.floor(x)+1).reduce((a,b)=>a+b,0),cold=cdf(n*0.25),hot=1-cdf(Math.ceil(n*0.45)-1),g7=cdf(n*7/44);
-  $('#bn-out').innerHTML=`<div><small>Expected makes</small><div class="big">${(n*p).toFixed(1)}</div></div><div><small>Typical swing (1 SD)</small><div class="big">±${(Math.sqrt(n*p*(1-p))*3).toFixed(1)} pts</div></div><div><small>Shoots 25% or worse</small><div class="big">${pct(cold,1)}</div></div><div><small>Shoots 45% or better</small><div class="big">${pct(hot,1)}</div></div><div><small>As cold as 7 for 44</small><div class="big">${pct(g7,2)}</div></div>`}
+  $('#bn-out').innerHTML=`<div><small>${L_.bn1}</small><div class="big">${(n*p).toFixed(1)}</div></div><div><small>${L_.bn2}</small><div class="big">±${(Math.sqrt(n*p*(1-p))*3).toFixed(1)} ${L_.pts}</div></div><div><small>${L_.bn3}</small><div class="big">${pct(cold,1)}</div></div><div><small>${L_.bn4}</small><div class="big">${pct(hot,1)}</div></div><div><small>${L_.bn5}</small><div class="big">${pct(g7,2)}</div></div>`}
 bn.oninput=bp.oninput=binom;binom();
 
 })();

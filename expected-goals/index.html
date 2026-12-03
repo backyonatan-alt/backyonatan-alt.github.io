@@ -6,17 +6,23 @@
 <title>Expected Goals by the Numbers</title>
 <meta name="description" content="What expected goals is, whether it predicts anything, and why the league table lies. An interactive investigation of soccer analytics.">
 <link rel="canonical" href="https://yonatanback.com/expected-goals/">
+<link rel="alternate" hreflang="he" href="https://yonatanback.com/expected-goals/he/">
+<link rel="alternate" hreflang="en" href="https://yonatanback.com/expected-goals/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yonatanback.com/expected-goals/">
 <meta property="og:title" content="Expected Goals by the Numbers">
 <meta property="og:description" content="What expected goals is, whether it predicts anything, and why the league table lies. An interactive investigation of soccer analytics.">
 <meta property="og:image" content="https://yonatanback.com/expected-goals/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Expected Goals by the Numbers">
 <meta name="twitter:description" content="What expected goals is, whether it predicts anything, and why the league table lies. An interactive investigation of soccer analytics.">
 <meta name="twitter:image" content="https://yonatanback.com/expected-goals/preview.png">
 <meta name="theme-color" content="#0b4a35">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%230b4a35%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%23efb21e%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -189,15 +195,12 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 [hidden]{display:none!important}
 @media (max-width:520px){.hero{padding-block:22px 26px}.hero .lede{font-size:17px}.board table{min-width:0}.board th,.board td{padding:8px 7px}.board td{font-size:15px}.board th{font-size:9.5px;letter-spacing:.05em}.series{margin-bottom:18px}.innings{font-size:12px}}
 </style>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 </head>
 <body style="margin:0">
 <div id="tip" hidden></div>
 <div class="sport" data-sport="soc" id="sport-soc">
 <header class="hero"><div class="wrap">
-  <nav class="series" aria-label="Site"><a href="../">&larr; All stories</a></nav>
+  <nav class="series" aria-label="Site"><a href="../">&larr; All stories</a><a href="he/" lang="he" hreflang="he">עברית</a></nav>
   <div class="kicker">Europe's five big leagues, 1993 to 2026. A data investigation</div>
   <h1>Expected <span>goals</span><br>by the numbers</h1>
   <p class="lede">Soccer was the last big sport to be measured, for a good reason: almost nothing happens. A match has under three goals, so the scoreline is a noisy signal. The revolution was learning to count chances instead. This page rebuilds it from 337,000 shots and 58,000 results.</p>
@@ -449,11 +452,12 @@ select{font-family:var(--mono);font-size:14px;padding:6px 8px;background:var(--b
 
 <div class="wrap" style="padding-bottom:50px"><div class="nextup"><a class="home" href="../">&larr; All stories</a></div></div></div>
 <script>
+const L_={"M": "M", "K": "K", "Ma": "M", "Ka": "K", "iso": false, "bn": "bn", "ordplain": false, "x_val": "Squad value relative to league average", "points": "Points", "tp_fin": "{0} points, finished {1}", "tp_sv": "Squad value {0} ({1})", "tp_bud": "{0} points against budget", "all5": "All five", "s1a": "Correlation of squad value and points", "s1b": "Of champions had a top-three squad value", "s1c": "Of champions had the most valuable squad", "s1d": "The same correlation in baseball, 2002", "th_over": "<th>Club<\/th><th>Season<\/th><th>League<\/th><th>Value rank<\/th><th>Finished<\/th><th>Points<\/th><th>vs budget<\/th>", "goals": "Goals", "y_stm": "Share of team matches", "goal1": "{0} goal", "goaln": "{0} goals", "actual": "Actual:", "poisson": "Poisson:", "s2a": "Goals per match, both teams", "s2b": "Of matches end level", "s2c": "End level or with a one goal margin", "s2d": "Win rate of the side with more shots ({0} lose)", "sim1": "Team A wins", "sim2": "Draw", "sim3": "Team B wins", "sim4": "A's expected points", "y_shm": "Share of matches", "homew": "Home wins", "draws": "Draws", "awayw": "Away wins", "tp_gpm": "{0} goals per match", "tp_scored": "{0} scored", "tp_shg": "{0} shots, {1} goals", "tp_about": "About {0} m from goal", "k_allnp": "All non-penalty shots", "shots": "Shots", "scored": "Scored", "inbox": "Inside the box", "outbox": "Outside the box", "pens": "Penalties", "k_hover": "Hover or tap a square for that spot.", "k_sq": "This square", "dist": "Distance", "m": "m", "spg": "Shots per goal", "x_dg": "Distance from goal, metres", "y_shs": "Share scored", "tp_mr": "{0} to {1} m", "tp_foot": "Foot, open play: {0} of {1}", "tp_head": "Headers: {0} of {1}", "sit": ["Penalty", "Open play", "Set piece (indirect)", "From a corner", "Direct free kick"], "th_sit": "<th>Situation<\/th><th>Shots<\/th><th>Scored<\/th><th>Average xG<\/th><th>Shots per goal<\/th>", "x_mxg": "Model xG", "y_act": "Actually scored", "tp_near": "Shots with xG near {0}", "tp_were": "{0} were scored", "tp_shots": "{0} shots", "x_mp": "Matches played", "corr": "Correlation (r)", "tp_after": "After {0} matches", "hf": ["xG difference", "Goal difference", "Shot difference", "Points"], "half_note": "Correlation with second-half points per game, {0} team seasons. Bars start at zero.", "th_tab": "<th>#<\/th><th>Club<\/th><th>Pts<\/th><th>xPts<\/th><th>Diff<\/th><th>Goals<\/th><th>xG<\/th><th>Against<\/th><th>xGA<\/th><th>xRank<\/th>", "x_luck": "Points minus expected points, this season", "y_luck": "Change in points next season", "tp_vsx": "{0} points against xPts", "tp_next": "Next season: {0} points", "s5a": "Year to year correlation of luck (points minus xPts)", "s5b": "Year to year correlation of expected points", "s5c": "Of teams 8+ points above xPts dropped the next season", "s5d": "Their average change in points", "fin1": "Year to year correlation (r)", "fin2": "Share that carries over (r²)", "fin_a": "Goals minus xG per 90", "fin_b": "xG per 90", "thisseason": "{0}, this season", "nextseason": "Next season", "pf_fin": "Finishing (goals minus xG)", "pf_x": "Getting chances (xG)", "th_car": "<th>Player<\/th><th>Goals<\/th><th>xG<\/th><th>Diff<\/th><th>Shots<\/th><th>Goals per xG<\/th>", "all": "All", "tp_all5": "All five: {0} from outside the box", "tp_avgd": "Average distance {0} m, xG per shot {1}", "s7a": "Shots from outside the box, {0} to {1}", "s7b": "Average shot distance", "s7c": "Average xG per shot", "cl1": "Average points", "cl2": "Average expected points", "cl3": "Points above xPts per season", "y_p38": "Points per 38", "tp_xp": "{0} expected points ({1})", "tp_gxg": "Goals {0}, xG {1}", "tp_agx": "Against {0}, xGA {1}"},TF=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>L_.iso&&/^[+\-\u2212±.]\d|^[+\-\u2212±]\./.test(String(a[i]))?'\u2066'+a[i]+'\u2069':a[i]);
 const $=(s,e=document)=>e.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const S=(t,a,p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e};
-const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'M':'$'+Math.round(v/1e3)+'K';
-const f3=v=>v.toFixed(3).replace(/^0/,'');
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+L_.M:'$'+Math.round(v/1e3)+L_.K;
+const f3=v=>{const x=v.toFixed(3).replace(/^0/,'');return L_.iso?'\u2066'+x+'\u2069':x};
 const ABBR={NYA:'NYY',SFN:'SF',SLN:'STL',LAN:'LAD',NYN:'NYM',CHA:'CWS',CHN:'CHC',KCA:'KC',SDN:'SD',TBA:'TB',FLO:'FLA',ANA:'ANA'};
 const ab=t=>ABBR[t]||t;
 const tip=$('#tip');
@@ -537,9 +541,9 @@ const D={"home":[[1993,1834,0.4706,0.3048,0.2246,2.546],[1994,1834,0.4836,0.283,
 const sl=y=>y+'-'+String((y+1)%100).padStart(2,'0');
 const MV=D.mv.map(r=>({lg:r[0],y:r[1],t:r[2],val:r[3],rel:r[4],vr:r[5],pts:r[6],p38:r[7]*38,rank:r[8],res:r[9]}));
 const TB=D.tables.map(r=>({lg:r[0],y:r[1],t:r[2],n:r[3],p:r[4],xp:r[5],gf:r[6],ga:r[7],xg:r[8],xga:r[9],rank:r[10],xrank:r[11]}));
-const eur=v=>v>=1000?'€'+(v/1000).toFixed(2)+'bn':'€'+Math.round(v)+'M';
+const eur=v=>v>=1000?'€'+(v/1000).toFixed(2)+L_.bn:'€'+Math.round(v)+L_.M;
 const LGS=['Premier League','LaLiga','Bundesliga','Serie A','Ligue 1'],LGN={LaLiga:'La Liga'};
-const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+const ord=n=>L_.ordplain?String(n):n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
 /* hero */
 const b15=k=>MV.find(m=>m.lg==='Premier League'&&m.y===2015&&m.t===k);
 $('#board').innerHTML=[['Leicester','Leicester City',1],['Chelsea','Chelsea',0],['Man City','Manchester City',0]].map(([k,n,h])=>{const m=b15(k);return `<tr class="${h?'oak':''}"><td>${n}</td><td>${eur(m.val)}</td><td>${ord(m.vr)}</td><td>${m.pts}</td></tr>`}).join('');
@@ -548,37 +552,37 @@ $('#board').innerHTML=[['Leicester','Leicester City',1],['Chelsea','Chelsea',0],
 let mlg='All',q='';
 const MB=D.money.b;
 scatter($('#c-mv'),()=>{const P=MV.filter(m=>mlg==='All'||m.lg===mlg);
-  return{xdom:[0.1,7],xlog:true,xticks:[0.125,0.25,0.5,1,2,4],xfmt:v=>v+'×',ydom:[8,106],xlab:'Squad value relative to league average',ylab:'Points',fitfn:x=>(MB[1]+MB[0]*Math.log(x))*38,
+  return{xdom:[0.1,7],xlog:true,xticks:[0.125,0.25,0.5,1,2,4],xfmt:v=>v+'×',ydom:[8,106],xlab:L_.x_val,ylab:L_.points,fitfn:x=>(MB[1]+MB[0]*Math.log(x))*38,
    pts:P.map(m=>{const L=m.t==='Leicester'&&m.y===2015,hit=q&&m.t.toLowerCase().includes(q);return{x:m.rel,y:m.p38,r:hit?5:L?6:3,cls:hit?'alt':L?'hi':m.rank===1?'po':'',z:hit?3:L?4:m.rank===1?1:0,lab:L&&!q?'Leicester 2015-16':null,side:'l',
-    tip:`<b>${m.t} ${sl(m.y)}</b><br>${LGN[m.lg]||m.lg}<br>${m.pts} points, finished ${ord(m.rank)}<br>Squad value ${eur(m.val)} (${ord(m.vr)})<br>${m.res>=0?'+':''}${m.res.toFixed(0)} points against budget`}})}});
-pills($('#mv-ctl'),[['All','All five'],...LGS.map(l=>[l,LGN[l]||l])],mlg,k=>{mlg=k;$('#c-mv')._redraw()});
+    tip:`<b>${m.t} ${sl(m.y)}</b><br>${LGN[m.lg]||m.lg}<br>${TF(L_.tp_fin,m.pts,ord(m.rank))}<br>${TF(L_.tp_sv,eur(m.val),ord(m.vr))}<br>${TF(L_.tp_bud,(m.res>=0?'+':'')+m.res.toFixed(0))}`}})}});
+pills($('#mv-ctl'),[['All',L_.all5],...LGS.map(l=>[l,LGN[l]||l])],mlg,k=>{mlg=k;$('#c-mv')._redraw()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();$('#c-mv')._redraw()});
 const M=D.money;
-$('#s1').innerHTML=`<div class="stat"><b>${M.r.toFixed(2)}</b><span>Correlation of squad value and points</span></div><div class="stat"><b>${pct(M.champ_top3)}</b><span>Of champions had a top-three squad value</span></div><div class="stat"><b>${pct(M.champ_top1)}</b><span>Of champions had the most valuable squad</span></div><div class="stat"><b>0.44</b><span>The same correlation in baseball, 2002</span></div>`;
-$('#t-over').innerHTML='<thead><tr><th>Club</th><th>Season</th><th>League</th><th>Value rank</th><th>Finished</th><th>Points</th><th>vs budget</th></tr></thead><tbody>'+[...MV].filter(m=>m.vr>=6).sort((a,b)=>b.res-a.res).slice(0,10).map(m=>`<tr><td>${m.t}</td><td>${sl(m.y)}</td><td>${LGN[m.lg]||m.lg}</td><td>${ord(m.vr)}</td><td>${ord(m.rank)}</td><td>${m.pts}</td><td>+${m.res.toFixed(0)}</td></tr>`).join('')+'</tbody>';
+$('#s1').innerHTML=`<div class="stat"><b>${M.r.toFixed(2)}</b><span>${L_.s1a}</span></div><div class="stat"><b>${pct(M.champ_top3)}</b><span>${L_.s1b}</span></div><div class="stat"><b>${pct(M.champ_top1)}</b><span>${L_.s1c}</span></div><div class="stat"><b>0.44</b><span>${L_.s1d}</span></div>`;
+$('#t-over').innerHTML='<thead><tr>'+L_.th_over+'</tr></thead><tbody>'+[...MV].filter(m=>m.vr>=6).sort((a,b)=>b.res-a.res).slice(0,10).map(m=>`<tr><td>${m.t}</td><td>${sl(m.y)}</td><td>${LGN[m.lg]||m.lg}</td><td>${ord(m.vr)}</td><td>${ord(m.rank)}</td><td>${m.pts}</td><td>+${m.res.toFixed(0)}</td></tr>`).join('')+'</tbody>';
 
 /* ---------- 2 noise ---------- */
 const PO=D.pois;
-bars($('#c-pois'),()=>({cats:['0','1','2','3','4','5','6','7'],every:1,ydom:[0,0.38],yfmt:v=>pct(v),xlab:'Goals',ylab:'Share of team matches',series:[{cls:'a',vals:PO.obs}],lines:[{cls:'b',vals:PO.exp}],
-  tip:i=>`<b>${i} goal${i===1?'':'s'}</b><br>Actual: ${pct(PO.obs[i],1)}<br>Poisson: ${pct(PO.exp[i],1)}`}));
+bars($('#c-pois'),()=>({cats:['0','1','2','3','4','5','6','7'],every:1,ydom:[0,0.38],yfmt:v=>pct(v),xlab:L_.goals,ylab:L_.y_stm,series:[{cls:'a',vals:PO.obs}],lines:[{cls:'b',vals:PO.exp}],
+  tip:i=>`<b>${TF(i===1?L_.goal1:L_.goaln,i)}</b><br>${L_.actual} ${pct(PO.obs[i],1)}<br>${L_.poisson} ${pct(PO.exp[i],1)}`}));
 const SW=D.shots_win;
-$('#s2').innerHTML=`<div class="stat"><b>${PO.gpg.toFixed(2)}</b><span>Goals per match, both teams</span></div><div class="stat"><b>${pct(PO.draw)}</b><span>Of matches end level</span></div><div class="stat"><b>${pct(PO.one)}</b><span>End level or with a one goal margin</span></div><div class="stat"><b>${pct(SW.win)}</b><span>Win rate of the side with more shots (${pct(SW.lose)} lose)</span></div>`;
+$('#s2').innerHTML=`<div class="stat"><b>${PO.gpg.toFixed(2)}</b><span>${L_.s2a}</span></div><div class="stat"><b>${pct(PO.draw)}</b><span>${L_.s2b}</span></div><div class="stat"><b>${pct(PO.one)}</b><span>${L_.s2c}</span></div><div class="stat"><b>${pct(SW.win)}</b><span>${TF(L_.s2d,pct(SW.lose))}</span></div>`;
 const pois=(l,k)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
 const xa=$('#xa'),xb=$('#xb');
 function sim(){const a=+xa.value,b=+xb.value;let w=0,d=0,l=0;for(let i=0;i<=12;i++)for(let j=0;j<=12;j++){const p=pois(a,i)*pois(b,j);i>j?w+=p:i===j?d+=p:l+=p}
   $('#xa-v').textContent=a.toFixed(2);$('#xb-v').textContent=b.toFixed(2);
-  $('#sim-out').innerHTML=`<div><small>Team A wins</small><div class="big">${pct(w)}</div></div><div><small>Draw</small><div class="big">${pct(d)}</div></div><div><small>Team B wins</small><div class="big">${pct(l)}</div></div><div><small>A's expected points</small><div class="big">${(3*w+d).toFixed(2)}</div></div>`}
+  $('#sim-out').innerHTML=`<div><small>${L_.sim1}</small><div class="big">${pct(w)}</div></div><div><small>${L_.sim2}</small><div class="big">${pct(d)}</div></div><div><small>${L_.sim3}</small><div class="big">${pct(l)}</div></div><div><small>${L_.sim4}</small><div class="big">${(3*w+d).toFixed(2)}</div></div>`}
 xa.oninput=xb.oninput=sim;sim();
 const HM=D.home;
-lines($('#c-home'),()=>({xdom:[1993,2025],ydom:[0.2,0.52],yfmt:v=>pct(v),xticks:innerWidth<480?[1993,2004,2015,2025]:[1993,1998,2003,2008,2013,2018,2025],xfmt:v=>sl(v),band:[2019.5,2020.5],mr:34,ylab:'Share of matches',
+lines($('#c-home'),()=>({xdom:[1993,2025],ydom:[0.2,0.52],yfmt:v=>pct(v),xticks:innerWidth<480?[1993,2004,2015,2025]:[1993,1998,2003,2008,2013,2018,2025],xfmt:v=>sl(v),band:[2019.5,2020.5],mr:34,ylab:L_.y_shm,
   series:[{cls:'n',pts:HM.map(h=>[h[0],h[3]])},{cls:'b',pts:HM.map(h=>[h[0],h[4]])},{cls:'a',pts:HM.map(h=>[h[0],h[2]])}],
-  tip:i=>{const h=HM[i];return `<b>${sl(h[0])}</b><br>Home wins ${pct(h[2],1)}<br>Draws ${pct(h[3],1)}<br>Away wins ${pct(h[4],1)}<br>${h[5].toFixed(2)} goals per match`}}));
+  tip:i=>{const h=HM[i];return `<b>${sl(h[0])}</b><br>${L_.homew} ${pct(h[2],1)}<br>${L_.draws} ${pct(h[3],1)}<br>${L_.awayw} ${pct(h[4],1)}<br>${TF(L_.tp_gpm,h[5].toFixed(2))}`}}));
 
 /* ---------- 3 xG ---------- */
 const pitch=$('#pitch'),PN=D.pitch[0],PG=D.pitch[1],U=8,TOP=12;
 for(let gx=0;gx<20;gx++)for(let gy=0;gy<34;gy++){const i=gx*34+gy,n=PN[i];if(n<40)continue;const c=PG[i]/n,t=Math.min(1,Math.pow(c/0.5,0.55));
   const r=S('rect',{x:gy*16+.5,y:TOP+gx*16+.5,width:15,height:15,rx:2,style:`fill:color-mix(in srgb,var(--s-a) ${Math.round(8+t*92)}%,var(--surface))`},pitch);
-  const dist=Math.hypot(gx*2+1,(gy-17)*2+1);r._t=`<b>${pct(c,c<0.1?1:0)} scored</b><br>${n.toLocaleString()} shots, ${PG[i].toLocaleString()} goals<br>About ${dist.toFixed(0)} m from goal`;r._c=c;r._n=n;r._g=PG[i];r._d=dist}
+  const dist=Math.hypot(gx*2+1,(gy-17)*2+1);r._t=`<b>${TF(L_.tp_scored,pct(c,c<0.1?1:0))}</b><br>${TF(L_.tp_shg,n.toLocaleString(),PG[i].toLocaleString())}<br>${TF(L_.tp_about,dist.toFixed(0))}`;r._c=c;r._n=n;r._g=PG[i];r._d=dist}
 (function(){const g=S('g',{},pitch),cx=272;
   S('line',{x1:0,x2:544,y1:TOP,y2:TOP},g);
   S('rect',{class:'cl',x:cx-20.16*U,y:TOP,width:40.32*U,height:16.5*U},g);
@@ -586,61 +590,61 @@ for(let gx=0;gx<20;gx++)for(let gy=0;gy<34;gy++){const i=gx*34+gy,n=PN[i];if(n<4
   S('rect',{class:'cl',x:cx-3.66*U,y:2,width:7.32*U,height:TOP-2},g);
   S('circle',{cx,cy:TOP+11*U,r:2.5,style:'fill:var(--dot-strong)'},g);
   const a=Math.acos(5.5/9.15),dx=9.15*U*Math.sin(a);S('path',{fill:'none',d:`M${cx-dx} ${TOP+16.5*U} A${9.15*U} ${9.15*U} 0 0 0 ${cx+dx} ${TOP+16.5*U}`},g)})();
-const pkv=t=>{$('#pitch-kv').innerHTML=t||`<span><strong>All non-penalty shots</strong></span><b></b><span>Shots</span><b>${(D.nshots-D.sit.Penalty[0]).toLocaleString()}</b><span>Scored</span><b>${pct(D.conv,1)}</b><span>Inside the box</span><b>14.3%</b><span>Outside the box</span><b>3.7%</b><span>Penalties</span><b>${pct(D.sit.Penalty[1],1)}</b><span style="margin-top:10px;grid-column:1/3">Hover or tap a square for that spot.</span>`};
+const pkv=t=>{$('#pitch-kv').innerHTML=t||`<span><strong>${L_.k_allnp}</strong></span><b></b><span>${L_.shots}</span><b>${(D.nshots-D.sit.Penalty[0]).toLocaleString()}</b><span>${L_.scored}</span><b>${pct(D.conv,1)}</b><span>${L_.inbox}</span><b>14.3%</b><span>${L_.outbox}</span><b>3.7%</b><span>${L_.pens}</span><b>${pct(D.sit.Penalty[1],1)}</b><span style="margin-top:10px;grid-column:1/3">${L_.k_hover}</span>`};
 pkv();
-const ph=e=>{const r=e.target;if(r._t){showTip(r._t,e.clientX,e.clientY);pkv(`<span><strong>This square</strong></span><b></b><span>Scored</span><b>${pct(r._c,1)}</b><span>Shots</span><b>${r._n.toLocaleString()}</b><span>Goals</span><b>${r._g.toLocaleString()}</b><span>Distance</span><b>${r._d.toFixed(0)} m</b><span>Shots per goal</span><b>${(1/r._c).toFixed(1)}</b>`)}else hideTip()};
+const ph=e=>{const r=e.target;if(r._t){showTip(r._t,e.clientX,e.clientY);pkv(`<span><strong>${L_.k_sq}</strong></span><b></b><span>${L_.scored}</span><b>${pct(r._c,1)}</b><span>${L_.shots}</span><b>${r._n.toLocaleString()}</b><span>${L_.goals}</span><b>${r._g.toLocaleString()}</b><span>${L_.dist}</span><b>${r._d.toFixed(0)} ${L_.m}</b><span>${L_.spg}</span><b>${(1/r._c).toFixed(1)}</b>`)}else hideTip()};
 pitch.addEventListener('pointermove',ph);pitch.addEventListener('pointerdown',ph);pitch.addEventListener('pointerleave',()=>{hideTip();pkv()});
 const BF=D.bydist.foot.filter(r=>r[0]>=3&&r[0]<=30),BH=new Map(D.bydist.head.map(r=>[r[0],r]));
-lines($('#c-dist'),()=>({xdom:[3,30],ydom:[0,0.7],yfmt:v=>pct(v),xlab:'Distance from goal, metres',ylab:'Share scored',mr:20,
+lines($('#c-dist'),()=>({xdom:[3,30],ydom:[0,0.7],yfmt:v=>pct(v),xlab:L_.x_dg,ylab:L_.y_shs,mr:20,
   series:[{cls:'a',pts:BF.map(r=>[r[0],r[2]])},{cls:'b',pts:D.bydist.head.map(r=>[r[0],r[2]])}],
-  tip:i=>{const f=BF[i],h=BH.get(f[0]);return `<b>${f[0]} to ${f[0]+1} m</b><br>Foot, open play: ${pct(f[2],1)} of ${f[1].toLocaleString()}`+(h?`<br>Headers: ${pct(h[2],1)} of ${h[1].toLocaleString()}`:'')}}));
-const SIT=[['Penalty','Penalty'],['OpenPlay','Open play'],['SetPiece','Set piece (indirect)'],['FromCorner','From a corner'],['DirectFreekick','Direct free kick']];
-$('#t-sit').innerHTML='<thead><tr><th>Situation</th><th>Shots</th><th>Scored</th><th>Average xG</th><th>Shots per goal</th></tr></thead><tbody>'+SIT.map(([k,l])=>{const s=D.sit[k];return `<tr><td>${l}</td><td>${s[0].toLocaleString()}</td><td>${pct(s[1],1)}</td><td>${s[2].toFixed(3)}</td><td>${(1/s[1]).toFixed(1)}</td></tr>`}).join('')+'</tbody>';
-scatter($('#c-cal'),()=>({xdom:[0,0.9],ydom:[0,0.9],xlab:'Model xG',ylab:'Actually scored',xfmt:v=>pct(v),yfmt:v=>pct(v),fit:{a:0,b:1},h:Math.min(420,$('#c-cal').clientWidth*0.7),
-  pts:D.cal.map(c=>({x:c[1],y:c[2],r:6,cls:'hi',tip:`<b>Shots with xG near ${pct(c[1],1)}</b><br>${pct(c[2],1)} were scored<br>${c[0].toLocaleString()} shots`}))}));
+  tip:i=>{const f=BF[i],h=BH.get(f[0]);return `<b>${TF(L_.tp_mr,f[0],f[0]+1)}</b><br>${TF(L_.tp_foot,pct(f[2],1),f[1].toLocaleString())}`+(h?`<br>${TF(L_.tp_head,pct(h[2],1),h[1].toLocaleString())}`:'')}}));
+const SIT=[['Penalty',L_.sit[0]],['OpenPlay',L_.sit[1]],['SetPiece',L_.sit[2]],['FromCorner',L_.sit[3]],['DirectFreekick',L_.sit[4]]];
+$('#t-sit').innerHTML='<thead><tr>'+L_.th_sit+'</tr></thead><tbody>'+SIT.map(([k,l])=>{const s=D.sit[k];return `<tr><td>${l}</td><td>${s[0].toLocaleString()}</td><td>${pct(s[1],1)}</td><td>${s[2].toFixed(3)}</td><td>${(1/s[1]).toFixed(1)}</td></tr>`}).join('')+'</tbody>';
+scatter($('#c-cal'),()=>({xdom:[0,0.9],ydom:[0,0.9],xlab:L_.x_mxg,ylab:L_.y_act,xfmt:v=>pct(v),yfmt:v=>pct(v),fit:{a:0,b:1},h:Math.min(420,$('#c-cal').clientWidth*0.7),
+  pts:D.cal.map(c=>({x:c[1],y:c[2],r:6,cls:'hi',tip:`<b>${TF(L_.tp_near,pct(c[1],1))}</b><br>${TF(L_.tp_were,pct(c[2],1))}<br>${TF(L_.tp_shots,c[0].toLocaleString())}`}))}));
 
 /* ---------- 4 predict ---------- */
 const KS=D.ks;
-lines($('#c-ks'),()=>({xdom:[4,28],ydom:[0.45,0.8],yfmt:v=>v.toFixed(2),xticks:KS.map(k=>k[0]),xlab:'Matches played',ylab:'Correlation (r)',mr:20,
+lines($('#c-ks'),()=>({xdom:[4,28],ydom:[0.45,0.8],yfmt:v=>v.toFixed(2),xticks:KS.map(k=>k[0]),xlab:L_.x_mp,ylab:L_.corr,mr:20,
   series:[{cls:'n',dots:1,pts:KS.map(k=>[k[0],k[1]])},{cls:'b',dots:1,pts:KS.map(k=>[k[0],k[2]])},{cls:'a',dots:1,pts:KS.map(k=>[k[0],k[3]])}],
-  tip:i=>`<b>After ${KS[i][0]} matches</b><br>xG difference: r = ${KS[i][3].toFixed(2)}<br>Goal difference: r = ${KS[i][2].toFixed(2)}<br>Points: r = ${KS[i][1].toFixed(2)}`}));
+  tip:i=>`<b>${TF(L_.tp_after,KS[i][0])}</b><br>${L_.hf[0]}: r = ${KS[i][3].toFixed(2)}<br>${L_.hf[1]}: r = ${KS[i][2].toFixed(2)}<br>${L_.hf[3]}: r = ${KS[i][1].toFixed(2)}`}));
 const HF=D.half;
-$('#half').innerHTML=[['xG difference','xgd',''],['Goal difference','gd','n'],['Shot difference','sd','n'],['Points','ppg','n']].map(([l,k,c])=>`<div class="barrow"><div>${l}</div><div><div class="bar ${c}" style="width:${HF[k].ppg2*100}%"></div></div><div class="v">${HF[k].ppg2.toFixed(2)}</div></div>`).join('')+`<div class="fig-note">Correlation with second-half points per game, ${HF.n} team seasons. Bars start at zero.</div>`;
+$('#half').innerHTML=[[L_.hf[0],'xgd',''],[L_.hf[1],'gd','n'],[L_.hf[2],'sd','n'],[L_.hf[3],'ppg','n']].map(([l,k,c])=>`<div class="barrow"><div>${l}</div><div><div class="bar ${c}" style="width:${HF[k].ppg2*100}%"></div></div><div class="v">${HF[k].ppg2.toFixed(2)}</div></div>`).join('')+`<div class="fig-note">${TF(L_.half_note,HF.n)}</div>`;
 
 /* ---------- 5 table ---------- */
 const tl=$('#tl'),ty=$('#ty');
 tl.innerHTML=LGS.map(l=>`<option value="${l}">${LGN[l]||l}</option>`).join('');ty.innerHTML=[2014,2015,2016,2017,2018,2019,2020].map(y=>`<option value="${y}"${y===2015?' selected':''}>${sl(y)}</option>`).join('');
 function table(){const rows=TB.filter(t=>t.lg===tl.value&&t.y===+ty.value).sort((a,b)=>a.rank-b.rank);
-  $('#t-table').innerHTML='<thead><tr><th>#</th><th>Club</th><th>Pts</th><th>xPts</th><th>Diff</th><th>Goals</th><th>xG</th><th>Against</th><th>xGA</th><th>xRank</th></tr></thead><tbody>'+rows.map(t=>{const d=t.p-t.xp,mv=t.rank-t.xrank;return `<tr><td>${t.rank}</td><td>${t.t}</td><td><strong>${t.p}</strong></td><td>${t.xp.toFixed(1)}</td><td class="${d>=8?'dn':d<=-8?'up':''}">${d>=0?'+':''}${d.toFixed(1)}</td><td>${t.gf}</td><td>${t.xg.toFixed(1)}</td><td>${t.ga}</td><td>${t.xga.toFixed(1)}</td><td>${t.xrank}</td></tr>`}).join('')+'</tbody>'}
+  $('#t-table').innerHTML='<thead><tr>'+L_.th_tab+'</tr></thead><tbody>'+rows.map(t=>{const d=t.p-t.xp,mv=t.rank-t.xrank;return `<tr><td>${t.rank}</td><td>${t.t}</td><td><strong>${t.p}</strong></td><td>${t.xp.toFixed(1)}</td><td class="${d>=8?'dn':d<=-8?'up':''}">${d>=0?'+':''}${d.toFixed(1)}</td><td>${t.gf}</td><td>${t.xg.toFixed(1)}</td><td>${t.ga}</td><td>${t.xga.toFixed(1)}</td><td>${t.xrank}</td></tr>`}).join('')+'</tbody>'}
 tl.onchange=ty.onchange=table;table();
 const LP=D.luckpairs,lf=ols(LP.map(p=>p[3]),LP.map(p=>p[4]));
-scatter($('#c-luck'),()=>({xdom:[-26,28],ydom:[-42,42],xlab:'Points minus expected points, this season',ylab:'Change in points next season',xfmt:v=>(v>0?'+':'')+v,yfmt:v=>(v>0?'+':'')+v,fit:lf,
+scatter($('#c-luck'),()=>({xdom:[-26,28],ydom:[-42,42],xlab:L_.x_luck,ylab:L_.y_luck,xfmt:v=>(v>0?'+':'')+v,yfmt:v=>(v>0?'+':'')+v,fit:lf,
   pts:LP.map(p=>{const L=p[2]==='Leicester'&&p[1]===2015,B=p[2]==='Liverpool'&&p[1]===2019;return{x:p[3],y:p[4],r:L||B?6:3,cls:L||B?'hi':'',z:L||B?3:0,lab:L?'Leicester 2015-16':B?'Liverpool 2019-20':null,side:'l',
-    tip:`<b>${p[2]} ${sl(p[1])}</b><br>${p[3]>=0?'+':''}${p[3].toFixed(1)} points against xPts<br>Next season: ${p[4]>=0?'+':''}${p[4].toFixed(0)} points`}})}));
+    tip:`<b>${p[2]} ${sl(p[1])}</b><br>${TF(L_.tp_vsx,(p[3]>=0?'+':'')+p[3].toFixed(1))}<br>${TF(L_.tp_next,(p[4]>=0?'+':'')+p[4].toFixed(0))}`}})}));
 const Y=D.yty;
-$('#s5').innerHTML=`<div class="stat"><b>${Y.luck.toFixed(2)}</b><span>Year to year correlation of luck (points minus xPts)</span></div><div class="stat"><b>${Y.xp.toFixed(2)}</b><span>Year to year correlation of expected points</span></div><div class="stat"><b>${pct(Y.top_fell)}</b><span>Of teams 8+ points above xPts dropped the next season</span></div><div class="stat"><b>${Y.top_change.toFixed(0)}</b><span>Their average change in points</span></div>`;
+$('#s5').innerHTML=`<div class="stat"><b>${Y.luck.toFixed(2)}</b><span>${L_.s5a}</span></div><div class="stat"><b>${Y.xp.toFixed(2)}</b><span>${L_.s5b}</span></div><div class="stat"><b>${pct(Y.top_fell)}</b><span>${L_.s5c}</span></div><div class="stat"><b>${Y.top_change.toFixed(0)}</b><span>${L_.s5d}</span></div>`;
 
 /* ---------- 6 finishing ---------- */
 const FP=D.finpairs;let fm='fin';
 scatter($('#c-fin'),()=>{const ix=fm==='fin'?2:4,xs=FP.map(p=>p[ix]),ys=FP.map(p=>p[ix+1]),fit=ols(xs,ys),dom=fm==='fin'?[-0.42,0.42]:[0,1.15];
-  $('#fin-out').innerHTML=`<div><small>Year to year correlation (r)</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>Share that carries over (r²)</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
-  const lab=fm==='fin'?'Goals minus xG per 90':'xG per 90';
-  return{xdom:dom,ydom:dom,xlab:lab+', this season',ylab:'Next season',xfmt:v=>v.toFixed(1),yfmt:v=>v.toFixed(1),fit,
+  $('#fin-out').innerHTML=`<div><small>${L_.fin1}</small><div class="big">${fit.r.toFixed(2)}</div></div><div><small>${L_.fin2}</small><div class="big">${Math.round(fit.r*fit.r*100)}%</div></div>`;
+  const lab=fm==='fin'?L_.fin_a:L_.fin_b;
+  return{xdom:dom,ydom:dom,xlab:TF(L_.thisseason,lab),ylab:L_.nextseason,xfmt:v=>v.toFixed(1),yfmt:v=>v.toFixed(1),fit,
    pts:FP.map(p=>({x:p[ix],y:p[ix+1],r:3,tip:`<b>${p[0]}</b><br>${sl(p[1])}: ${p[ix]>0&&fm==='fin'?'+':''}${p[ix].toFixed(2)}<br>${sl(p[1]+1)}: ${p[ix+1]>0&&fm==='fin'?'+':''}${p[ix+1].toFixed(2)}`}))}});
-pills($('#fin-ctl'),[['fin','Finishing (goals minus xG)'],['x','Getting chances (xG)']],fm,k=>{fm=k;$('#c-fin')._redraw()});
+pills($('#fin-ctl'),[['fin',L_.pf_fin],['x',L_.pf_x]],fm,k=>{fm=k;$('#c-fin')._redraw()});
 const CA=D.career.map(c=>({n:c[0],g:c[1],xg:c[2],sh:c[3],s:c[4],d:c[1]-c[2]})).sort((a,b)=>b.d-a.d);
 const crow=c=>`<tr><td>${c.n}</td><td>${c.g}</td><td>${c.xg.toFixed(1)}</td><td class="${c.d>=0?'up':'dn'}">${c.d>=0?'+':''}${c.d.toFixed(1)}</td><td>${c.sh.toLocaleString()}</td><td>${(c.g/c.xg).toFixed(2)}</td></tr>`;
-$('#t-car').innerHTML='<thead><tr><th>Player</th><th>Goals</th><th>xG</th><th>Diff</th><th>Shots</th><th>Goals per xG</th></tr></thead><tbody>'+CA.slice(0,8).map(crow).join('')+'<tr><td colspan="6" style="text-align:center;color:var(--muted)">…</td></tr>'+CA.slice(-5).map(crow).join('')+'</tbody>';
+$('#t-car').innerHTML='<thead><tr>'+L_.th_car+'</tr></thead><tbody>'+CA.slice(0,8).map(crow).join('')+'<tr><td colspan="6" style="text-align:center;color:var(--muted)">…</td></tr>'+CA.slice(-5).map(crow).join('')+'</tbody>';
 
 /* ---------- 7 selection ---------- */
 const TR=D.trend,TA=D.trend_all;let tlg='All';
 lines($('#c-trend'),()=>{const sel=tlg==='All'?null:TR.filter(t=>t[0]===tlg);
-  return{xdom:[2014,2021],ydom:[0.32,0.5],yfmt:v=>pct(v),xticks:innerWidth<480?[2014,2017,2021]:TA.map(t=>t[0]),xfmt:v=>sl(v),mr:64,ylab:'Outside the box',
-   series:sel?[{cls:'n',pts:TA.map(t=>[t[0],t[2]]),end:'All'},{cls:'a',dots:1,pts:sel.map(t=>[t[1],t[3]]),end:(LGN[tlg]||tlg).split(' ')[0]}]:[{cls:'a',dots:1,pts:TA.map(t=>[t[0],t[2]]),end:'All five'}],
-   tip:i=>{const t=TA[i],s=sel&&sel[i];return `<b>${sl(t[0])}</b><br>All five: ${pct(t[2],1)} from outside the box<br>Average distance ${t[1].toFixed(1)} m, xG per shot ${t[3].toFixed(3)}`+(s?`<br>${LGN[tlg]||tlg}: ${pct(s[3],1)}, ${s[2].toFixed(1)} m`:'')}}});
-pills($('#tr-ctl'),[['All','All five'],...LGS.map(l=>[l,LGN[l]||l])],tlg,k=>{tlg=k;$('#c-trend')._redraw()});
+  return{xdom:[2014,2021],ydom:[0.32,0.5],yfmt:v=>pct(v),xticks:innerWidth<480?[2014,2017,2021]:TA.map(t=>t[0]),xfmt:v=>sl(v),mr:64,ylab:L_.outbox,
+   series:sel?[{cls:'n',pts:TA.map(t=>[t[0],t[2]]),end:L_.all},{cls:'a',dots:1,pts:sel.map(t=>[t[1],t[3]]),end:(LGN[tlg]||tlg).split(' ')[0]}]:[{cls:'a',dots:1,pts:TA.map(t=>[t[0],t[2]]),end:L_.all5}],
+   tip:i=>{const t=TA[i],s=sel&&sel[i];return `<b>${sl(t[0])}</b><br>${TF(L_.tp_all5,pct(t[2],1))}<br>${TF(L_.tp_avgd,t[1].toFixed(1),t[3].toFixed(3))}`+(s?`<br>${LGN[tlg]||tlg}: ${pct(s[3],1)}, ${s[2].toFixed(1)} ${L_.m}`:'')}}});
+pills($('#tr-ctl'),[['All',L_.all5],...LGS.map(l=>[l,LGN[l]||l])],tlg,k=>{tlg=k;$('#c-trend')._redraw()});
 const t0=TA[0],t1=TA[6];
-$('#s7').innerHTML=`<div class="stat"><b>${pct(t0[2])} → ${pct(t1[2])}</b><span>Shots from outside the box, ${sl(t0[0])} to ${sl(t1[0])}</span></div><div class="stat"><b>${t0[1].toFixed(1)} → ${t1[1].toFixed(1)} m</b><span>Average shot distance</span></div><div class="stat"><b>${t0[3].toFixed(3)} → ${t1[3].toFixed(3)}</b><span>Average xG per shot</span></div>`;
+$('#s7').innerHTML=`<div class="stat"><b>${pct(t0[2])} → ${pct(t1[2])}</b><span>${TF(L_.s7a,sl(t0[0]),sl(t1[0]))}</span></div><div class="stat"><b>${t0[1].toFixed(1)} → ${t1[1].toFixed(1)} ${L_.m}</b><span>${L_.s7b}</span></div><div class="stat"><b>${t0[3].toFixed(3)} → ${t1[3].toFixed(3)}</b><span>${L_.s7c}</span></div>`;
 
 /* ---------- 8 clubs ---------- */
 const cnt={};TB.forEach(t=>{const k=t.lg+'|'+t.t;cnt[k]=(cnt[k]||0)+1});
@@ -648,10 +652,10 @@ const clubs=Object.keys(cnt).filter(k=>cnt[k]>=4).sort((a,b)=>a.split('|')[1].lo
 const cs=$('#club');cs.innerHTML=clubs.map(k=>`<option value="${k}"${k==='Premier League|Liverpool'?' selected':''}>${k.split('|')[1]}</option>`).join('');
 lines($('#c-club'),()=>{const [lg,t]=cs.value.split('|'),R=TB.filter(x=>x.lg===lg&&x.t===t).sort((a,b)=>a.y-b.y),s=v=>v.p/v.n*38,sx=v=>v.xp/v.n*38;
   const tp=R.reduce((a,v)=>a+s(v),0),tx=R.reduce((a,v)=>a+sx(v),0);
-  $('#club-out').innerHTML=`<div><small>Average points</small><div class="big">${(tp/R.length).toFixed(0)}</div></div><div><small>Average expected points</small><div class="big">${(tx/R.length).toFixed(0)}</div></div><div><small>Points above xPts per season</small><div class="big">${tp-tx>=0?'+':''}${((tp-tx)/R.length).toFixed(1)}</div></div>`;
-  return{xdom:[2014,2020],ydom:[10,105],xticks:innerWidth<480?[2014,2017,2020]:[2014,2015,2016,2017,2018,2019,2020],xfmt:v=>sl(v),mr:34,ylab:'Points per 38',
+  $('#club-out').innerHTML=`<div><small>${L_.cl1}</small><div class="big">${(tp/R.length).toFixed(0)}</div></div><div><small>${L_.cl2}</small><div class="big">${(tx/R.length).toFixed(0)}</div></div><div><small>${L_.cl3}</small><div class="big">${tp-tx>=0?'+':''}${((tp-tx)/R.length).toFixed(1)}</div></div>`;
+  return{xdom:[2014,2020],ydom:[10,105],xticks:innerWidth<480?[2014,2017,2020]:[2014,2015,2016,2017,2018,2019,2020],xfmt:v=>sl(v),mr:34,ylab:L_.y_p38,
    series:[{cls:'b',dots:1,pts:R.map(v=>[v.y,sx(v)])},{cls:'a',dots:1,pts:R.map(v=>[v.y,s(v)])}],
-   tip:i=>{const v=R[i];return `<b>${v.t} ${sl(v.y)}</b><br>${v.p} points, finished ${ord(v.rank)}<br>${v.xp.toFixed(1)} expected points (${ord(v.xrank)})<br>Goals ${v.gf}, xG ${v.xg.toFixed(1)}<br>Against ${v.ga}, xGA ${v.xga.toFixed(1)}`}}});
+   tip:i=>{const v=R[i];return `<b>${v.t} ${sl(v.y)}</b><br>${TF(L_.tp_fin,v.p,ord(v.rank))}<br>${TF(L_.tp_xp,v.xp.toFixed(1),ord(v.xrank))}<br>${TF(L_.tp_gxg,v.gf,v.xg.toFixed(1))}<br>${TF(L_.tp_agx,v.ga,v.xga.toFixed(1))}`}}});
 cs.onchange=()=>$('#c-club')._redraw();
 
 })();
