@@ -10,7 +10,7 @@ const MAP=JSON.parse(fs.readFileSync(path.join(__dirname,'map.json'))),DATA=JSON
 const PAL=['#1d4ed8','#ea580c','#0d9488','#be185d','#ca8a04','#15803d','#7c3aed','#b91c1c'],ENDS=[1918,1935,1939,1947,1951,1966,1976,2023];
 const era=y=>ENDS.findIndex(e=>y<=e),P=MAP.P,px=(lon,lat)=>[(lon-P.lon0)*P.k*P.S,(P.lat0-lat)*P.S];
 const T={he:{dir:'rtl',k:'סיפור בנתונים · התיישבות',t:'מתי קם<br>היישוב שלכם?',s:DATA.pts.length.toLocaleString('en')+' יישובים, 153 שנים,<br>מפה אחת',lab:'יישובים חדשים בכל שנה, 1870 עד 2023'},
-         en:{dir:'ltr',k:'DATA STORY · IN HEBREW',t:'When Was Your<br>Town Founded?',s:DATA.pts.length.toLocaleString('en')+' localities, 153 years,<br>one map',lab:'New localities per year, 1870 to 2023'}};
+         en:{dir:'ltr',k:'DATA STORY · ISRAEL',t:'When Was Your<br>Town Founded?',s:DATA.pts.length.toLocaleString('en')+' localities, 153 years,<br>one map',lab:'New localities per year, 1870 to 2023'}};
 function html(L){const c=T[L],H=600,k=H/MAP.h,mw=MAP.w*k;
  const dots=DATA.pts.map(p=>{const[x,y]=px(p[3],p[2]);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="${PAL[era(p[1])]}" fill-opacity=".9"/>`}).join('');
  const per={};DATA.pts.forEach(p=>per[p[1]]=(per[p[1]]||0)+1);const mx=Math.max(...Object.values(per)),W=640,BH=150,bw=W/154;let bars='';

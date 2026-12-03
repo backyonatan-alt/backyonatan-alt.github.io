@@ -1,0 +1,270 @@
+{
+ "he": {
+  "title": "טיוטה: מפת ההתיישבות 1870-2023",
+  "draft": "טיוטה, לא לפרסום",
+  "h1": "מתי קם היישוב שלכם?",
+  "sub": "1,119 יישובים, 153 שנים. איפה ומתי קמו היישובים היהודיים בארץ, במפה שאפשר לנגן ולחפש בה.",
+  "hint": "לחצו על הפעל, או גררו את ציר הזמן. כל נקודה היא יישוב, בצבע של התקופה שבה נוסד.",
+  "play_l": "הפעל",
+  "speed_l": "מהירות",
+  "find_l": "חפשו יישוב",
+  "find_ph": "למשל: נהלל",
+  "type_lbl": "סוג יישוב",
+  "legend_l": "תקופות. לחיצה מבודדת תקופה אחת",
+  "key_hatch": "שטח מעבר לקו הירוק: יהודה ושומרון ורצועת עזה. רמת הגולן מסומנת בשם בלבד",
+  "key_evac": "יישוב שפונה: צפון סיני ב-1982, רצועת עזה וצפון השומרון ב-2005. נשאר על המפה כעיגול ריק",
+  "hook": "הראשון קם ב-1870: בית הספר החקלאי מקווה ישראל, ליד יפו. ב-1949 כבר נוסדו 123 יישובים בשנה אחת, יישוב חדש כל שלושה ימים.",
+  "p1": "ההתחלה הייתה איטית. פתח תקווה קמה ב-1878, ראשון לציון, זכרון יעקב וראש פינה ב-1882. עד קום המדינה, 78 שנים אחרי מקווה ישראל, קמו 284 יישובים שקיימים עד היום. בארבע השנים שאחרי, 1948 עד 1951, קמו 308.",
+  "p2": "כל גל התיישב במקום אחר ובצורה אחרת. המושבות הראשונות קמו במישור החוף ובגליל. הקיבוצים של שנות השלושים נדחפו אל הקצוות. מושבי העולים נפרסו לאורך הגבולות החדשים. אחרי 1967 המפה חצתה את הקו הירוק.",
+  "p3": "בעמוד: מפה של כל היישובים לפי שנת הייסוד, שמונה מפות של שמונה תקופות, ותרשים שמראה איך ההתיישבות ירדה דרומה. הנתונים הם של הלשכה המרכזית לסטטיסטיקה.",
+  "w_t": "כמעט חצי מהיישובים קמו בשני גלים קצרים",
+  "w_s": "הגל הראשון הוא העלייה ההמונית שאחרי קום המדינה. השני הוא גל ההתנחלויות והמצפים. יחד: 534 מתוך 1,119 יישובים, ב-17 שנים.",
+  "m_t": "כל גל התיישב במקום אחר",
+  "m_s": "בצבע: היישובים שנוסדו בתקופה. באפור: מה שכבר היה על המפה. עיגול ריק: יישוב שפונה. לחיצה על מפה מציגה את התקופה במפה הגדולה.",
+  "m_p1": "<b>חומה ומגדל וערב המדינה.</b> 138 יישובים בשתים עשרה שנים, 87 מהם קיבוצים. הם קמו בעמק בית שאן, בגליל המערבי, באצבע הגליל ובצפון הנגב, במקומות שעד אז כמעט לא היה בהם יישוב יהודי.",
+  "m_p2": "<b>העלייה ההמונית.</b> 183 מתוך 308 היישובים הם מושבים. רבים מהם נפרסו לאורך הגבולות החדשים ובפרוזדור ירושלים.",
+  "m_p3": "<b>אחרי ששת הימים.</b> 51 מתוך 80 היישובים של העשור הראשון קמו מעבר לקו הירוק: 21 ברמת הגולן, 24 ביהודה, בשומרון ובבקעת הירדן, 4 ברצועת עזה ו-2 בצפון סיני.",
+  "m_p4": "<b>מ-1977.</b> 107 יישובים קהילתיים, צורת יישוב שכמעט לא הייתה קודם. הקיבוץ האחרון ברשימה קם ב-1987.",
+  "m_small": "סוג היישוב הוא הסוג שרשום היום. קיבוץ שהפך ליישוב קהילתי נספר כיישוב קהילתי.",
+  "l_t": "עד 1939 ההתיישבות כמעט לא ירדה דרומה מגדרה. אז נפתח הנגב",
+  "l_s": "כל נקודה היא יישוב. משמאל לימין: שנת הייסוד. מלמעלה למטה: מצפון לדרום. מעבר על נקודה מראה את היישוב.",
+  "l_p1": "גדרה קמה ב-1884. במשך 55 שנים כמעט שום יישוב לא קם דרומית ממנה. ב-1939 קמה נגבה, ב-1943 רביבים, וב-1946 הנקודות בנגב. אילת נוסדה ב-1951.",
+  "l_p2": "בצפון התמונה הפוכה. מטולה קמה כבר ב-1896, והקצה הצפוני של המפה כמעט לא זז מאז.",
+  "n_t": "מה חשוב לדעת על הנתונים",
+  "n0": "המקור: קובץ היישובים של הלשכה המרכזית לסטטיסטיקה, 2023. 1,088 יישובים יהודיים ומעורבים עם שנת ייסוד.",
+  "n1": "נוספו 7 יישובים שאוחדו עם יישוב שכן אחרי 2004 ולכן אינם בקובץ של היום, למשל רמת אפעל ושערי תקווה. הנתונים שלהם מקובץ 2004.",
+  "n2": "20 היישובים שפונו ב-2005 (16 ברצועת עזה ו-4 בצפון השומרון) נוספו מקובץ היישובים של 2004. הם נעלמים מהספירה ב-2005.",
+  "n3": "ארבעה יישובים מחבל ימית שבצפון סיני, שפונו ב-1982, נוספו ממקורות אחרים: ימית, סופה, פריאל וחצר אדר. הלמ\"ס לא מונה אותם היום.",
+  "n4": "12 יישובים נוספים מחבל ימית חסרים, כי לא נמצא להם מיקום מדויק: דקלה, שדות, אבשלום, נתיב העשרה, תלמי יוסף, חולית, עצמונה, אוגדה, ניר אברהם, נאות סיני, חרובית ופרי גן. חמישה יישובים בדרום סיני נמצאים מחוץ לגבולות המפה: אופירה, נביעות, די זהב, זהרון ושלהבת.",
+  "n5": "היישובים שנפלו במלחמת העצמאות אינם על המפה: בית הערבה, קליה, ארבעת יישובי גוש עציון, עטרות, נווה יעקב וכפר דרום. חלקם הוקמו מחדש אחרי 1967 ומופיעים בשנת ההקמה מחדש.",
+  "n6": "חסרים גם כמה יישובים קטנים ברצועת עזה שאין להם שנת ייסוד בלמ\"ס.",
+  "n7": "שנת הייסוד היא זו שרשומה בלמ\"ס. לוד, רמלה, עכו ובאר שבע רשומות כ-1948. כפר עציון רשום כ-1967, שנת ההקמה מחדש.",
+  "n8": "ירושלים, חיפה, טבריה וצפת רשומות כ\"ותיק\" בלי שנה, ולכן מוצגות מההתחלה.",
+  "eras": [
+   [
+    "המושבות הראשונות",
+    "מקווה ישראל, פתח תקווה, ואז מושבות העלייה הראשונה, רבות מהן בתמיכת הברון רוטשילד. בעלייה השנייה קמות הקבוצות הראשונות ליד הכנרת, ותל אביב נוסדת על החולות."
+   ],
+   [
+    "העמקים והשרון",
+    "עמק יזרעאל, עמק חפר והשרון מתמלאים בקיבוצים ובמושבים. המושב הראשון, נהלל, קם ב-1921."
+   ],
+   [
+    "חומה ומגדל",
+    "בתוך ארבע שנים קמים עשרות יישובים, כל אחד מהם בתוך יום אחד. הנקודות נדחפות אל הקצוות: עמק בית שאן, הגליל המערבי, אצבע הגליל."
+   ],
+   [
+    "ערב המדינה",
+    "ההתיישבות יורדת דרומה. ב-1946 קמות בלילה אחד 11 נקודות בנגב."
+   ],
+   [
+    "העלייה ההמונית",
+    "הגל הגדול ביותר. 308 יישובים בארבע שנים, רובם מושבים, רבים מהם לאורך הגבולות החדשים ובפרוזדור ירושלים."
+   ],
+   [
+    "עיירות הפיתוח וחבל לכיש",
+    "עיירות הפיתוח קמות בנגב ובגליל. חבל לכיש מתוכנן כאזור שלם."
+   ],
+   [
+    "אחרי ששת הימים",
+    "יישובים ראשונים ברמת הגולן, בבקעת הירדן ובגוש עציון."
+   ],
+   [
+    "ההתנחלויות והמצפים",
+    "הגל השני בגודלו, רובו עד סוף שנות השמונים: יישובים קהילתיים ביהודה ושומרון ומצפים בגליל. אחרי 1990 קמים מעט יישובים חדשים."
+   ]
+  ],
+  "types": [
+   "הכול",
+   "קיבוצים",
+   "מושבים",
+   "ערים ומושבות",
+   "קהילתיים",
+   "אחר"
+  ],
+  "tn": {
+   "m": "מושב",
+   "k": "קיבוץ",
+   "u": "עיר או מושבה",
+   "c": "יישוב קהילתי",
+   "o": "יישוב כפרי אחר"
+  },
+  "city": {
+   "tlv": "תל אביב",
+   "bs": "באר שבע",
+   "eilat": "אילת",
+   "haifa": "חיפה",
+   "jlm": "ירושלים",
+   "tib": "טבריה",
+   "safed": "צפת",
+   "metula": "מטולה"
+  },
+  "today": "היום",
+  "area": [
+   "יהודה ושומרון",
+   "רמת הגולן",
+   "רצועת עזה"
+  ],
+  "peak": "1949: {n} יישובים בשנה אחת",
+  "card": "{n} נוסד ב-{y}, בתקופת {era}. {same} לפניו כבר היו על המפה {before} יישובים.",
+  "same": "באותה שנה נוסדו עוד {n} יישובים.",
+  "same0": "זה היישוב היחיד שנוסד באותה שנה.",
+  "ended": " היישוב פונה ב-{y}.",
+  "show": "הראו לי על המפה",
+  "outl": "מהם {n} מעבר לקו הירוק",
+  "tot_era": "יישובים נוסדו בתקופה הזו",
+  "tot_all": "יישובים על המפה",
+  "tot_type": "{t} על המפה",
+  "newh": "נוסדו ב-",
+  "more": " ועוד {n}",
+  "none": "אין יישובים חדשים",
+  "tip_end": " · פונה ב-{y}",
+  "speeds": [
+   "איטי",
+   "רגיל",
+   "מהיר"
+  ],
+  "mini": "{n} יישובים · סה\"כ {c}",
+  "ann": [
+   "מטולה, 1896. הקצה הצפוני נקבע מוקדם",
+   "רביבים, 1943. הנקודה הדרומית ביותר עד 1949",
+   "אילת, 1951",
+   "1949: {n} יישובים"
+  ],
+  "wave": "{n} יישובים"
+ },
+ "en": {
+  "title": "Draft: settlement map 1870-2023",
+  "draft": "Draft, not for publishing",
+  "h1": "When Was Your Town Founded?",
+  "sub": "1,119 localities, 153 years. Where and when Israel's Jewish localities were founded, on a map you can play and search.",
+  "hint": "Press play, or drag the timeline. Each dot is a locality, in the color of the period it was founded in.",
+  "play_l": "Play",
+  "speed_l": "Speed",
+  "find_l": "Find a locality",
+  "find_ph": "e.g. Nahalal",
+  "type_lbl": "Type of locality",
+  "legend_l": "Periods. Tap one to isolate it",
+  "key_hatch": "Beyond the Green Line: Judea and Samaria (the West Bank) and the Gaza Strip. The Golan Heights are marked by name only",
+  "key_evac": "Evacuated locality: northern Sinai in 1982, the Gaza Strip and northern Samaria in 2005. It stays on the map as an empty ring",
+  "hook": "The first was founded in 1870: the Mikveh Israel farming school, near Jaffa. In 1949 alone, 123 localities were founded, a new one every three days.",
+  "p1": "The start was slow. Petah Tikva came in 1878, Rishon LeZion, Zichron Yaakov and Rosh Pina in 1882. By the founding of the state, 78 years after Mikveh Israel, 284 localities that still exist today had been founded. In the next four years, 1948 to 1951, 308 more were.",
+  "p2": "Each wave settled in a different place and in a different form. The first moshavot rose on the coastal plain and in the Galilee. The kibbutzim of the 1930s were pushed to the edges. Moshavim for new immigrants spread along the new borders. After 1967 the map crossed the Green Line. (A moshava is an early farming village of private owners. A kibbutz is a collective village. A moshav is a village of family farms.)",
+  "p3": "On this page: a map of every locality by founding year, eight maps of eight periods, and a chart of how settlement moved south. The data is from Israel's Central Bureau of Statistics.",
+  "w_t": "Almost half of all localities were founded in two short waves",
+  "w_s": "The first is the mass immigration after the state was founded. The second is the wave of settlements and mitzpim. Together: 534 of 1,119 localities, in 17 years.",
+  "m_t": "Each wave settled somewhere else",
+  "m_s": "In color: localities founded in the period. In gray: what was already on the map. Empty ring: an evacuated locality. Tap a map to show its period on the big map.",
+  "m_p1": "<b>Tower and Stockade, and the eve of the state.</b> 138 localities in twelve years, 87 of them kibbutzim. They rose in the Beit She'an Valley, the western Galilee, the Galilee Panhandle and the northern Negev, places with almost no Jewish settlement until then.",
+  "m_p2": "<b>Mass immigration.</b> 183 of the 308 localities are moshavim. Many of them spread along the new borders and in the Jerusalem Corridor.",
+  "m_p3": "<b>After the Six-Day War.</b> 51 of the 80 localities of the first decade were founded beyond the Green Line: 21 in the Golan Heights, 24 in Judea, Samaria and the Jordan Valley, 4 in the Gaza Strip and 2 in northern Sinai.",
+  "m_p4": "<b>From 1977.</b> 107 community settlements, a type of locality that barely existed before. The last kibbutz on the list was founded in 1987.",
+  "m_small": "Type of locality is the type registered today. A kibbutz that became a community settlement counts as a community settlement.",
+  "l_t": "Until 1939, settlement barely went south of Gedera. Then the Negev opened",
+  "l_s": "Each dot is a locality. Left to right: founding year. Top to bottom: north to south. Hover over a dot to see the locality.",
+  "l_p1": "Gedera was founded in 1884. For 55 years almost no locality was founded south of it. Negba came in 1939, Revivim in 1943, and the Negev outposts in 1946. Eilat was founded in 1951.",
+  "l_p2": "In the north it is the other way round. Metula was founded as early as 1896, and the northern edge of the map has barely moved since.",
+  "n_t": "What to know about the data",
+  "n0": "Source: the localities file of the Central Bureau of Statistics (CBS), 2023. 1,088 Jewish and mixed localities with a founding year.",
+  "n1": "Added: 7 localities that merged with a neighbor after 2004 and so are not in today's file, for example Ramat Ef'al and Sha'arei Tikva. Their data is from the 2004 file.",
+  "n2": "The 20 localities evacuated in 2005 (16 in the Gaza Strip and 4 in northern Samaria) were added from the 2004 localities file. They drop out of the count in 2005.",
+  "n3": "Four localities in the Yamit area of northern Sinai, evacuated in 1982, were added from other sources: Yamit, Sufa, Priel and Hatzar Adar. The CBS does not count them today.",
+  "n4": "12 more localities in the Yamit area are missing because no exact position was found: Dikla, Sadot, Avshalom, Netiv HaAsara, Talmei Yosef, Holit, Atzmona, Ugda, Nir Avraham, Neot Sinai, Haruvit and Pri Gan. Five localities in southern Sinai are outside the map: Ofira, Neviot, Di Zahav, Zaharon and Shalhevet.",
+  "n5": "Localities lost in the 1948 war are not on the map: Beit HaArava, Kalia, the four Gush Etzion localities, Atarot, Neve Yaakov and Kfar Darom. Some were rebuilt after 1967 and appear in the year they were rebuilt.",
+  "n6": "Also missing: a few small localities in the Gaza Strip that have no founding year in the CBS file.",
+  "n7": "The founding year is the one the CBS lists. Lod, Ramla, Acre and Beersheba are listed as 1948. Kfar Etzion is listed as 1967, the year it was rebuilt.",
+  "n8": "Jerusalem, Haifa, Tiberias and Safed are listed as \"old\" with no year, so they are shown from the start.",
+  "eras": [
+   [
+    "The first moshavot",
+    "Mikveh Israel, Petah Tikva, then the moshavot of the First Aliyah, many of them backed by Baron Rothschild. In the Second Aliyah the first kvutzot rise near the Sea of Galilee, and Tel Aviv is founded on the sand dunes."
+   ],
+   [
+    "The valleys and the Sharon",
+    "The Jezreel Valley, the Hefer Valley and the Sharon fill with kibbutzim and moshavim. The first moshav, Nahalal, is founded in 1921."
+   ],
+   [
+    "Tower and Stockade",
+    "Dozens of localities in four years, each one put up in a single day. They are pushed to the edges: the Beit She'an Valley, the western Galilee, the Galilee Panhandle."
+   ],
+   [
+    "Eve of the state",
+    "Settlement moves south. In 1946, 11 outposts go up in the Negev in one night."
+   ],
+   [
+    "Mass immigration",
+    "The biggest wave. 308 localities in four years, most of them moshavim, many along the new borders and in the Jerusalem Corridor."
+   ],
+   [
+    "Development towns",
+    "Development towns rise in the Negev and the Galilee. The Lachish region is planned as a whole."
+   ],
+   [
+    "After the Six-Day War",
+    "The first localities in the Golan Heights, the Jordan Valley and Gush Etzion."
+   ],
+   [
+    "Settlements and mitzpim",
+    "The second biggest wave, mostly until the end of the 1980s: community settlements in Judea and Samaria, and mitzpim, small hilltop villages, in the Galilee. After 1990 few new localities are founded."
+   ]
+  ],
+  "types": [
+   "All",
+   "Kibbutzim",
+   "Moshavim",
+   "Towns and moshavot",
+   "Community",
+   "Other"
+  ],
+  "tn": {
+   "m": "moshav",
+   "k": "kibbutz",
+   "u": "town or moshava",
+   "c": "community settlement",
+   "o": "other rural locality"
+  },
+  "city": {
+   "tlv": "Tel Aviv",
+   "bs": "Beersheba",
+   "eilat": "Eilat",
+   "haifa": "Haifa",
+   "jlm": "Jerusalem",
+   "tib": "Tiberias",
+   "safed": "Safed",
+   "metula": "Metula"
+  },
+  "today": "today",
+  "area": [
+   "Judea and Samaria",
+   "Golan Heights",
+   "Gaza Strip"
+  ],
+  "peak": "1949: {n} localities in one year",
+  "card": "{n} was founded in {y} ({era}). {same} {before} localities were already on the map.",
+  "same": "{n} more localities were founded that year.",
+  "same0": "It is the only locality founded that year.",
+  "ended": " It was evacuated in {y}.",
+  "show": "Show me on the map",
+  "outl": "{n} of them beyond the Green Line",
+  "tot_era": "localities founded in this period",
+  "tot_all": "localities on the map",
+  "tot_type": "{t} on the map",
+  "newh": "Founded in ",
+  "more": " and {n} more",
+  "none": "No new localities",
+  "tip_end": " · evacuated {y}",
+  "speeds": [
+   "Slow",
+   "Normal",
+   "Fast"
+  ],
+  "mini": "{n} localities · {c} in all",
+  "ann": [
+   "Metula, 1896. The northern edge was set early",
+   "Revivim, 1943. The southernmost until 1949",
+   "Eilat, 1951",
+   "1949: {n} localities"
+  ],
+  "wave": "{n} localities"
+ }
+}

@@ -13,6 +13,7 @@ import html, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SITE = 'https://yonatanback.com/'
 
+# langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
   dict(slug='geddes', lang='he', img_en='geddes/card.png', img_he='geddes/preview.png',
@@ -33,7 +34,7 @@ STORIES = [
        b_en='King George Street in Tel Aviv went one-way, and half of one small street was flipped with it. A running simulation of one city block, before and after: who can still drive in, and who finds parking.',
        t_he='הפכו כיוון של חצי רחוב. זה עזר?',
        b_he="רחוב המלך ג'ורג' בתל אביב הפך לחד-סטרי, וחצי מרחוב קטן אחד התהפך איתו. סימולציה רצה של בלוק אחד, לפני ואחרי: מי עוד יכול להיכנס, ומי מוצא חניה."),
-  dict(slug='settlements', lang='he', img_en='settlements/card.png', img_he='settlements/preview.png',
+  dict(slug='settlements', lang='he', langs=['he', 'en'], paths={'en': 'settlements/en/'}, img_en='settlements/card.png', img_he='settlements/preview.png',
        alt='Title card: When Was Your Town Founded? A map of Israel with a dot for every Jewish locality, colored by the period it was founded in',
        t_en='When Was Your Town Founded?',
        b_en='Every Jewish locality in Israel by founding year, 1870 to today. 1,119 dots on a map you can play and search, eight periods, and how settlement moved south.',
@@ -174,11 +175,12 @@ e = html.escape
 
 def card(s, lang):
     u = UI[lang]
-    href = u['base'] + s['slug'] + '/'
+    href = u['base'] + s.get('paths', {}).get(lang, s['slug'] + '/')
+    native = lang in s.get('langs', [s['lang']])
     img = u['base'] + (s['img_he'] if lang == 'he' else s['img_en'])
     title, blurb = s['t_' + lang], s['b_' + lang]
-    tag = '' if s['lang'] == lang else f'<i>{u["tag"]}</i>'
-    hl = '' if s['lang'] == lang else f' hreflang="{s["lang"]}"'
+    tag = '' if native else f'<i>{u["tag"]}</i>'
+    hl = '' if native else f' hreflang="{s["lang"]}"'
     return (f'    <a class="card" href="{href}"{hl}>\n'
             f'      <img src="{img}" alt="{e(s["alt"])}" width="1200" height="630">\n'
             f'      <div><h2>{e(title)}</h2><span>{e(blurb)}</span><div class="meta"><b>{u["open"]}</b>{tag}</div></div>\n'
