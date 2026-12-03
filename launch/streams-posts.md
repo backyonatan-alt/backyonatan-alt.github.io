@@ -2,6 +2,7 @@
 
 Article: https://yonatanback.com/streams/
 Videos: `streams-reel-voice-4x5.mp4` for LinkedIn and X, `streams-reel-voice-9x16.mp4` for Instagram (with "share to Facebook" on) and TikTok. Both carry Yonatan's narration.
+Every link carries utm tags by platform, so Google Analytics shows where readers came from. Bio links: `https://yonatanback.com/?utm_source=instagram&utm_medium=social` and `https://yonatanback.com/?utm_source=tiktok&utm_medium=social`.
 The first line of each post is the same personal opening as the reel: Yonatan built this because of the storm, with all the rain and the floods (his words, 2 Dec 2026).
 
 ## LinkedIn (4:5 video, link in the first comment)
@@ -26,7 +27,7 @@ The first line of each post is the same personal opening as the reel: Yonatan bu
 
 First comment:
 ```
-https://yonatanback.com/streams/
+https://yonatanback.com/streams/?utm_source=linkedin&utm_medium=social&utm_campaign=streams
 ```
 
 ## Instagram, shared to Facebook (9:16 video)
@@ -49,7 +50,7 @@ https://yonatanback.com/streams/
 
 Facebook first comment:
 ```
-https://yonatanback.com/streams/
+https://yonatanback.com/streams/?utm_source=facebook&utm_medium=social&utm_campaign=streams
 ```
 
 ## X (4:5 video)
@@ -66,7 +67,7 @@ https://yonatanback.com/streams/
 
 Reply with the link:
 ```
-https://yonatanback.com/streams/
+https://yonatanback.com/streams/?utm_source=x&utm_medium=social&utm_campaign=streams
 ```
 
 ## TikTok (9:16 video)
