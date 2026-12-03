@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>כל ילד היה בטוח שרק לו יש ספינה</title>
+<title>{{title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;900&family=Miriam+Libre:wght@400;700&family=Amatic+SC:wght@700&display=swap">
 <style>
@@ -18,8 +18,12 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .hand{font-family:'Amatic SC',cursive;font-weight:700;font-size:38px;line-height:1.05;color:var(--brick);display:block}
 h1,h2{margin:0;font-weight:900;line-height:1.02}
 h1{font-size:84px}h2{font-size:60px}
+html[lang=en] h1{font-size:66px;line-height:1.04}
 p{margin:0}
 .back{display:inline-block;font-family:'Miriam Libre',sans-serif;font-size:16px;padding:22px 0 10px}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{font-family:'Miriam Libre',sans-serif;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);border-radius:4px;padding:3px 10px;margin-top:12px}
+.lang:hover{border-color:var(--brick)}
 section{padding:44px 0}
 
 /* opening */
@@ -160,12 +164,14 @@ footer{font-family:'Miriam Libre',sans-serif;font-size:14px;padding:10px 0 40px}
 @media(max-width:1100px){
  .hero{grid-template-columns:1fr 400px;gap:16px 34px}
  h1{font-size:60px}
+ html[lang=en] h1{font-size:52px}
  .story{grid-template-columns:1fr 320px;gap:36px}
 }
 @media(max-width:760px){
  body{font-size:18px}
  .wrap{padding:0 18px}
  h1{font-size:44px}h2{font-size:40px}.hand{font-size:32px}
+ html[lang=en] h1{font-size:42px}
  section{padding:34px 0}
  .hero{grid-template-columns:1fr;gap:16px;padding-top:4px}
  .hero .head,.hero .brief,.hero .card,.mapbox,.lead{grid-column:1;grid-row:auto}
@@ -191,29 +197,29 @@ footer{font-family:'Miriam Libre',sans-serif;font-size:14px;padding:10px 0 40px}
 </head>
 <body>
 <div class="wrap">
- <a class="back" href="/">→ All stories</a>
+ <div class="topnav"><a class="back" href="/">→ All stories</a><a class="lang" href="{{alt_href}}" lang="{{alt_lang}}">{{alt_label}}</a></div>
  <header class="hero">
   <div class="head">
-   <span class="hand">ישראל, 1988</span>
-   <h1>כל ילד היה בטוח שרק לו יש ספינה</h1>
+   <span class="hand">{{kick}}</span>
+   <h1>{{title}}</h1>
   </div>
   <figure class="lead">
    <i class="tape t1"></i><i class="tape t2"></i>
-   <div class="in"><img src="photos/migdal-1.jpg" width="800" height="598" alt="ספינת הפיראטים במגדל העמק, צילום ישן: גוף כהה, שני תרנים וסלי תצפית בפסים אדומים"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i></div>
-   <figcaption>מגדל העמק. הפארק שבכניסה לעיר<small><a href="https://www.instagram.com/p/DfZZHLPMTap/">עיריית מגדל העמק, אינסטגרם</a></small></figcaption>
+   <div class="in"><img src="{{ph}}photos/migdal-1.jpg" width="800" height="598" alt="{{lead_alt}}"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i></div>
+   <figcaption>{{lead_cap}}<small><a href="https://www.instagram.com/p/DfZZHLPMTap/">{{cr_migdal}}</a></small></figcaption>
   </figure>
   <div class="mapbox">
-   <div class="chart-in"><svg id="map" role="group" aria-label="מפת ישראל בסגנון מפת אוצר, נקודה לכל עיר שעמדה בה ספינה"></svg><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+   <div class="chart-in"><svg id="map" role="group" aria-label="{{map_aria}}"></svg><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
   </div>
   <div class="brief">
-   <p>בסוף שנות השמונים נחתה ספינת פיראטים מעץ בגן הציבורי של יותר מעשרים ערים בישראל. שני תרנים, סלי תצפית, הגה, ובטן שאפשר לזחול בתוכה.</p>
-   <p>מי שגדל לידה קרא לה ״הספינה שלנו״. כמעט אף אחד לא ידע שספינה כמעט זהה עומדת גם בעיר השכנה, ושאת הראשונות בנה יצרן אחד מנס ציונה.</p>
-   <p>אספתי כאן את מה שהצלחתי למצוא עליהן: איפה עמדו, מי בנה אותן, ומה עלה בגורלן. בהמשך אפשר גם לעלות על אחת.</p>
+   <p>{{b1}}</p>
+   <p>{{b2}}</p>
+   <p>{{b3}}</p>
   </div>
   <div class="card" id="card" aria-live="polite"></div>
  </header>
- <nav class="towns" aria-label="בחירת עיר">
-  <div class="lead"><span class="hand">איפה היא עגנה</span><span class="typ" id="count"></span><span class="typ pk"><i></i>יש תמונה</span></div>
+ <nav class="towns" aria-label="{{towns_aria}}">
+  <div class="lead"><span class="hand">{{anchor}}</span><span class="typ" id="count"></span><span class="typ pk"><i></i>{{hasph}}</span></div>
   <ul id="towns"></ul>
  </nav>
 </div>
@@ -221,28 +227,28 @@ footer{font-family:'Miriam Libre',sans-serif;font-size:14px;padding:10px 0 40px}
 <section class="tour">
  <div class="wrap">
   <div class="hd">
-   <div><span class="hand">סיור בתלת־ממד</span><h2>לעלות עליה שוב</h2>
-    <p>בניתי דגם של הספינה לפי התצלומים. אפשר להקיף אותה מבחוץ, או לעלות ולראות אותה מגובה של ילד.</p></div>
-   <div class="toggle" role="group" aria-label="נקודת מבט">
-    <button type="button" id="mOut" aria-pressed="true">מבחוץ</button>
-    <button type="button" id="mKid" aria-pressed="false">בגובה של ילד</button>
+   <div><span class="hand">{{tour_k}}</span><h2>{{tour_h}}</h2>
+    <p>{{tour_p}}</p></div>
+   <div class="toggle" role="group" aria-label="{{view_aria}}">
+    <button type="button" id="mOut" aria-pressed="true">{{v_out}}</button>
+    <button type="button" id="mKid" aria-pressed="false">{{v_kid}}</button>
    </div>
   </div>
   <div id="stage" data-ship>
    <canvas id="c"></canvas>
    <div id="scopeMask"></div>
    <div id="pins"></div>
-   <button type="button" id="go">עולים לסיפון</button>
-   <div id="err">הדפדפן הזה לא מצליח להציג תלת־ממד.</div>
+   <button type="button" id="go">{{go}}</button>
+   <div id="err">{{err}}</div>
   </div>
   <div class="panel" data-ship>
    <div class="row">
     <div class="nums" id="nums"></div>
     <div class="cap"><b id="capT"></b><span id="capS"></span></div>
     <button type="button" class="act" id="act" hidden></button>
-    <button type="button" class="act walk" id="walk" hidden>הולכים קדימה</button>
+    <button type="button" class="act walk" id="walk" hidden>{{walk}}</button>
    </div>
-   <div class="hint"><span id="hint"></span><span>דגם להמחשה, לפי תצלומים. המידות לא נמדדו.</span></div>
+   <div class="hint"><span id="hint"></span><span>{{note3d}}</span></div>
   </div>
  </div>
 </section>
@@ -250,63 +256,64 @@ footer{font-family:'Miriam Libre',sans-serif;font-size:14px;padding:10px 0 40px}
 <section>
  <div class="wrap story">
   <div class="txt">
-   <span class="hand">הסיפור</span>
-   <h2>איך ספינה אחת הגיעה לכל הארץ</h2>
-   <p>מאחורי הספינה עמד אדם אחד, יענקל׳ה פיינברג. החברה שלו, ג׳י.פי.איי, התחילה בתחילת שנות השבעים כיצרנית פיברגלס. בתחילת שנות השמונים היא עברה לעץ ולמתקני משחק.</p>
-   <p>הרעיון לספינה, כך סיפר פיינברג ל״מעריב״ בפברואר 1989, בא לו בפורים. התכנון נמשך שנה וחצי. הוא נשען על שרטוטים של ספינותיו של פרנסיס דרייק, יורד הים האנגלי מהמאה ה־16, ואת התוצאה רשם כמדגם.</p>
-   <p>הספינות נבנו במפעל בנס ציונה, מעץ אורן שהגיע מפינלנד. בבטן היו מחילות לזחילה. מעליהן סיפון, חבלים ושני תרנים. בחרטום חיכה טלסקופ, ומאחור הגה.</p>
-   <p>ביוני 1988 כבר עמדו ארבע: בקריית שמונה, בנצרת עילית, בדימונה ובאילת. בסוף אותו חודש הוזמנו גם ילדי גבעתיים לעלות על שלהם. עד פברואר 1989 קנו גם יבנה וראשון לציון. המחיר היה בערך 54,000 שקל, ועוד מע״מ.</p>
-   <p>מאז נזכרות ספינות דומות בעוד ועוד ערים, מנהריה ועד קריית מלאכי. לא מצאתי תיעוד שכולן יצאו מאותו מפעל. אבל מי שמסתכל בתצלומים מתקשה להבדיל ביניהן.</p>
+   <span class="hand">{{story_k}}</span>
+   <h2>{{story_h}}</h2>
+   <p>{{s1}}</p>
+   <p>{{s2}}</p>
+   <p>{{s3}}</p>
+   <p>{{s4}}</p>
+   <p>{{s5}}</p>
   </div>
   <div class="snaps">
-   <figure><div class="in"><img src="photos/dimona.jpg" width="652" height="652" alt="ספינת הפיראטים בדימונה, על הגוף שלט קפטיין הוק" loading="lazy"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i></div><figcaption>דימונה, ״קפטיין הוק״<small><a href="https://www.instagram.com/p/C9l33TotwOf/">עיריית דימונה, אינסטגרם</a></small></figcaption></figure>
-   <figure><div class="in"><img src="photos/kiryat-shmona.jpg" width="800" height="685" alt="ספינת הפיראטים בקריית שמונה, צילום ישן, בתי שיכון ברקע" loading="lazy"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i></div><figcaption>קריית שמונה<small><a href="https://www.facebook.com/groups/642840429168951/posts/7056274594492137/">פורסם בקבוצת פייסבוק</a></small></figcaption></figure>
+   <figure><div class="in"><img src="{{ph}}photos/dimona.jpg" width="652" height="652" alt="{{snap1_alt}}" loading="lazy"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i></div><figcaption>{{snap1_cap}}<small><a href="https://www.instagram.com/p/C9l33TotwOf/">{{cr_dimona}}</a></small></figcaption></figure>
+   <figure><div class="in"><img src="{{ph}}photos/kiryat-shmona.jpg" width="800" height="685" alt="{{snap2_alt}}" loading="lazy"><i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i></div><figcaption>{{snap2_cap}}<small><a href="https://www.facebook.com/groups/642840429168951/posts/7056274594492137/">{{cr_fb}}</a></small></figcaption></figure>
   </div>
  </div>
 </section>
 
 <section class="end">
  <div class="wrap">
-  <div class="hd"><span class="hand">הסוף</span><h2>לאן הן נעלמו</h2></div>
+  <div class="hd"><span class="hand">{{end_k}}</span><h2>{{end_h}}</h2></div>
   <div class="chart">
    <h3 id="fateT"></h3>
    <div class="fates" id="fates" role="img"></div>
-   <div class="key"><span><i class="fire"></i>נשרפה</span><span><i class="removed"></i>פורקה או הוחלפה</span><span><i></i>לא ידוע</span></div>
+   <div class="key"><span><i class="fire"></i>{{k_fire}}</span><span><i class="removed"></i>{{k_removed}}</span><span><i></i>{{k_unknown}}</span></div>
   </div>
   <div class="years">
-   <div><b>2006</b><p>ברעות הספינה לא עומדת בתקן הבטיחות ומפורקת. שנה אחר כך תושבים מנסים להחזיר אותה.</p></div>
-   <div><b>2016</b><p>בגבעתיים הוצע להשקיע אותה בחול ולהפוך אותה לפינת ישיבה. בסוף היא הוחלפה בספינה חדשה.</p></div>
-   <div><b>2025</b><p>בכוכב יאיר מפרקים את הספינה, אולי האחרונה שעוד עמדה.</p></div>
+   <div><b>2006</b><p>{{y2006}}</p></div>
+   <div><b>2016</b><p>{{y2016}}</p></div>
+   <div><b>2025</b><p>{{y2025}}</p></div>
   </div>
  </div>
 </section>
 
 <section class="method">
  <div class="wrap">
-  <h2>איך זה נאסף</h2>
+  <h2>{{m_h}}</h2>
   <ul>
-   <li>הרשימה נבנתה מעיתונות התקופה, מפרסומים של עיריות ומזיכרונות של תושבים בקבוצות פייסבוק. חלק מהספינות נשענות על זיכרון של אדם אחד, כך שייתכנו טעויות וייתכן שחסרות ערים.</li>
-   <li>היצרן מתועד רק לגבי הספינות הראשונות. לגבי השאר אני מניח שמדובר באותו דגם, לפי התיאורים והתצלומים, אבל אין לזה אישור.</li>
-   <li>הנקודות במפה מסמנות את העיר, לא את המקום המדויק בגן. כשאין תאריך או סוף ידוע, השארתי ריק.</li>
-   <li>הדגם בתלת־ממד הוא המחשה. הצורה לפי תצלומים, המידות לא נמדדו, והמיקום של ההגה, הטלסקופ והפתח לבטן הוא הערכה שלי.</li>
-   <li>עיתונות התקופה, מארכיון העיתונות של הספרייה הלאומית: מעריב, 20 בפברואר 1989. כותרת ראשית, 29 ביוני 1988. חדשות, 8 ביולי 1988. העיר, 1 בספטמבר 1989.</li>
-   <li>מקורות מאוחרים: <a href="https://www.ynet.co.il/articles/0,7340,L-3952684,00.html">כתבה ב־ynet משנת 2010</a>, <a href="https://modiin.mynet.co.il/local_news/article/m_298784">כתבה במקומון של מודיעין משנת 2015</a>, ועלון צור יגאל, גיליון 351.</li>
+   <li>{{m1}}</li>
+   <li>{{m2}}</li>
+   <li>{{m3}}</li>
+   <li>{{m4}}</li>
+   <li>{{m5}}</li>
+   <li>{{m6}}</li>
   </ul>
  </div>
 </section>
 <div class="wrap"><footer><a href="/">→ All stories</a></footer></div>
 
 <script>
-var DATA=/*DATA*/, MAP=/*MAP*/;
+var DATA=/*DATA*/, MAP=/*MAP*/, S=/*STR*/null;
 (function(){
 var NS='http://www.w3.org/2000/svg',svg=document.getElementById('map'),P=MAP.P;
+var EN=document.documentElement.dir=='ltr',DIR=EN?'ltr':'rtl',A=function(a){return EN?({start:'end',end:'start'}[a]||a):a};
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 var OX=112,OY=18,W=MAP.w+OX+62,H=MAP.h+OY+16;
 svg.setAttribute('viewBox','0 0 '+W+' '+H);
-function txt(x,y,str,cls,size,p,rot){var t=el('text',{x:x,y:y,'class':cls,'font-size':size,direction:'rtl','text-anchor':'middle'},p);if(rot)t.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');t.textContent=str;return t}
+function txt(x,y,str,cls,size,p,rot){var t=el('text',{x:x,y:y,'class':cls,'font-size':size,direction:DIR,'text-anchor':'middle'},p);if(rot)t.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');t.textContent=str;return t}
 // sea: little waves, a ship and its dotted course (decoration only)
 [[24,96],[92,112],[22,180],[88,215],[40,300],[18,360],[64,395],[30,455],[150,84],[96,330]].forEach(function(w){el('path',{d:'M'+w[0]+','+w[1]+'q5,-6 10,0t10,0','class':'wave'},svg)});
-txt(52,258,'הים התיכון','sea',30,svg,-78);
+txt(52,258,S.sea,'sea',30,svg,-78);
 el('path',{d:'M58,150c-20,40 30,60 4,110c-14,30 20,50 40,58','class':'route'},svg);
 var bt=el('g',{transform:'translate(46,128)'},svg);
 el('path',{d:'M-15,6h30l-5,9h-20zM0,6v-26M0,-20l12,10h-12M0,-16l-10,10h10','class':'deco'},bt);el('path',{d:'M0,-20l7,-3l-7,-3z',fill:'#2b2118'},bt);
@@ -314,49 +321,52 @@ el('path',{d:'M-15,6h30l-5,9h-20zM0,6v-26M0,-20l12,10h-12M0,-16l-10,10h10','clas
 var cr=el('g',{transform:'translate(62,'+(H-150)+')'},svg);
 el('circle',{r:30,'class':'deco'},cr);el('circle',{r:24,'class':'deco','stroke-dasharray':'1 4'},cr);
 el('path',{d:'M0,-42L7,0L0,42L-7,0Z','class':'deco',fill:'#f4ecd6'},cr);el('path',{d:'M-42,0L0,-7L42,0L0,7Z','class':'deco',fill:'#f4ecd6'},cr);
-el('path',{d:'M0,-42L7,0H0Z',fill:'#a8472e'},cr);txt(0,-48,'צ','ttl',22,cr);
+el('path',{d:'M0,-42L7,0H0Z',fill:'#a8472e'},cr);txt(0,-48,S.north,'ttl',22,cr);
 // title ribbon and legend
-txt(116,58,'מפת הספינות','ttl',36,svg,-5);
+txt(116,58,S.maptitle,'ttl',36,svg,-5);
 var lg=el('g',{transform:'translate('+(W-30)+',610)'},svg);el('circle',{r:4.6,fill:'#2b2118'},lg);
-var lt=el('text',{x:-12,y:5,direction:'rtl','text-anchor':'start','font-size':13.5,'font-family':"'Miriam Libre',sans-serif",fill:'#2b2118'},lg);lt.textContent='כאן עמדה ספינה';
+var lt=el('text',{x:-12,y:5,direction:DIR,'text-anchor':A('start'),'font-size':13.5,'font-family':"'Miriam Libre',sans-serif",fill:'#2b2118'},lg);lt.textContent=S.leg1;
 var lg2=el('g',{transform:'translate('+(W-30)+',634)'},svg);el('circle',{r:4.6,fill:'#2b2118'},lg2);el('circle',{r:8.2,fill:'none',stroke:'#2b2118','stroke-width':1.5},lg2);
-var lt2=el('text',{x:-15,y:5,direction:'rtl','text-anchor':'start','font-size':13.5,'font-family':"'Miriam Libre',sans-serif",fill:'#2b2118'},lg2);lt2.textContent='ויש ממנה תמונה';
+var lt2=el('text',{x:-15,y:5,direction:DIR,'text-anchor':A('start'),'font-size':13.5,'font-family':"'Miriam Libre',sans-serif",fill:'#2b2118'},lg2);lt2.textContent=S.leg2;
 var land=el('g',{transform:'translate('+OX+','+OY+')'},svg);
 el('path',{d:MAP.isr,'class':'land'},land);el('path',{d:MAP.pal,'class':'land b'},land);
 var T=DATA.towns,dots=[],chips=[],sel=-1,ul=document.getElementById('towns'),card=document.getElementById('card');
+// label sides are keyed by the Hebrew town name (t.town); t.name is the English name on the English page
 var LAB={'קריית שמונה':'l','נהריה':'l','מעלות':'r','חיפה':'l','נוף הגליל':'r','רעננה':'l','אריאל':'r','גבעתיים':'l','ראשון לציון':'l','ירושלים':'r','קריית מלאכי':'l','דימונה':'r','אילת':'r'};
 var SIDE={'יבנה':'l','קריית חיים':'l','קריית מוצקין':'l','רמלה':'l','כוכב יאיר':'l','אורנית':'l'};
 function xy(t){return[(t.lon-P.lon0)*P.k*P.S,(P.lat0-t.lat)*P.S]}
+function nm(t){return t.name||t.town}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function pick(i){sel=i;dots.forEach(function(d,k){d.setAttribute('aria-pressed',k==i)});chips.forEach(function(c,k){c.setAttribute('aria-pressed',k==i)});land.appendChild(dots[i]);
- var t=T[i],h='<span class="lab">'+(t.ships.length>1?t.ships.length+' ספינות':'ספינה אחת')+'</span><h3>'+esc(t.town)+'</h3><div class="body">',ph='';
+ var t=T[i],h='<span class="lab">'+(t.ships.length>1?S.n_ships.replace('{n}',t.ships.length):S.one_ship)+'</span><h3>'+esc(nm(t))+'</h3><div class="body">',ph='';
  h+='<div>';
  t.ships.forEach(function(s){
-  s.photos.forEach(function(k){var f=DATA.photos[k];ph+='<div class="photo'+(f.h>f.w?' tall':'')+'"><img src="photos/'+k+'.jpg" width="'+f.w+'" height="'+f.h+'" alt="'+esc(f.alt)+'"><small>'+esc(f.credit)+'</small></div>'});
-  h+='<div class="ship">'+(s.place?'<span>'+esc(s.place)+'</span>':'')+(s.when?'<span><b>מתי: </b>'+esc(s.when)+'</span>':'')+(s.fate?'<span><b>הסוף: </b>'+esc(s.fate)+'</span>':'')+
-   (!s.place&&!s.when&&!s.fate?'<span>כל מה שיש עליה כרגע הוא זיכרון של מי שגדל שם.</span>':'')+'</div>'});
+  s.photos.forEach(function(k){var f=DATA.photos[k];ph+='<div class="photo'+(f.h>f.w?' tall':'')+'"><img src="{{ph}}photos/'+k+'.jpg" width="'+f.w+'" height="'+f.h+'" alt="'+esc(f.alt)+'"><small>'+esc(f.credit)+'</small></div>'});
+  h+='<div class="ship">'+(s.place?'<span>'+esc(s.place)+'</span>':'')+(s.when?'<span><b>'+S.when+'</b>'+esc(s.when)+'</span>':'')+(s.fate?'<span><b>'+S.fate+'</b>'+esc(s.fate)+'</span>':'')+
+   (!s.place&&!s.when&&!s.fate?'<span>'+S.memory+'</span>':'')+'</div>'});
  if(ph)ph='<div class="phs">'+ph+'</div>';
  card.innerHTML=h+'</div>'+ph+'</div>'}
 T.forEach(function(t,i){var p=xy(t),side=LAB[t.town]||SIDE[t.town]||'r';
  var hasPh=t.ships.some(function(s){return s.photos.length});
- var g=el('g',{'class':'dot'+(LAB[t.town]?' lab':'')+(hasPh?' ph':''),tabindex:0,role:'button','aria-label':t.town,'aria-pressed':false,transform:'translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')'},land);
+ var g=el('g',{'class':'dot'+(LAB[t.town]?' lab':'')+(hasPh?' ph':''),tabindex:0,role:'button','aria-label':nm(t),'aria-pressed':false,transform:'translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')'},land);
  el('circle',{r:13,'class':'r'},g);el('circle',{r:4.6,'class':'x'},g);el('circle',{r:8.2,'class':'p'},g);el('path',{d:'M-8,2h16l-3,5h-10zM0,2v-10M0,-8l6,5h-6z','class':'sh'},g);el('circle',{r:13,'class':'h'},g);
- var tx=el('text',{x:side=='l'?(hasPh?-12:-9):(hasPh?12:9),y:4.5,direction:'rtl','text-anchor':side=='l'?'start':'end'},g);tx.style.setProperty('--sx',side=='l'?'-7px':'7px');tx.textContent=t.town;
+ var tx=el('text',{x:side=='l'?(hasPh?-12:-9):(hasPh?12:9),y:4.5,direction:DIR,'text-anchor':A(side=='l'?'start':'end')},g);tx.style.setProperty('--sx',side=='l'?'-7px':'7px');tx.textContent=nm(t);
  g.addEventListener('click',function(){pick(i)});g.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(i)}});dots.push(g);
- var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=t.town;if(hasPh)b.className='ph';b.setAttribute('aria-pressed',false);b.onclick=function(){pick(i);if(innerWidth<760)document.getElementById('card').scrollIntoView({behavior:'smooth',block:'center'})};li.appendChild(b);ul.appendChild(li);chips.push(b)});
+ var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=nm(t);if(hasPh)b.className='ph';b.setAttribute('aria-pressed',false);b.onclick=function(){pick(i);if(innerWidth<760)document.getElementById('card').scrollIntoView({behavior:'smooth',block:'center'})};li.appendChild(b);ul.appendChild(li);chips.push(b)});
 pick(Math.max(0,T.findIndex(function(t){return t.town=='גבעתיים'})));
-document.getElementById('count').textContent=DATA.n+' ספינות ב־'+T.length+' ערים';
+document.getElementById('count').textContent=S.count.replace('{n}',DATA.n).replace('{t}',T.length);
 // fates
 var all=[];T.forEach(function(t){t.ships.forEach(function(s){all.push(s.end)})});
 var ord={fire:0,removed:1,unknown:2};all.sort(function(a,b){return ord[a]-ord[b]});
 var nf=all.filter(function(e){return e=='fire'}).length,f=document.getElementById('fates');
 all.forEach(function(e){var i=document.createElement('i');if(e!='unknown')i.className=e;f.appendChild(i)});
-document.getElementById('fateT').textContent='לפחות '+nf+' מתוך '+all.length+' הספינות נשרפו';
-f.setAttribute('aria-label',nf+' נשרפו, '+all.filter(function(e){return e=='removed'}).length+' פורקו או הוחלפו, על השאר לא ידוע');
+document.getElementById('fateT').textContent=S.fate_t.replace('{f}',nf).replace('{n}',all.length);
+f.setAttribute('aria-label',S.fate_a.replace('{f}',nf).replace('{r}',all.filter(function(e){return e=='removed'}).length));
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script>
+window.SHIP_TX=/*SHIPTX*/null;
 /*SHIP*/
 (function(){
 var stage=document.getElementById('stage'),started=false;

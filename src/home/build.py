@@ -46,7 +46,7 @@ STORIES = [
        b_en='Every Jewish locality in Israel by founding year, 1870 to today. 1,119 dots on a map you can play and search, eight periods, and how settlement moved south.',
        t_he='מתי קם היישוב שלכם?',
        b_he='כל יישוב יהודי בישראל לפי שנת הקמה, מ-1870 ועד היום. 1,119 נקודות על מפה שאפשר להריץ ולחפש בה, שמונה תקופות, ואיך ההתיישבות זזה דרומה.'),
-  dict(slug='ships', lang='he', img_en='ships/card.png', img_he='ships/preview.png',
+  dict(slug='ships', lang='he', langs=['he', 'en'], paths={'en': 'ships/en/'}, img_en='ships/card.png', img_he='ships/preview.png',
        alt='Title card: Every Kid Thought the Ship Was Theirs. A 3D model of a wooden pirate ship playground',
        t_en='Every Kid Thought the Ship Was Theirs',
        b_en='The wooden pirate ships that landed in Israeli playgrounds in 1988: a map of where they stood, who built them, how they ended, and a 3D ship to climb on.',

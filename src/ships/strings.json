@@ -1,0 +1,200 @@
+{
+ "he": {
+  "title": "כל ילד היה בטוח שרק לו יש ספינה",
+  "kick": "ישראל, 1988",
+  "lead_alt": "ספינת הפיראטים במגדל העמק, צילום ישן: גוף כהה, שני תרנים וסלי תצפית בפסים אדומים",
+  "lead_cap": "מגדל העמק. הפארק שבכניסה לעיר",
+  "cr_migdal": "עיריית מגדל העמק, אינסטגרם",
+  "map_aria": "מפת ישראל בסגנון מפת אוצר, נקודה לכל עיר שעמדה בה ספינה",
+  "b1": "בסוף שנות השמונים נחתה ספינת פיראטים מעץ בגן הציבורי של יותר מעשרים ערים בישראל. שני תרנים, סלי תצפית, הגה, ובטן שאפשר לזחול בתוכה.",
+  "b2": "מי שגדל לידה קרא לה ״הספינה שלנו״. כמעט אף אחד לא ידע שספינה כמעט זהה עומדת גם בעיר השכנה, ושאת הראשונות בנה יצרן אחד מנס ציונה.",
+  "b3": "אספתי כאן את מה שהצלחתי למצוא עליהן: איפה עמדו, מי בנה אותן, ומה עלה בגורלן. בהמשך אפשר גם לעלות על אחת.",
+  "towns_aria": "בחירת עיר",
+  "anchor": "איפה היא עגנה",
+  "hasph": "יש תמונה",
+  "tour_k": "סיור בתלת־ממד",
+  "tour_h": "לעלות עליה שוב",
+  "tour_p": "בניתי דגם של הספינה לפי התצלומים. אפשר להקיף אותה מבחוץ, או לעלות ולראות אותה מגובה של ילד.",
+  "view_aria": "נקודת מבט",
+  "v_out": "מבחוץ",
+  "v_kid": "בגובה של ילד",
+  "go": "עולים לסיפון",
+  "err": "הדפדפן הזה לא מצליח להציג תלת־ממד.",
+  "walk": "הולכים קדימה",
+  "note3d": "דגם להמחשה, לפי תצלומים. המידות לא נמדדו.",
+  "story_k": "הסיפור",
+  "story_h": "איך ספינה אחת הגיעה לכל הארץ",
+  "s1": "מאחורי הספינה עמד אדם אחד, יענקל׳ה פיינברג. החברה שלו, ג׳י.פי.איי, התחילה בתחילת שנות השבעים כיצרנית פיברגלס. בתחילת שנות השמונים היא עברה לעץ ולמתקני משחק.",
+  "s2": "הרעיון לספינה, כך סיפר פיינברג ל״מעריב״ בפברואר 1989, בא לו בפורים. התכנון נמשך שנה וחצי. הוא נשען על שרטוטים של ספינותיו של פרנסיס דרייק, יורד הים האנגלי מהמאה ה־16, ואת התוצאה רשם כמדגם.",
+  "s3": "הספינות נבנו במפעל בנס ציונה, מעץ אורן שהגיע מפינלנד. בבטן היו מחילות לזחילה. מעליהן סיפון, חבלים ושני תרנים. בחרטום חיכה טלסקופ, ומאחור הגה.",
+  "s4": "ביוני 1988 כבר עמדו ארבע: בקריית שמונה, בנצרת עילית, בדימונה ובאילת. בסוף אותו חודש הוזמנו גם ילדי גבעתיים לעלות על שלהם. עד פברואר 1989 קנו גם יבנה וראשון לציון. המחיר היה בערך 54,000 שקל, ועוד מע״מ.",
+  "s5": "מאז נזכרות ספינות דומות בעוד ועוד ערים, מנהריה ועד קריית מלאכי. לא מצאתי תיעוד שכולן יצאו מאותו מפעל. אבל מי שמסתכל בתצלומים מתקשה להבדיל ביניהן.",
+  "snap1_alt": "ספינת הפיראטים בדימונה, על הגוף שלט קפטיין הוק",
+  "snap1_cap": "דימונה, ״קפטיין הוק״",
+  "cr_dimona": "עיריית דימונה, אינסטגרם",
+  "snap2_alt": "ספינת הפיראטים בקריית שמונה, צילום ישן, בתי שיכון ברקע",
+  "snap2_cap": "קריית שמונה",
+  "cr_fb": "פורסם בקבוצת פייסבוק",
+  "end_k": "הסוף",
+  "end_h": "לאן הן נעלמו",
+  "k_fire": "נשרפה",
+  "k_removed": "פורקה או הוחלפה",
+  "k_unknown": "לא ידוע",
+  "y2006": "ברעות הספינה לא עומדת בתקן הבטיחות ומפורקת. שנה אחר כך תושבים מנסים להחזיר אותה.",
+  "y2016": "בגבעתיים הוצע להשקיע אותה בחול ולהפוך אותה לפינת ישיבה. בסוף היא הוחלפה בספינה חדשה.",
+  "y2025": "בכוכב יאיר מפרקים את הספינה, אולי האחרונה שעוד עמדה.",
+  "m_h": "איך זה נאסף",
+  "m1": "הרשימה נבנתה מעיתונות התקופה, מפרסומים של עיריות ומזיכרונות של תושבים בקבוצות פייסבוק. חלק מהספינות נשענות על זיכרון של אדם אחד, כך שייתכנו טעויות וייתכן שחסרות ערים.",
+  "m2": "היצרן מתועד רק לגבי הספינות הראשונות. לגבי השאר אני מניח שמדובר באותו דגם, לפי התיאורים והתצלומים, אבל אין לזה אישור.",
+  "m3": "הנקודות במפה מסמנות את העיר, לא את המקום המדויק בגן. כשאין תאריך או סוף ידוע, השארתי ריק.",
+  "m4": "הדגם בתלת־ממד הוא המחשה. הצורה לפי תצלומים, המידות לא נמדדו, והמיקום של ההגה, הטלסקופ והפתח לבטן הוא הערכה שלי.",
+  "m5": "עיתונות התקופה, מארכיון העיתונות של הספרייה הלאומית: מעריב, 20 בפברואר 1989. כותרת ראשית, 29 ביוני 1988. חדשות, 8 ביולי 1988. העיר, 1 בספטמבר 1989.",
+  "m6": "מקורות מאוחרים: <a href=\"https://www.ynet.co.il/articles/0,7340,L-3952684,00.html\">כתבה ב־ynet משנת 2010</a>, <a href=\"https://modiin.mynet.co.il/local_news/article/m_298784\">כתבה במקומון של מודיעין משנת 2015</a>, ועלון צור יגאל, גיליון 351.",
+  "sea": "הים התיכון",
+  "north": "צ",
+  "maptitle": "מפת הספינות",
+  "leg1": "כאן עמדה ספינה",
+  "leg2": "ויש ממנה תמונה",
+  "n_ships": "{n} ספינות",
+  "one_ship": "ספינה אחת",
+  "when": "מתי: ",
+  "fate": "הסוף: ",
+  "memory": "כל מה שיש עליה כרגע הוא זיכרון של מי שגדל שם.",
+  "count": "{n} ספינות ב־{t} ערים",
+  "fate_t": "לפחות {f} מתוך {n} הספינות נשרפו",
+  "fate_a": "{f} נשרפו, {r} פורקו או הוחלפו, על השאר לא ידוע",
+  "ship": {
+   "stops": [
+    [
+     "ההגה",
+     "מסובבים חזק. לאן שטים? זה פחות חשוב."
+    ],
+    [
+     "סל התצפית",
+     "הכי גבוה בספינה. מכאן כל הגן נראה קטן."
+    ],
+    [
+     "הטלסקופ",
+     "עומדים בחרטום ומחפשים יבשה באופק."
+    ],
+    [
+     "הסיפון",
+     "עולים בכבש מצד אחד, יורדים במגלשה מהצד השני."
+    ],
+    [
+     "בטן הספינה",
+     "חשוך וצר. זוחלים ממחילה למחילה."
+    ]
+   ],
+   "out": [
+    "הספינה",
+    "גוררים כדי להסתובב סביבה. לוחצים על מספר כדי לעלות."
+   ],
+   "wheel": "מסובבים את ההגה",
+   "scope_off": "מספיק להציץ",
+   "scope_on": "מציצים בטלסקופ",
+   "hint_out": "גוררים כדי להסתובב · גלגלת או צביטה כדי להתקרב",
+   "hint_nest": "גוררים כדי להביט סביב",
+   "hint_kid": "גוררים כדי להביט · חצים במקלדת או הכפתור כדי ללכת"
+  }
+ },
+ "en": {
+  "title": "Every Kid Thought the Ship Was Theirs",
+  "kick": "Israel, 1988",
+  "lead_alt": "The pirate ship in Migdal HaEmek, an old photo: a dark hull, two masts and crow's nests with red stripes",
+  "lead_cap": "Migdal HaEmek. The park at the entrance to town",
+  "cr_migdal": "Migdal HaEmek Municipality, Instagram",
+  "map_aria": "Map of Israel drawn as a treasure map, a dot for every town that had a ship",
+  "b1": "In the late 1980s a wooden pirate ship landed in the public park of more than twenty towns in Israel. Two masts, crow's nests, a steering wheel, and a belly you could crawl through.",
+  "b2": "Kids who grew up next to one called it \"our ship\". Hardly anyone knew that an almost identical ship stood in the next town too, or that the first ones came from a single maker in Ness Ziona.",
+  "b3": "Here is what I could find about them: where they stood, who built them, and what became of them. Further down, you can also climb aboard one.",
+  "towns_aria": "Pick a town",
+  "anchor": "Where she dropped anchor",
+  "hasph": "Has a photo",
+  "tour_k": "A tour in 3D",
+  "tour_h": "Climb aboard again",
+  "tour_p": "I built a model of the ship from the photos. You can walk around it from outside, or climb aboard and see it from a kid's height.",
+  "view_aria": "Point of view",
+  "v_out": "Outside",
+  "v_kid": "At kid height",
+  "go": "All aboard",
+  "err": "This browser can't show 3D.",
+  "walk": "Walk forward",
+  "note3d": "A model for illustration, based on photos. The sizes were not measured.",
+  "story_k": "The story",
+  "story_h": "How one ship reached the whole country",
+  "s1": "Behind the ship stood one man, Yankele Feinberg. His company, GPI, started in the early 1970s as a maker of fiberglass. In the early 1980s it moved to wood and play equipment.",
+  "s2": "The idea for the ship came to him at Purim, the Jewish holiday of costumes, Feinberg told the newspaper Maariv in February 1989. Planning took a year and a half. He worked from drawings of the ships of Francis Drake, the English seafarer of the 16th century, and registered the result as his design.",
+  "s3": "The ships were built at a factory in Ness Ziona, from pine that came from Finland. The belly held tunnels to crawl through. Above them were a deck, ropes and two masts. A telescope waited at the bow, and a steering wheel at the back.",
+  "s4": "By June 1988 four were already standing: in Kiryat Shmona, Nazareth Illit (today Nof HaGalil), Dimona and Eilat. At the end of that month the children of Givatayim were invited aboard theirs too. By February 1989 Yavne and Rishon LeZion had bought one as well. The price was about 54,000 shekels, plus VAT.",
+  "s5": "After that, similar ships turn up in town after town, from Nahariya to Kiryat Malachi. I found no record that they all came out of the same factory. But looking at the photos, it is hard to tell them apart.",
+  "snap1_alt": "The pirate ship in Dimona, a Captain Hook sign on the hull",
+  "snap1_cap": "Dimona, \"Captain Hook\"",
+  "cr_dimona": "Dimona Municipality, Instagram",
+  "snap2_alt": "The pirate ship in Kiryat Shmona, an old photo, housing blocks behind it",
+  "snap2_cap": "Kiryat Shmona",
+  "cr_fb": "Posted in a Facebook group",
+  "end_k": "The end",
+  "end_h": "Where did they go",
+  "k_fire": "Burned",
+  "k_removed": "Taken down or replaced",
+  "k_unknown": "Unknown",
+  "y2006": "In Reut the ship fails the safety standard and is taken down. A year later, residents try to bring it back.",
+  "y2016": "In Givatayim someone proposed sinking it into the sand and turning it into a seating area. In the end it was replaced by a new ship.",
+  "y2025": "In Kokhav Yair the ship is taken down. It may have been the last one still standing.",
+  "m_h": "How it was gathered",
+  "m1": "The list was built from newspapers of the time, from posts by town halls and from the memories of residents in Facebook groups. Some ships rest on one person's memory, so there may be mistakes, and towns may be missing.",
+  "m2": "The maker is documented only for the first ships. For the rest I assume it is the same model, going by the descriptions and photos, but nothing confirms it.",
+  "m3": "The dots on the map mark the town, not the exact spot in the park. Where there is no date or no known end, I left it blank.",
+  "m4": "The 3D model is an illustration. The shape follows photos, the sizes were not measured, and the spots of the wheel, the telescope and the doorway to the belly are my guess.",
+  "m5": "Newspapers of the time, from the newspaper archive of the National Library of Israel: Maariv, 20 February 1989. Koteret Rashit, 29 June 1988. Hadashot, 8 July 1988. Ha'ir, 1 September 1989. All in Hebrew.",
+  "m6": "Later sources: <a href=\"https://www.ynet.co.il/articles/0,7340,L-3952684,00.html\">a 2010 article on ynet</a>, <a href=\"https://modiin.mynet.co.il/local_news/article/m_298784\">a 2015 article in a Modi'in local paper</a>, and the Kokhav Yair local newsletter Tzur Yigal, issue 351. All in Hebrew.",
+  "sea": "Mediterranean Sea",
+  "north": "N",
+  "maptitle": "Map of the ships",
+  "leg1": "A ship stood here",
+  "leg2": "and there is a photo",
+  "n_ships": "{n} ships",
+  "one_ship": "One ship",
+  "when": "When: ",
+  "fate": "The end: ",
+  "memory": "For now, all there is about it is the memory of people who grew up there.",
+  "count": "{n} ships in {t} towns",
+  "fate_t": "At least {f} of the {n} ships burned",
+  "fate_a": "{f} burned, {r} taken down or replaced, the rest unknown",
+  "ship": {
+   "stops": [
+    [
+     "The wheel",
+     "Spin it hard. Where are we sailing? That matters less."
+    ],
+    [
+     "The crow's nest",
+     "The highest spot on the ship. From up here the whole park looks small."
+    ],
+    [
+     "The telescope",
+     "Stand at the bow and look for land on the horizon."
+    ],
+    [
+     "The deck",
+     "Up the ramp on one side, down the slide on the other."
+    ],
+    [
+     "The ship's belly",
+     "Dark and narrow. Crawl from tunnel to tunnel."
+    ]
+   ],
+   "out": [
+    "The ship",
+    "Drag to go around it. Tap a number to climb aboard."
+   ],
+   "wheel": "Spin the wheel",
+   "scope_off": "Enough peeking",
+   "scope_on": "Look through the telescope",
+   "hint_out": "Drag to turn · scroll or pinch to zoom",
+   "hint_nest": "Drag to look around",
+   "hint_kid": "Drag to look · arrow keys or the button to walk"
+  }
+ }
+}

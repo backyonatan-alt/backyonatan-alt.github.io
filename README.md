@@ -10,7 +10,7 @@ Interactive data stories.
 - [Frequent Flyers](https://yonatanback.com/flyers/): an NBA season in miles, and whether the travel costs wins.
 - [The Best Team Ever? Half of It.](https://yonatanback.com/windsurf/): Israel's Olympic windsurfing team since 1992, in Hebrew. Best ever for the women, not for the men.
 - [One Day in Five](https://yonatanback.com/winter/): how often a toddler in daycare gets sick in winter, in Hebrew. A simulated class of 16, Israeli RSV and flu weeks, and the studies behind it.
-- [Every Kid Thought the Ship Was Theirs](https://yonatanback.com/ships/): the wooden pirate ship playgrounds of 1988 Israel, in Hebrew. A map of 29 ships, the maker, how they ended, and a 3D ship to walk on.
+- [Every Kid Thought the Ship Was Theirs](https://yonatanback.com/ships/en/): the wooden pirate ship playgrounds of 1988 Israel, in English and [Hebrew](https://yonatanback.com/ships/). A map of 29 ships, the maker, how they ended, and a 3D ship to walk on.
 - [When Was Your Town Founded?](https://yonatanback.com/settlements/): every Jewish locality in Israel by founding year, 1870 to today, in Hebrew. A map you can play and search, eight period maps, and how settlement moved south.
 - [They Flipped Half a Street. Did It Help?](https://yonatanback.com/block/): King George Street in Tel Aviv went one-way and half of Shimshon Street was flipped, in Hebrew. A running simulation of one block, before and after.
 - [I Looked for a Garden for My Daughter. I Found What It Is Worth](https://yonatanback.com/geddes/): the block gardens of the 1925 Geddes plan for Tel Aviv, in Hebrew. A live map of 64 blocks and 29 gardens, and what a garden is worth in apartment prices.

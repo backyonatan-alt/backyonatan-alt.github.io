@@ -1,9 +1,10 @@
-# Renders ships/preview.png (Hebrew share image) and ships/card.png (English home row), 1200x630.
+# Renders ships/preview.png (Hebrew page) and ships/card.png (English page and English home row), 1200x630.
 # The picture is a frame of the 3D model in ship3d.html. Needs playwright, plus three@0.128 and the
 # @fontsource fonts from npm (paths below): python3 src/ships/og.py /path/to/node_modules
-import sys, os, base64
+import sys, os, base64, json
 from playwright.sync_api import sync_playwright
 here=os.path.dirname(os.path.abspath(__file__)); nm=sys.argv[1]
+STR=json.load(open(here+'/strings.json',encoding='utf8'))  # titles and kickers come from the page text
 three=open(f'{nm}/three/build/three.min.js','rb').read()
 def font(pkg,f): return 'data:font/woff2;base64,'+base64.b64encode(open(f'{nm}/@fontsource/{pkg}/files/{f}','rb').read()).decode()
 css=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};src:url({font(pkg,f'{pkg}-{sub}-{w}-normal.woff2')})}}" for fam,pkg,w in (('FR','frank-ruhl-libre',900),('AM','amatic-sc',700)) for sub in ('hebrew','latin'))
@@ -27,7 +28,7 @@ with sync_playwright() as p:
     for name,az in (('he',0.75),('en',0.75)):
         pg.evaluate(f'(()=>{{var o=__ship.orbit;o.auto=false;o.az={az};o.pol=1.2;o.r=21}})()'); pg.wait_for_timeout(1200)
         shots[name]='data:image/png;base64,'+base64.b64encode(pg.screenshot()).decode()
-    for out,name,kick,title,rtl in (('preview.png','he','ישראל, 1988','כל ילד היה בטוח שרק לו יש ספינה',True),('card.png','en','Israel, 1988','Every Kid Thought the Ship Was Theirs',False)):
+    for out,name,kick,title,rtl in (('preview.png','he',STR['he']['kick'],STR['he']['title'],True),('card.png','en',STR['en']['kick'],STR['en']['title'],False)):
         pg.set_content(html(shots[name],kick,title,rtl)); pg.wait_for_timeout(500)
         pg.screenshot(path=f'{here}/../../ships/{out}'); print('wrote',out)
     b.close()

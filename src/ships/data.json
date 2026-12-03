@@ -12,16 +12,29 @@
      "end": "fire",
      "photos": [
       "kiryat-shmona"
-     ]
+     ],
+     "en": {
+      "place": "HaEtzel Street",
+      "when": "Already standing in June 1988",
+      "fate": "Burned"
+     }
     },
     {
      "place": "רחוב טרומפלדור",
      "when": "",
      "fate": "נשרפה",
      "end": "fire",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Trumpeldor Street",
+      "when": "",
+      "fate": "Burned"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Kiryat Shmona"
+   }
   },
   {
    "town": "מעלות",
@@ -33,9 +46,17 @@
      "when": "",
      "fate": "פורקה, ובמקומה נבנה גן משחקים",
      "end": "removed",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Park HaSfina, Hebrew for Ship Park. The name is still in use",
+      "when": "",
+      "fate": "Taken down. A playground was built in its place"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Ma'alot"
+   }
   },
   {
    "town": "נהריה",
@@ -47,9 +68,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Nahariya"
+   }
   },
   {
    "town": "קריית מוצקין",
@@ -61,9 +90,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Kiryat Motzkin"
+   }
   },
   {
    "town": "קריית חיים",
@@ -75,9 +112,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "West Kiryat Haim, near the sea",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Kiryat Haim"
+   }
   },
   {
    "town": "חיפה",
@@ -89,9 +134,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Sha'ar HaAliya, the \"Ship Garden\"",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Haifa"
+   }
   },
   {
    "town": "קריית אתא",
@@ -103,9 +156,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Herzl Park. Some also remember Gan Katznelson",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Kiryat Ata"
+   }
   },
   {
    "town": "רכסים",
@@ -119,9 +180,17 @@
      "end": "unknown",
      "photos": [
       "rekhasim"
-     ]
+     ],
+     "en": {
+      "place": "Park Yonai, the \"Ship Garden\"",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Rekhasim"
+   }
   },
   {
    "town": "נוף הגליל",
@@ -133,9 +202,17 @@
      "when": "עמדה כבר ביוני 1988",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Then called Nazareth Illit",
+      "when": "Already standing in June 1988",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Nof HaGalil"
+   }
   },
   {
    "town": "מגדל העמק",
@@ -150,9 +227,17 @@
      "photos": [
       "migdal-1",
       "migdal-2"
-     ]
+     ],
+     "en": {
+      "place": "The park at the entrance to town, next to the rings climbing frame",
+      "when": "Residents remember it from 1988",
+      "fate": "Burned, as residents remember it"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Migdal HaEmek"
+   }
   },
   {
    "town": "עפולה עילית",
@@ -166,9 +251,17 @@
      "end": "fire",
      "photos": [
       "afula"
-     ]
+     ],
+     "en": {
+      "place": "Next to the Sportek sports park",
+      "when": "",
+      "fate": "Burned"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Afula Illit"
+   }
   },
   {
    "town": "כוכב יאיר",
@@ -180,9 +273,17 @@
      "when": "",
      "fate": "שרדה שריפה ב־2007. פורקה ב־2025, כי לא עמדה בתקן",
      "end": "removed",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "",
+      "when": "",
+      "fate": "Survived a fire in 2007. Taken down in 2025 for not meeting the standard"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Kokhav Yair"
+   }
   },
   {
    "town": "רעננה",
@@ -194,16 +295,29 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Gan Aliya, at the end of HaHistadrut Street",
+      "when": "",
+      "fate": ""
+     }
     },
     {
      "place": "״החורשה״",
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "\"The grove\"",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Ra'anana"
+   }
   },
   {
    "town": "עמנואל",
@@ -217,9 +331,17 @@
      "end": "unknown",
      "photos": [
       "emanuel"
-     ]
+     ],
+     "en": {
+      "place": "",
+      "when": "",
+      "fate": "Still standing in 2018"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Emanuel"
+   }
   },
   {
    "town": "אורנית",
@@ -231,9 +353,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Oranit"
+   }
   },
   {
    "town": "אריאל",
@@ -247,9 +377,17 @@
      "end": "fire",
      "photos": [
       "ariel"
-     ]
+     ],
+     "en": {
+      "place": "",
+      "when": "",
+      "fate": "Burned. A playground was built in its place"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Ariel"
+   }
   },
   {
    "town": "גבעתיים",
@@ -263,9 +401,17 @@
      "end": "removed",
      "photos": [
       "givatayim"
-     ]
+     ],
+     "en": {
+      "place": "Gan Rivka, then called Gan HaDarom",
+      "when": "Opened at the end of June 1988",
+      "fate": "Fenced off around 2014. Replaced by a new ship in spring 2016"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Givatayim"
+   }
   },
   {
    "town": "ראשון לציון",
@@ -277,16 +423,29 @@
      "when": "נקנתה עד פברואר 1989",
      "fate": "לא ברור אם היא עוד עומדת",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Next to the Hai-Kef zoo",
+      "when": "Bought by February 1989",
+      "fate": "Not clear whether it still stands"
+     }
     },
     {
      "place": "רמת אליהו",
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Ramat Eliyahu",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Rishon LeZion"
+   }
   },
   {
    "town": "רמלה",
@@ -298,9 +457,17 @@
      "when": "",
      "fate": "נשרפה. יש מי שזוכר שתי ספינות, השנייה אחרי שהראשונה נשרפה",
      "end": "fire",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Near the water tower",
+      "when": "",
+      "fate": "Burned. Some remember two ships, the second one after the first burned"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Ramla"
+   }
   },
   {
    "town": "רעות",
@@ -312,9 +479,17 @@
      "when": "לא לפני 1990",
      "fate": "פורקה בסביבות 2006, אחרי שלא עמדה בתקן הבטיחות",
      "end": "removed",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Park Ma'ale HaMor, the \"Pirate Park\", near the water tower",
+      "when": "Not before 1990",
+      "fate": "Taken down around 2006, after failing the safety standard"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Reut"
+   }
   },
   {
    "town": "יבנה",
@@ -326,9 +501,17 @@
      "when": "נקנתה עד פברואר 1989",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "",
+      "when": "Bought by February 1989",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Yavne"
+   }
   },
   {
    "town": "ירושלים",
@@ -340,9 +523,17 @@
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Katamonim, the \"Ship Garden\"",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Jerusalem"
+   }
   },
   {
    "town": "קריית מלאכי",
@@ -354,9 +545,17 @@
      "when": "",
      "fate": "הוצתה כמה פעמים, ואז נעלמה",
      "end": "fire",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "The city park",
+      "when": "",
+      "fate": "Set on fire several times, then gone"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Kiryat Malachi"
+   }
   },
   {
    "town": "דימונה",
@@ -370,9 +569,17 @@
      "end": "fire",
      "photos": [
       "dimona"
-     ]
+     ],
+     "en": {
+      "place": "Between the old central bus station and the Damari Center. The hull said \"Captain Hook\"",
+      "when": "Already standing in June 1988",
+      "fate": "Burned"
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Dimona"
+   }
   },
   {
    "town": "אילת",
@@ -386,16 +593,29 @@
      "end": "fire",
      "photos": [
       "eilat"
-     ]
+     ],
+     "en": {
+      "place": "The park opposite the Mor Center",
+      "when": "Already standing in June 1988",
+      "fate": "Burned"
+     }
     },
     {
      "place": "רחוב לוס אנג׳לס. ספינה קטנה יותר",
      "when": "",
      "fate": "",
      "end": "unknown",
-     "photos": []
+     "photos": [],
+     "en": {
+      "place": "Los Angeles Street. A smaller ship",
+      "when": "",
+      "fate": ""
+     }
     }
-   ]
+   ],
+   "en": {
+    "name": "Eilat"
+   }
   }
  ],
  "n": 29,
@@ -406,7 +626,12 @@
    "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_13983_Pirate_Ship_in_a_Givatayim_playground.JPG",
    "alt": "ספינת פיראטים מעץ בגן רבקה בגבעתיים, שני תרנים עם סלי תצפית וכבש עלייה",
    "w": 800,
-   "h": 598
+   "h": 598,
+   "en": {
+    "cap": "Givatayim, Gan Rivka, 2011",
+    "credit": "Photo: Dr. Avishai Teicher, PikiWiki, CC BY 2.5",
+    "alt": "A wooden pirate ship in Gan Rivka in Givatayim, two masts with crow's nests and a ramp up"
+   }
   },
   "migdal-1": {
    "cap": "מגדל העמק",
@@ -414,7 +639,12 @@
    "url": "https://www.instagram.com/p/DfZZHLPMTap/",
    "alt": "ספינת הפיראטים במגדל העמק, צילום ישן, סלי תצפית בפסים אדומים",
    "w": 800,
-   "h": 598
+   "h": 598,
+   "en": {
+    "cap": "Migdal HaEmek",
+    "credit": "Migdal HaEmek Municipality, Instagram",
+    "alt": "The pirate ship in Migdal HaEmek, an old photo, crow's nests with red stripes"
+   }
   },
   "migdal-2": {
    "cap": "מגדל העמק, מהצד השני",
@@ -422,7 +652,12 @@
    "url": "https://www.instagram.com/p/DHdKl02sWW0/",
    "alt": "ספינת הפיראטים במגדל העמק מזווית אחרת, אדם חולף לידה",
    "w": 800,
-   "h": 447
+   "h": 447,
+   "en": {
+    "cap": "Migdal HaEmek, from the other side",
+    "credit": "Migdal HaEmek Municipality, Instagram",
+    "alt": "The pirate ship in Migdal HaEmek from another angle, a man walking past"
+   }
   },
   "dimona": {
    "cap": "דימונה, ״קפטיין הוק״",
@@ -430,7 +665,12 @@
    "url": "https://www.instagram.com/p/C9l33TotwOf/",
    "alt": "ספינת הפיראטים בדימונה, על הגוף שלט קפטיין הוק",
    "w": 652,
-   "h": 652
+   "h": 652,
+   "en": {
+    "cap": "Dimona, \"Captain Hook\"",
+    "credit": "Dimona Municipality, Instagram",
+    "alt": "The pirate ship in Dimona, a Captain Hook sign on the hull"
+   }
   },
   "kiryat-shmona": {
    "cap": "קריית שמונה, רחוב האצ״ל",
@@ -438,7 +678,12 @@
    "url": "https://www.facebook.com/groups/642840429168951/posts/7056274594492137/",
    "alt": "ספינת הפיראטים בקריית שמונה, צילום ישן, בתי שיכון ברקע",
    "w": 800,
-   "h": 685
+   "h": 685,
+   "en": {
+    "cap": "Kiryat Shmona, HaEtzel Street",
+    "credit": "Posted in a Facebook group",
+    "alt": "The pirate ship in Kiryat Shmona, an old photo, housing blocks behind it"
+   }
   },
   "rekhasim": {
    "cap": "רכסים, גן האונייה",
@@ -446,7 +691,12 @@
    "url": "https://www.facebook.com/groups/524945757872717/posts/1501398343560782/",
    "alt": "ספינת הפיראטים ברכסים בין עצי אורן",
    "w": 800,
-   "h": 1026
+   "h": 1026,
+   "en": {
+    "cap": "Rekhasim, the Ship Garden",
+    "credit": "Posted in a Facebook group",
+    "alt": "The pirate ship in Rekhasim among pine trees"
+   }
   },
   "eilat": {
    "cap": "אילת, מול מרכז מור",
@@ -454,7 +704,12 @@
    "url": "https://www.facebook.com/groups/541959496157113/posts/2883164722036567/",
    "alt": "ספינת הפיראטים באילת, מרחוק, מעבר למדשאה ולדקלים",
    "w": 504,
-   "h": 490
+   "h": 490,
+   "en": {
+    "cap": "Eilat, opposite the Mor Center",
+    "credit": "Posted in a Facebook group",
+    "alt": "The pirate ship in Eilat, seen from afar past a lawn and palm trees"
+   }
   },
   "afula": {
    "cap": "עפולה עילית",
@@ -462,7 +717,12 @@
    "url": "https://www.facebook.com/afula.live/posts/1473501828137685/",
    "alt": "ספינת הפיראטים בעפולה עילית, שני תרנים ודגלים שחורים",
    "w": 800,
-   "h": 529
+   "h": 529,
+   "en": {
+    "cap": "Afula Illit",
+    "credit": "Afula Municipality, Facebook",
+    "alt": "The pirate ship in Afula Illit, two masts and black flags"
+   }
   },
   "ariel": {
    "cap": "אריאל",
@@ -470,7 +730,12 @@
    "url": "",
    "alt": "ספינת הפיראטים באריאל, צילום ישן: גוף עץ כהה עם קישוטים ירוקים, כבש עלייה, סולמות חבלים וילדים משחקים בחול",
    "w": 1070,
-   "h": 798
+   "h": 798,
+   "en": {
+    "cap": "Ariel",
+    "credit": "Photo courtesy of Mor Blau",
+    "alt": "The pirate ship in Ariel, an old photo: a dark wooden hull with green trim, a ramp, rope ladders and children playing in the sand"
+   }
   },
   "emanuel": {
    "cap": "עמנואל, 2018",
@@ -478,7 +743,12 @@
    "url": "https://www.emanuel.muni.il/galleries/26/",
    "alt": "ספינת משחקים מעץ בעמנואל, עם מגלשות ורשתות חבלים",
    "w": 800,
-   "h": 533
+   "h": 533,
+   "en": {
+    "cap": "Emanuel, 2018",
+    "credit": "Emanuel Local Council",
+    "alt": "A wooden play ship in Emanuel, with slides and rope nets"
+   }
   }
  },
  "album": [
