@@ -58,7 +58,7 @@ STORIES = [
        b_en='How often a toddler in daycare gets sick in winter, when it peaks, and whether it pays off later. A simulated class of 16, run through one winter.',
        t_he='יום אחד מכל חמישה',
        b_he='כמה פעמים פעוט בגן חולה בחורף, מתי זה בשיא, והאם זה משתלם אחר כך. גן מדומה של 16 ילדים, לאורך חורף אחד.'),
-  dict(slug='windsurf', lang='he', img_en='windsurf/card.png', img_he='windsurf/preview.png',
+  dict(slug='windsurf', lang='he', langs=['he', 'en'], paths={'en': 'windsurf/en/'}, img_en='windsurf/card.png', img_he='windsurf/preview.png',
        alt='Title card: The Best Team Ever? Half of It. Every Israeli windsurfing result since 1992 on one chart',
        t_en='The Best Team Ever? Half of It.',
        b_en="Israel's Olympic windsurfers, 1992-2026: best ever for the women, not for the men. 1,224 results, one chart.",
