@@ -95,14 +95,17 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 
 - Bilingual (3 Dec 2026): Yonatan asked for a full English version too, and to follow the site's new language setup.
   The home page became bilingual the same day (English at `/`, Hebrew at `/he/`), so this article follows it:
-  English at `/forecast/`, Hebrew at `/forecast/he/`, a language switch at the top of each, hreflang links,
-  the back link going to the home page of the same language. First article built this way.
+  Addresses follow the Languages section of CLAUDE.md (added the same day, settlements is the model): the original
+  language at `/forecast/` (Hebrew), the other at `/forecast/en/` (English), a language link at the top of each,
+  hreflang links, "All stories" going to `/he/` from the Hebrew page and `/` from the English one. An earlier draft
+  of this build had it the other way round (English at `/forecast/`); that was wrong and is fixed.
+  The chart texts are read as `T.key` here, not `S.key`, because `S` is already the summary data in this page.
   `page.html` is now a template with `{{key}}` tokens and no text; all text is in `strings.json` (Hebrew and English,
   `js` for chart texts). `build.py` writes `draft.html` (Hebrew) and `draft-en.html` (English), or with `site` both
   site pages. The CSS uses logical properties so one sheet serves both directions. Stations carry an English name.
-- To do at go-live for the bilingual part: `src/home/build.py` gives each story one language. This story needs each
-  home page to link to its own language version with no "in Hebrew / באנגלית" tag. Share images in both languages
-  (`forecast/preview.png` English, `forecast/he/preview.png` Hebrew). Not done, needs Yonatan's go.
+- To do at go-live for the bilingual part: in `STORIES` in `src/home/build.py` add the story with `langs=['he','en']` and
+  `paths={'en': 'forecast/en/'}`, and add forecast to the "In both languages" list in CLAUDE.md. Share images in both languages
+  (`forecast/preview.png` Hebrew, `forecast/card.png` English, as the Languages section says). Not done, needs Yonatan's go.
 - Bug found and fixed while doing this: the storm-by-storm chart had lost its startup lines in the map rework and
   was empty. The page check now fails on any empty chart title or number.
 

@@ -3,8 +3,8 @@
 #   strings.json  every text in Hebrew and English ('js' holds the texts the charts use)
 #   data.json, grid.json, ../settlements/map.json  the data
 # python3 src/forecast/build.py        -> draft.html (Hebrew) and draft-en.html (English): local previews, no analytics
-# python3 src/forecast/build.py site   -> forecast/index.html (English) and forecast/he/index.html (Hebrew),
-#                                         like the home page: English at the address, Hebrew under he/. Needs Yonatan's go.
+# python3 src/forecast/build.py site   -> forecast/index.html (Hebrew, the original) and forecast/en/index.html (English),
+#                                         per the Languages section of CLAUDE.md. Needs Yonatan's go.
 import os, sys, json, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
@@ -14,9 +14,9 @@ for tag, f in (('/*DATA*/', 'data.json'), ('/*GRID*/', 'grid.json'), ('/*MAP*/',
     t = open(f, encoding='utf8').read(); json.loads(t); assert tpl.count(tag) == 1; tpl = tpl.replace(tag, t, 1)
 U = 'https://yonatanback.com/forecast/'
 META = {
- 'en': dict(url=U, locale='en_US', img=U + 'preview.png',
+ 'en': dict(url=U + 'en/', locale='en_US', img=U + 'card.png',
             desc='Almost every weather forecast rests on the same handful of global models. Four of them, one an AI, against the rain that fell in Israel in the winter of 2025-26: who knew about the storm a week ahead, on a map you can play.'),
- 'he': dict(url=U + 'he/', locale='he_IL', img=U + 'he/preview.png',
+ 'he': dict(url=U, locale='he_IL', img=U + 'preview.png',
             desc='כמעט כל תחזית מזג אוויר נשענת על אותו קומץ מודלים עולמיים. ארבעה מהם, אחד מהם AI, מול הגשם שירד בישראל בחורף 2025-26: מי ידע על הסערה שבוע מראש, במפה שאפשר לנגן.'),
 }
 def render(lang):
@@ -24,7 +24,7 @@ def render(lang):
     other = 'he' if lang == 'en' else 'en'
     s.update(lang=lang, dir='rtl' if lang == 'he' else 'ltr', other=other, other_label='עברית' if other == 'he' else 'English')
     if SITE:
-        s.update(home='../' if lang == 'en' else '../../he/', other_href='he/' if lang == 'en' else '../')
+        s.update(home='../../' if lang == 'en' else '../he/', other_href='../' if lang == 'en' else 'en/')
     else:
         s.update(home='/' if lang == 'en' else '/he/', other_href='draft.html' if lang == 'en' else 'draft-en.html')
     page = tpl
@@ -36,9 +36,8 @@ def render(lang):
         m = META[lang]; T = s['title']
         meta = f'''<meta name="description" content="{m['desc']}">
 <link rel="canonical" href="{m['url']}">
-<link rel="alternate" hreflang="en" href="{U}">
-<link rel="alternate" hreflang="he" href="{U}he/">
-<link rel="alternate" hreflang="x-default" href="{U}">
+<link rel="alternate" hreflang="he" href="{U}">
+<link rel="alternate" hreflang="en" href="{U}en/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{m['url']}">
 <meta property="og:title" content="{T}">
@@ -59,7 +58,7 @@ def render(lang):
         page = page.replace(anchor, anchor + meta, 1)
         a = f'<span class="proto">{s["draft"]}</span>\n'; assert a in page; page = page.replace(a, '')
     return page
-OUT = {'en': '../../forecast/index.html', 'he': '../../forecast/he/index.html'} if SITE else {'en': 'draft-en.html', 'he': 'draft.html'}
+OUT = {'he': '../../forecast/index.html', 'en': '../../forecast/en/index.html'} if SITE else {'en': 'draft-en.html', 'he': 'draft.html'}
 for lang, path in OUT.items():
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     page = render(lang); open(path, 'w', encoding='utf8').write(page); print('wrote', path, len(page))
