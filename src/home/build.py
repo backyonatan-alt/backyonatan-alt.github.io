@@ -64,7 +64,7 @@ STORIES = [
        b_en="Israel's Olympic windsurfers, 1992-2026: best ever for the women, not for the men. 1,224 results, one chart.",
        t_he='הנבחרת הכי טובה שהייתה לנו? חצי ממנה.',
        b_he='גולשי הרוח האולימפיים של ישראל, 1992-2026: הכי טובים אי פעם אצל הנשים, לא אצל הגברים. 1,224 תוצאות, גרף אחד.'),
-  dict(slug='flyers', lang='en', img_en='flyers/preview.png', img_he='flyers/preview.png',
+  dict(slug='flyers', lang='en', langs=['en', 'he'], paths={'he': 'flyers/he/'}, img_en='flyers/preview.png', img_he='flyers/he/preview.png',
        alt='Frequent Flyers title card: a map of the United States covered with the flight routes of all 30 NBA teams',
        t_en='Frequent Flyers',
        b_en='An NBA team flies 45,000 miles a season. Watch all 30 do it on one animated map, then see what the miles actually cost.',
