@@ -109,6 +109,13 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 - Bug found and fixed while doing this: the storm-by-storm chart had lost its startup lines in the map rework and
   was empty. The page check now fails on any empty chart title or number.
 
+- Share images: `og.js` renders `preview.png` (Hebrew) and `card.png` (English) from the built drafts, dark, with
+  the two maps a week before the 26-29 December storm and the two percentages read from the page. Shown to Yonatan
+  3 Dec 2026, not yet approved, not yet in `/forecast/`.
+- Home row: the proposed `STORIES` entry is in `home_row.txt` (both languages). Tried in a scratch copy of the site,
+  both home pages build and link to the right version. Not added to `src/home/build.py` yet, needs his go.
+- Yonatan approved the Hebrew and English text (3 Dec 2026). Open: which of the four charts under the map stay.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
