@@ -1,42 +1,65 @@
-# Builds the forecast article from page.html + data.json.
-# python3 src/forecast/build.py        -> src/forecast/draft.html (local preview, draft label, no analytics)
-# python3 src/forecast/build.py site   -> forecast/index.html (analytics, share tags). Needs Yonatan's go first.
-import os, sys, json
+# Builds the forecast article in two languages from one template.
+#   page.html     the template: layout, charts and map code, with {{key}} tokens and no text of its own
+#   strings.json  every text in Hebrew and English ('js' holds the texts the charts use)
+#   data.json, grid.json, ../settlements/map.json  the data
+# python3 src/forecast/build.py        -> draft.html (Hebrew) and draft-en.html (English): local previews, no analytics
+# python3 src/forecast/build.py site   -> forecast/index.html (English) and forecast/he/index.html (Hebrew),
+#                                         like the home page: English at the address, Hebrew under he/. Needs Yonatan's go.
+import os, sys, json, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-page = open('page.html', encoding='utf8').read()
-data = open('data.json', encoding='utf8').read(); json.loads(data)
-assert page.count('/*DATA*/') == 1
-page = page.replace('/*DATA*/', data, 1)
-for tag, f in (('/*GRID*/', 'grid.json'), ('/*MAP*/', '../settlements/map.json')):
-    t = open(f, encoding='utf8').read(); json.loads(t); assert page.count(tag) == 1; page = page.replace(tag, t, 1)
-if len(sys.argv) < 2 or sys.argv[1] != 'site':
-    open('draft.html', 'w', encoding='utf8').write(page); print('wrote draft.html', len(page)); sys.exit()
-T = "מי ידע שיירד גשם?"
-D = "ארבעה מודלים של מזג אוויר מול הגשם שירד בישראל בחורף 2025-26. אחד מהם הוא AI. מי ידע על הסערה שבוע מראש, ולמה כולם מפספסים את ירושלים."
-U = "https://yonatanback.com/forecast/"
-meta = f'''<meta name="description" content="{D}">
-<link rel="canonical" href="{U}">
+SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
+tpl = open('page.html', encoding='utf8').read()
+STR = json.load(open('strings.json', encoding='utf8'))
+for tag, f in (('/*DATA*/', 'data.json'), ('/*GRID*/', 'grid.json'), ('/*MAP*/', '../settlements/map.json')):
+    t = open(f, encoding='utf8').read(); json.loads(t); assert tpl.count(tag) == 1; tpl = tpl.replace(tag, t, 1)
+U = 'https://yonatanback.com/forecast/'
+META = {
+ 'en': dict(url=U, locale='en_US', img=U + 'preview.png',
+            desc='Almost every weather forecast rests on the same handful of global models. Four of them, one an AI, against the rain that fell in Israel in the winter of 2025-26: who knew about the storm a week ahead, on a map you can play.'),
+ 'he': dict(url=U + 'he/', locale='he_IL', img=U + 'he/preview.png',
+            desc='כמעט כל תחזית מזג אוויר נשענת על אותו קומץ מודלים עולמיים. ארבעה מהם, אחד מהם AI, מול הגשם שירד בישראל בחורף 2025-26: מי ידע על הסערה שבוע מראש, במפה שאפשר לנגן.'),
+}
+def render(lang):
+    s = dict(STR[lang]); js = s.pop('js')
+    other = 'he' if lang == 'en' else 'en'
+    s.update(lang=lang, dir='rtl' if lang == 'he' else 'ltr', other=other, other_label='עברית' if other == 'he' else 'English')
+    if SITE:
+        s.update(home='../' if lang == 'en' else '../../he/', other_href='he/' if lang == 'en' else '../')
+    else:
+        s.update(home='/' if lang == 'en' else '/he/', other_href='draft.html' if lang == 'en' else 'draft-en.html')
+    page = tpl
+    assert page.count('/*STR*/') == 1; page = page.replace('/*STR*/', json.dumps(js, ensure_ascii=False), 1)
+    missing = set(re.findall(r'\{\{(\w+)\}\}', page)) - set(s)
+    assert not missing, missing
+    page = re.sub(r'\{\{(\w+)\}\}', lambda m: s[m.group(1)], page)
+    if SITE:
+        m = META[lang]; T = s['title']
+        meta = f'''<meta name="description" content="{m['desc']}">
+<link rel="canonical" href="{m['url']}">
+<link rel="alternate" hreflang="en" href="{U}">
+<link rel="alternate" hreflang="he" href="{U}he/">
+<link rel="alternate" hreflang="x-default" href="{U}">
 <meta property="og:type" content="article">
-<meta property="og:url" content="{U}">
+<meta property="og:url" content="{m['url']}">
 <meta property="og:title" content="{T}">
-<meta property="og:description" content="{D}">
-<meta property="og:image" content="{U}preview.png">
+<meta property="og:description" content="{m['desc']}">
+<meta property="og:image" content="{m['img']}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="he_IL">
+<meta property="og:locale" content="{m['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{T}">
-<meta name="twitter:description" content="{D}">
-<meta name="twitter:image" content="{U}preview.png">
+<meta name="twitter:description" content="{m['desc']}">
+<meta name="twitter:image" content="{m['img']}">
 <meta name="theme-color" content="#f6f3ec">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 '''
-anchor = f'<title>{T}</title>\n'
-assert anchor in page
-page = page.replace(anchor, anchor + meta, 1)
-page = page.replace('<span class="proto">טיוטה</span>\n', '')
-page = page.replace('<a class="back" href="/">→ All stories</a>', '<a class="back" href="../">&larr; All stories</a>')
-assert 'href="../">&larr; All stories' in page and 'class="proto">' not in page
-os.makedirs('../../forecast', exist_ok=True)
-open('../../forecast/index.html', 'w', encoding='utf8').write(page); print('wrote forecast/index.html', len(page))
+        anchor = f'<title>{T}</title>\n'; assert anchor in page
+        page = page.replace(anchor, anchor + meta, 1)
+        a = f'<span class="proto">{s["draft"]}</span>\n'; assert a in page; page = page.replace(a, '')
+    return page
+OUT = {'en': '../../forecast/index.html', 'he': '../../forecast/he/index.html'} if SITE else {'en': 'draft-en.html', 'he': 'draft.html'}
+for lang, path in OUT.items():
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    page = render(lang); open(path, 'w', encoding='utf8').write(page); print('wrote', path, len(page))

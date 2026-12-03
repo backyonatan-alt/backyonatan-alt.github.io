@@ -93,6 +93,19 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   then "בדקתי ארבעה מהם מול הגשם שירד כאן בחורף שעבר. אחד מהם הוא AI." He first wrote "the same four models";
   that is not accurate (there are more global models, four were tested), so it says "קומץ". The map follows, then Byron.
 
+- Bilingual (3 Dec 2026): Yonatan asked for a full English version too, and to follow the site's new language setup.
+  The home page became bilingual the same day (English at `/`, Hebrew at `/he/`), so this article follows it:
+  English at `/forecast/`, Hebrew at `/forecast/he/`, a language switch at the top of each, hreflang links,
+  the back link going to the home page of the same language. First article built this way.
+  `page.html` is now a template with `{{key}}` tokens and no text; all text is in `strings.json` (Hebrew and English,
+  `js` for chart texts). `build.py` writes `draft.html` (Hebrew) and `draft-en.html` (English), or with `site` both
+  site pages. The CSS uses logical properties so one sheet serves both directions. Stations carry an English name.
+- To do at go-live for the bilingual part: `src/home/build.py` gives each story one language. This story needs each
+  home page to link to its own language version with no "in Hebrew / באנגלית" tag. Share images in both languages
+  (`forecast/preview.png` English, `forecast/he/preview.png` Hebrew). Not done, needs Yonatan's go.
+- Bug found and fixed while doing this: the storm-by-storm chart had lost its startup lines in the map rework and
+  was empty. The page check now fails on any empty chart title or number.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,

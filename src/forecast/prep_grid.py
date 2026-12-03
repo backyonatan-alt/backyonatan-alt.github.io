@@ -18,7 +18,7 @@ for r in it:
     if not d.get('קואורדינטות'): continue
     s = str(int(d['קואורדינטות'])); lon, lat = itm.transform(int(s[:6]), int(s[6:]))
     for k in (d.get('תעתיק'), d.get('שם יישוב באנגלית')):
-        if k: loc.setdefault(norm(str(k)), (round(lat, 3), round(lon, 3), d['שם יישוב'].strip()))
+        if k: loc.setdefault(norm(str(k)), (round(lat, 3), round(lon, 3), d['שם יישוב'].strip(), str(d.get('שם יישוב באנגלית') or d.get('תעתיק') or '').strip().title()))
 ALIAS = {'Jerusalem': 'JERUSALEM', 'Jerusalem Center': 'JERUSALEM', 'Tel Aviv Coast': 'TEL AVIV - YAFO', 'Beer Sheva': "BE'ER SHEVA",
          'Haifa (Port)': 'HAIFA', 'Zefat Har Kenaan': 'ZEFAT', 'Afula Nir HaEmek': 'AFULA', 'Eilat': 'ELAT',
          'Rishon Lezion': 'RISHON LEZIYYON', 'Zichron Yaakov': "ZIKHRON YA'AQOV", 'Ashkelon Port': 'ASHQELON', 'Ashkelon': 'ASHQELON',
@@ -35,7 +35,7 @@ out = {}; dropped = collections.Counter()
 st = collections.defaultdict(list)
 for r in csv.DictReader(open(os.path.join(H, 'data', 'ims_event_stations.csv'))):
     k = norm(ALIAS.get(r['station'], r['station']))
-    if k in loc: st[r['event']].append([loc[k][2], loc[k][0], loc[k][1], float(r['rain_mm'])])
+    if k in loc: st[r['event']].append([loc[k][2], loc[k][0], loc[k][1], float(r['rain_mm']), loc[k][3]])   # Hebrew name, lat, lon, mm, English name
     else: dropped[r['station']] += 1
 for ev, (f, a, b) in EV.items():
     o = dict(stations=st[ev], f={})
