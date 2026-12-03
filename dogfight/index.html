@@ -566,13 +566,14 @@ function Stage(canvas){
   const ctex=new T.CanvasTexture(cv),cmat=new T.SpriteMaterial({map:ctex,transparent:true,depthWrite:false,color:P.cloud[0],opacity:P.cloud[1]}),clouds=new T.Group();let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   for(let i=0;i<18;i++){const sp=new T.Sprite(cmat),a=rnd()*6.283,d=50+rnd()*200,wd=50+rnd()*80;sp.position.set(Math.cos(a)*d,1.5+rnd()*3,Math.sin(a)*d);sp.scale.set(wd,wd*.2,1);clouds.add(sp)}
   S.add(clouds);
-  let w=0,h=0,R=null;
+  let w=0,h=0,R=null,used=false,io=null;
   const st={S,cam,live:false,dirty:true,ctex,get aspect(){return w/h||1},get w(){return w},get h(){return h},
-    show(){if(!R){R=new T.WebGLRenderer({canvas,antialias:true,alpha:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));w=h=0;st.dirty=true}},
+    show(){if(!R){if(used){const nc=canvas.cloneNode(false);canvas.replaceWith(nc);io.unobserve(canvas);canvas=nc;io.observe(nc)}used=true;R=new T.WebGLRenderer({canvas,antialias:true,alpha:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));w=h=0;st.dirty=true}},
     hide(){if(R){R.dispose();R.forceContextLoss();R=null}},
     size(){const cw=canvas.clientWidth,ch=canvas.clientHeight;if(R&&cw&&ch&&(cw!==w||ch!==h)){w=cw;h=ch;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();st.dirty=true}},
     draw(){if(R){R.render(S,cam);st.dirty=false}}};
-  new IntersectionObserver(e=>{st.live=e[0].isIntersecting;if(st.live)st.show();else st.hide()},{rootMargin:'160px'}).observe(canvas);
+  // A canvas whose context was lost cannot get a new one, so each return to the screen gets a fresh canvas.
+  io=new IntersectionObserver(e=>{st.live=e[e.length-1].isIntersecting;if(st.live)st.show();else st.hide()},{rootMargin:'160px'});io.observe(canvas);
   stages.push(st);return st;
 }
 function ribbon(Pts,Rs,wd){
