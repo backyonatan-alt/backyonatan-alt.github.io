@@ -16,6 +16,12 @@ SITE = 'https://yonatanback.com/'
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='forecast', lang='he', langs=['he', 'en'], paths={'en': 'forecast/en/'}, img_en='forecast/card.png', img_he='forecast/preview.png',
+       alt='Title card: Who Knew It Would Rain? Two dark maps of Israel a week before a storm: the AI model already shows the rain, the physics model is almost empty',
+       t_en='Who Knew It Would Rain?',
+       b_en='Almost every weather forecast rests on the same handful of global models. Four of them, one an AI, against the rain that fell in Israel last winter. Play the map: a week before the storm, the AI model already saw most of the rain.',
+       t_he='מי ידע שיירד גשם?',
+       b_he='כמעט כל תחזית מזג אוויר נשענת על אותו קומץ מודלים עולמיים. ארבעה מהם, אחד מהם AI, מול הגשם שירד בארץ בחורף שעבר. מפה שאפשר לנגן: שבוע לפני הסערה, מודל ה-AI כבר ראה את רוב הגשם.'),
   dict(slug='geddes', lang='he', img_en='geddes/card.png', img_he='geddes/preview.png',
        alt='Title card: I Looked for a Garden for My Daughter. I Found What It Is Worth. A map of central Tel Aviv with the blocks of the 1925 Geddes plan in orange and their small gardens in green',
        t_en='I Looked for a Garden for My Daughter. I Found What It Is Worth',

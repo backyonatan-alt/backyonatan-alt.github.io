@@ -65,7 +65,7 @@
   "meth_h": "איך זה נעשה",
   "meth1": "תחזיות: ארכיון Open-Meteo, ארבעה מודלים (IFS ו-AIFS האירופיים, GFS האמריקאי, ICON הגרמני). גשם נמדד: סיכומי השירות המטאורולוגי.",
   "meth2": "חורף אחד, חמש סערות, שלוש ערים. מספיק כדי לראות כיוון, לא כדי להכריע.",
-  "meth3": "המודלים חוזים ריבוע של כ-25 ק\"מ והתחנה מודדת נקודה אחת. האמריקאי והגרמני נבדקו עד 4 ימים מראש.",
+  "meth3": "המודלים חוזים ריבוע של כ-25 ק\"מ והתחנה מודדת נקודה אחת. המפה מחליקה בין הריבועים, וכל תחנה מסומנת במרכז היישוב שלה. האמריקאי והגרמני נבדקו עד 4 ימים מראש.",
   "js": {
    "EV": {
     "Nov 13-16": "13-16 בנובמבר",
@@ -164,7 +164,7 @@
   "meth_h": "How this was done",
   "meth1": "Forecasts: the Open-Meteo archive, four models (the European IFS and AIFS, the American GFS, the German ICON). Measured rain: summaries by the Israel Meteorological Service.",
   "meth2": "One winter, five storms, three cities. Enough to see a direction, not to settle it.",
-  "meth3": "The models forecast a square about 25 km wide and a station measures one point. The American and German models were checked up to 4 days ahead.",
+  "meth3": "The models forecast a square about 25 km wide and a station measures one point. The map blends between the squares, and each station is drawn at the centre of its town. The American and German models were checked up to 4 days ahead.",
   "js": {
    "EV": {
     "Nov 13-16": "13-16 November",

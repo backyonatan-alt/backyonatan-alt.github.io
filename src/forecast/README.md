@@ -121,6 +121,9 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   So the page has three figures: the map, A, D. Do not bring B or C back.
 - `check_page.js` checks both drafts (overflow, errors, empty texts, the charts actually drawn). Run it after any change.
 
+- LIVE (3 Dec 2026): Yonatan gave the go. Published at `/forecast/` (Hebrew) and `/forecast/en/` (English), with both
+  share images, the home row in both languages and re-rendered home share images. No reel yet.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
