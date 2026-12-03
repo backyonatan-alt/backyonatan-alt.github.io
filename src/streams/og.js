@@ -9,7 +9,7 @@ let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=
 // the page without anything fetched from the network, with the fonts inlined
 const page=fs.readFileSync(path.join(OUT,'index.html'),'utf8').replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'').replace('</head>','<style>'+FF+'</style></head>');
 const T={he:{dir:'rtl',k:'סיפור בנתונים · מפה חיה',t:'לאן הולך<br>הגשם שלכם?',s:p=>'כמעט חצי מהארץ, '+p+' מהשטח, זורם פנימה אל ים המלח. געו במפה וראו לאן המים הולכים.',key:['לים המלח','לים התיכון']},
-         en:{dir:'ltr',k:'DATA STORY · IN HEBREW',t:'Where Does<br>Your Rain Go?',s:p=>'Tap anywhere in Israel and follow a raindrop to its sea. '+p+' of the land drains inland, to the Dead Sea.',key:['to the Dead Sea','to the Mediterranean']}};
+         en:{dir:'ltr',k:'DATA STORY · ISRAEL',t:'Where Does<br>Your Rain Go?',s:p=>'Tap anywhere in Israel and follow a raindrop to its sea. '+p+' of the land drains inland, to the Dead Sea.',key:['to the Dead Sea','to the Mediterranean']}};
 function html(L,img,pct){const c=T[L],side=c.dir==='rtl'?'right':'left',other=c.dir==='rtl'?'left':'right';
  return `<!doctype html><html dir="${c.dir}"><head><meta charset="utf-8"><style>${FF}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#060a13;color:#e8edf6;font-family:Heebo;position:relative;overflow:hidden}

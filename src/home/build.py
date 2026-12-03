@@ -22,7 +22,7 @@ STORIES = [
        b_en='In 1925 every block in Tel Aviv was promised a small garden. 27 of 64 got one. A live map of the blocks, and what a garden adds to the price of an apartment: 5.5% if you live right on it, nothing a few steps away.',
        t_he='חיפשתי גינה ללכת אליה עם הילדה. מצאתי כמה היא שווה',
        b_he='ב-1925 הובטחה לכל בלוק בתל אביב גינה קטנה. 27 מתוך 64 קיבלו אחת. מפה חיה של הבלוקים, וכמה גינה מוסיפה למחיר דירה: 5.5% אם גרים ממש עליה, כלום כמה צעדים משם.'),
-  dict(slug='streams', lang='he', img_en='streams/card.png', img_he='streams/preview.png',
+  dict(slug='streams', lang='he', langs=['he', 'en'], paths={'en': 'streams/en/'}, img_en='streams/card.png', img_he='streams/preview.png',
        alt='Title card: Where Does Your Rain Go? A dark map of Israel with every stream drawn in the color of the sea it ends in: blue for the Mediterranean, pink for the Dead Sea',
        t_en='Where Does Your Rain Go?',
        b_en='Tap anywhere in Israel, or search a town, and follow a raindrop downstream to its sea. Almost half the land never reaches the Mediterranean: it drains inland, to the Dead Sea.',

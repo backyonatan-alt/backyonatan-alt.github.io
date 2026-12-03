@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>לאן הולך הגשם שלכם?</title>
+<title>{{title}}
 <!--HEAD-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:18px;line-height:1.6}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
-.back{display:inline-block;margin:16px 0 6px;color:var(--mute);text-decoration:none;font-size:14px;direction:ltr}
+.back{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 6px;font-size:14px;direction:ltr}
+.back a{color:var(--mute);text-decoration:none}
+.back .lang{font-weight:700;color:var(--txt);border:1px solid #33405a;border-radius:4px;padding:2px 9px}
+.back .lang:hover{border-color:var(--txt)}
 h1{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:54px;line-height:1.08;margin:6px 0 10px}
 .lede{font-size:20px;max-width:640px;margin:0 0 18px}
 .stage{background:var(--bg);color:var(--txt);border-radius:12px;padding:20px;display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:30px;align-items:start}
@@ -26,7 +29,7 @@ h2 em{font-style:normal;color:var(--dead)}
 .key{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
 .key li{display:grid;grid-template-columns:11.5em 1fr 2.6em;gap:10px;align-items:center;font-size:16px;color:#c9d1df}
 .key .bar{height:9px;border-radius:2px;box-shadow:0 0 10px currentColor;background:currentColor;justify-self:start}
-.key b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--txt);text-align:left}
+.key b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--txt);text-align:end}
 .find{display:flex;gap:8px;margin:0 0 14px}
 .find input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px solid #33405a;border-radius:8px;background:#0f1626;color:var(--txt)}
 .find input::placeholder{color:#6f7a8f}
@@ -66,7 +69,7 @@ body.hero .note,body.hero .proto{margin-inline:max(20px,calc(50vw - 540px))}
 .bars .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
 .bars .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}.bars .lg span{display:flex;align-items:center;gap:6px}.bars .lg i{width:11px;height:11px;border-radius:2px}
 .trips{border-top:2px solid var(--ink);margin-top:14px}
-.trips button{display:grid;grid-template-columns:7.2em 10em 4.4em 1fr;gap:8px;align-items:baseline;width:100%;text-align:right;font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:9px 2px;cursor:pointer;color:var(--ink)}
+.trips button{display:grid;grid-template-columns:7.2em 10em 4.4em 1fr;gap:8px;align-items:baseline;width:100%;text-align:start;font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:9px 2px;cursor:pointer;color:var(--ink)}
 .trips button:hover{background:#f6f6f6}
 .trips .d{font-weight:700}.trips .k{font-variant-numeric:tabular-nums}.trips .v{font-size:14px;color:var(--mute)}
 body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
@@ -86,64 +89,65 @@ body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="/">← All stories</a>
-<h1>לאן הולך הגשם שלכם?</h1>
-<p class="lede">טיפת גשם שנופלת בירושלים יכולה להגיע לשני ימים שונים. תלוי באיזה צד של הרחוב היא נפלה. געו במפה, או חפשו יישוב, וראו לאן המים זורמים משם.</p>
+<div class="back"><a class="all" href="/">← All stories</a><a class="lang" href="{{alt_href}}" lang="{{alt_lang}}">{{alt_label}}</a></div>
+{{h1}}
+<p class="lede">{{lede}}</p>
 <div class="stage">
- <div class="mapbox" id="mapbox"><canvas id="base"></canvas><canvas id="anim"></canvas><canvas id="top"></canvas><button class="replay" id="replay" type="button">נגנו שוב</button></div>
+ <div class="mapbox" id="mapbox"><canvas id="base"></canvas><canvas id="anim"></canvas><canvas id="top"></canvas><button class="replay" id="replay" {{replay}}</div>
  <div class="side">
-  <div class="top"><form class="find" id="find"><input id="q" list="towns" placeholder="חפשו יישוב" autocomplete="off"><datalist id="towns"></datalist><button>טפטפו</button></form>
-  <div class="card" id="card"><div class="where">געו בכל נקודה במפה</div></div></div>
+  <div class="top"><form class="find" id="find"><input id="q" list="towns" {{find_ph}} autocomplete="off"><datalist id="towns"></datalist>{{find_b}}</form>
+  <div class="card" id="card">{{card0}}</div></div>
   <div class="more"><h2 id="finding"></h2>
   <ul class="key" id="key"></ul></div>
  </div>
 </div>
 <article class="art">
 <section>
-<h2>קו אחד מחלק את הארץ לשניים</h2>
-<p>לאורך גב ההר עובר קו פרשת המים. גשם שיורד ממערב לקו זורם אל הים התיכון. גשם שיורד ממזרח לו זורם אל בקעת הירדן, ומשם אל ים המלח.</p>
-<p>הקו עובר בתוך ירושלים. הוא גם מפריד בין נצרת לעפולה, שרחוקות זו מזו <span id="f-na"></span> קילומטרים: המים של נצרת מגיעים לים התיכון, והמים של עפולה לים המלח.</p>
+{{s1_h}}
+{{s1_p1}}
+{{s1_p2}}
 <figure class="fig dark">
- <h3>קו פרשת המים עובר בגב ההר, מהגליל ועד הנגב</h3>
- <div class="chips"><span><i style="background:var(--med)"></i>מכאן לים התיכון</span><span><i style="background:var(--dead)"></i>מכאן לים המלח</span><span><i style="background:var(--red)"></i>מכאן לים סוף</span><span><i class="ln"></i>קו פרשת המים</span></div>
+ {{s1_h3}}
+ <div class="chips">{{chips}}</div>
  <canvas id="divmap"></canvas>
 </figure>
 </section>
 <section>
-<h2>כמעט חצי מהשטח זורם אל ים בלי מוצא</h2>
-<p>ים המלח הוא לא ים. אין לו מוצא. מה שמגיע אליו נשאר שם עד שהוא מתאדה.</p>
-<p>ובכל זאת <span id="f-dead"></span> מהשטח מתנקז אליו: הגליל המזרחי, הגולן, עמק הירדן, מדבר יהודה, ורוב הנגב והערבה. לים התיכון מגיעים ישירות <span id="f-med"></span>, ועוד <span id="f-sin"></span> דרך סיני: הנגב המערבי יוצא מהמפה אל ואדי אל-עריש, שנשפך לים התיכון. רק הקצה הדרומי זורם אל ים סוף.</p>
+{{s2_h}}
+{{s2_p1}}
+{{s2_p2}}
 <figure class="fig dark">
  <h3 id="t-seas"></h3>
  <div class="minis" id="minis"></div>
 </figure>
 </section>
 <section>
-<h2>אבל רוב היישובים בצד של הים התיכון</h2>
-<p>השטח מתחלק כמעט חצי חצי. היישובים לא. בדקתי לאן זורמים המים מכל אחד מ-<span id="f-nt"></span> היישובים שבקובץ היישובים של הלמ״ס.</p>
+{{s3_h}}
+{{s3_p}}
 <figure class="fig">
  <h3 id="t-towns"></h3>
  <div class="bars" id="bars"></div>
 </figure>
 </section>
 <section>
-<h2>המסעות הארוכים, והקצרים</h2>
-<p>טיפה שיורדת ב<span id="f-long"></span> עוברת <span id="f-longkm"></span> ק״מ עד ים המלח. זה המסלול הארוך ביותר שמצאתי. הארוך ביותר אל הים התיכון מתחיל דווקא בהר חברון: מ<span id="f-lmed"></span> המים זורמים דרומה לבקעת באר שבע, ורק אז מערבה, <span id="f-lmedkm"></span> ק״מ.</p>
-<p>לחצו על שורה כדי לראות את המסלול במפה.</p>
+{{s4_h}}
+{{s4_p1}}
+{{s4_p2}}
 <div class="trips" id="trips"></div>
 </section>
 <section class="how">
-<h2>איך זה נעשה</h2>
-<p>הנחלים והכיוונים מחושבים ממפת גבהים: לאן המים היו זורמים מכל נקודה לפי השיפוע. זו לא מדידה של מים. רוב הנחלים יבשים רוב השנה, והאנימציה מראה כיוון, לא כמות.</p>
-<p>באזורים שטוחים המודל הולך אחרי הנחלים שממופים ב-OpenStreetMap&rlm;, ומשם גם השמות. הקטע שבסיני לא חושב: לפי מחקרים, הנחלים שם מגיעים לים התיכון דרך ואדי אל-עריש.</p>
-<p>אחוזי השטח: ישראל, הגדה המערבית ועזה, בלי רמת הגולן. גבהים: SRTM&rlm;. יישובים: למ״ס 2023.</p>
+{{how_h}}
+{{how_p1}}
+{{how_p2}}
+{{how_p3}}
 </section>
 </article>
 <!--DRAFT-->
 </div>
 <script>
-const D=/*DATA*/null, M=/*MAP*/null;
-const DEST={1:{n:'הים התיכון',c:'--med'},2:{n:'ים המלח',c:'--dead'},3:{n:'ים סוף',c:'--red'},4:{n:'לים התיכון, דרך סיני',c:'--out'},5:{n:'יוצא מהמפה',c:'--out'},6:{n:'יוצא מהמפה',c:'--out'},7:{n:'יוצא מהמפה',c:'--out'}};
+const D=/*DATA*/null, M=/*MAP*/null, L_=/*STR*/null, NE=/*NAMES*/null;
+const EN=document.documentElement.dir=='ltr',DIR=EN?'ltr':'rtl',TN=n=>NE&&NE.towns[n]||n,SN=i=>NE?NE.streams[i]:D.names[i];
+const DEST={1:{n:L_.dest[1],c:'--med'},2:{n:L_.dest[2],c:'--dead'},3:{n:L_.dest[3],c:'--red'},4:{n:L_.dest[4],c:'--out'},5:{n:L_.dest[5],c:'--out'},6:{n:L_.dest[5],c:'--out'},7:{n:L_.dest[5],c:'--out'}};
 // design picks (2026-11-30): map opens the page, neon colours, no glow, medium density
 const Q=new URLSearchParams(location.search),O={layout:'hero',pal:'neon',glow:0,dens:12,anim:'source'};
 const PALS={neon:['#35b6ff','#ff4fd2','#3fe08c','#9aa3b2'],warm:['#38bdf8','#ff9a2e','#c084fc','#8f98a8'],one:['#5f7d9c','#ff4fd2','#5f9c8c','#59627a'],ice:['#7cc4ff','#ffd24a','#5eead4','#8791a3']};
@@ -173,12 +177,12 @@ const LAKES=new Path2D();for(const f of D.lakes){LAKES.moveTo(f[0]/10,f[1]/10);f
 let BIG=big();
 // main named streams, ranked by the catchment at the middle of their course (one mislabelled segment near a confluence cannot promote a small stream)
 const NLAB=14,mix=h=>{const v=h.replace('#','');return'rgb('+[0,2,4].map(i=>Math.round((parseInt(v.slice(i,i+2),16)+255*1.4)/2.4)).join(',')+')'};
-const STREAMS=(()=>{const m=new Map();segs.forEach((s,i)=>{if(s.nm<0||s.hide||s.area<O.dens)return;const n=D.names[s.nm];let e=m.get(n);if(!e)m.set(n,e={n,km:0,area:0,dest:Math.min(4,s.dest),list:[]});e.km+=s.km;e.area=Math.max(e.area,s.area);e.list.push(i)});
+const STREAMS=(()=>{const m=new Map();segs.forEach((s,i)=>{if(s.nm<0||s.hide||s.area<O.dens)return;const n=SN(s.nm);let e=m.get(n);if(!e)m.set(n,e={n,km:0,area:0,dest:Math.min(4,s.dest),list:[]});e.km+=s.km;e.area=Math.max(e.area,s.area);e.list.push(i)});
  const out=[];for(const e of m.values()){if(e.km<15)continue;e.list.sort((a,b)=>dn[b]-dn[a]);let acc=0,mid=e.list[0];for(const i of e.list){acc+=segs[i].km;if(acc>=e.km/2){mid=i;break}}
   e.area=segs[mid].area;e.c=[.5,.36,.64,.24,.76].map(f=>{let acc=0,at=e.list[0];for(const i of e.list){acc+=segs[i].km;if(acc>=e.km*f){at=i;break}}const q=segs[at].p,k=Math.floor(q.length/4)*2;return[q[k],q[k+1]]});out.push(e)}
  return out.sort((a,b)=>b.area-a.area)})();
-const SEAS=[['הים התיכון',32.45,34.45],['ים המלח',31.52,35.47],['כנרת',32.82,35.59]];
-const LABELS=[['תל אביב',32.08,34.78],['ירושלים',31.78,35.22],['חיפה',32.80,35.00],['באר שבע',31.25,34.79],['אילת',29.56,34.95]];
+const SEAS=[[L_.seas[0],32.45,34.45],[L_.seas[1],31.52,35.47],[L_.seas[2],32.82,35.59]];
+const LABELS=[[L_.cities[0],32.08,34.78],[L_.cities[1],31.78,35.22],[L_.cities[2],32.80,35.00],[L_.cities[3],31.25,34.79],[L_.cities[4],29.56,34.95]];
 function size(){const w=box.clientWidth,dpr=Math.min(devicePixelRatio||1,2);sc=w/W*dpr;for(const c of [base,anim,topc]){c.width=Math.round(w*dpr);c.height=Math.round(w*H/W*dpr)}land();const n=ptr;ptr=0;grow(n);drawTop()}
 function land(){const g=base.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=css('--bg');g.fillRect(0,0,W,H);
  g.fillStyle=css('--land');for(const k of ['nb','isr','pal'])g.fill(new Path2D(M[k]));g.fillStyle='#16203a';g.fill(LAKES,'evenodd')}
@@ -189,7 +193,7 @@ function grow(to){const g=base.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.
  g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 function drawTop(){const g=topc.getContext('2d');g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,W,H);
  const ISR=new Path2D(M.isr);g.lineJoin='round';g.strokeStyle='rgba(6,10,19,.75)';g.lineWidth=2.6;g.stroke(ISR);g.strokeStyle='rgba(255,255,255,.88)';g.lineWidth=1.1;g.stroke(ISR);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=.7;g.setLineDash([2.5,2.5]);g.stroke(new Path2D(M.pal));g.setLineDash([]);
- g.direction='rtl';g.font='500 11px Heebo,sans-serif';g.textBaseline='middle';g.lineJoin='round';
+ g.direction=DIR;g.font='500 11px Heebo,sans-serif';g.textBaseline='middle';g.lineJoin='round';
  for(const [n,la,lo] of LABELS){const [x,y]=xy(la,lo);g.fillStyle='#fff';g.beginPath();g.arc(x,y,1.7,0,7);g.fill();g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.85)';g.textAlign='right';g.strokeText(n,x-5,y);g.fillText(n,x-5,y)}
  // names of the main streams: the named streams with the most land draining into them, one label each, placed mid-course, skipped when it would sit on another label
  const boxes=LABELS.map(([n,la,lo])=>{const [x,y]=xy(la,lo),w=g.measureText(n).width;return[x-7-w,y-7,x+3,y+7]});
@@ -226,7 +230,7 @@ function drop(lat,lon,name){
  const i=Math.floor((P.lat0-lat)/D.G),j=Math.floor((lon-P.lon0)/D.G),card=document.getElementById('card');
  if(i<0||j<0||i>=D.gh||j>=D.gw){return}
  const c=i*D.gw+j,s=SEG[c],d=GD[c],start=xy(lat,lon);
- if(s===65535){trail=null;card.innerHTML='<div class="where">'+(name||'')+'</div><div class="km">הנקודה הזאת בים או מחוץ למפה. נסו נקודה ביבשה.</div>';return}
+ if(s===65535){trail=null;card.innerHTML='<div class="where">'+(name||'')+'</div><div class="km">'+L_.offmap+'</div>';return}
  const pts=[[start[0],start[1],0]];let km=OKM[c]/10;const via=[];
  const push=(x,y)=>{const a=pts[pts.length-1];pts.push([x,y,a[2]+Math.hypot(x-a[0],y-a[1])])};
  if(s!==65534){let k=s,f=FRAC[c]/255,first=true;
@@ -235,21 +239,21 @@ function drop(lat,lon,name){
     const at=f*tot;let n=1;while(n<cum.length-1&&cum[n]<at)n++;const a=cum[n-1],b=cum[n],q=(at-a)/((b-a)||1);
     push(p[2*n-2]+(p[2*n]-p[2*n-2])*q,p[2*n-1]+(p[2*n+1]-p[2*n-1])*q);for(let m=n;m<cum.length;m++)push(p[2*m],p[2*m+1]);km+=g.km*(1-f);first=false}
    else{for(let n=2;n<p.length;n+=2)push(p[n],p[n+1]);km+=g.km}
-   if(g.nm>=0&&!g.hide){const nm=D.names[g.nm];let v=via.find(v=>v[0]===nm);if(!v)via.push(v=[nm,0]);v[1]+=g.km}
+   if(g.nm>=0&&!g.hide){const nm=SN(g.nm);let v=via.find(v=>v[0]===nm);if(!v)via.push(v=[nm,0]);v[1]+=g.km}
    k=g.nxt}
  }
  const names=via.filter(v=>v[1]>=2).map(v=>v[0]);   // a name counts only if the drop follows that stream for 2 km or more
  const len=pts[pts.length-1][2];trail={pts,len,dest:d,dur:Math.min(6500,1400+km*28)};t0=performance.now();
- const out=d>3,to=d===4?'יוצאת לסיני, ומשם לים התיכון':out?'יוצאת מהמפה':'מגיעה אל '+DEST[d].n;
- card.innerHTML='<div class="where">'+(name?'טיפה שנופלת ב'+name:'טיפה שנופלת כאן')+'</div><div class="to" style="color:'+col(d)+'">'+to+'</div><div class="km">'+(km<1?'פחות מקילומטר':'כ-'+Math.round(km)+' ק״מ')+' בקו הזרימה'+(out?' עד קצה המפה':'')+'</div>'+(names.length?'<div class="via">בדרך: '+names.join(' ← ')+'</div>':'');
+ const out=d>3,to=d===4?L_.to_sinai:out?L_.to_out:L_.to_sea.replace('{s}',DEST[d].n);
+ card.innerHTML='<div class="where">'+(name?L_.drop_in.replace('{n}',name):L_.drop_here)+'</div><div class="to" style="color:'+col(d)+'">'+to+'</div><div class="km">'+(km<1?L_.km_lt1:L_.km_n.replace('{n}',Math.round(km)))+L_.km_flow+(out?L_.km_edge:'')+'</div>'+(names.length?'<div class="via">'+L_.via+names.join(L_.arrow)+'</div>':'');
 }
 box.addEventListener('click',e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;drop(P.lat0-y/P.S,P.lon0+x/(P.k*P.S))});
-const dl=document.getElementById('towns');dl.innerHTML=D.towns.map(t=>'<option value="'+t[0].replace(/"/g,'&quot;')+'">').join('');
-document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('q').value.trim(),n=s=>s.replace(/[\s\-־']/g,''),t=D.towns.find(t=>t[0]===v)||D.towns.find(t=>n(t[0])===n(v))||D.towns.find(t=>n(t[0]).startsWith(n(v)));if(t&&v){drop(t[1],t[2],t[0]);box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+D.towns.forEach(t=>t.push(TN(t[0])));const dl=document.getElementById('towns');dl.innerHTML=D.towns.map(t=>'<option value="'+t[3].replace(/"/g,'&quot;')+'">').join('');
+document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('q').value.trim(),n=s=>s.replace(/[\s\-־']/g,'').toLowerCase(),t=D.towns.find(t=>t[3]===v)||D.towns.find(t=>n(t[3])===n(v))||D.towns.find(t=>n(t[3]).startsWith(n(v)));if(t&&v){drop(t[1],t[2],t[3]);box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
 // legend and finding, from the computed shares (Israel with the West Bank and Gaza)
 const S=D.stats.both,pc=v=>Math.round(v*100)+'%';
-function legend(){document.getElementById('finding').innerHTML='<em>'+pc(S[2])+' מהשטח לא מגיע לים.</em> המים שלו זורמים פנימה, אל ים המלח';
-document.getElementById('key').innerHTML=[[2,'זורם לים המלח'],[1,'זורם לים התיכון'],[4,'לים התיכון, דרך סיני'],[3,'זורם לים סוף']].map(([d,n])=>'<li><span>'+n+'</span><i class="bar" style="color:'+col(d)+';width:'+Math.max(3,S[d]/S[2]*100)+'%"></i><b>'+pc(S[d])+'</b></li>').join('')}
+function legend(){document.getElementById('finding').innerHTML=L_.finding.replace('{p}',pc(S[2]));
+document.getElementById('key').innerHTML=[[2,L_.key[0]],[1,L_.key[1]],[4,L_.key[2]],[3,L_.key[3]]].map(([d,n])=>'<li><span>'+n+'</span><i class="bar" style="color:'+col(d)+';width:'+Math.max(3,S[d]/S[2]*100)+'%"></i><b>'+pc(S[d])+'</b></li>').join('')}
 legend();
 // layout option B: headline, intro and back link move onto the dark stage
 const HEAD=document.createElement('div');HEAD.className='head';const wrap=document.querySelector('.wrap'),stage=document.querySelector('.stage'),side=document.querySelector('.side');
@@ -261,10 +265,10 @@ addEventListener('resize',size);size();(document.fonts?document.fonts.ready:Prom
 // ---------- the article below the map ----------
 const DCOL={1:'--med',2:'--dead',3:'--red',4:'--out'};
 function route(lat,lon){const i=Math.floor((P.lat0-lat)/D.G),j=Math.floor((lon-P.lon0)/D.G);if(i<0||j<0||i>=D.gh||j>=D.gw)return null;const c=i*D.gw+j,s=SEG[c];if(s===65535)return null;
- let km=OKM[c]/10;const via=[];if(s!==65534){let k=s,f=FRAC[c]/255,first=true;while(k>=0){const g=segs[k];km+=first?g.km*(1-f):g.km;first=false;if(g.nm>=0&&!g.hide){const nm=D.names[g.nm];let v=via.find(v=>v[0]===nm);if(!v)via.push(v=[nm,0]);v[1]+=g.km}k=g.nxt}}
+ let km=OKM[c]/10;const via=[];if(s!==65534){let k=s,f=FRAC[c]/255,first=true;while(k>=0){const g=segs[k];km+=first?g.km*(1-f):g.km;first=false;if(g.nm>=0&&!g.hide){const nm=SN(g.nm);let v=via.find(v=>v[0]===nm);if(!v)via.push(v=[nm,0]);v[1]+=g.km}k=g.nxt}}
  return{dest:GD[c],km,via:via.filter(v=>v[1]>=2).map(v=>v[0])}}
-const R=D.towns.map(t=>({n:t[0],lat:t[1],lon:t[2],r:route(t[1],t[2])})).filter(t=>t.r);
-const town=n=>R.find(t=>t.n===n),num=n=>n.toLocaleString('en-US'),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+const R=D.towns.map(t=>({he:t[0],n:TN(t[0]),lat:t[1],lon:t[2],r:route(t[1],t[2])})).filter(t=>t.r);
+const town=n=>R.find(t=>t.he===n),num=n=>n.toLocaleString('en-US'),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
 const kmBetween=(a,b)=>Math.hypot((a.lat-b.lat)*111.2,(a.lon-b.lon)*111.2*Math.cos(a.lat*Math.PI/180));
 // basin picture from the lookup grid, one translucent colour per destination
 function basins(only){const c=document.createElement('canvas');c.width=D.gw;c.height=D.gh;const g=c.getContext('2d'),im=g.createImageData(D.gw,D.gh);
@@ -277,33 +281,33 @@ function mini(cv,o){const w=cv.clientWidth||cv.parentNode.clientWidth,dpr=Math.m
  if(o.divide){g.lineJoin='round';for(const k of ['2','3'])for(const f of D.divs[k]){g.beginPath();g.moveTo(f[0]/10,f[1]/10);for(let i=2;i<f.length;i+=2)g.lineTo(f[i]/10,f[i+1]/10);g.closePath();g.strokeStyle='rgba(6,10,19,.8)';g.lineWidth=3.2;g.stroke();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke()}}
  g.restore();g.fillStyle='#16203a';g.fill(LAKES,'evenodd');
  g.strokeStyle='rgba(255,255,255,'+(o.only?.55:.8)+')';g.lineWidth=o.only?1.4:.9;g.stroke(ISR);
- if(o.labels){g.direction='rtl';g.font='500 9.5px Heebo,sans-serif';g.textBaseline='middle';g.lineJoin='round';
+ if(o.labels){g.direction=DIR;g.font='500 9.5px Heebo,sans-serif';g.textBaseline='middle';g.lineJoin='round';
   for(const [n,side] of o.labels){const t=town(n);if(!t)continue;const [x,y]=xy(t.lat,t.lon);g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.6,0,7);g.fill();g.fillStyle=col(t.r.dest>4?4:t.r.dest);g.beginPath();g.arc(x,y,1.7,0,7);g.fill();
-   const lab=n.replace('תל אביב-יפו','תל אביב');g.textAlign=side>0?'right':'left';g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.9)';g.strokeText(lab,x-5*side,y);g.fillStyle='#fff';g.fillText(lab,x-5*side,y)}}
+   const lab=TN(n).replace(/^(תל אביב|Tel Aviv)-(יפו|Yafo)$/,'$1');g.textAlign=side>0?'right':'left';g.lineWidth=3;g.strokeStyle='rgba(6,10,19,.9)';g.strokeText(lab,x-5*side,y);g.fillStyle='#fff';g.fillText(lab,x-5*side,y)}}
 }
 function article(){
  const S=D.stats.both,na=town('נצרת'),af=town('עפולה');if(na&&af)set('f-na',Math.round(kmBetween(na,af)));
  set('f-dead',pc(S[2]));set('f-med',pc(S[1]));set('f-sin',pc(S[4]));set('f-nt',num(R.length));
  mini(document.getElementById('divmap'),{divide:true,labels:[['חיפה',1],['נצרת',1],['עפולה',-1],['צפת',-1],['תל אביב-יפו',1],['ירושלים',1],['חברון',1],['באר שבע',1],['ערד',-1],['דימונה',1],['מצפה רמון',1],['אילת',1],['קריית שמונה',-1]]});
  // the seas
- set('t-seas',pc(S[2])+' מהשטח זורם לים המלח ולא מגיע לים');
- const ms=document.getElementById('minis');ms.innerHTML='';for(const [d,n] of [[2,'לים המלח'],[1,'לים התיכון'],[4,'לים התיכון, דרך סיני'],[3,'לים סוף']]){const e=document.createElement('div');e.innerHTML='<b style="color:'+col(d)+'">'+pc(S[d])+'</b><span>'+n+'</span><canvas></canvas>';ms.appendChild(e);mini(e.querySelector('canvas'),{only:d})}
+ set('t-seas',L_.t_seas.replace('{p}',pc(S[2])));
+ const ms=document.getElementById('minis');ms.innerHTML='';for(const [d,n] of [[2,L_.to[2]],[1,L_.to[1]],[4,L_.to[4]],[3,L_.to[3]]]){const e=document.createElement('div');e.innerHTML='<b style="color:'+col(d)+'">'+pc(S[d])+'</b><span>'+n+'</span><canvas></canvas>';ms.appendChild(e);mini(e.querySelector('canvas'),{only:d})}
  // localities against area
  const cnt={1:0,2:0,3:0,4:0};for(const t of R)cnt[Math.min(4,t.r.dest)]++;const tp=d=>cnt[d]/R.length;
- set('t-towns',pc(S[2])+' מהשטח זורם לים המלח, אבל רק '+pc(tp(2))+' מהיישובים');
+ set('t-towns',L_.t_towns.replace('{p}',pc(S[2])).replace('{q}',pc(tp(2))));
  const LIGHT={1:'#2f77c2',2:'#d6219c',3:'#168f6a',4:'#8a8f98'},bar=f=>'<div class="bar">'+[2,1,4,3].map(d=>'<i style="background:'+LIGHT[d]+';width:'+f(d)*100+'%">'+(f(d)>.06?pc(f(d)):'')+'</i>').join('')+'</div>';
- document.getElementById('bars').innerHTML='<div class="lg">'+[[2,'לים המלח'],[1,'לים התיכון'],[4,'לים התיכון, דרך סיני'],[3,'לים סוף']].map(([d,n])=>'<span><i style="background:'+LIGHT[d]+'"></i>'+n+'</span>').join('')+'</div><div class="row"><b>שטח</b>'+bar(d=>S[d])+'</div><div class="row"><b>יישובים ('+num(R.length)+')</b>'+bar(tp)+'</div>';
+ document.getElementById('bars').innerHTML='<div class="lg">'+[2,1,4,3].map(d=>'<span><i style="background:'+LIGHT[d]+'"></i>'+L_.to[d]+'</span>').join('')+'</div><div class="row"><b>'+L_.area+'</b>'+bar(d=>S[d])+'</div><div class="row"><b>'+L_.towns.replace('{n}',num(R.length))+'</b>'+bar(tp)+'</div>';
  // journeys
  const by=d=>R.filter(t=>t.r.dest===d).sort((a,b)=>b.r.km-a.r.km),L=by(2)[0],LM=by(1)[0];
  set('f-long',L.n);set('f-longkm',Math.round(L.r.km));set('f-lmed',LM.n);set('f-lmedkm',Math.round(LM.r.km));
- const pick=[L,LM,...['קריית שמונה','מצפה רמון','דימונה','עפולה','נצרת','ירושלים','תל אביב-יפו','אילת'].map(town)].filter((t,i,a)=>t&&a.indexOf(t)===i).sort((a,b)=>b.r.km-a.r.km),nz=R.find(t=>t.n.startsWith('ניצנה'));if(nz)pick.push(nz);
+ const pick=[L,LM,...['קריית שמונה','מצפה רמון','דימונה','עפולה','נצרת','ירושלים','תל אביב-יפו','אילת'].map(town)].filter((t,i,a)=>t&&a.indexOf(t)===i).sort((a,b)=>b.r.km-a.r.km),nz=R.find(t=>t.he.startsWith('ניצנה'));if(nz)pick.push(nz);
  const LT={1:'#2f77c2',2:'#d6219c',3:'#168f6a',4:'#6f7480'},tr=document.getElementById('trips');tr.innerHTML='';
  for(const t of pick){const d=Math.min(4,t.r.dest),b=document.createElement('button');b.type='button';
-  b.innerHTML='<span>'+t.n.replace(' (קהילת חינוך)','')+'</span><span class="d" style="color:'+LT[d]+'">'+({1:'לים התיכון',2:'לים המלח',3:'לים סוף',4:'לים התיכון, דרך סיני'})[d]+'</span><span class="k">'+(t.r.km<1?'פחות מ-1':Math.round(t.r.km))+' ק״מ</span><span class="v">'+t.r.via.join(' ← ')+'</span>';
+  b.innerHTML='<span>'+t.n.replace(/ \((קהילת חינוך|.*[Ee]ducation.*)\)$/,'')+'</span><span class="d" style="color:'+LT[d]+'">'+L_.trip_to[d]+'</span><span class="k">'+(t.r.km<1?L_.lt1:Math.round(t.r.km))+L_.km+'</span><span class="v">'+t.r.via.join(L_.arrow)+'</span>';
   b.addEventListener('click',()=>{drop(t.lat,t.lon,t.n);box.scrollIntoView({behavior:'smooth',block:'center'})});tr.appendChild(b)}
 }
 article();addEventListener('resize',article);
-const h=Q.get('t');if(h){const t=D.towns.find(t=>t[0]===h);if(t)drop(t[1],t[2],t[0])}
+const h=Q.get('t');if(h){const t=D.towns.find(t=>t[0]===h||t[3]===h);if(t)drop(t[1],t[2],t[3])}
 </script>
 </body>
 </html>
