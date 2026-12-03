@@ -29,7 +29,7 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 - Home page: one full-width row per article, all equal, no sections. Newest story first: add a new entry at the top of `STORIES` in `src/home/build.py` with both languages. Never hand-edit `index.html` or `he/index.html`. Rows in the other language get a small tag (In Hebrew / באנגלית). Stacks image over text on phones.
 - Every page carries Google Analytics (`G-ZHETPL7EV5`). The build scripts add it. New pages need it too.
 - Every page needs Open Graph tags and a 1200x630 preview image (`preview.png` or `cousins-preview.png`) for link previews.
-- The home page has its own share image, `/preview.png` (a 3x3 grid of the first nine home-row images, so the newest nine). Re-render it whenever a story row is added: `NODE_PATH=$(npm root -g) node src/home/og.js`.
+- The home page has its own share images, `/preview.png` (English) and `/he/preview.png` (Hebrew), each a 3x3 grid of the first nine row images on that page, so the newest nine. Re-render both whenever a story row is added, after `build.py`: `NODE_PATH=$(npm root -g) node src/home/og.js`.
 - Light mode only. No dark-mode rules (`prefers-color-scheme`) in any article, so every reader sees the same colors. The dark map stage and dark home page are fixed designs, not a dark mode.
 - Phones matter. Check every change at about 390px wide for sideways overflow before pushing.
 - Copy style: short plain sentences, no em dashes.
@@ -123,7 +123,7 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 
 1. Make a folder at the root (`/name/`) with `index.html` and a `preview.png`.
 2. Add the GA tag, OG tags, and the "← All stories" link.
-3. Add a row at the top of the list in `index.html` (newest first) and a line to `README.md`. Re-render the home share image.
+3. Add an entry at the top of `STORIES` in `src/home/build.py` (newest first, English and Hebrew), run it, and a line to `README.md`. Re-render the home share images.
 
 ## Launch material
 

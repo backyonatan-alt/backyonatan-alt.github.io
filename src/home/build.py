@@ -204,7 +204,7 @@ def page(lang):
 <meta property="og:description" content="{e(u['desc'])}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{'he_IL' if lang == 'he' else 'en_US'}">
-<meta property="og:image" content="{SITE}preview.png">
+<meta property="og:image" content="{url}preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1730">
 <link rel="stylesheet" href="{FONTS}">
