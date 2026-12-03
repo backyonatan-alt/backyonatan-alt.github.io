@@ -82,6 +82,13 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   104 squares: the same 8 coastal points come back as a neighbouring square either way. They stay filled from
   neighbours for display, and stations inside them are left out of the share number. Shares moved by a point or two.
 
+- Station numbers checked (3 Dec 2026): a second read of the three tables, asked for in a different order,
+  matched all 289 saved rows (`data/check_station_csv.py`). The reports' own prose agrees where it names a station:
+  Atlit 212 and Nahal Me'arot 209 in Byron, Timorim 148 and Ma'ale Adumim 74 on 12-13 Jan. Limit: both reads used the
+  same tool on the same PDFs, so this is not a check by eye. Four Dec 26-29 rows the reads marked unsure stay out
+  (Rosh Haniqra, Merom Golan Picman, Afula Nir HaEmek, Zefat Har Kenaan), and so does Qevuzat Yavne.
+  Not checked: where each station sits. They are drawn at the town centre of the same name.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
