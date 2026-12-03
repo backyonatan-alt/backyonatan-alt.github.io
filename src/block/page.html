@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>הפכו כיוון של חצי רחוב. זה עזר?</title>
+<title>{{title}}</title>
 <!--HEAD-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
@@ -13,6 +13,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
 a.back{color:var(--mute);text-decoration:none;font-size:14px}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+.lang:hover{border-color:var(--ink)}
 h1{font-family:'IBM Plex Sans Hebrew',Heebo,sans-serif;font-size:34px;line-height:1.2;margin:14px 0 10px}
 h2{font-family:'IBM Plex Sans Hebrew',Heebo,sans-serif;font-size:22px;line-height:1.3;margin:38px 0 6px}
 p{margin:0 0 12px}
@@ -44,7 +47,7 @@ p{margin:0 0 12px}
 @media(max-width:480px){h1{font-size:27px}.tabs button{font-size:12.5px}.grid{font-size:12.5px;gap:4px}.lbl{font-size:19px}}
 
 svg.map{width:100%;height:auto;display:block;border-radius:10px}
-svg.map text{direction:rtl;unicode-bidi:plaintext}
+svg.map text{direction:{{dir}};unicode-bidi:plaintext}
 .lbl{font:500 17px Heebo,Arial,sans-serif;fill:#7b828d}.lbl.in{fill:#3f4753}
 .co rect{fill:#fff;stroke-width:2}.co text{font:500 15px Heebo,Arial,sans-serif;fill:#1c1f24}.co .t{font-weight:700}.co .v{font-weight:700}
 .pulse{animation:pu .9s ease-out 2}@keyframes pu{0%{opacity:.12}50%{opacity:1}100%{opacity:.38}}
@@ -83,78 +86,82 @@ svg.map text{direction:rtl;unicode-bidi:plaintext}
 <body>
 <div class="wrap">
 <!--DRAFT-->
-<a class="back" href="/">→ All stories</a>
-<h1>הפכו כיוון של חצי רחוב. זה עזר?</h1>
-<p>רחוב קינג ג'ורג' בתל אביב היה דו-סטרי. אחרי העבודות, בין כיכר מסריק לרחוב הנביאים נוסעים בו רק דרומה.</p>
-<p>בבלוק שממזרח לרחוב יש ארבעה רחובות קטנים: זמנהוף, גדעון, שמשון הגיבור והשופטים. כמעט כל מי שנוסע בהם גר שם ומחפש חניה. לחלק מהם נכנסו בעיקר מקינג ג'ורג'. בלי שינוי נוסף, שלושה קטעי רחוב היו נשארים כמעט מנותקים.</p>
-<p>לכן, יחד עם העבודות, הפכו כיוון של חצי רחוב אחד: שמשון הגיבור, בין השופטים לזמנהוף. בניתי מודל של הבלוק כדי לבדוק מה זה שינה, ומה היה קורה בלי זה. בחרו מצב וצפו במכוניות.</p>
+<div class="topnav"><a class="back" href="/">→ All stories</a><a class="lang" href="{{alt_href}}" lang="{{alt_lang}}">{{alt_label}}</a></div>
+<h1>{{title}}</h1>
+<p>{{p1}}</p>
+<p>{{p2}}</p>
+<p>{{p3}}</p>
 
 <div class="tabs" id="tabs">
-  <button data-s="A">לפני העבודות</button>
-  <button data-s="B">אילו לא היו הופכים את שמשון</button>
-  <button data-s="C">היום</button>
+  <button data-s="A">{{tabA}}</button>
+  <button data-s="B">{{tabB}}</button>
+  <button data-s="C">{{tabC}}</button>
 </div>
 <p class="what" id="what"></p>
 <div id="m1"></div>
 <div class="legend">
-  <span><s style="background:#2e9e5b"></s>ירוק: פתוח</span>
-  <span><s style="background:#d93a2b"></s>אדום: נסגר</span>
-  <span><s style="background:#d93a2b;opacity:.45;height:9px"></s>קטע שנכנסים אליו רק ממקום אחד</span>
-  <span><i style="background:#1c1f24"></i>מכונית שמחפשת חניה</span>
-  <span><i style="background:#2e9e5b;width:14px;height:8px;border-radius:2px"></i>חניה פנויה</span>
-  <span><i style="border:2px solid #1c1f24"></i>חנתה</span>
-  <span><i style="background:#d93a2b"></i>ויתרה ויוצאת</span>
+  <span><s style="background:#2e9e5b"></s>{{lg_open}}</span>
+  <span><s style="background:#d93a2b"></s>{{lg_closed}}</span>
+  <span><s style="background:#d93a2b;opacity:.45;height:9px"></s>{{lg_one}}</span>
+  <span><i style="background:#1c1f24"></i>{{lg_car}}</span>
+  <span><i style="background:#2e9e5b;width:14px;height:8px;border-radius:2px"></i>{{lg_free}}</span>
+  <span><i style="border:2px solid #1c1f24"></i>{{lg_parked}}</span>
+  <span><i style="background:#d93a2b"></i>{{lg_gave}}</span>
 </div>
 <div class="ctl2">
-  <button id="pp">עצור</button>
-  <button id="again">הרץ מחדש</button>
-  <span class="spd" id="spd"><span>מהירות</span><button data-x="0.5">×0.5</button><button data-x="1" class="on">×1</button><button data-x="2">×2</button><button data-x="4">×4</button><button data-x="8">×8</button><button data-x="16">×16</button></span>
+  <button id="pp">{{pause}}</button>
+  <button id="again">{{again}}</button>
+  <span class="spd" id="spd"><span>{{speed}}</span><button data-x="0.5">×0.5</button><button data-x="1" class="on">×1</button><button data-x="2">×2</button><button data-x="4">×4</button><button data-x="8">×8</button><button data-x="16">×16</button></span>
 </div>
 <div class="asm">
-  <label>מכונית חדשה נכנסת לחפש חניה<select id="pevery"><option value="2.5">כל רבע דקה</option><option value="5" selected>כל חצי דקה</option><option value="10">כל דקה</option><option value="20">כל שתי דקות</option></select></label>
-  <label>כמה מכוניות מגיעות על כל חניה שמתפנה<select id="pratio"><option value="2">שתי מכוניות</option><option value="3">שלוש מכוניות</option><option value="5" selected>חמש מכוניות</option><option value="8">שמונה מכוניות</option><option value="12">שתים עשרה מכוניות</option></select></label>
+  <label>{{every_l}}<select id="pevery"><option value="2.5">{{ev0}}</option><option value="5" selected>{{ev1}}</option><option value="10">{{ev2}}</option><option value="20">{{ev3}}</option></select></label>
+  <label>{{ratio_l}}<select id="pratio"><option value="2">{{r0}}</option><option value="3">{{r1}}</option><option value="5" selected>{{r2}}</option><option value="8">{{r3}}</option><option value="12">{{r4}}</option></select></label>
 </div>
 <div class="kpi">
-  <div class="good"><b id="k1">0</b>חנו</div>
-  <div><b id="k2">0</b>מסתובבות ומחפשות עכשיו</div>
-  <div class="bad"><b id="k3">0</b>ויתרו ויצאו לחפש במקום אחר</div>
-  <div><b id="k4">0</b>חניות פנויות עכשיו</div>
+  <div class="good"><b id="k1">0</b>{{k1}}</div>
+  <div><b id="k2">0</b>{{k2}}</div>
+  <div class="bad"><b id="k3">0</b>{{k3}}</div>
+  <div><b id="k4">0</b>{{k4}}</div>
 </div>
-<p class="note"><b id="clock">0</b> דקות עברו ברחוב. המספרים רצים מהרגע שבחרתם מצב. כל הכפתורים חלים גם על שלוש המפות הקטנות. סימולציה, לא ספירת תנועה. מפה: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap</a>.</p>
+<p class="note">{{note}}</p>
 
 <div class="sum">
-<h2 style="margin-top:0">השורה התחתונה</h2>
+<h2 style="margin-top:0">{{sum_h}}</h2>
 <div class="tiles" id="tiles"></div>
 <p class="sumnote" id="sumnote"></p>
 </div>
 
-<h2>שלושת המצבים, זה לצד זה</h2>
-<p class="sub">אותן מכוניות נכנסות לשלוש המפות באותו רגע, ואותן חניות מתפנות. המספר הגדול: כמה מכוניות הצליחו לחנות עד עכשיו.</p>
+<h2>{{tri_h}}</h2>
+<p class="sub">{{tri_sub}}</p>
 <div class="tri">
- <div><h3>לפני העבודות</h3><div id="t1"></div><div class="score" id="sc1"></div></div>
- <div><h3>אילו לא היו הופכים את שמשון</h3><div id="t2"></div><div class="score" id="sc2"></div></div>
- <div><h3>היום</h3><div id="t3"></div><div class="score" id="sc3"></div></div>
+ <div><h3>{{tabA}}</h3><div id="t1"></div><div class="score" id="sc1"></div></div>
+ <div><h3>{{tabB}}</h3><div id="t2"></div><div class="score" id="sc2"></div></div>
+ <div><h3>{{tabC}}</h3><div id="t3"></div><div class="score" id="sc3"></div></div>
 </div>
 <p class="race" id="race"></p>
 
 <h2 id="ttl"></h2>
-<p class="sub">לאזור נכנסים משישה מקומות: כיכר מסריק, זמנהוף ממערב, קינג ג'ורג' מדרום, שד' ח"ן מצפון, נצח ישראל והנביאים ממזרח. הטבלה מראה מאיפה אפשר להגיע לכל קטע בלי לצאת מהמפה.</p>
+<p class="sub">{{grid_sub}}</p>
 <div class="grid" id="grid"></div>
 
-<h2>מה ההיפוך נתן, ומה הוא עלה</h2>
+<h2>{{cost_h}}</h2>
 <p id="f1"></p>
 <p id="f2"></p>
 <p id="f3"></p>
 <p id="f4"></p>
 
-<h2>איך זה נבנה</h2>
+<h2>{{how_h}}</h2>
 <ul class="note">
-<li>המפה, הבתים ואורכי הרחובות מ-OpenStreetMap. גם כיווני הנסיעה ואיסורי הפנייה משם. ההיפוך בשמשון הגיבור ואיסור הפנייה שמאלה משד' ח"ן לנצח ישראל לא מעודכנים שם, והם לפי מה שרואים ברחוב.</li>
-<li>כל השאר הנחות: כל כניסה שולחת אותה כמות מכוניות, מכוניות נוסעות בערך 20 קמ"ש, ומספר החניות בכל קטע הוא לפי האורך שלו.</li>
-<li>כל החניות תפוסות בהתחלה ומתפנות באקראי. מכונית נוסעת לכיוון הרחוב שלה, לוקחת את החניה הפנויה הראשונה שהיא עוברת לידה, וממשיכה להסתובב ברחובות שאפשר להגיע אליהם. אחרי תשע דקות חיפוש היא מוותרת ויוצאת.</li>
-<li>המודל לא מצייר נסיעות מחוץ למפה. מי שאין לו דרך חוקית לקטע מסוים פשוט לא מגיע אליו.</li>
+<li>{{how1}}</li>
+<li>{{how2}}</li>
+<li>{{how3}}</li>
+<li>{{how4}}</li>
 </ul>
 </div>
+<script>
+var S=/*STR*/null;
+function F(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return o[k];});}
+</script>
 <script>
 /*CORE*/
 </script>
@@ -164,11 +171,7 @@ svg.map text{direction:rtl;unicode-bidi:plaintext}
 <script>
 (function(){
 /*ENGINE*/
-var WHAT={
- A:'קינג ג\'ורג\' דו-סטרי. מי שבא מדרום פונה ימינה לזמנהוף, ומשם לשמשון הגיבור או לגדעון.',
- B:'זה לא קרה, אבל זה מה שהיה קורה: קינג ג\'ורג\' רק דרומה, ושמשון הגיבור עדיין יורד מזמנהוף. לשלושה קטעים הייתה נשארת כניסה אחת, מהצד השני של קינג ג\'ורג\'.',
- C:'חצי מרחוב שמשון הגיבור התהפך. עכשיו עולים בו מהנביאים עד זמנהוף, ומשם לגדעון ולהשופטים.'
-};
+var WHAT=S.what;
 var THEME={land:'#f1ede3',bld:'#e2ded6',bldStroke:'#d2cdc3',shadow:'rgba(60,50,30,.16)',focus:0.4,road:'#ffffff',casing:'#ddd6c8',green:'#c9e7ae',arrow:'#b3ada0',label:'#8f897c',labelIn:'#4f4a41',halo:'#f1ede3'};
 var views=[],m1=new MapView(document.getElementById('m1'),{mode:'change',state:'A',seed:11,shim:'box2',cut:'entry',theme:THEME});views.push(m1);
 ['A','B','C'].forEach(function(s,i){views.push(new MapView(document.getElementById('t'+(i+1)),{mode:'cut',mini:true,state:s,seed:5,cut:'entry',theme:THEME}));
@@ -179,14 +182,14 @@ function setState(s){m1.setState(s);document.getElementById('what').textContent=
 setState(location.hash==='#B'?'B':location.hash==='#C'?'C':'A');
 function kpis(){
   var s=m1.stat;document.getElementById('clock').textContent=Math.max(0,Math.round(m1.minutes()));k1.textContent=s.parked;k2.textContent=m1.searching();k3.textContent=s.gave;k4.textContent=m1.freeNow();
-  minis.forEach(function(v,i){document.getElementById('sc'+(i+1)).innerHTML='<b>'+v.stat.parked+'</b>חנו<br>ויתרו: <span class="r">'+v.stat.gave+'</span><br>חניות פנויות עכשיו: '+v.freeNow();});
-  var A=minis[0].stat.parked,B=minis[1].stat.parked,C=minis[2].stat.parked,t='מחכים לכמה חניות ראשונות…';
-  if(B>=8){var d=Math.round((C/B-1)*100);t='עד עכשיו חנו היום '+C+' מכוניות, ובלי ההיפוך '+B+'. '+(d>0?'זה '+d+'% יותר.':d<0?'זה '+(-d)+'% פחות.':'אותו דבר.')+' לפני העבודות: '+A+'.';}
+  minis.forEach(function(v,i){document.getElementById('sc'+(i+1)).innerHTML=F(S.score,{p:v.stat.parked,g:v.stat.gave,f:v.freeNow()});});
+  var A=minis[0].stat.parked,B=minis[1].stat.parked,C=minis[2].stat.parked,t=S.race_wait;
+  if(B>=8){var d=Math.round((C/B-1)*100);t=F(S.race,{C:C,B:B,A:A,cmp:d>0?F(S.race_more,{d:d}):d<0?F(S.race_less,{d:-d}):S.race_same});}
   document.getElementById('race').textContent=t;
 }
 var k1=document.getElementById('k1'),k2=document.getElementById('k2'),k3=document.getElementById('k3'),k4=document.getElementById('k4');
 var playing=true,speed=1,runNo=0;
-document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?'עצור':'נגן';};
+document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?S.pause:S.play;};
 function rerun(){runNo++;m1.reseed(11+runNo*7);minis.forEach(function(v){v.reseed(5+runNo*13);});views.forEach(function(v){v.setState(v.state());});kpis();}
 document.getElementById('again').onclick=rerun;
 // hook for headless test runs
@@ -200,36 +203,38 @@ var R2={};
 ['A','B','C'].forEach(function(s){R2[s]={};INNER.forEach(function(k){var t=G[s].inner[k];R2[s][k]={d:GATES_IN.map(function(gt){var p=fromGate(G[s],gt,goalOf(t));return p?sum(p)-t.len:null;})};var lp=after(G[s],t,goalOf(t));R2[s][k].loop=lp?sum(lp):null;});});
 function cnt(s,k){return R2[s][k].d.filter(function(x){return x!==null;}).length;}
 function avg(s,k){var a=R2[s][k].d;return a.reduce(function(x,y){return x+y;},0)/a.length;}
-var grid=document.getElementById('grid'),h='<div></div><div class="h">לפני העבודות</div><div class="h">בלי ההיפוך</div><div class="h">היום</div>',same=0;
+var grid=document.getElementById('grid'),h='<div></div><div class="h">'+S.gh[0]+'</div><div class="h">'+S.gh[1]+'</div><div class="h">'+S.gh[2]+'</div>',same=0;
 var NG=GATES_IN.length;
 INNER.forEach(function(k){if(cnt('A',k)===NG&&cnt('B',k)===NG&&cnt('C',k)===NG){same++;return;}
-  h+='<div>'+NAMES[k]+'</div>';['A','B','C'].forEach(function(s){var n=cnt(s,k);h+=n===NG?'<div class="c ok">מכל מקום</div>':n===1?'<div class="c no">רק מזמנהוף ממערב</div>':'<div class="c">מ-'+n+' מקומות</div>';});});
-h+='<div class="rest">שאר '+same+' הקטעים: מכל מקום, בכל שלושת המצבים.</div>';
+  h+='<div>'+NAMES[k]+'</div>';['A','B','C'].forEach(function(s){var n=cnt(s,k);h+=n===NG?'<div class="c ok">'+S.cell_all+'</div>':n===1?'<div class="c no">'+S.cell_one+'</div>':'<div class="c">'+F(S.cell_n,{n:n})+'</div>';});});
+h+='<div class="rest">'+F(S.grid_rest,{n:same})+'</div>';
 grid.innerHTML=h;
 var cutB=INNER.filter(function(k){return cnt('B',k)===1;}).length,cutC=INNER.filter(function(k){return cnt('C',k)===1;}).length;
-var W=['אפס','קטע אחד','שני קטעים','שלושה קטעים','ארבעה קטעים'];
-document.getElementById('ttl').textContent='בלי ההיפוך '+W[cutB]+' היו נשארים עם כניסה אחת. היום רק '+W[cutC]+'.';
+var W=S.count;
+document.getElementById('ttl').textContent=F(S.ttl,{b:W[cutB],c:W[cutC]});
 function pct(x){return Math.round(Math.abs(x)*100);}
 var gi=GATES_IN.indexOf('GW');
-document.getElementById('f1').textContent='החצי הצפוני של שמשון הגיבור הוא המרוויח הגדול. לפני העבודות הדרך אליו עברה בקינג ג\'ורג\' צפונה ובזמנהוף. היום עולים אליו ישר מהנביאים, והדרך הממוצעת משש הכניסות קצרה בכ-'+pct(1-avg('C','s1')/avg('A','s1'))+'% מזו שהייתה לפני העבודות.';
+document.getElementById('f1').textContent=F(S.f1,{p:pct(1-avg('C','s1')/avg('A','s1'))});
 function mt(x){return Math.round(x*M_PER_UNIT/10)*10;}
 // The short summary under the running map. Geometry numbers are computed here; the parking range comes from long runs
 // of the model (six runs of four simulated hours each, at two to five cars per freed space, re-run 1 Dec 2026 after the Chen / Netsach Israel turn ban). Re-run if the model changes.
+// The range itself is typed into sumnote in strings.json, in both languages.
 (function(){
   function tile(cls,label,big,sub){return '<div class="'+cls+'"><div class="l">'+label+'</div><b>'+big+'</b>'+sub+'</div>';}
+  function m(x){return x+'<small>'+S.unit_m+'</small>';}
   document.getElementById('tiles').innerHTML=
-    tile('','קטעי רחוב שנכנסים אליהם רק ממקום אחד',cutC,'במקום '+cutB+' בלי ההיפוך')+
-    tile('','סיבוב נוסף כשלא מצאת חניה בשמשון',mt(R2.C.s1.loop)+'<small>מ\'</small>','במקום '+mt(R2.A.s1.loop)+' לפני העבודות, קצר ב-'+pct(1-R2.C.s1.loop/R2.A.s1.loop)+'%')+
-    tile('bad','המחיר: מזמנהוף ממערב לשמשון הצפוני',mt(R2.C.s1.d[gi])+'<small>מ\'</small>','במקום '+mt(R2.A.s1.d[gi])+' לפני העבודות');
-  document.getElementById('sumnote').textContent='חניה, לפי המודל: היום מצליחות לחנות 3% עד 9% יותר מכוניות מאשר בלי ההיפוך, וכמעט כמו לפני העבודות.';
+    tile('',S.t1,cutC,F(S.t1_sub,{b:cutB}))+
+    tile('',S.t2,m(mt(R2.C.s1.loop)),F(S.t2_sub,{a:mt(R2.A.s1.loop),p:pct(1-R2.C.s1.loop/R2.A.s1.loop)}))+
+    tile('bad',S.t3,m(mt(R2.C.s1.d[gi])),F(S.t3_sub,{a:mt(R2.A.s1.d[gi])}));
+  document.getElementById('sumnote').textContent=S.sumnote;
 })();
-document.getElementById('f2').textContent='גם הסיבוב החוזר התקצר. מי שלא מצא חניה בשמשון הגיבור צריך להקיף ולחזור. לפני העבודות הסיבוב הזה יצא לקינג ג\'ורג\' והיה באורך של כ-'+mt(R2.A.s1.loop)+' מטר. היום הוא נשאר בתוך הבלוק: זמנהוף, גדעון, השופטים, שד\' ח"ן, הנביאים וחזרה לשמשון. כ-'+mt(R2.C.s1.loop)+' מטר, קצר בכ-'+pct(1-R2.C.s1.loop/R2.A.s1.loop)+'%. בלי ההיפוך לא היה סיבוב כזה בכלל.';
-document.getElementById('f3').textContent='המחיר: הקטע הראשון של זמנהוף, מקינג ג\'ורג\' עד שמשון, נשאר עם כניסה אחת, מהצד השני של קינג ג\'ורג\'. ומי שנכנס משם ורוצה לחצי הצפוני של שמשון הגיבור כבר לא יכול לפנות אליו. הוא צריך להקיף דרך גדעון, השופטים, שד\' ח"ן והנביאים: כ-'+mt(R2.C.s1.d[gi])+' מטר במקום כ-'+mt(R2.A.s1.d[gi])+'.';
-(function(){var names={GN:'מכיכר מסריק',GCN:'משד\' ח"ן מצפון',GE1:'מנצח ישראל ממזרח',GW:'מזמנהוף ממערב',GS:'מקינג ג\'ורג\' מדרום',GE3:'מהנביאים ממזרח'};
+document.getElementById('f2').textContent=F(S.f2,{a:mt(R2.A.s1.loop),c:mt(R2.C.s1.loop),p:pct(1-R2.C.s1.loop/R2.A.s1.loop)});
+document.getElementById('f3').textContent=F(S.f3,{c:mt(R2.C.s1.d[gi]),a:mt(R2.A.s1.d[gi])});
+(function(){var names=S.from;
   function from(s){return GATES_IN.filter(function(gt,i){return R2[s].g1.d[i]!==null;});}
   var a=from('A'),b=from('B'),c=from('C');
   if(a.length===GATES_IN.length&&c.length<a.length&&b.join()===c.join())
-    document.getElementById('f4').textContent='ויש קטע שההיפוך לא עזר לו: החצי הצפוני של גדעון. לפני העבודות הגיעו אליו מכל מקום. מאז שקינג ג\'ורג\' חד-סטרי מגיעים אליו רק '+c.slice(0,-1).map(function(k){return names[k];}).join(', ')+' ו'+names[c[c.length-1]]+'. מי שלא מצא שם חניה לא יכול להקיף ולחזור בלי לצאת מהמפה.';
+    document.getElementById('f4').textContent=F(S.f4,{list:c.slice(0,-1).map(function(k){return names[k];}).join(', ')+S.and+names[c[c.length-1]]});
 })();
 })();
 </script>

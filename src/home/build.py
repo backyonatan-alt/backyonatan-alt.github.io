@@ -34,7 +34,7 @@ STORIES = [
        b_en='Tap anywhere in Israel, or search a town, and follow a raindrop downstream to its sea. Almost half the land never reaches the Mediterranean: it drains inland, to the Dead Sea.',
        t_he='לאן הולך הגשם שלכם?',
        b_he='לחצו על כל נקודה בארץ, או חפשו יישוב, ועקבו אחרי טיפת גשם עד הים שלה. כמעט חצי מהשטח לא מגיע לים התיכון: המים זורמים פנימה, לים המלח.'),
-  dict(slug='block', lang='he', img_en='block/card.png', img_he='block/preview.png',
+  dict(slug='block', lang='he', langs=['he', 'en'], paths={'en': 'block/en/'}, img_en='block/card.png', img_he='block/preview.png',
        alt='Title card: They Flipped Half a Street. Did It Help? A map of one Tel Aviv block with King George Street in red and the flipped half of Shimshon Street in green',
        t_en='They Flipped Half a Street. Did It Help?',
        b_en='King George Street in Tel Aviv went one-way, and half of one small street was flipped with it. A running simulation of one city block, before and after: who can still drive in, and who finds parking.',

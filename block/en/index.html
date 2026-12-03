@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>They Flipped Half a Street. Did It Help?</title>
+<meta name="description" content="King George Street in Tel Aviv went one-way, and half of Shimshon HaGibor Street was flipped. A simulation of one Tel Aviv block, before and after.">
+<link rel="canonical" href="https://yonatanback.com/block/en/">
+<link rel="alternate" hreflang="he" href="https://yonatanback.com/block/">
+<link rel="alternate" hreflang="en" href="https://yonatanback.com/block/en/">
+<meta property="og:title" content="They Flipped Half a Street. Did It Help?">
+<meta property="og:description" content="King George Street in Tel Aviv went one-way, and half of Shimshon HaGibor Street was flipped. A simulation of one Tel Aviv block, before and after.">
+<meta property="og:image" content="https://yonatanback.com/block/card.png">
+<meta property="og:url" content="https://yonatanback.com/block/en/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1f24;--mute:#6b7280;--line:#e5e7eb;--road:#d5dae1;--hi:#d93a2b;--good:#2e9e5b;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+a.back{color:var(--mute);text-decoration:none;font-size:14px}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+.lang:hover{border-color:var(--ink)}
+h1{font-family:'IBM Plex Sans Hebrew',Heebo,sans-serif;font-size:34px;line-height:1.2;margin:14px 0 10px}
+h2{font-family:'IBM Plex Sans Hebrew',Heebo,sans-serif;font-size:22px;line-height:1.3;margin:38px 0 6px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.tabs{display:flex;gap:6px;margin:18px 0 8px}
+.tabs button{flex:1;font:500 14px Heebo,Arial,sans-serif;padding:9px 4px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer;line-height:1.25}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.what{font-size:15px;min-height:3.2em;margin:0 0 6px}
+#map{width:100%;height:auto;display:block;background:#f7f8fa;border-radius:10px}
+.lbl{font:500 15px Heebo,Arial,sans-serif;fill:#8a919c}
+.lbl.in{fill:#4b5563}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.stats{display:flex;gap:10px;margin:8px 0 0}
+.stats div{flex:1;border-top:2px solid var(--ink);padding-top:6px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+.stats .hi{border-color:var(--hi)} .stats .hi b{color:var(--hi)}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ctl button{font:500 13px Heebo,Arial,sans-serif;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;font-size:14px;margin-top:10px}
+.grid>div{display:flex;align-items:center}
+.grid .h{font-size:12px;color:var(--mute);justify-content:center;text-align:center;line-height:1.2}
+.grid .c{justify-content:center;text-align:center;border-radius:6px;padding:7px 4px;font-weight:500;line-height:1.2;background:#f1f2f4}
+.grid .c.ok{background:#e3f3e9;color:#1d6b3c}.grid .c.no{background:#fbe3e0;color:#a3271c}
+.grid .rest{grid-column:1/-1;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute)}
+.note li{margin-bottom:4px}
+.draft{background:#fff7d6;border:1px solid #ecd98a;border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+@media(max-width:480px){h1{font-size:27px}.tabs button{font-size:12.5px}.grid{font-size:12.5px;gap:4px}.lbl{font-size:19px}}
+
+svg.map{width:100%;height:auto;display:block;border-radius:10px}
+svg.map text{direction:ltr;unicode-bidi:plaintext}
+.lbl{font:500 17px Heebo,Arial,sans-serif;fill:#7b828d}.lbl.in{fill:#3f4753}
+.co rect{fill:#fff;stroke-width:2}.co text{font:500 15px Heebo,Arial,sans-serif;fill:#1c1f24}.co .t{font-weight:700}.co .v{font-weight:700}
+.pulse{animation:pu .9s ease-out 2}@keyframes pu{0%{opacity:.12}50%{opacity:1}100%{opacity:.38}}
+.legend s{display:inline-block;width:22px;height:6px;border-radius:3px;margin-inline-end:5px;vertical-align:2px}
+.asm{display:flex;gap:10px;margin:8px 0 2px}.asm label{flex:1;font-size:12.5px;color:var(--mute);line-height:1.3}
+.asm select{display:block;width:100%;margin-top:3px;font:500 14px Heebo,Arial,sans-serif;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.race{font-size:17px;font-weight:500;margin:14px 0 0;min-height:3.2em}
+.score b{color:var(--good)!important}.score .r{color:var(--hi);font-weight:700}.score .g{color:var(--good);font-weight:700}
+.ctl2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px}
+.ctl2 button{font:500 13px Heebo,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+.ctl2 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.spd{display:flex;gap:4px;align-items:center;margin-inline-start:auto;font-size:13px;color:var(--mute)}
+.spd button{padding:7px 7px}
+.sum{border:1px solid var(--line);border-radius:12px;padding:14px 14px 6px;margin:18px 0 22px;background:#fafaf8}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 10px}
+.tiles>div{border-top:3px solid var(--good);padding-top:6px;font-size:13px;color:var(--mute);line-height:1.3}
+.tiles>div.bad{border-color:var(--hi)}
+.tiles .l{color:var(--ink);font-weight:500;min-height:2.6em}
+.tiles b{display:block;font-size:30px;line-height:1.15;color:var(--good);font-variant-numeric:tabular-nums}
+.tiles .bad b{color:var(--hi)}.tiles b small{font-size:15px;font-weight:500;margin-inline-start:3px}
+.sumnote{font-size:14px;color:var(--mute);margin:0 0 8px}
+@media(max-width:480px){.tiles{grid-template-columns:1fr;gap:12px}.tiles .l{min-height:0}}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 6px}
+.kpi div{border-top:3px solid var(--ink);padding-top:6px;font-size:13px;color:var(--mute);line-height:1.25}
+.kpi b{display:block;font-size:30px;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .bad{border-color:var(--hi)}.kpi .bad b{color:var(--hi)}.kpi .good{border-color:var(--good)}.kpi .good b{color:var(--good)}
+.score b{font-variant-numeric:tabular-nums}
+@media(max-width:480px){.kpi{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:26px}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tri h3{font-size:13px;margin:0 0 4px;text-align:center;font-weight:700;line-height:1.2;min-height:2.4em;display:flex;align-items:end;justify-content:center}
+.score{text-align:center;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.25}
+.score b{display:block;font-size:26px;line-height:1.1;color:var(--good)}.score b.bad{color:var(--hi)}
+@media(max-width:480px){.lbl{font-size:21px}.co text{font-size:19px}.tri{gap:5px}.tri h3{font-size:11.5px}.score b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topnav"><a class="back" href="../../">&larr; All stories</a><a class="lang" href="../" lang="he">עברית</a></div>
+<h1>They Flipped Half a Street. Did It Help?</h1>
+<p>King George Street in Tel Aviv used to be two-way. Since the roadworks, the stretch between Masaryk Square and HaNevi'im Street runs south only.</p>
+<p>The block east of it has four small streets: Zamenhof, Gidon, Shimshon HaGibor and HaShoftim. Almost everyone who drives on them lives there and is looking for parking. Some of them were reached mostly from King George. With no other change, three stretches of street would have been left almost cut off.</p>
+<p>So, together with the works, half of one street was flipped: its one-way direction now runs the other way. That street is Shimshon HaGibor, between HaShoftim and Zamenhof. I built a model of the block to test what this changed, and what would have happened without it. Pick a state and watch the cars.</p>
+
+<div class="tabs" id="tabs">
+  <button data-s="A">Before the works</button>
+  <button data-s="B">If Shimshon had not been flipped</button>
+  <button data-s="C">Today</button>
+</div>
+<p class="what" id="what"></p>
+<div id="m1"></div>
+<div class="legend">
+  <span><s style="background:#2e9e5b"></s>Green: open</span>
+  <span><s style="background:#d93a2b"></s>Red: closed</span>
+  <span><s style="background:#d93a2b;opacity:.45;height:9px"></s>A stretch with only one way in</span>
+  <span><i style="background:#1c1f24"></i>Car looking for parking</span>
+  <span><i style="background:#2e9e5b;width:14px;height:8px;border-radius:2px"></i>Free space</span>
+  <span><i style="border:2px solid #1c1f24"></i>Parked</span>
+  <span><i style="background:#d93a2b"></i>Gave up, leaving</span>
+</div>
+<div class="ctl2">
+  <button id="pp">Pause</button>
+  <button id="again">Run again</button>
+  <span class="spd" id="spd"><span>Speed</span><button data-x="0.5">×0.5</button><button data-x="1" class="on">×1</button><button data-x="2">×2</button><button data-x="4">×4</button><button data-x="8">×8</button><button data-x="16">×16</button></span>
+</div>
+<div class="asm">
+  <label>A new car comes in to look for parking<select id="pevery"><option value="2.5">every 15 seconds</option><option value="5" selected>every 30 seconds</option><option value="10">every minute</option><option value="20">every 2 minutes</option></select></label>
+  <label>Cars arriving for every space that frees up<select id="pratio"><option value="2">two cars</option><option value="3">three cars</option><option value="5" selected>five cars</option><option value="8">eight cars</option><option value="12">twelve cars</option></select></label>
+</div>
+<div class="kpi">
+  <div class="good"><b id="k1">0</b>parked</div>
+  <div><b id="k2">0</b>circling and searching now</div>
+  <div class="bad"><b id="k3">0</b>gave up and left to search elsewhere</div>
+  <div><b id="k4">0</b>free spaces now</div>
+</div>
+<p class="note"><b id="clock">0</b> minutes have passed on the street. The numbers run from the moment you picked a state. All the controls also apply to the three small maps. A simulation, not a traffic count. Map: <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap</a>.</p>
+
+<div class="sum">
+<h2 style="margin-top:0">The bottom line</h2>
+<div class="tiles" id="tiles"></div>
+<p class="sumnote" id="sumnote"></p>
+</div>
+
+<h2>The three states, side by side</h2>
+<p class="sub">The same cars enter all three maps at the same moment, and the same spaces free up. The big number: how many cars have managed to park so far.</p>
+<div class="tri">
+ <div><h3>Before the works</h3><div id="t1"></div><div class="score" id="sc1"></div></div>
+ <div><h3>If Shimshon had not been flipped</h3><div id="t2"></div><div class="score" id="sc2"></div></div>
+ <div><h3>Today</h3><div id="t3"></div><div class="score" id="sc3"></div></div>
+</div>
+<p class="race" id="race"></p>
+
+<h2 id="ttl"></h2>
+<p class="sub">Cars enter the area from six places: Masaryk Square, Zamenhof from the west, King George from the south, Sderot Chen from the north, and Netsach Israel and HaNevi'im from the east. The table shows where each stretch can be reached from without leaving the map.</p>
+<div class="grid" id="grid"></div>
+
+<h2>What the flip gave, and what it cost</h2>
+<p id="f1"></p>
+<p id="f2"></p>
+<p id="f3"></p>
+<p id="f4"></p>
+
+<h2>How it was built</h2>
+<ul class="note">
+<li>The map, the buildings and the street lengths come from OpenStreetMap. So do the driving directions and turn bans. The flip on Shimshon HaGibor and the ban on turning left from Sderot Chen into Netsach Israel are not updated there yet. Here they follow what you see on the street.</li>
+<li>Everything else is an assumption: every entrance sends the same number of cars, cars drive at about 20 km/h, and the number of spaces on each stretch follows its length.</li>
+<li>All spaces are taken at the start and free up at random. A car drives toward its street, takes the first free space it passes, and keeps circling the streets it can reach. After nine minutes of searching it gives up and leaves.</li>
+<li>The model does not draw trips outside the map. A car with no legal way to a stretch simply never gets there.</li>
+</ul>
+</div>
+<script>
+var S={"title": "They Flipped Half a Street. Did It Help?", "draft": "Draft. Not published.", "p1": "King George Street in Tel Aviv used to be two-way. Since the roadworks, the stretch between Masaryk Square and HaNevi'im Street runs south only.", "p2": "The block east of it has four small streets: Zamenhof, Gidon, Shimshon HaGibor and HaShoftim. Almost everyone who drives on them lives there and is looking for parking. Some of them were reached mostly from King George. With no other change, three stretches of street would have been left almost cut off.", "p3": "So, together with the works, half of one street was flipped: its one-way direction now runs the other way. That street is Shimshon HaGibor, between HaShoftim and Zamenhof. I built a model of the block to test what this changed, and what would have happened without it. Pick a state and watch the cars.", "tabA": "Before the works", "tabB": "If Shimshon had not been flipped", "tabC": "Today", "lg_open": "Green: open", "lg_closed": "Red: closed", "lg_one": "A stretch with only one way in", "lg_car": "Car looking for parking", "lg_free": "Free space", "lg_parked": "Parked", "lg_gave": "Gave up, leaving", "pause": "Pause", "play": "Play", "again": "Run again", "speed": "Speed", "every_l": "A new car comes in to look for parking", "ev0": "every 15 seconds", "ev1": "every 30 seconds", "ev2": "every minute", "ev3": "every 2 minutes", "ratio_l": "Cars arriving for every space that frees up", "r0": "two cars", "r1": "three cars", "r2": "five cars", "r3": "eight cars", "r4": "twelve cars", "k1": "parked", "k2": "circling and searching now", "k3": "gave up and left to search elsewhere", "k4": "free spaces now", "note": "<b id=\"clock\">0</b> minutes have passed on the street. The numbers run from the moment you picked a state. All the controls also apply to the three small maps. A simulation, not a traffic count. Map: <a href=\"https://www.openstreetmap.org/copyright\" style=\"color:inherit\">© OpenStreetMap</a>.", "sum_h": "The bottom line", "tri_h": "The three states, side by side", "tri_sub": "The same cars enter all three maps at the same moment, and the same spaces free up. The big number: how many cars have managed to park so far.", "grid_sub": "Cars enter the area from six places: Masaryk Square, Zamenhof from the west, King George from the south, Sderot Chen from the north, and Netsach Israel and HaNevi'im from the east. The table shows where each stretch can be reached from without leaving the map.", "cost_h": "What the flip gave, and what it cost", "how_h": "How it was built", "how1": "The map, the buildings and the street lengths come from OpenStreetMap. So do the driving directions and turn bans. The flip on Shimshon HaGibor and the ban on turning left from Sderot Chen into Netsach Israel are not updated there yet. Here they follow what you see on the street.", "how2": "Everything else is an assumption: every entrance sends the same number of cars, cars drive at about 20 km/h, and the number of spaces on each stretch follows its length.", "how3": "All spaces are taken at the start and free up at random. A car drives toward its street, takes the first free space it passes, and keeps circling the streets it can reach. After nine minutes of searching it gives up and leaves.", "how4": "The model does not draw trips outside the map. A car with no legal way to a stretch simply never gets there.", "what": {"A": "King George is two-way. Drivers coming from the south turn right into Zamenhof, and from there into Shimshon HaGibor or Gidon.", "B": "This never happened, but this is what would have happened: King George south only, and Shimshon HaGibor still running down from Zamenhof. Three stretches would have been left with one way in, from the far side of King George.", "C": "Half of Shimshon HaGibor was flipped. Now you drive up it from HaNevi'im to Zamenhof, and from there to Gidon and HaShoftim."}, "score": "<b>{p}</b>parked<br>gave up: <span class=\"r\">{g}</span><br>free spaces now: {f}", "race_wait": "Waiting for the first few spaces…", "race": "So far {C} cars have parked in today's layout, and {B} without the flip. {cmp} Before the works: {A}.", "race_more": "That is {d}% more.", "race_less": "That is {d}% fewer.", "race_same": "The same.", "gh": ["Before the works", "Without the flip", "Today"], "cell_all": "from anywhere", "cell_one": "only from Zamenhof (west)", "cell_n": "from {n} places", "grid_rest": "The other {n} stretches: from anywhere, in all three states.", "count": ["no stretch", "one stretch", "two stretches", "three stretches", "four stretches"], "ttl": "Without the flip, {b} would have one way in. Today, only {c}.", "f1": "The north half of Shimshon HaGibor is the big winner. Before the works, the way there went north on King George and then along Zamenhof. Today you drive straight up from HaNevi'im, and the average route from the six entrances is about {p}% shorter than before the works.", "unit_m": "m", "t1": "Stretches of street with only one way in", "t1_sub": "instead of {b} without the flip", "t2": "Extra loop when you find no space on Shimshon", "t2_sub": "instead of {a} before the works, {p}% shorter", "t3": "The cost: from Zamenhof (west) to north Shimshon", "t3_sub": "instead of {a} before the works", "sumnote": "Parking, according to the model: today 3% to 9% more cars manage to park than without the flip, and almost as many as before the works.", "f2": "The loop back got shorter too. A driver who finds no space on Shimshon HaGibor has to go around and come back. Before the works that loop went out to King George and was about {a} meters long. Today it stays inside the block: Zamenhof, Gidon, HaShoftim, Sderot Chen, HaNevi'im and back to Shimshon. About {c} meters, about {p}% shorter. Without the flip there would be no such loop at all.", "f3": "The cost: the first stretch of Zamenhof, from King George to Shimshon, is still left with one way in, from the far side of King George. And a driver who comes in that way and wants the north half of Shimshon HaGibor can no longer turn into it. They have to go around through Gidon, HaShoftim, Sderot Chen and HaNevi'im: about {c} meters instead of about {a}.", "from": {"GN": "Masaryk Square", "GCN": "Sderot Chen from the north", "GE1": "Netsach Israel from the east", "GW": "Zamenhof from the west", "GS": "King George from the south", "GE3": "HaNevi'im from the east"}, "and": " and ", "f4": "And there is one stretch the flip did not help: the north half of Gidon. Before the works it could be reached from anywhere. Since King George went one-way, it can be reached only from {list}. A driver who finds no space there cannot go around and come back without leaving the map.", "map": {"seg": {"z1": "Zamenhof, King George to Shimshon", "z2": "Zamenhof, Shimshon to Gidon", "g1": "Gidon, north half", "g2": "Gidon, south half", "s1": "Shimshon HaGibor, north half", "s2": "Shimshon HaGibor, south half", "h1": "HaShoftim, Shimshon to Gidon", "h2": "HaShoftim, Gidon to Sderot Chen"}, "gates": {"GN": "from Masaryk Square", "GW": "from Zamenhof, west", "GS": "from King George, south", "GCN": "from Sderot Chen, north", "GCS2": "from Sderot Chen, south", "GE1": "from Netsach Israel, east", "GE3": "from HaNevi'im, east"}, "lbl": {"kg": "King George", "net": "Netsach Israel", "nev": "HaNevi'im", "chen": "Sderot Chen", "zam": "Zamenhof", "gid": "Gidon", "shim": "Shimshon", "shof": "HaShoftim", "masaryk": "Masaryk Square", "north": "North"}, "kg": "King George", "kg_two": "two-way", "kg_south": "south only", "shim": "Shimshon HaGibor", "box": {"A": "runs south", "B": "runs south, almost cut off", "C": "flipped: runs north"}, "arrow": {"A": "driving south", "C": "flipped: driving north"}, "box2": {"A": "Direction: south ↙", "C": "Flipped. Now: north ↗"}, "only_entrance": "The only entrance", "one_in": "Only one way in", "badge": "{n} of 7", "no_way": "No way in from here inside the map"}};
+function F(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return o[k];});}
+</script>
+<script>
+// Street network of the block King George / Netsach Israel / Sderot Chen / HaNevi'im.
+// Geometry comes from OpenStreetMap (see osm_build.py). Directions of the inner streets were confirmed by Yonatan (27 Nov 2026);
+// OpenStreetMap still shows Shimshon's north half in its old direction.
+// GEO-BEGIN (generated by osm_build.py from OpenStreetMap, do not edit by hand)
+var NODES = {
+  KN:[408.4,144.7], KZ:[311.3,291.7], KH:[115.2,577.2], ZS:[483.8,339.3], ZG:[540.7,352.5], NG:[582.7,180.6], SH:[386.1,476.9], GH:[510.4,498.8], SN:[294.2,616.7], NC:[770.7,212.8], NC2:[810.3,218.9], HC:[771.5,532.3], HC2:[813.2,539.6], NVC:[771.7,700.6], NVC2:[814.3,706.0], GN:[425.7,20.0], GW:[30.0,221.3], GS:[30.0,704.0], GCN:[764.2,20.0], GCN2:[807.2,20.0], GCS:[768.1,750.0], GCS2:[810.8,750.0], GE1:[890.0,230.3], GE2:[890.0,549.1], GE3:[890.0,716.8]
+};
+var VIA = {"KN-KZ":[[390.6,178.8]],"KZ-KH":[[169.0,502.8]],"KH-GS":[[77.5,625.9]],"GW-KZ":[[44.3,223.9]],"KH-SN":[[194.8,599.3]],"NG-ZG":[[570.8,248.3],[553.6,296.2]],"SN-SH":[[309.1,583.2]],"KN-NG":[[458.0,160.0]],"SN-NVC":[[620.3,676.9]],"GN-KN":[[369.2,85.5],[367.3,97.4],[369.6,109.5],[375.6,117.2]]};
+var M_PER_UNIT = 0.44248;
+// GEO-END
+// dir: 2 two-way, 1 a->b only. kg: King George part that became southbound only. flip: the flipped part.
+var EDGES = [
+  {a:'GN', b:'KN', dir:2, st:'masaryk'},
+  {a:'KN', b:'KZ', dir:2, st:'kg', kg:1},
+  {a:'KZ', b:'KH', dir:2, st:'kg', kg:1},
+  {a:'KH', b:'GS', dir:2, st:'kg'},
+  {a:'GW', b:'KZ', dir:1, st:'zam'},
+  {a:'KZ', b:'ZS', dir:1, st:'zam', inner:'z1'},
+  {a:'ZS', b:'ZG', dir:1, st:'zam', inner:'z2'},
+  {a:'NG', b:'ZG', dir:1, st:'gid', inner:'g1'},
+  {a:'ZG', b:'GH', dir:1, st:'gid', inner:'g2'},
+  {a:'ZS', b:'SH', dir:1, st:'shim', inner:'s1', flip:1},
+  {a:'SN', b:'SH', dir:1, st:'shim', inner:'s2'},
+  {a:'SH', b:'GH', dir:1, st:'shof', inner:'h1'},
+  {a:'GH', b:'HC', dir:1, st:'shof', inner:'h2'},
+  {a:'HC', b:'HC2', dir:1, st:'shof'},
+  {a:'HC2', b:'GE2', dir:1, st:'shof'},
+  {a:'KN', b:'NG', dir:2, st:'net'}, {a:'NG', b:'NC', dir:2, st:'net'},
+  {a:'NC', b:'NC2', dir:2, st:'net'}, {a:'NC2', b:'GE1', dir:2, st:'net'},
+  {a:'KH', b:'SN', dir:2, st:'nev'}, {a:'SN', b:'NVC', dir:2, st:'nev'},
+  {a:'NVC', b:'NVC2', dir:2, st:'nev'}, {a:'NVC2', b:'GE3', dir:2, st:'nev'},
+  {a:'GCN', b:'NC', dir:1, st:'chen'}, {a:'NC', b:'HC', dir:1, st:'chen'},
+  {a:'HC', b:'NVC', dir:1, st:'chen'}, {a:'NVC', b:'GCS', dir:1, st:'chen'},
+  {a:'GCS2', b:'NVC2', dir:1, st:'chen'}, {a:'NVC2', b:'HC2', dir:1, st:'chen'},
+  {a:'HC2', b:'NC2', dir:1, st:'chen'}, {a:'NC2', b:'GCN2', dir:1, st:'chen'}
+];
+// Sderot Chen from the south (GCS2) is not an entrance: no left into HaNevi'im, Ha-Shoftim runs east, no left into Netsach Israel.
+var GATES_IN = ['GN','GW','GS','GCN','GE1','GE3'];
+var GATES_OUT = ['GN','GS','GCS','GCN2','GE1','GE2','GE3'];
+var INNER = ['z1','z2','g1','g2','s1','s2','h1','h2'];
+// Turn bans, from OpenStreetMap turn restrictions (all dated before the works):
+//   no left from King George southbound into Zamenhof            (relation 15354363)
+//   no right from Zamenhof (coming from the west) onto King George southbound (15354362)
+//   no left from King George southbound into HaNevi'im            (15354361)
+//   no left from Sderot Chen southbound across to HaNevi'im east  (2743910)
+//   no left from Sderot Chen northbound into HaNevi'im west       (2743911)
+//   no left from Sderot Chen northbound into Netsach Israel west (from Yonatan, 1 Dec 2026; not in OpenStreetMap)
+var BANS = { 'KN>KZ>ZS':1, 'GW>KZ>KH':1, 'KZ>KH>SN':1, 'HC>NVC>NVC2':1, 'GCS2>NVC2>NVC':1, 'HC2>NC2>NC':1 };
+
+function pts(a,b){
+  var k=a+'-'+b, r=[NODES[a]];
+  if(VIA[k]) r=r.concat(VIA[k]); else if(VIA[b+'-'+a]) r=r.concat(VIA[b+'-'+a].slice().reverse());
+  r.push(NODES[b]); return r;
+}
+function plen(p){var s=0;for(var i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s;}
+
+// state: 'A' before the works, 'B' King George one-way but Shimshon not flipped, 'C' today
+function build(state){
+  var arcs=[], out={};
+  function add(a,b,e){var p=pts(a,b); var arc={id:arcs.length,a:a,b:b,e:e,p:p,len:plen(p)}; arcs.push(arc); (out[a]=out[a]||[]).push(arc);}
+  EDGES.forEach(function(e){
+    if(e.kg){ add(e.a,e.b,e); if(state==='A') add(e.b,e.a,e); }
+    else if(e.flip){ if(state==='C') add(e.b,e.a,e); else add(e.a,e.b,e); }
+    else { add(e.a,e.b,e); if(e.dir===2) add(e.b,e.a,e); }
+  });
+  var inner={}; arcs.forEach(function(x){ if(x.e.inner) inner[x.e.inner]=x; });
+  return {arcs:arcs,out:out,inner:inner,state:state};
+}
+function nexts(g,arc){
+  return (g.out[arc.b]||[]).filter(function(n){ return n.b!==arc.a && !BANS[arc.a+'>'+arc.b+'>'+n.b]; });
+}
+// shortest list of arcs that starts at startArcs (already chosen) and ends having driven goal(arc)
+function route(g,startArcs,goal){
+  var dist={},prev={},done={},q=[];
+  startArcs.forEach(function(s){dist[s.id]=s.len;q.push(s.id);});
+  while(q.length){
+    q.sort(function(x,y){return dist[x]-dist[y];});
+    var id=q.shift(); if(done[id]) continue; done[id]=1; var arc=g.arcs[id];
+    if(goal(arc)){var path=[arc];while(prev[id]!==undefined){id=prev[id];path.unshift(g.arcs[id]);}return path;}
+    nexts(g,arc).forEach(function(n){var d=dist[id]+n.len;if(dist[n.id]===undefined||d<dist[n.id]){dist[n.id]=d;prev[n.id]=id;q.push(n.id);}});
+  }
+  return null;
+}
+function fromGate(g,gate,goal){ return route(g,g.out[gate]||[],goal); }
+function after(g,arc,goal){ var s=nexts(g,arc); if(!s.length) return null; return route(g,s,goal); }
+function sum(path){return path.reduce(function(s,x){return s+x.len;},0);}
+// Houses, parks and streets from OpenStreetMap (c) OpenStreetMap contributors, ODbL. Generated by osm_build.py.
+// b: buildings, g: parks, r: streets as [class, x,y, x,y ...] in map units.
+var BASE={"b":[[153,65,105,56,110,31,159,40],[212,148,158,137,163,113,217,124],[237,16,184,5,189,-18,242,-7],[186,235,154,227,165,186,197,194],[350,200,301,162,318,140,367,178],[-7,109,-31,104,-21,50,3,54],[356,75,321,43,338,25,373,58],[35,156,-1,149,10,90,47,97],[179,35,185,15,233,28,227,49],[175,1,121,-9,126,-33,180,-22],[168,35,112,21,118,-1,174,13],[291,165,243,157,247,133,295,141],[294,129,252,123,255,101,297,108],[239,-19,189,-30,195,-55,245,-43],[165,104,169,83,218,92,214,114],[241,256,212,247,226,202,255,211],[249,265,259,236,296,250,286,278],[342,-9,284,-21,289,-46,347,-33],[329,20,278,9,283,-12,333,-2],[115,170,106,217,68,210,77,163],[148,171,153,147,203,157,198,181],[392,150,371,175,325,137,345,112],[305,254,267,225,285,201,323,230],[391,18,356,-15,377,-37,412,-4],[287,194,301,176,341,206,328,224],[422,-9,388,-36,405,-57,439,-31],[306,59,265,49,272,22,313,32],[78,155,83,131,140,143,135,167],[150,137,94,122,101,97,157,113],[146,227,117,221,126,177,155,182],[373,48,335,14,354,-6,392,28],[295,103,253,91,262,58,305,69],[98,91,105,65,164,80,157,106],[28,191,-12,184,-8,158,33,165],[266,204,233,200,237,167,270,171],[225,81,172,71,176,46,230,56],[7,81,13,55,54,64,49,90],[-14,264,-11,228,26,232,22,268],[-7,314,35,315,34,347,-7,347],[-7,272,21,268,25,301,-3,304],[144,261,174,270,160,320,130,311],[550,344,557,315,621,329,615,358],[756,310,693,310,693,283,756,283],[63,289,74,242,100,249,89,295],[408,296,422,246,487,264,473,313],[226,283,259,292,248,333,215,325],[920,13,989,14,988,71,919,70],[551,90,520,61,568,12,598,41],[491,182,521,187,512,243,482,238],[623,-10,650,-6,640,67,612,63],[622,162,638,85,672,92,655,169],[751,174,710,171,712,124,754,127],[581,105,569,154,547,148,559,100],[693,342,693,316,754,317,753,343],[96,301,110,251,132,257,118,307],[724,224,750,223,753,272,727,274],[402,296,348,282,353,260,407,274],[669,358,631,352,642,282,680,288],[174,306,184,271,217,280,207,316],[481,313,490,285,543,302,534,330],[619,249,589,244,596,200,626,205],[651,246,627,241,634,207,658,212],[544,293,497,281,506,247,553,259],[447,227,456,177,478,181,469,231],[656,273,663,210,688,213,681,276],[682,86,748,86,748,118,682,119],[404,266,367,239,390,210,426,237],[526,244,527,189,563,189,562,244],[650,65,661,-6,688,-2,677,69],[695,33,697,-2,746,1,744,35],[614,157,583,151,598,82,629,88],[697,174,667,170,674,123,704,127],[717,269,695,268,696,218,719,218],[622,316,573,309,581,250,629,257],[752,44,752,79,694,79,695,44],[755,374,690,375,690,350,755,349],[533,146,506,139,515,113,533,106,543,107],[606,31,597,33,563,4,592,-19,608,-9],[455,131,457,116,475,114,499,122,493,134],[480,95,514,65,540,87,512,97,490,108],[425,228,392,201,415,175,430,168,450,173,442,226],[889,531,899,481,921,486,911,535],[892,147,829,147,829,107,892,106],[880,405,830,400,834,370,883,376],[828,328,828,299,885,299,885,328],[909,249,940,252,935,301,904,298],[855,290,825,288,829,238,859,240],[942,-18,896,-18,896,-85,941,-85],[825,484,829,460,866,465,862,489],[895,206,900,162,941,167,936,210],[895,99,823,98,823,61,895,62],[892,481,881,531,862,527,873,477],[874,189,827,187,828,156,876,158],[820,49,822,2,896,4,895,51],[881,360,829,359,829,334,882,335],[890,431,914,432,913,466,889,466],[907,409,907,386,984,387,984,410],[826,452,828,423,868,426,866,455],[870,243,901,247,894,293,864,289],[825,527,827,495,856,496,854,529],[902,150,902,109,942,109,942,150],[997,478,925,474,927,437,961,440,961,414,995,416],[751,450,698,450,698,427,751,428],[893,810,894,782,942,783,942,811],[258,578,229,572,240,519,269,525],[751,510,697,507,700,458,753,461],[582,484,526,483,527,453,583,453],[253,507,217,474,238,452,274,484],[588,408,541,396,550,361,597,374],[189,512,216,483,242,507,215,536],[297,578,267,577,277,523,308,547],[618,493,585,488,593,438,625,443],[513,557,522,513,549,518,540,563],[270,513,292,485,334,517,312,545],[588,568,596,522,621,526,613,573],[398,354,433,336,446,348,423,375],[831,675,838,639,891,650,884,685],[300,350,329,311,356,330,327,369],[501,555,475,550,483,506,509,511],[464,546,434,538,444,498,475,505],[452,614,463,558,493,564,482,619],[657,579,664,531,694,535,688,583],[884,775,828,769,832,729,889,735],[376,448,334,416,353,391,396,423],[921,621,890,617,896,564,927,567],[878,821,820,817,823,780,881,784],[321,410,276,376,295,350,341,384],[296,437,254,407,272,381,315,411],[674,774,626,769,629,740,678,745],[895,772,897,739,949,742,946,775],[956,630,930,625,939,569,965,573],[686,739,689,706,751,712,747,745],[276,471,235,443,254,416,294,444],[630,432,594,423,606,374,642,382],[534,627,543,575,572,580,563,632],[317,448,331,426,373,453,358,476],[682,780,686,748,748,756,744,788],[604,641,572,636,580,582,613,587],[679,734,629,729,632,698,682,703],[624,574,631,529,654,533,648,577],[580,450,530,436,539,403,589,417],[669,453,694,457,687,505,663,502],[676,814,622,808,626,779,679,785],[370,537,371,521,389,523,387,538],[549,563,557,517,585,521,578,568],[751,417,699,416,699,392,752,393],[352,385,334,367,378,321,396,338],[929,687,899,689,897,635,926,634],[640,431,648,386,693,394,685,438],[495,617,505,568,533,573,524,622],[343,589,346,565,371,569,367,593],[648,643,656,594,688,599,679,648],[397,415,361,389,382,362,417,387],[414,607,426,553,456,560,444,614],[692,611,693,585,753,585,753,612],[882,593,824,590,826,559,883,562],[613,638,621,592,648,597,641,642],[404,602,375,594,384,560,413,568],[752,655,688,651,690,621,754,625],[755,574,699,574,699,541,755,541],[829,632,831,599,883,602,882,635],[657,500,627,497,632,442,663,444],[342,510,296,480,313,455,359,485],[218,548,218,561,168,554,170,526,205,529],[425,538,405,534,390,520,382,506,390,484,437,497],[436,480,411,475,453,411,462,416,493,369,527,376,522,404,506,400,498,415,514,418,509,444,492,441,496,458,506,460,500,480,495,489,476,485,471,447,455,444],[66,707,80,682,96,691,89,702,96,706,101,697,128,713,115,736],[141,815,90,791,102,767,152,791],[202,401,152,370,164,350,215,381],[602,689,593,770,555,766,564,685],[196,615,258,633,250,659,188,641],[489,671,524,679,514,723,479,716],[203,736,164,726,161,741,140,736,149,700,209,715],[13,637,-10,641,-17,639,-12,616,19,624],[-11,418,-7,389,29,393,31,395,32,402,28,406],[532,679,562,684,554,727,524,721],[541,806,543,774,591,775,590,808],[234,691,175,676,182,649,241,664],[311,638,348,646,336,701,299,693],[68,336,68,307,115,307,115,335],[366,723,359,765,323,760,330,717],[46,469,-19,483,-24,462,41,448],[158,782,107,760,111,750,116,752,120,745,131,750,133,747,167,762],[-27,505,-1,511,-15,574,-41,569],[84,665,104,632,155,662,134,696],[360,646,392,654,376,714,345,706],[261,703,289,710,278,753,250,746],[143,401,156,380,195,406,182,426],[433,711,440,665,478,671,472,716],[521,846,472,840,483,746,531,752],[270,631,302,636,294,681,263,676],[29,556,47,560,39,593,21,589],[11,801,25,777,71,803,57,827],[80,412,76,384,128,376,132,404],[-17,453,-19,442,-14,441,-17,430,41,414,47,435],[59,501,41,507,-12,501,-8,489,-3,492,54,479],[34,535,53,509,75,525,56,551],[87,764,45,739,59,717,101,742],[97,484,136,487,122,458,95,460],[28,668,12,658,23,629,43,635,47,642],[130,366,76,372,73,348,128,342],[312,760,285,754,294,709,321,714],[132,442,91,450,85,419,126,411],[397,786,371,782,381,723,407,728],[189,355,206,328,238,347,222,374],[33,520,15,589,-11,583,8,514],[74,538,90,565,67,608,44,591],[28,770,42,746,86,770,72,795],[118,635,119,621,137,603,180,614,173,637,165,651],[155,473,179,435,145,411,143,425,143,445,132,457],[23,-30,75,-19,70,4,18,-6],[14,2,69,14,64,38,9,25],[-56,5,-49,6,-50,12,-20,18,-19,13,-5,16,-1,0,-53,-10],[-50,-24,3,-12,8,-34,-45,-46],[317,64,341,87,312,116,305,109,314,66],[-45,696,-35,701,-34,699,0,718,14,695,-22,675,-23,677,-28,675,-40,675],[15,660,4,678,17,686,20,682,21,682,27,674,25,673,28,668],[246,725,240,755,208,749,213,719]],"g":[[515,-69,378,90,420,125,556,-34],[212,774,338,799,324,864,170,830,186,792,193,781,200,777],[984,378,889,376,896,317,982,324],[104,505,130,510,141,507,146,512,114,540],[793,-226,770,-225,768,-17,776,209,777,386,776,537,777,700,744,1125,777,1133,810,714,810,540,806,224,801,-3,793,-214],[493,-21,507,-10,499,1,484,-11],[476,0,490,11,470,35,456,24]],"r":[[2,510,-78,371,81,369,85,367,97,368,104,370,110,376,117,408,145],[1,557,-26,574,-30,588,-31,746,-13,753,-11,757,-8,761,-3,763,2],[2,408,145,557,-26,560,-31,561,-37,560,-42,557,-46,523,-77,518,-78,510,-78],[1,408,145,430,153,458,160,479,164,583,181,771,213],[1,1046,101,914,100,914,85],[1,812,414,951,432],[1,620,677,611,808,597,935,577,1096],[1,153,833,174,789,183,777,198,768,210,766,342,791],[1,72,622,62,622,20,607,-9,597,-42,588,-100,580,-125,580,-157,582,-191,589,-313,628],[1,-234,319,-93,351,53,378],[1,200,263,318,-259],[1,294,617,309,583,386,477],[1,386,477,510,499,752,529,792,536],[1,583,181,571,248,554,296,541,353],[1,541,353,510,499],[1,484,339,386,477],[1,-184,182,44,224,262,279],[1,-151,13,83,61],[2,766,-234,763,-16,771,213],[1,541,353,686,388],[2,-78,942,23,749],[2,772,701,740,1129],[2,772,701,814,706],[2,814,706,810,219,807,1,795,-234],[2,814,706,965,728,1127,755],[2,122,581,198,472,318,294],[2,280,326,163,499,134,540,108,573],[2,122,581,195,599,620,677,772,701],[2,780,1139,814,729,814,706],[1,807,1,812,-3,822,-6,1044,8],[1,771,213,1040,252,1055,250],[2,771,213,772,388,772,701],[1,792,536,830,542,945,557,1086,573,1098,577],[2,72,622,2,737],[2,108,573,72,622],[2,108,573,122,581],[2,2,737,-90,923],[2,23,749,122,581],[2,355,-982,224,-517,167,-289,44,224,42,256,53,378,60,418,76,499,92,546,100,562,108,573],[2,408,145,364,204,304,290],[1,262,279,269,286,276,298,280,311,280,326],[1,304,290,318,294],[2,304,290,280,326],[2,318,294,374,212,389,186,408,145],[1,318,294,484,339,541,353],[1,262,279,304,290]]};
+
+</script>
+<script>
+// Street network of the block King George / Netsach Israel / Sderot Chen / HaNevi'im.
+// Geometry comes from OpenStreetMap (see osm_build.py). Directions of the inner streets were confirmed by Yonatan (27 Nov 2026);
+// OpenStreetMap still shows Shimshon's north half in its old direction.
+// GEO-BEGIN (generated by osm_build.py from OpenStreetMap, do not edit by hand)
+var NODES = {
+  KN:[408.4,144.7], KZ:[311.3,291.7], KH:[115.2,577.2], ZS:[483.8,339.3], ZG:[540.7,352.5], NG:[582.7,180.6], SH:[386.1,476.9], GH:[510.4,498.8], SN:[294.2,616.7], NC:[770.7,212.8], NC2:[810.3,218.9], HC:[771.5,532.3], HC2:[813.2,539.6], NVC:[771.7,700.6], NVC2:[814.3,706.0], GN:[425.7,20.0], GW:[30.0,221.3], GS:[30.0,704.0], GCN:[764.2,20.0], GCN2:[807.2,20.0], GCS:[768.1,750.0], GCS2:[810.8,750.0], GE1:[890.0,230.3], GE2:[890.0,549.1], GE3:[890.0,716.8]
+};
+var VIA = {"KN-KZ":[[390.6,178.8]],"KZ-KH":[[169.0,502.8]],"KH-GS":[[77.5,625.9]],"GW-KZ":[[44.3,223.9]],"KH-SN":[[194.8,599.3]],"NG-ZG":[[570.8,248.3],[553.6,296.2]],"SN-SH":[[309.1,583.2]],"KN-NG":[[458.0,160.0]],"SN-NVC":[[620.3,676.9]],"GN-KN":[[369.2,85.5],[367.3,97.4],[369.6,109.5],[375.6,117.2]]};
+var M_PER_UNIT = 0.44248;
+// GEO-END
+// dir: 2 two-way, 1 a->b only. kg: King George part that became southbound only. flip: the flipped part.
+var EDGES = [
+  {a:'GN', b:'KN', dir:2, st:'masaryk'},
+  {a:'KN', b:'KZ', dir:2, st:'kg', kg:1},
+  {a:'KZ', b:'KH', dir:2, st:'kg', kg:1},
+  {a:'KH', b:'GS', dir:2, st:'kg'},
+  {a:'GW', b:'KZ', dir:1, st:'zam'},
+  {a:'KZ', b:'ZS', dir:1, st:'zam', inner:'z1'},
+  {a:'ZS', b:'ZG', dir:1, st:'zam', inner:'z2'},
+  {a:'NG', b:'ZG', dir:1, st:'gid', inner:'g1'},
+  {a:'ZG', b:'GH', dir:1, st:'gid', inner:'g2'},
+  {a:'ZS', b:'SH', dir:1, st:'shim', inner:'s1', flip:1},
+  {a:'SN', b:'SH', dir:1, st:'shim', inner:'s2'},
+  {a:'SH', b:'GH', dir:1, st:'shof', inner:'h1'},
+  {a:'GH', b:'HC', dir:1, st:'shof', inner:'h2'},
+  {a:'HC', b:'HC2', dir:1, st:'shof'},
+  {a:'HC2', b:'GE2', dir:1, st:'shof'},
+  {a:'KN', b:'NG', dir:2, st:'net'}, {a:'NG', b:'NC', dir:2, st:'net'},
+  {a:'NC', b:'NC2', dir:2, st:'net'}, {a:'NC2', b:'GE1', dir:2, st:'net'},
+  {a:'KH', b:'SN', dir:2, st:'nev'}, {a:'SN', b:'NVC', dir:2, st:'nev'},
+  {a:'NVC', b:'NVC2', dir:2, st:'nev'}, {a:'NVC2', b:'GE3', dir:2, st:'nev'},
+  {a:'GCN', b:'NC', dir:1, st:'chen'}, {a:'NC', b:'HC', dir:1, st:'chen'},
+  {a:'HC', b:'NVC', dir:1, st:'chen'}, {a:'NVC', b:'GCS', dir:1, st:'chen'},
+  {a:'GCS2', b:'NVC2', dir:1, st:'chen'}, {a:'NVC2', b:'HC2', dir:1, st:'chen'},
+  {a:'HC2', b:'NC2', dir:1, st:'chen'}, {a:'NC2', b:'GCN2', dir:1, st:'chen'}
+];
+// Sderot Chen from the south (GCS2) is not an entrance: no left into HaNevi'im, Ha-Shoftim runs east, no left into Netsach Israel.
+var GATES_IN = ['GN','GW','GS','GCN','GE1','GE3'];
+var GATES_OUT = ['GN','GS','GCS','GCN2','GE1','GE2','GE3'];
+var INNER = ['z1','z2','g1','g2','s1','s2','h1','h2'];
+// Turn bans, from OpenStreetMap turn restrictions (all dated before the works):
+//   no left from King George southbound into Zamenhof            (relation 15354363)
+//   no right from Zamenhof (coming from the west) onto King George southbound (15354362)
+//   no left from King George southbound into HaNevi'im            (15354361)
+//   no left from Sderot Chen southbound across to HaNevi'im east  (2743910)
+//   no left from Sderot Chen northbound into HaNevi'im west       (2743911)
+//   no left from Sderot Chen northbound into Netsach Israel west (from Yonatan, 1 Dec 2026; not in OpenStreetMap)
+var BANS = { 'KN>KZ>ZS':1, 'GW>KZ>KH':1, 'KZ>KH>SN':1, 'HC>NVC>NVC2':1, 'GCS2>NVC2>NVC':1, 'HC2>NC2>NC':1 };
+
+function pts(a,b){
+  var k=a+'-'+b, r=[NODES[a]];
+  if(VIA[k]) r=r.concat(VIA[k]); else if(VIA[b+'-'+a]) r=r.concat(VIA[b+'-'+a].slice().reverse());
+  r.push(NODES[b]); return r;
+}
+function plen(p){var s=0;for(var i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s;}
+
+// state: 'A' before the works, 'B' King George one-way but Shimshon not flipped, 'C' today
+function build(state){
+  var arcs=[], out={};
+  function add(a,b,e){var p=pts(a,b); var arc={id:arcs.length,a:a,b:b,e:e,p:p,len:plen(p)}; arcs.push(arc); (out[a]=out[a]||[]).push(arc);}
+  EDGES.forEach(function(e){
+    if(e.kg){ add(e.a,e.b,e); if(state==='A') add(e.b,e.a,e); }
+    else if(e.flip){ if(state==='C') add(e.b,e.a,e); else add(e.a,e.b,e); }
+    else { add(e.a,e.b,e); if(e.dir===2) add(e.b,e.a,e); }
+  });
+  var inner={}; arcs.forEach(function(x){ if(x.e.inner) inner[x.e.inner]=x; });
+  return {arcs:arcs,out:out,inner:inner,state:state};
+}
+function nexts(g,arc){
+  return (g.out[arc.b]||[]).filter(function(n){ return n.b!==arc.a && !BANS[arc.a+'>'+arc.b+'>'+n.b]; });
+}
+// shortest list of arcs that starts at startArcs (already chosen) and ends having driven goal(arc)
+function route(g,startArcs,goal){
+  var dist={},prev={},done={},q=[];
+  startArcs.forEach(function(s){dist[s.id]=s.len;q.push(s.id);});
+  while(q.length){
+    q.sort(function(x,y){return dist[x]-dist[y];});
+    var id=q.shift(); if(done[id]) continue; done[id]=1; var arc=g.arcs[id];
+    if(goal(arc)){var path=[arc];while(prev[id]!==undefined){id=prev[id];path.unshift(g.arcs[id]);}return path;}
+    nexts(g,arc).forEach(function(n){var d=dist[id]+n.len;if(dist[n.id]===undefined||d<dist[n.id]){dist[n.id]=d;prev[n.id]=id;q.push(n.id);}});
+  }
+  return null;
+}
+function fromGate(g,gate,goal){ return route(g,g.out[gate]||[],goal); }
+function after(g,arc,goal){ var s=nexts(g,arc); if(!s.length) return null; return route(g,s,goal); }
+function sum(path){return path.reduce(function(s,x){return s+x.len;},0);}
+// Houses, parks and streets from OpenStreetMap (c) OpenStreetMap contributors, ODbL. Generated by osm_build.py.
+// b: buildings, g: parks, r: streets as [class, x,y, x,y ...] in map units.
+var BASE={"b":[[153,65,105,56,110,31,159,40],[212,148,158,137,163,113,217,124],[237,16,184,5,189,-18,242,-7],[186,235,154,227,165,186,197,194],[350,200,301,162,318,140,367,178],[-7,109,-31,104,-21,50,3,54],[356,75,321,43,338,25,373,58],[35,156,-1,149,10,90,47,97],[179,35,185,15,233,28,227,49],[175,1,121,-9,126,-33,180,-22],[168,35,112,21,118,-1,174,13],[291,165,243,157,247,133,295,141],[294,129,252,123,255,101,297,108],[239,-19,189,-30,195,-55,245,-43],[165,104,169,83,218,92,214,114],[241,256,212,247,226,202,255,211],[249,265,259,236,296,250,286,278],[342,-9,284,-21,289,-46,347,-33],[329,20,278,9,283,-12,333,-2],[115,170,106,217,68,210,77,163],[148,171,153,147,203,157,198,181],[392,150,371,175,325,137,345,112],[305,254,267,225,285,201,323,230],[391,18,356,-15,377,-37,412,-4],[287,194,301,176,341,206,328,224],[422,-9,388,-36,405,-57,439,-31],[306,59,265,49,272,22,313,32],[78,155,83,131,140,143,135,167],[150,137,94,122,101,97,157,113],[146,227,117,221,126,177,155,182],[373,48,335,14,354,-6,392,28],[295,103,253,91,262,58,305,69],[98,91,105,65,164,80,157,106],[28,191,-12,184,-8,158,33,165],[266,204,233,200,237,167,270,171],[225,81,172,71,176,46,230,56],[7,81,13,55,54,64,49,90],[-14,264,-11,228,26,232,22,268],[-7,314,35,315,34,347,-7,347],[-7,272,21,268,25,301,-3,304],[144,261,174,270,160,320,130,311],[550,344,557,315,621,329,615,358],[756,310,693,310,693,283,756,283],[63,289,74,242,100,249,89,295],[408,296,422,246,487,264,473,313],[226,283,259,292,248,333,215,325],[920,13,989,14,988,71,919,70],[551,90,520,61,568,12,598,41],[491,182,521,187,512,243,482,238],[623,-10,650,-6,640,67,612,63],[622,162,638,85,672,92,655,169],[751,174,710,171,712,124,754,127],[581,105,569,154,547,148,559,100],[693,342,693,316,754,317,753,343],[96,301,110,251,132,257,118,307],[724,224,750,223,753,272,727,274],[402,296,348,282,353,260,407,274],[669,358,631,352,642,282,680,288],[174,306,184,271,217,280,207,316],[481,313,490,285,543,302,534,330],[619,249,589,244,596,200,626,205],[651,246,627,241,634,207,658,212],[544,293,497,281,506,247,553,259],[447,227,456,177,478,181,469,231],[656,273,663,210,688,213,681,276],[682,86,748,86,748,118,682,119],[404,266,367,239,390,210,426,237],[526,244,527,189,563,189,562,244],[650,65,661,-6,688,-2,677,69],[695,33,697,-2,746,1,744,35],[614,157,583,151,598,82,629,88],[697,174,667,170,674,123,704,127],[717,269,695,268,696,218,719,218],[622,316,573,309,581,250,629,257],[752,44,752,79,694,79,695,44],[755,374,690,375,690,350,755,349],[533,146,506,139,515,113,533,106,543,107],[606,31,597,33,563,4,592,-19,608,-9],[455,131,457,116,475,114,499,122,493,134],[480,95,514,65,540,87,512,97,490,108],[425,228,392,201,415,175,430,168,450,173,442,226],[889,531,899,481,921,486,911,535],[892,147,829,147,829,107,892,106],[880,405,830,400,834,370,883,376],[828,328,828,299,885,299,885,328],[909,249,940,252,935,301,904,298],[855,290,825,288,829,238,859,240],[942,-18,896,-18,896,-85,941,-85],[825,484,829,460,866,465,862,489],[895,206,900,162,941,167,936,210],[895,99,823,98,823,61,895,62],[892,481,881,531,862,527,873,477],[874,189,827,187,828,156,876,158],[820,49,822,2,896,4,895,51],[881,360,829,359,829,334,882,335],[890,431,914,432,913,466,889,466],[907,409,907,386,984,387,984,410],[826,452,828,423,868,426,866,455],[870,243,901,247,894,293,864,289],[825,527,827,495,856,496,854,529],[902,150,902,109,942,109,942,150],[997,478,925,474,927,437,961,440,961,414,995,416],[751,450,698,450,698,427,751,428],[893,810,894,782,942,783,942,811],[258,578,229,572,240,519,269,525],[751,510,697,507,700,458,753,461],[582,484,526,483,527,453,583,453],[253,507,217,474,238,452,274,484],[588,408,541,396,550,361,597,374],[189,512,216,483,242,507,215,536],[297,578,267,577,277,523,308,547],[618,493,585,488,593,438,625,443],[513,557,522,513,549,518,540,563],[270,513,292,485,334,517,312,545],[588,568,596,522,621,526,613,573],[398,354,433,336,446,348,423,375],[831,675,838,639,891,650,884,685],[300,350,329,311,356,330,327,369],[501,555,475,550,483,506,509,511],[464,546,434,538,444,498,475,505],[452,614,463,558,493,564,482,619],[657,579,664,531,694,535,688,583],[884,775,828,769,832,729,889,735],[376,448,334,416,353,391,396,423],[921,621,890,617,896,564,927,567],[878,821,820,817,823,780,881,784],[321,410,276,376,295,350,341,384],[296,437,254,407,272,381,315,411],[674,774,626,769,629,740,678,745],[895,772,897,739,949,742,946,775],[956,630,930,625,939,569,965,573],[686,739,689,706,751,712,747,745],[276,471,235,443,254,416,294,444],[630,432,594,423,606,374,642,382],[534,627,543,575,572,580,563,632],[317,448,331,426,373,453,358,476],[682,780,686,748,748,756,744,788],[604,641,572,636,580,582,613,587],[679,734,629,729,632,698,682,703],[624,574,631,529,654,533,648,577],[580,450,530,436,539,403,589,417],[669,453,694,457,687,505,663,502],[676,814,622,808,626,779,679,785],[370,537,371,521,389,523,387,538],[549,563,557,517,585,521,578,568],[751,417,699,416,699,392,752,393],[352,385,334,367,378,321,396,338],[929,687,899,689,897,635,926,634],[640,431,648,386,693,394,685,438],[495,617,505,568,533,573,524,622],[343,589,346,565,371,569,367,593],[648,643,656,594,688,599,679,648],[397,415,361,389,382,362,417,387],[414,607,426,553,456,560,444,614],[692,611,693,585,753,585,753,612],[882,593,824,590,826,559,883,562],[613,638,621,592,648,597,641,642],[404,602,375,594,384,560,413,568],[752,655,688,651,690,621,754,625],[755,574,699,574,699,541,755,541],[829,632,831,599,883,602,882,635],[657,500,627,497,632,442,663,444],[342,510,296,480,313,455,359,485],[218,548,218,561,168,554,170,526,205,529],[425,538,405,534,390,520,382,506,390,484,437,497],[436,480,411,475,453,411,462,416,493,369,527,376,522,404,506,400,498,415,514,418,509,444,492,441,496,458,506,460,500,480,495,489,476,485,471,447,455,444],[66,707,80,682,96,691,89,702,96,706,101,697,128,713,115,736],[141,815,90,791,102,767,152,791],[202,401,152,370,164,350,215,381],[602,689,593,770,555,766,564,685],[196,615,258,633,250,659,188,641],[489,671,524,679,514,723,479,716],[203,736,164,726,161,741,140,736,149,700,209,715],[13,637,-10,641,-17,639,-12,616,19,624],[-11,418,-7,389,29,393,31,395,32,402,28,406],[532,679,562,684,554,727,524,721],[541,806,543,774,591,775,590,808],[234,691,175,676,182,649,241,664],[311,638,348,646,336,701,299,693],[68,336,68,307,115,307,115,335],[366,723,359,765,323,760,330,717],[46,469,-19,483,-24,462,41,448],[158,782,107,760,111,750,116,752,120,745,131,750,133,747,167,762],[-27,505,-1,511,-15,574,-41,569],[84,665,104,632,155,662,134,696],[360,646,392,654,376,714,345,706],[261,703,289,710,278,753,250,746],[143,401,156,380,195,406,182,426],[433,711,440,665,478,671,472,716],[521,846,472,840,483,746,531,752],[270,631,302,636,294,681,263,676],[29,556,47,560,39,593,21,589],[11,801,25,777,71,803,57,827],[80,412,76,384,128,376,132,404],[-17,453,-19,442,-14,441,-17,430,41,414,47,435],[59,501,41,507,-12,501,-8,489,-3,492,54,479],[34,535,53,509,75,525,56,551],[87,764,45,739,59,717,101,742],[97,484,136,487,122,458,95,460],[28,668,12,658,23,629,43,635,47,642],[130,366,76,372,73,348,128,342],[312,760,285,754,294,709,321,714],[132,442,91,450,85,419,126,411],[397,786,371,782,381,723,407,728],[189,355,206,328,238,347,222,374],[33,520,15,589,-11,583,8,514],[74,538,90,565,67,608,44,591],[28,770,42,746,86,770,72,795],[118,635,119,621,137,603,180,614,173,637,165,651],[155,473,179,435,145,411,143,425,143,445,132,457],[23,-30,75,-19,70,4,18,-6],[14,2,69,14,64,38,9,25],[-56,5,-49,6,-50,12,-20,18,-19,13,-5,16,-1,0,-53,-10],[-50,-24,3,-12,8,-34,-45,-46],[317,64,341,87,312,116,305,109,314,66],[-45,696,-35,701,-34,699,0,718,14,695,-22,675,-23,677,-28,675,-40,675],[15,660,4,678,17,686,20,682,21,682,27,674,25,673,28,668],[246,725,240,755,208,749,213,719]],"g":[[515,-69,378,90,420,125,556,-34],[212,774,338,799,324,864,170,830,186,792,193,781,200,777],[984,378,889,376,896,317,982,324],[104,505,130,510,141,507,146,512,114,540],[793,-226,770,-225,768,-17,776,209,777,386,776,537,777,700,744,1125,777,1133,810,714,810,540,806,224,801,-3,793,-214],[493,-21,507,-10,499,1,484,-11],[476,0,490,11,470,35,456,24]],"r":[[2,510,-78,371,81,369,85,367,97,368,104,370,110,376,117,408,145],[1,557,-26,574,-30,588,-31,746,-13,753,-11,757,-8,761,-3,763,2],[2,408,145,557,-26,560,-31,561,-37,560,-42,557,-46,523,-77,518,-78,510,-78],[1,408,145,430,153,458,160,479,164,583,181,771,213],[1,1046,101,914,100,914,85],[1,812,414,951,432],[1,620,677,611,808,597,935,577,1096],[1,153,833,174,789,183,777,198,768,210,766,342,791],[1,72,622,62,622,20,607,-9,597,-42,588,-100,580,-125,580,-157,582,-191,589,-313,628],[1,-234,319,-93,351,53,378],[1,200,263,318,-259],[1,294,617,309,583,386,477],[1,386,477,510,499,752,529,792,536],[1,583,181,571,248,554,296,541,353],[1,541,353,510,499],[1,484,339,386,477],[1,-184,182,44,224,262,279],[1,-151,13,83,61],[2,766,-234,763,-16,771,213],[1,541,353,686,388],[2,-78,942,23,749],[2,772,701,740,1129],[2,772,701,814,706],[2,814,706,810,219,807,1,795,-234],[2,814,706,965,728,1127,755],[2,122,581,198,472,318,294],[2,280,326,163,499,134,540,108,573],[2,122,581,195,599,620,677,772,701],[2,780,1139,814,729,814,706],[1,807,1,812,-3,822,-6,1044,8],[1,771,213,1040,252,1055,250],[2,771,213,772,388,772,701],[1,792,536,830,542,945,557,1086,573,1098,577],[2,72,622,2,737],[2,108,573,72,622],[2,108,573,122,581],[2,2,737,-90,923],[2,23,749,122,581],[2,355,-982,224,-517,167,-289,44,224,42,256,53,378,60,418,76,499,92,546,100,562,108,573],[2,408,145,364,204,304,290],[1,262,279,269,286,276,298,280,311,280,326],[1,304,290,318,294],[2,304,290,280,326],[2,318,294,374,212,389,186,408,145],[1,318,294,484,339,541,353],[1,262,279,304,290]]};
+
+</script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',INK='#1c1f24',GOOD='#2e9e5b',BAD='#d93a2b',HI=BAD;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function rng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=Math.imul(s^s>>>15,1|s);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296;};}
+function at(arc,s){var p=arc.p;for(var i=1;i<p.length;i++){var d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(s<=d||i===p.length-1){var t=Math.max(0,Math.min(1,s/d)),dx=(p[i][0]-p[i-1][0])/d,dy=(p[i][1]-p[i-1][1])/d;return{x:p[i-1][0]+dx*d*t,y:p[i-1][1]+dy*d*t,dx:dx,dy:dy};}s-=d;}}
+function goalOf(t){return function(a){return a===t;};}
+function poly(arcs){var o=[];arcs.forEach(function(a,i){a.p.forEach(function(q,j){if(i&&!j)return;o.push(q.join(','));});});return o.join(' ');}
+var WIDE={kg:16,chen:9,net:13,nev:13,masaryk:16};
+// All text on the maps comes from strings.json (S.map), so the same engine draws the Hebrew and English pages.
+// DIR and A() as on the settlements page: A() swaps start/end anchors in English so labels sit right in both directions.
+var TX=S.map,EN=document.documentElement.dir==='ltr',DIR=EN?'ltr':'rtl',A=function(a){return EN?({start:'end',end:'start'}[a]||a):a;};
+var NAMES=TX.seg,GNAMES=TX.gates;
+// The English King George label is longer, so it moves up the street a little to clear the Zamenhof label.
+var G={A:build('A'),B:build('B'),C:build('C')},R={},TOT=0;
+INNER.forEach(function(k){TOT+=G.A.inner[k].len;});
+['A','B','C'].forEach(function(s){R[s]={detour:0,single:0};INNER.forEach(function(k){var t=G[s].inner[k],n=0;GATES_IN.forEach(function(gt){if(fromGate(G[s],gt,goalOf(t)))n++;else R[s].detour+=t.len/TOT/GATES_IN.length;});R[s][k]=n;if(n===1)R[s].single++;});});
+// model assumptions. ratio = cars arriving per spot that frees up. patience = seconds of cruising before giving up.
+var P={ratio:5,every:5,patience:90,spotPx:20},REAL=6,NSPOTS=0;
+INNER.forEach(function(k){NSPOTS+=Math.max(1,Math.round(G.A.inner[k].len/P.spotPx));});
+function changed(e,s){return (e.kg&&s!=='A')||(e.flip&&s==='C');}
+function special(e){return e.kg||e.flip;}
+function tone(e,s){if(e.kg)return s==='A'?GOOD:BAD;if(e.flip&&s==='C')return GOOD;return null;}
+
+function MapView(host,o){
+  var svg=el('svg',{viewBox:'30 20 860 730','class':'map'},host),v=this,g,cars=[],acc=0,phase=0,march=[];
+  var L={};['block','roads','hi','flow','arr','spots','lbl','route','co','cars'].forEach(function(n){L[n]=el('g',{},svg);});
+  var T=o.theme||{land:'#eef0f3',block:'#fff',road:'#cfd4db',green:'#dcebd8',arrow:'#8d949e'};
+  svg.style.background=T.land;
+  var BLOCK=['KN','NG','NC','HC','NVC','SN','KH','KZ'].map(function(n){return NODES[n];});
+  function inBlock(x,y){var c=false;for(var i=0,j=BLOCK.length-1;i<BLOCK.length;j=i++){var a=BLOCK[i],b=BLOCK[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+  function ptsOf(f){var s=[];for(var i=0;i<f.length;i+=2)s.push(f[i]+','+f[i+1]);return s.join(' ');}
+  if(T.block)el('polygon',{points:BLOCK.map(function(p){return p.join(',');}).join(' '),fill:T.block},L.block);
+  if(T.bld&&typeof BASE!=='undefined'){
+    BASE.g.forEach(function(f){el('polygon',{points:ptsOf(f),fill:T.green},L.block);});
+    BASE.b.forEach(function(f){var cx=0,cy=0,n=f.length/2;for(var i=0;i<f.length;i+=2){cx+=f[i];cy+=f[i+1];}var inside=inBlock(cx/n,cy/n),op=(T.focus&&!inside)?T.focus:1;
+      if(T.shadow&&(inside||!T.focus))el('polygon',{points:ptsOf(f),fill:T.shadow,transform:'translate(2.5,3.5)'},L.block);
+      el('polygon',{points:ptsOf(f),fill:T.bld,stroke:T.bldStroke||'none','stroke-width':1,'stroke-linejoin':'round',opacity:op},L.block);});
+  } else el('line',{x1:795,y1:60,x2:793,y2:745,stroke:T.green,'stroke-width':14},L.roads);
+  var base=o.mode==='flow'?'#e3e6ea':T.road;
+  function roadLine(e,col,extra){el('polyline',{points:pts(e.a,e.b).map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:col,'stroke-width':(o.mode==='flow'?5:(WIDE[e.st]||11))*(o.mini?1.5:1)+extra,'stroke-linecap':'round','stroke-linejoin':'round'},L.roads);}
+  var BR=(typeof BASE!=='undefined'&&BASE.r&&o.mode!=='flow')?BASE.r:[],BW=[7,10,12];
+  function baseLine(r,col,extra){el('polyline',{points:ptsOf(r.slice(1)),fill:'none',stroke:col,'stroke-width':BW[r[0]]*(o.mini?1.5:1)+extra,'stroke-linecap':'round','stroke-linejoin':'round'},L.roads);}
+  if(T.casing){BR.forEach(function(r){baseLine(r,T.casing,3);});EDGES.forEach(function(e){roadLine(e,T.casing,3);});}
+  BR.forEach(function(r){baseLine(r,base,0);});
+  EDGES.forEach(function(e){roadLine(e,base,0);});
+  if(!o.mini){
+    [[TX.lbl.kg,EN?412:394,EN?218:244,-55.2,0],[TX.lbl.net,680,171,9,0],[TX.lbl.nev,560,640,9.6,0],[TX.lbl.chen,797,385,90,0],[TX.lbl.zam,396,289,14,1],[TX.lbl.gid,581,270,-77,1],[TX.lbl.shim,311,549,-57,1],[TX.lbl.shof,650,497,7.8,1],[TX.lbl.masaryk,452,92,0,0]].forEach(function(l){var t=el('text',{x:l[1],y:l[2],'text-anchor':A('middle'),direction:DIR,'class':'lbl'+(l[4]?' in':''),transform:'rotate('+l[3]+' '+l[1]+' '+l[2]+')'},L.lbl);if(T.label)t.style.fill=l[4]?T.labelIn:T.label;if(T.halo){t.style.paintOrder='stroke';t.style.stroke=T.halo;t.style.strokeWidth='4px';t.style.strokeLinejoin='round';}t.textContent=l[0];});
+    var n=el('g',{transform:'translate(70,100)','class':'north'},L.lbl);el('path',{d:'M0,14 L0,-12 M-6,-4 L0,-12 L6,-4',stroke:'#7b828d','stroke-width':2.5,fill:'none'},n);var nt=el('text',{x:0,y:34,'text-anchor':A('middle'),direction:DIR,'class':'lbl'},n);nt.textContent=TX.lbl.north;
+  }
+  function chev(q,z,col,par,wd){return el('path',{d:'M'+(-z*0.55)+','+(-z*0.8)+' L'+(z*0.45)+',0 L'+(-z*0.55)+','+(z*0.8),fill:'none',stroke:col,'stroke-width':wd||(o.mini?3.5:2.2),'stroke-linecap':'round','stroke-linejoin':'round',transform:'translate('+q.x+','+q.y+') rotate('+Math.atan2(q.dy,q.dx)*180/Math.PI+')'},par||L.arr);}
+  function sign(x,y){var s=el('g',{transform:'translate('+x+','+y+')'},L.co);el('circle',{r:12,fill:BAD,stroke:'#fff','stroke-width':2.5},s);el('rect',{x:-7,y:-2.5,width:14,height:5,fill:'#fff'},s);}
+  function pill(x,y,txt){var w=txt.length*(EN?7.6:8.2)+22,c=el('g',{},L.co);el('rect',{x:x-w/2,y:y-13,width:w,height:26,rx:13,fill:BAD},c);var t=el('text',{x:x,y:y+5,'text-anchor':A('middle'),direction:DIR,style:'font:700 14px Heebo,Arial,sans-serif;fill:#fff'},c);t.textContent=txt;}
+  function oneway(q){var s=el('g',{transform:'translate('+q.x+','+q.y+') rotate('+Math.atan2(q.dy,q.dx)*180/Math.PI+')'},L.co);el('rect',{x:-17,y:-10,width:34,height:20,rx:3,fill:'#1f5fbf',stroke:'#fff','stroke-width':2},s);el('path',{d:'M-11,0 L4,0 M2,-6 L11,0 L2,6',stroke:'#fff','stroke-width':3.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},s);}
+  function callout(x,y,w,title,val,col){if(EN)w=Math.max(w,Math.max(title.length,val.length)*8.4+24);var c=el('g',{'class':'co'},L.co);el('rect',{x:x-w/2,y:y-27,width:w,height:54,rx:8,stroke:col},c);var a=el('text',{x:x,y:y-6,'text-anchor':A('middle'),direction:DIR,'class':'t'},c);a.textContent=title;var b=el('text',{x:x,y:y+16,'text-anchor':A('middle'),direction:DIR,'class':'v',fill:col},c);b.textContent=val;}
+  function draw(){
+    ['hi','flow','arr','route','co'].forEach(function(n){L[n].innerHTML='';});march=[];var s=g.state;
+    if(o.mode==='flow'){drawFlow();return;}
+    g.arcs.forEach(function(arc){
+      var e=arc.e,two=(e.dir===2&&!e.kg)||(e.kg&&s==='A');
+      if(special(e)){
+        var col=tone(e,s);
+        if(col&&(arc.a===e.a||!two)) el('polyline',{points:poly([arc]),fill:'none',stroke:col,'stroke-width':(WIDE[e.st]||11)*(o.mini?1.6:1),'stroke-linecap':'round','class':'hl',opacity:o.mini?.55:.38},L.hi);
+        if(o.mini){ if(arc.len>=60){var mm=arc.len>220?2:1;for(var jj=1;jj<=mm;jj++){var qq=at(arc,arc.len*jj/(mm+1));if(two){qq.x-=qq.dy*7;qq.y+=qq.dx*7;}chev(qq,two?8:11,col||'#4b5563',null,two?4:5);}} return; }
+        var n=Math.max(2,Math.round(arc.len/60));for(var k=0;k<n;k++){var q0=at(arc,arc.len*(k+0.5)/n),of=two?4.5:0;chev({x:q0.x-q0.dy*of,y:q0.y+q0.dx*of,dx:q0.dx,dy:q0.dy},two?6:8,col||'#4b5563',null,two?2.6:3.2);}
+        return;
+      }
+      if(two||arc.len<60)return;
+      var m=arc.len>220?2:1;for(var j=1;j<=m;j++)chev(at(arc,arc.len*j/(m+1)),o.mini?9:6,T.arrow||'#8d949e');
+    });
+    var cut=o.cut||'dash';
+    INNER.forEach(function(k){var one=R[s][k]===1,arc=g.inner[k];
+      if(one&&cut==='dash')el('polyline',{points:poly([arc]),fill:'none',stroke:HI,'stroke-width':o.mini?17:11,'stroke-dasharray':o.mini?'20 12':'14 9'},L.hi);
+      if(one&&(cut==='tint'||cut==='entry'||o.mini&&cut!=='dash'))el('polyline',{points:poly([arc]),fill:'none',stroke:BAD,'stroke-width':o.mini?18:12,'stroke-linecap':'round',opacity:o.mini?.6:.4},L.hi);
+      if(cut==='badge'&&!o.mini){var q=at(arc,arc.len/2),side=(k==='z1'||k==='z2'||k==='g1'||k==='g2'||(k==='s1'&&s!=='C'))?-1:1,bx=q.x-q.dy*20*side,by=q.y+q.dx*20*side,bg=el('g',{},L.co);
+        el('rect',{x:bx-27,y:by-12,width:54,height:24,rx:12,fill:one?BAD:GOOD},bg);var bt=el('text',{x:bx,y:by+5,'text-anchor':A('middle'),direction:DIR,style:'font:700 14px Heebo,Arial,sans-serif;fill:#fff'},bg);bt.textContent=TX.badge.replace('{n}',R[s][k]);}
+    });
+    if(!o.mini&&!o.plain&&R[s].z1===1&&(cut==='tint'||cut==='entry')){
+      if(cut==='tint'){pill(352,352,TX.one_in);}
+      else{var kz=NODES.KZ,v1=VIA['GW-KZ'][0],ul=Math.hypot(kz[0]-v1[0],kz[1]-v1[1]),ux=(kz[0]-v1[0])/ul,uy=(kz[1]-v1[1])/ul,nx=uy,ny=-ux,
+          ax=kz[0]-ux*64+nx*20,ay=kz[1]-uy*64+ny*20,bx=kz[0]-ux*22+nx*20,by=kz[1]-uy*22+ny*20;
+        el('path',{d:'M'+ax+','+ay+' L'+bx+','+by,stroke:BAD,'stroke-width':7,'stroke-linecap':'round'},L.co);
+        el('path',{d:'M'+(bx+ux*15)+','+(by+uy*15)+' L'+(bx-ux*6-uy*11)+','+(by-uy*6+ux*11)+' L'+(bx-ux*6+uy*11)+','+(by-uy*6-ux*11)+' Z',fill:BAD},L.co);
+        pill(ax-ux*42+nx*10,ay-uy*42+ny*10,TX.only_entrance);}
+    }
+    if(o.mode==='change'&&!o.plain){
+      callout(118,404,132,TX.kg,s==='A'?TX.kg_two:TX.kg_south,s==='A'?GOOD:BAD);
+      var sh=o.shim||'box',sa=g.inner.s1,scol=s==='C'?GOOD:INK;
+      if(sh==='box')callout(322,432,176,TX.shim,s==='C'?TX.box.C:s==='B'?TX.box.B:TX.box.A,s==='C'?GOOD:s==='B'?BAD:'#6b7280');
+      if(sh==='signs'){oneway(at(sa,sa.len*0.3));oneway(at(sa,sa.len*0.72));var e1=at(sa,sa.len-16);sign(e1.x,e1.y);var nm=el('text',{x:362,y:446,'text-anchor':A('middle'),direction:DIR,'class':'lbl in',style:'font-weight:700',transform:'rotate(-57 362 446)'},L.co);nm.textContent=TX.shim;}
+      if(sh==='arrow'){var p0=at(sa,sa.len*0.08),p1=at(sa,sa.len*0.86),sd=s==='C'?-1:1,ox=-p0.dy*26*sd,oy=p0.dx*26*sd;
+        el('path',{d:'M'+(p0.x+ox)+','+(p0.y+oy)+' L'+(p1.x+ox)+','+(p1.y+oy),stroke:scol,'stroke-width':8,'stroke-linecap':'round'},L.co);
+        var hx=p1.x+ox+p0.dx*16,hy=p1.y+oy+p0.dy*16;el('path',{d:'M'+hx+','+hy+' L'+(hx-p0.dx*24-p0.dy*13)+','+(hy-p0.dy*24+p0.dx*13)+' L'+(hx-p0.dx*24+p0.dy*13)+','+(hy-p0.dy*24-p0.dx*13)+' Z',fill:scol},L.co);
+        var t2=el('text',{x:322,y:412,'text-anchor':A('middle'),direction:DIR,style:'font:700 16px Heebo,Arial,sans-serif;fill:'+scol},L.co);t2.textContent=TX.shim;var t3=el('text',{x:322,y:433,'text-anchor':A('middle'),direction:DIR,style:'font:500 15px Heebo,Arial,sans-serif;fill:'+scol},L.co);t3.textContent=s==='C'?TX.arrow.C:TX.arrow.A;}
+      if(sh==='box2'){callout(304,442,180,TX.shim,s==='C'?TX.box2.C:TX.box2.A,s==='C'?GOOD:'#3f4753');}
+      function along(a,b,d){var A=NODES[a],B=NODES[b],l=Math.hypot(B[0]-A[0],B[1]-A[1]);return [A[0]+(B[0]-A[0])/l*d,A[1]+(B[1]-A[1])/l*d];}
+      if(s!=='A'){var k1=along('KH','KZ',42);sign(k1[0],k1[1]);}
+      if(s==='C'&&sh!=='signs'){var k2=along('ZS','SH',24);sign(k2[0],k2[1]);}
+      [].forEach.call(L.hi.querySelectorAll('.hl'),function(x){x.setAttribute('class','hl pulse');});
+    }
+  }
+  function drawFlow(){
+    var f=flows(g.state);for(var key in f.w){var x=f.w[key];if(x.all<=0)continue;
+      el('polyline',{points:poly([x.arc]),fill:'none',stroke:INK,'stroke-width':3+x.all/FMAX*30,'stroke-linecap':'round',opacity:.85},L.flow);
+      if(x.forced>0.0005)el('polyline',{points:poly([x.arc]),fill:'none',stroke:HI,'stroke-width':Math.max(3,x.forced/FMAX*30),'stroke-linecap':'round'},L.flow);}
+  }
+  // Parking model: every inner street has curb spots in proportion to its length. All start taken.
+  // A taken spot frees up at random; a cruising car takes the first free spot it drives past.
+  var r1,r2,r3,spots,memo;
+  function initSpots(){
+    L.spots.innerHTML='';spots={};memo={};
+    INNER.forEach(function(k){var arc=G.A.inner[k],n=Math.max(1,Math.round(arc.len/P.spotPx));spots[k]=[];
+      for(var j=0;j<n;j++){var f=(j+0.5)/n,q=at(arc,arc.len*f),sd=j%2?1:-1,x=q.x-q.dy*11*sd,y=q.y+q.dx*11*sd;
+        var w=o.mini?26:19,h=o.mini?14:11,ang=Math.atan2(q.dy,q.dx)*180/Math.PI;
+        // a free space is drawn as a small parking bay along the curb, not as a dot: dots are cars
+        var gs=el('g',{transform:'translate('+x+','+y+') rotate('+ang+')',display:'none'},L.spots),rc=el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:2.5,fill:GOOD,stroke:'#fff','stroke-width':o.mini?2.5:2},gs);
+        rc.style.transformBox='fill-box';rc.style.transformOrigin='center';
+        spots[k].push({f:f,free:false,x:x,y:y,el:gs,rc:rc});}});
+  }
+  function setFree(sp,free){sp.free=free;if(free){sp.el.removeAttribute('display');if(v.counting&&sp.rc.animate)sp.rc.animate([{transform:'scale(3)',opacity:0.2},{transform:'scale(1)',opacity:1}],{duration:900,easing:'ease-out'});}else sp.el.setAttribute('display','none');}
+  function turnover(dt){var pr=dt/P.every/P.ratio/NSPOTS;INNER.forEach(function(k){spots[k].forEach(function(sp){if(r3()<pr&&!sp.free)setFree(sp,true);});});}
+  function take(arc,from,to){var list=spots[arc.e.inner],fwd=arc.a===arc.e.a;
+    for(var i=0;i<list.length;i++){var sp=list[i],pos=(fwd?sp.f:1-sp.f)*arc.len;if(sp.free&&pos>from&&pos<=to)return sp;}return null;}
+  function reach(arc,k){var key=arc.id+'|'+k;if(!(key in memo))memo[key]=after(g,arc,goalOf(g.inner[k]));return memo[key];}
+  function pickNext(arc){var c=[],tot=0;INNER.forEach(function(k){var p=reach(arc,k);if(p){c.push(p);tot+=g.inner[k].len;}});
+    if(!c.length)return null;var x=r2()*tot;for(var i=0;i<c.length;i++){x-=c[i][c[i].length-1].len;if(x<=0)return c[i];}return c[c.length-1];}
+  function spawn(){
+    var gate=GATES_IN[Math.floor(r1()*GATES_IN.length)],x=r1()*TOT,key=INNER[INNER.length-1];
+    for(var i=0;i<INNER.length;i++){x-=G.A.inner[INNER[i]].len;if(x<=0){key=INNER[i];break;}}
+    var path=fromGate(g,gate,goalOf(g.inner[key]));
+    if(!path){var c=[];INNER.forEach(function(k){var p=fromGate(g,gate,goalOf(g.inner[k]));if(p)c.push(p);});if(!c.length)return;path=c[Math.floor(r2()*c.length)];if(v.counting)v.stat.nohome++;}
+    if(v.counting)v.stat.in++;
+    cars.push({arcs:path,i:0,s:0,born:v.time,mode:'drive',dot:el('circle',{r:o.mini?10:6,fill:INK},L.cars)});
+  }
+  function stepCars(dt){
+    v.time+=dt;turnover(dt);acc+=dt;while(acc>P.every){acc-=P.every;spawn();}
+    cars.forEach(function(c){
+      if(c.mode==='parked'){c.wait-=dt;c.dot.setAttribute('opacity',Math.max(0,Math.min(1,c.wait/2)));if(c.wait<=0)c.dead=1;return;}
+      var adv=75*dt,arc;
+      while(adv>0){
+        arc=c.arcs[c.i];var from=c.s,to=Math.min(arc.len,c.s+adv);
+        if(c.mode==='drive'&&arc.e.inner){var sp=take(arc,from,to);
+          if(sp){setFree(sp,false);c.mode='parked';c.wait=5;if(v.counting)v.stat.parked++;
+            c.dot.setAttribute('cx',sp.x);c.dot.setAttribute('cy',sp.y);c.dot.setAttribute('fill','#fff');c.dot.setAttribute('stroke',INK);c.dot.setAttribute('stroke-width',o.mini?4:2.5);c.dot.setAttribute('r',o.mini?7:4.5);return;}}
+        adv-=to-from;c.s=to;if(to<arc.len)break;
+        c.i++;c.s=0;
+        if(c.i>=c.arcs.length){
+          if(c.mode==='exit'){c.dead=1;return;}
+          var nx=(v.time-c.born>P.patience)?null:pickNext(arc);
+          if(nx){c.arcs=nx;c.i=0;}
+          else{var p=after(g,arc,function(a){return GATES_OUT.indexOf(a.b)>=0;});if(!p){c.dead=1;return;}
+            c.arcs=p;c.i=0;c.mode='exit';c.dot.setAttribute('fill',HI);if(v.counting)v.stat.gave++;}
+        }
+      }
+      arc=c.arcs[c.i];var q2=at(arc,c.s);c.dot.setAttribute('cx',q2.x-q2.dy*4);c.dot.setAttribute('cy',q2.y+q2.dx*4);
+    });
+    cars=cars.filter(function(c){if(c.dead){c.dot.remove();return false;}return true;});
+  }
+  v.minutes=function(){return v.time*REAL/60-2400*0.05*REAL/60;};
+  v.searching=function(){return cars.filter(function(c){return c.mode==='drive';}).length;};
+  v.freeNow=function(){var n=0;INNER.forEach(function(k){spots[k].forEach(function(sp){if(sp.free)n++;});});return n;};
+  var trip=null;
+  v.setTrip=function(from,to){
+    L.route.innerHTML='';L.cars.innerHTML='';var t=g.inner[to],p=fromGate(g,from,goalOf(t)),forced=!p;if(forced)p=fromGate(g,'GW',goalOf(t));
+    el('polyline',{points:poly([t]),fill:'none',stroke:INK,'stroke-width':13,'stroke-linecap':'round',opacity:.9},L.route);
+    el('polyline',{points:poly(p),fill:'none',stroke:HI,'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':forced?'4 12':'none'},L.route);
+    var a=NODES[from];el('circle',{cx:a[0],cy:a[1],r:13,fill:'#fff',stroke:forced?'#8d949e':HI,'stroke-width':4},L.route);
+    if(forced){var w=NODES.GW;el('circle',{cx:w[0],cy:w[1],r:13,fill:'#fff',stroke:HI,'stroke-width':4},L.route);
+      var tx=el('text',{x:Math.min(760,Math.max(150,a[0])),y:a[1]<100?a[1]+42:a[1]-22,'text-anchor':A('middle'),direction:DIR,'class':'lbl in'},L.route);tx.textContent=TX.no_way;}
+    trip={arcs:p,len:sum(p),s:0,dot:el('circle',{r:9,fill:HI,stroke:'#fff','stroke-width':3},L.cars)};
+  };
+  v.reseed=function(n){o.seed=n;};v.state=function(){return g.state;};
+  v.setState=function(s){v.counting=false;v.time=0;v.stat=zero();g=G[s];cars.forEach(function(c){c.dot.remove();});cars=[];acc=0;
+    r1=rng(o.seed||7);r2=rng((o.seed||7)+99);r3=rng((o.seed||7)+555);draw();
+    if(o.mode==='change'||o.mode==='cut'){initSpots();for(var i=0;i<2400;i++)stepCars(0.05);v.counting=true;v.stat=zero();}};
+  function zero(){return {in:0,parked:0,gave:0,nohome:0};}
+  v.step=function(dt){
+    phase=(phase+dt*0.28)%1;march.forEach(function(m){var q=at(m.arc,((m.k+phase)%1)*m.arc.len);m.el.setAttribute('transform','translate('+(q.x-q.dy*m.off)+','+(q.y+q.dx*m.off)+') rotate('+Math.atan2(q.dy,q.dx)*180/Math.PI+')');});
+    if(o.mode==='change'||o.mode==='cut')stepCars(dt);
+    if(trip){trip.s=(trip.s+110*dt)%(trip.len+80);var s=Math.min(trip.s,trip.len-0.1),i=0;while(s>trip.arcs[i].len){s-=trip.arcs[i].len;i++;}var q=at(trip.arcs[i],s);trip.dot.setAttribute('cx',q.x);trip.dot.setAttribute('cy',q.y);}
+  };
+  v.el=svg;v.setState(o.state||'A');
+}
+function flows(s){var g=G[s],w={},mx=0;
+  INNER.forEach(function(k){var t=g.inner[k];GATES_IN.forEach(function(gt){var p=fromGate(g,gt,goalOf(t)),forced=!p;if(forced)p=fromGate(g,'GW',goalOf(t));if(!p)return;var x=t.len/TOT/GATES_IN.length;
+    p.forEach(function(a){var key=[a.a,a.b].sort().join('-');w[key]=w[key]||{arc:a,all:0,forced:0};w[key].all+=x;if(forced)w[key].forced+=x;});});});
+  for(var k in w)mx=Math.max(mx,w[k].all);return{w:w,max:mx};}
+var FMAX=Math.max(flows('A').max,flows('B').max,flows('C').max);
+
+
+var WHAT=S.what;
+var THEME={land:'#f1ede3',bld:'#e2ded6',bldStroke:'#d2cdc3',shadow:'rgba(60,50,30,.16)',focus:0.4,road:'#ffffff',casing:'#ddd6c8',green:'#c9e7ae',arrow:'#b3ada0',label:'#8f897c',labelIn:'#4f4a41',halo:'#f1ede3'};
+var views=[],m1=new MapView(document.getElementById('m1'),{mode:'change',state:'A',seed:11,shim:'box2',cut:'entry',theme:THEME});views.push(m1);
+['A','B','C'].forEach(function(s,i){views.push(new MapView(document.getElementById('t'+(i+1)),{mode:'cut',mini:true,state:s,seed:5,cut:'entry',theme:THEME}));
+});
+var minis=views.slice(1);
+function setState(s){m1.setState(s);document.getElementById('what').textContent=WHAT[s];[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-s')===s?'on':'';});}
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setState(b.getAttribute('data-s'));};});
+setState(location.hash==='#B'?'B':location.hash==='#C'?'C':'A');
+function kpis(){
+  var s=m1.stat;document.getElementById('clock').textContent=Math.max(0,Math.round(m1.minutes()));k1.textContent=s.parked;k2.textContent=m1.searching();k3.textContent=s.gave;k4.textContent=m1.freeNow();
+  minis.forEach(function(v,i){document.getElementById('sc'+(i+1)).innerHTML=F(S.score,{p:v.stat.parked,g:v.stat.gave,f:v.freeNow()});});
+  var A=minis[0].stat.parked,B=minis[1].stat.parked,C=minis[2].stat.parked,t=S.race_wait;
+  if(B>=8){var d=Math.round((C/B-1)*100);t=F(S.race,{C:C,B:B,A:A,cmp:d>0?F(S.race_more,{d:d}):d<0?F(S.race_less,{d:-d}):S.race_same});}
+  document.getElementById('race').textContent=t;
+}
+var k1=document.getElementById('k1'),k2=document.getElementById('k2'),k3=document.getElementById('k3'),k4=document.getElementById('k4');
+var playing=true,speed=1,runNo=0;
+document.getElementById('pp').onclick=function(){playing=!playing;this.textContent=playing?S.pause:S.play;};
+function rerun(){runNo++;m1.reseed(11+runNo*7);minis.forEach(function(v){v.reseed(5+runNo*13);});views.forEach(function(v){v.setState(v.state());});kpis();}
+document.getElementById('again').onclick=rerun;
+// hook for headless test runs
+window.__blockSim={P:P,minis:minis,run:function(seed,secs){minis.forEach(function(v){v.reseed(seed);v.setState(v.state());});for(var i=0;i<secs*20;i++)minis.forEach(function(v){v.step(0.05);});return minis.map(function(v){return [v.stat.in,v.stat.parked,v.stat.gave,v.freeNow()];});}};
+document.getElementById('pratio').onchange=function(){P.ratio=+this.value;rerun();};
+document.getElementById('pevery').onchange=function(){P.every=+this.value;rerun();};
+[].forEach.call(document.querySelectorAll('#spd button'),function(b){b.onclick=function(){speed=+b.getAttribute('data-x');[].forEach.call(document.querySelectorAll('#spd button'),function(x){x.className=x===b?'on':'';});};});
+var last=null;function frame(t){if(last!==null&&playing){var dt=Math.min(0.05,(t-last)/1000),n=Math.max(1,Math.ceil(speed));for(var i=0;i<n;i++)views.forEach(function(v){v.step(dt*speed/n);});kpis();}last=t;requestAnimationFrame(frame);}requestAnimationFrame(frame);
+// reachability table and findings, computed from the same network
+var R2={};
+['A','B','C'].forEach(function(s){R2[s]={};INNER.forEach(function(k){var t=G[s].inner[k];R2[s][k]={d:GATES_IN.map(function(gt){var p=fromGate(G[s],gt,goalOf(t));return p?sum(p)-t.len:null;})};var lp=after(G[s],t,goalOf(t));R2[s][k].loop=lp?sum(lp):null;});});
+function cnt(s,k){return R2[s][k].d.filter(function(x){return x!==null;}).length;}
+function avg(s,k){var a=R2[s][k].d;return a.reduce(function(x,y){return x+y;},0)/a.length;}
+var grid=document.getElementById('grid'),h='<div></div><div class="h">'+S.gh[0]+'</div><div class="h">'+S.gh[1]+'</div><div class="h">'+S.gh[2]+'</div>',same=0;
+var NG=GATES_IN.length;
+INNER.forEach(function(k){if(cnt('A',k)===NG&&cnt('B',k)===NG&&cnt('C',k)===NG){same++;return;}
+  h+='<div>'+NAMES[k]+'</div>';['A','B','C'].forEach(function(s){var n=cnt(s,k);h+=n===NG?'<div class="c ok">'+S.cell_all+'</div>':n===1?'<div class="c no">'+S.cell_one+'</div>':'<div class="c">'+F(S.cell_n,{n:n})+'</div>';});});
+h+='<div class="rest">'+F(S.grid_rest,{n:same})+'</div>';
+grid.innerHTML=h;
+var cutB=INNER.filter(function(k){return cnt('B',k)===1;}).length,cutC=INNER.filter(function(k){return cnt('C',k)===1;}).length;
+var W=S.count;
+document.getElementById('ttl').textContent=F(S.ttl,{b:W[cutB],c:W[cutC]});
+function pct(x){return Math.round(Math.abs(x)*100);}
+var gi=GATES_IN.indexOf('GW');
+document.getElementById('f1').textContent=F(S.f1,{p:pct(1-avg('C','s1')/avg('A','s1'))});
+function mt(x){return Math.round(x*M_PER_UNIT/10)*10;}
+// The short summary under the running map. Geometry numbers are computed here; the parking range comes from long runs
+// of the model (six runs of four simulated hours each, at two to five cars per freed space, re-run 1 Dec 2026 after the Chen / Netsach Israel turn ban). Re-run if the model changes.
+// The range itself is typed into sumnote in strings.json, in both languages.
+(function(){
+  function tile(cls,label,big,sub){return '<div class="'+cls+'"><div class="l">'+label+'</div><b>'+big+'</b>'+sub+'</div>';}
+  function m(x){return x+'<small>'+S.unit_m+'</small>';}
+  document.getElementById('tiles').innerHTML=
+    tile('',S.t1,cutC,F(S.t1_sub,{b:cutB}))+
+    tile('',S.t2,m(mt(R2.C.s1.loop)),F(S.t2_sub,{a:mt(R2.A.s1.loop),p:pct(1-R2.C.s1.loop/R2.A.s1.loop)}))+
+    tile('bad',S.t3,m(mt(R2.C.s1.d[gi])),F(S.t3_sub,{a:mt(R2.A.s1.d[gi])}));
+  document.getElementById('sumnote').textContent=S.sumnote;
+})();
+document.getElementById('f2').textContent=F(S.f2,{a:mt(R2.A.s1.loop),c:mt(R2.C.s1.loop),p:pct(1-R2.C.s1.loop/R2.A.s1.loop)});
+document.getElementById('f3').textContent=F(S.f3,{c:mt(R2.C.s1.d[gi]),a:mt(R2.A.s1.d[gi])});
+(function(){var names=S.from;
+  function from(s){return GATES_IN.filter(function(gt,i){return R2[s].g1.d[i]!==null;});}
+  var a=from('A'),b=from('B'),c=from('C');
+  if(a.length===GATES_IN.length&&c.length<a.length&&b.join()===c.join())
+    document.getElementById('f4').textContent=F(S.f4,{list:c.slice(0,-1).map(function(k){return names[k];}).join(', ')+S.and+names[c[c.length-1]]});
+})();
+})();
+</script>
+</body>
+</html>

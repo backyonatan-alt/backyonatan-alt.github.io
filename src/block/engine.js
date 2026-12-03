@@ -5,8 +5,11 @@ function at(arc,s){var p=arc.p;for(var i=1;i<p.length;i++){var d=Math.hypot(p[i]
 function goalOf(t){return function(a){return a===t;};}
 function poly(arcs){var o=[];arcs.forEach(function(a,i){a.p.forEach(function(q,j){if(i&&!j)return;o.push(q.join(','));});});return o.join(' ');}
 var WIDE={kg:16,chen:9,net:13,nev:13,masaryk:16};
-var NAMES={z1:'זמנהוף, מקינג ג\'ורג\' עד שמשון',z2:'זמנהוף, משמשון עד גדעון',g1:'גדעון, החצי הצפוני',g2:'גדעון, החצי הדרומי',s1:'שמשון הגיבור, החצי הצפוני',s2:'שמשון הגיבור, החצי הדרומי',h1:'השופטים, משמשון עד גדעון',h2:'השופטים, מגדעון עד שד\' ח"ן'};
-var GNAMES={GN:'מכיכר מסריק',GW:'מזמנהוף, ממערב',GS:'מקינג ג\'ורג\', מדרום',GCN:'משד\' ח"ן, מצפון',GCS2:'משד\' ח"ן, מדרום',GE1:'מנצח ישראל, ממזרח',GE3:'מהנביאים, ממזרח'};
+// All text on the maps comes from strings.json (S.map), so the same engine draws the Hebrew and English pages.
+// DIR and A() as on the settlements page: A() swaps start/end anchors in English so labels sit right in both directions.
+var TX=S.map,EN=document.documentElement.dir==='ltr',DIR=EN?'ltr':'rtl',A=function(a){return EN?({start:'end',end:'start'}[a]||a):a;};
+var NAMES=TX.seg,GNAMES=TX.gates;
+// The English King George label is longer, so it moves up the street a little to clear the Zamenhof label.
 var G={A:build('A'),B:build('B'),C:build('C')},R={},TOT=0;
 INNER.forEach(function(k){TOT+=G.A.inner[k].len;});
 ['A','B','C'].forEach(function(s){R[s]={detour:0,single:0};INNER.forEach(function(k){var t=G[s].inner[k],n=0;GATES_IN.forEach(function(gt){if(fromGate(G[s],gt,goalOf(t)))n++;else R[s].detour+=t.len/TOT/GATES_IN.length;});R[s][k]=n;if(n===1)R[s].single++;});});
@@ -40,14 +43,14 @@ function MapView(host,o){
   BR.forEach(function(r){baseLine(r,base,0);});
   EDGES.forEach(function(e){roadLine(e,base,0);});
   if(!o.mini){
-    [['קינג ג\'ורג\'',394,244,-55.2,0],['נצח ישראל',680,171,9,0],['הנביאים',560,640,9.6,0],['שד\' ח"ן',797,385,90,0],['זמנהוף',396,289,14,1],['גדעון',581,270,-77,1],['שמשון',311,549,-57,1],['השופטים',650,497,7.8,1],['כיכר מסריק',452,92,0,0]].forEach(function(l){var t=el('text',{x:l[1],y:l[2],'text-anchor':'middle','class':'lbl'+(l[4]?' in':''),transform:'rotate('+l[3]+' '+l[1]+' '+l[2]+')'},L.lbl);if(T.label)t.style.fill=l[4]?T.labelIn:T.label;if(T.halo){t.style.paintOrder='stroke';t.style.stroke=T.halo;t.style.strokeWidth='4px';t.style.strokeLinejoin='round';}t.textContent=l[0];});
-    var n=el('g',{transform:'translate(70,100)','class':'north'},L.lbl);el('path',{d:'M0,14 L0,-12 M-6,-4 L0,-12 L6,-4',stroke:'#7b828d','stroke-width':2.5,fill:'none'},n);var nt=el('text',{x:0,y:34,'text-anchor':'middle','class':'lbl'},n);nt.textContent='צפון';
+    [[TX.lbl.kg,EN?412:394,EN?218:244,-55.2,0],[TX.lbl.net,680,171,9,0],[TX.lbl.nev,560,640,9.6,0],[TX.lbl.chen,797,385,90,0],[TX.lbl.zam,396,289,14,1],[TX.lbl.gid,581,270,-77,1],[TX.lbl.shim,311,549,-57,1],[TX.lbl.shof,650,497,7.8,1],[TX.lbl.masaryk,452,92,0,0]].forEach(function(l){var t=el('text',{x:l[1],y:l[2],'text-anchor':A('middle'),direction:DIR,'class':'lbl'+(l[4]?' in':''),transform:'rotate('+l[3]+' '+l[1]+' '+l[2]+')'},L.lbl);if(T.label)t.style.fill=l[4]?T.labelIn:T.label;if(T.halo){t.style.paintOrder='stroke';t.style.stroke=T.halo;t.style.strokeWidth='4px';t.style.strokeLinejoin='round';}t.textContent=l[0];});
+    var n=el('g',{transform:'translate(70,100)','class':'north'},L.lbl);el('path',{d:'M0,14 L0,-12 M-6,-4 L0,-12 L6,-4',stroke:'#7b828d','stroke-width':2.5,fill:'none'},n);var nt=el('text',{x:0,y:34,'text-anchor':A('middle'),direction:DIR,'class':'lbl'},n);nt.textContent=TX.lbl.north;
   }
   function chev(q,z,col,par,wd){return el('path',{d:'M'+(-z*0.55)+','+(-z*0.8)+' L'+(z*0.45)+',0 L'+(-z*0.55)+','+(z*0.8),fill:'none',stroke:col,'stroke-width':wd||(o.mini?3.5:2.2),'stroke-linecap':'round','stroke-linejoin':'round',transform:'translate('+q.x+','+q.y+') rotate('+Math.atan2(q.dy,q.dx)*180/Math.PI+')'},par||L.arr);}
   function sign(x,y){var s=el('g',{transform:'translate('+x+','+y+')'},L.co);el('circle',{r:12,fill:BAD,stroke:'#fff','stroke-width':2.5},s);el('rect',{x:-7,y:-2.5,width:14,height:5,fill:'#fff'},s);}
-  function pill(x,y,txt){var w=txt.length*8.2+22,c=el('g',{},L.co);el('rect',{x:x-w/2,y:y-13,width:w,height:26,rx:13,fill:BAD},c);var t=el('text',{x:x,y:y+5,'text-anchor':'middle',style:'font:700 14px Heebo,Arial,sans-serif;fill:#fff'},c);t.textContent=txt;}
+  function pill(x,y,txt){var w=txt.length*(EN?7.6:8.2)+22,c=el('g',{},L.co);el('rect',{x:x-w/2,y:y-13,width:w,height:26,rx:13,fill:BAD},c);var t=el('text',{x:x,y:y+5,'text-anchor':A('middle'),direction:DIR,style:'font:700 14px Heebo,Arial,sans-serif;fill:#fff'},c);t.textContent=txt;}
   function oneway(q){var s=el('g',{transform:'translate('+q.x+','+q.y+') rotate('+Math.atan2(q.dy,q.dx)*180/Math.PI+')'},L.co);el('rect',{x:-17,y:-10,width:34,height:20,rx:3,fill:'#1f5fbf',stroke:'#fff','stroke-width':2},s);el('path',{d:'M-11,0 L4,0 M2,-6 L11,0 L2,6',stroke:'#fff','stroke-width':3.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},s);}
-  function callout(x,y,w,title,val,col){var c=el('g',{'class':'co'},L.co);el('rect',{x:x-w/2,y:y-27,width:w,height:54,rx:8,stroke:col},c);var a=el('text',{x:x,y:y-6,'text-anchor':'middle','class':'t'},c);a.textContent=title;var b=el('text',{x:x,y:y+16,'text-anchor':'middle','class':'v',fill:col},c);b.textContent=val;}
+  function callout(x,y,w,title,val,col){if(EN)w=Math.max(w,Math.max(title.length,val.length)*8.4+24);var c=el('g',{'class':'co'},L.co);el('rect',{x:x-w/2,y:y-27,width:w,height:54,rx:8,stroke:col},c);var a=el('text',{x:x,y:y-6,'text-anchor':A('middle'),direction:DIR,'class':'t'},c);a.textContent=title;var b=el('text',{x:x,y:y+16,'text-anchor':A('middle'),direction:DIR,'class':'v',fill:col},c);b.textContent=val;}
   function draw(){
     ['hi','flow','arr','route','co'].forEach(function(n){L[n].innerHTML='';});march=[];var s=g.state;
     if(o.mode==='flow'){drawFlow();return;}
@@ -68,26 +71,26 @@ function MapView(host,o){
       if(one&&cut==='dash')el('polyline',{points:poly([arc]),fill:'none',stroke:HI,'stroke-width':o.mini?17:11,'stroke-dasharray':o.mini?'20 12':'14 9'},L.hi);
       if(one&&(cut==='tint'||cut==='entry'||o.mini&&cut!=='dash'))el('polyline',{points:poly([arc]),fill:'none',stroke:BAD,'stroke-width':o.mini?18:12,'stroke-linecap':'round',opacity:o.mini?.6:.4},L.hi);
       if(cut==='badge'&&!o.mini){var q=at(arc,arc.len/2),side=(k==='z1'||k==='z2'||k==='g1'||k==='g2'||(k==='s1'&&s!=='C'))?-1:1,bx=q.x-q.dy*20*side,by=q.y+q.dx*20*side,bg=el('g',{},L.co);
-        el('rect',{x:bx-27,y:by-12,width:54,height:24,rx:12,fill:one?BAD:GOOD},bg);var bt=el('text',{x:bx,y:by+5,'text-anchor':'middle',style:'font:700 14px Heebo,Arial,sans-serif;fill:#fff'},bg);bt.textContent=R[s][k]+' מ-7';}
+        el('rect',{x:bx-27,y:by-12,width:54,height:24,rx:12,fill:one?BAD:GOOD},bg);var bt=el('text',{x:bx,y:by+5,'text-anchor':A('middle'),direction:DIR,style:'font:700 14px Heebo,Arial,sans-serif;fill:#fff'},bg);bt.textContent=TX.badge.replace('{n}',R[s][k]);}
     });
     if(!o.mini&&!o.plain&&R[s].z1===1&&(cut==='tint'||cut==='entry')){
-      if(cut==='tint'){pill(352,352,'כניסה אחת בלבד');}
+      if(cut==='tint'){pill(352,352,TX.one_in);}
       else{var kz=NODES.KZ,v1=VIA['GW-KZ'][0],ul=Math.hypot(kz[0]-v1[0],kz[1]-v1[1]),ux=(kz[0]-v1[0])/ul,uy=(kz[1]-v1[1])/ul,nx=uy,ny=-ux,
           ax=kz[0]-ux*64+nx*20,ay=kz[1]-uy*64+ny*20,bx=kz[0]-ux*22+nx*20,by=kz[1]-uy*22+ny*20;
         el('path',{d:'M'+ax+','+ay+' L'+bx+','+by,stroke:BAD,'stroke-width':7,'stroke-linecap':'round'},L.co);
         el('path',{d:'M'+(bx+ux*15)+','+(by+uy*15)+' L'+(bx-ux*6-uy*11)+','+(by-uy*6+ux*11)+' L'+(bx-ux*6+uy*11)+','+(by-uy*6-ux*11)+' Z',fill:BAD},L.co);
-        pill(ax-ux*42+nx*10,ay-uy*42+ny*10,'הכניסה היחידה');}
+        pill(ax-ux*42+nx*10,ay-uy*42+ny*10,TX.only_entrance);}
     }
     if(o.mode==='change'&&!o.plain){
-      callout(118,404,132,'קינג ג\'ורג\'',s==='A'?'דו-סטרי':'רק דרומה',s==='A'?GOOD:BAD);
+      callout(118,404,132,TX.kg,s==='A'?TX.kg_two:TX.kg_south,s==='A'?GOOD:BAD);
       var sh=o.shim||'box',sa=g.inner.s1,scol=s==='C'?GOOD:INK;
-      if(sh==='box')callout(322,432,176,'שמשון הגיבור',s==='C'?'התהפך: עולה צפונה':s==='B'?'יורד דרומה, כמעט מנותק':'יורד דרומה',s==='C'?GOOD:s==='B'?BAD:'#6b7280');
-      if(sh==='signs'){oneway(at(sa,sa.len*0.3));oneway(at(sa,sa.len*0.72));var e1=at(sa,sa.len-16);sign(e1.x,e1.y);var nm=el('text',{x:362,y:446,'text-anchor':'middle','class':'lbl in',style:'font-weight:700',transform:'rotate(-57 362 446)'},L.co);nm.textContent='שמשון הגיבור';}
+      if(sh==='box')callout(322,432,176,TX.shim,s==='C'?TX.box.C:s==='B'?TX.box.B:TX.box.A,s==='C'?GOOD:s==='B'?BAD:'#6b7280');
+      if(sh==='signs'){oneway(at(sa,sa.len*0.3));oneway(at(sa,sa.len*0.72));var e1=at(sa,sa.len-16);sign(e1.x,e1.y);var nm=el('text',{x:362,y:446,'text-anchor':A('middle'),direction:DIR,'class':'lbl in',style:'font-weight:700',transform:'rotate(-57 362 446)'},L.co);nm.textContent=TX.shim;}
       if(sh==='arrow'){var p0=at(sa,sa.len*0.08),p1=at(sa,sa.len*0.86),sd=s==='C'?-1:1,ox=-p0.dy*26*sd,oy=p0.dx*26*sd;
         el('path',{d:'M'+(p0.x+ox)+','+(p0.y+oy)+' L'+(p1.x+ox)+','+(p1.y+oy),stroke:scol,'stroke-width':8,'stroke-linecap':'round'},L.co);
         var hx=p1.x+ox+p0.dx*16,hy=p1.y+oy+p0.dy*16;el('path',{d:'M'+hx+','+hy+' L'+(hx-p0.dx*24-p0.dy*13)+','+(hy-p0.dy*24+p0.dx*13)+' L'+(hx-p0.dx*24+p0.dy*13)+','+(hy-p0.dy*24-p0.dx*13)+' Z',fill:scol},L.co);
-        var t2=el('text',{x:322,y:412,'text-anchor':'middle',style:'font:700 16px Heebo,Arial,sans-serif;fill:'+scol},L.co);t2.textContent='שמשון הגיבור';var t3=el('text',{x:322,y:433,'text-anchor':'middle',style:'font:500 15px Heebo,Arial,sans-serif;fill:'+scol},L.co);t3.textContent=s==='C'?'התהפך: נוסעים צפונה':'נוסעים דרומה';}
-      if(sh==='box2'){callout(304,442,180,'שמשון הגיבור',s==='C'?'התהפך. עכשיו: צפונה ↗':'כיוון הנסיעה: דרומה ↙',s==='C'?GOOD:'#3f4753');}
+        var t2=el('text',{x:322,y:412,'text-anchor':A('middle'),direction:DIR,style:'font:700 16px Heebo,Arial,sans-serif;fill:'+scol},L.co);t2.textContent=TX.shim;var t3=el('text',{x:322,y:433,'text-anchor':A('middle'),direction:DIR,style:'font:500 15px Heebo,Arial,sans-serif;fill:'+scol},L.co);t3.textContent=s==='C'?TX.arrow.C:TX.arrow.A;}
+      if(sh==='box2'){callout(304,442,180,TX.shim,s==='C'?TX.box2.C:TX.box2.A,s==='C'?GOOD:'#3f4753');}
       function along(a,b,d){var A=NODES[a],B=NODES[b],l=Math.hypot(B[0]-A[0],B[1]-A[1]);return [A[0]+(B[0]-A[0])/l*d,A[1]+(B[1]-A[1])/l*d];}
       if(s!=='A'){var k1=along('KH','KZ',42);sign(k1[0],k1[1]);}
       if(s==='C'&&sh!=='signs'){var k2=along('ZS','SH',24);sign(k2[0],k2[1]);}
@@ -161,7 +164,7 @@ function MapView(host,o){
     el('polyline',{points:poly(p),fill:'none',stroke:HI,'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':forced?'4 12':'none'},L.route);
     var a=NODES[from];el('circle',{cx:a[0],cy:a[1],r:13,fill:'#fff',stroke:forced?'#8d949e':HI,'stroke-width':4},L.route);
     if(forced){var w=NODES.GW;el('circle',{cx:w[0],cy:w[1],r:13,fill:'#fff',stroke:HI,'stroke-width':4},L.route);
-      var tx=el('text',{x:Math.min(760,Math.max(150,a[0])),y:a[1]<100?a[1]+42:a[1]-22,'text-anchor':'middle','class':'lbl in'},L.route);tx.textContent='אין דרך מכאן בתוך המפה';}
+      var tx=el('text',{x:Math.min(760,Math.max(150,a[0])),y:a[1]<100?a[1]+42:a[1]-22,'text-anchor':A('middle'),direction:DIR,'class':'lbl in'},L.route);tx.textContent=TX.no_way;}
     trip={arcs:p,len:sum(p),s:0,dot:el('circle',{r:9,fill:HI,stroke:'#fff','stroke-width':3},L.cars)};
   };
   v.reseed=function(n){o.seed=n;};v.state=function(){return g.state;};
