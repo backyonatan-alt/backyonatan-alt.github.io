@@ -1,0 +1,237 @@
+"""Builds the home page in two languages from one list of stories.
+
+  index.html     English home  (/)
+  he/index.html  Hebrew home   (/he/)
+
+Edit STORIES (newest first), then run:  python3 src/home/build.py
+Each story has its page language ('en' or 'he'). The home page in the other
+language shows a small tag on that row. Hebrew rows use the Hebrew share image
+(preview.png) on the Hebrew home and the English card on the English home.
+"""
+import html, os
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+SITE = 'https://yonatanback.com/'
+
+# slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
+STORIES = [
+  dict(slug='geddes', lang='he', img_en='geddes/card.png', img_he='geddes/preview.png',
+       alt='Title card: I Looked for a Garden for My Daughter. I Found What It Is Worth. A map of central Tel Aviv with the blocks of the 1925 Geddes plan in orange and their small gardens in green',
+       t_en='I Looked for a Garden for My Daughter. I Found What It Is Worth',
+       b_en='In 1925 every block in Tel Aviv was promised a small garden. 27 of 64 got one. A live map of the blocks, and what a garden adds to the price of an apartment: 5.5% if you live right on it, nothing a few steps away.',
+       t_he='חיפשתי גינה ללכת אליה עם הילדה. מצאתי כמה היא שווה',
+       b_he='ב-1925 הובטחה לכל בלוק בתל אביב גינה קטנה. 27 מתוך 64 קיבלו אחת. מפה חיה של הבלוקים, וכמה גינה מוסיפה למחיר דירה: 5.5% אם גרים ממש עליה, כלום כמה צעדים משם.'),
+  dict(slug='streams', lang='he', img_en='streams/card.png', img_he='streams/preview.png',
+       alt='Title card: Where Does Your Rain Go? A dark map of Israel with every stream drawn in the color of the sea it ends in: blue for the Mediterranean, pink for the Dead Sea',
+       t_en='Where Does Your Rain Go?',
+       b_en='Tap anywhere in Israel, or search a town, and follow a raindrop downstream to its sea. Almost half the land never reaches the Mediterranean: it drains inland, to the Dead Sea.',
+       t_he='לאן הולך הגשם שלכם?',
+       b_he='לחצו על כל נקודה בארץ, או חפשו יישוב, ועקבו אחרי טיפת גשם עד הים שלה. כמעט חצי מהשטח לא מגיע לים התיכון: המים זורמים פנימה, לים המלח.'),
+  dict(slug='block', lang='he', img_en='block/card.png', img_he='block/preview.png',
+       alt='Title card: They Flipped Half a Street. Did It Help? A map of one Tel Aviv block with King George Street in red and the flipped half of Shimshon Street in green',
+       t_en='They Flipped Half a Street. Did It Help?',
+       b_en='King George Street in Tel Aviv went one-way, and half of one small street was flipped with it. A running simulation of one city block, before and after: who can still drive in, and who finds parking.',
+       t_he='הפכו כיוון של חצי רחוב. זה עזר?',
+       b_he="רחוב המלך ג'ורג' בתל אביב הפך לחד-סטרי, וחצי מרחוב קטן אחד התהפך איתו. סימולציה רצה של בלוק אחד, לפני ואחרי: מי עוד יכול להיכנס, ומי מוצא חניה."),
+  dict(slug='settlements', lang='he', img_en='settlements/card.png', img_he='settlements/preview.png',
+       alt='Title card: When Was Your Town Founded? A map of Israel with a dot for every Jewish locality, colored by the period it was founded in',
+       t_en='When Was Your Town Founded?',
+       b_en='Every Jewish locality in Israel by founding year, 1870 to today. 1,119 dots on a map you can play and search, eight periods, and how settlement moved south.',
+       t_he='מתי קם היישוב שלכם?',
+       b_he='כל יישוב יהודי בישראל לפי שנת הקמה, מ-1870 ועד היום. 1,119 נקודות על מפה שאפשר להריץ ולחפש בה, שמונה תקופות, ואיך ההתיישבות זזה דרומה.'),
+  dict(slug='ships', lang='he', img_en='ships/card.png', img_he='ships/preview.png',
+       alt='Title card: Every Kid Thought the Ship Was Theirs. A 3D model of a wooden pirate ship playground',
+       t_en='Every Kid Thought the Ship Was Theirs',
+       b_en='The wooden pirate ships that landed in Israeli playgrounds in 1988: a map of where they stood, who built them, how they ended, and a 3D ship to climb on.',
+       t_he='כל ילד היה בטוח שרק לו יש ספינה',
+       b_he='ספינות הפיראטים מעץ שנחתו בגני השעשועים בארץ ב-1988: מפה של המקומות שבהם עמדו, מי בנה אותן, מה עלה בגורלן, וספינה בתלת-ממד לטפס עליה.'),
+  dict(slug='winter', lang='he', img_en='winter/card.png', img_he='winter/preview.png',
+       alt='Title card: One Day in Five. A class of 16 toddlers, sick kids per day through one winter',
+       t_en='One Day in Five',
+       b_en='How often a toddler in daycare gets sick in winter, when it peaks, and whether it pays off later. A simulated class of 16, run through one winter.',
+       t_he='יום אחד מכל חמישה',
+       b_he='כמה פעמים פעוט בגן חולה בחורף, מתי זה בשיא, והאם זה משתלם אחר כך. גן מדומה של 16 ילדים, לאורך חורף אחד.'),
+  dict(slug='windsurf', lang='he', img_en='windsurf/card.png', img_he='windsurf/preview.png',
+       alt='Title card: The Best Team Ever? Half of It. Every Israeli windsurfing result since 1992 on one chart',
+       t_en='The Best Team Ever? Half of It.',
+       b_en="Israel's Olympic windsurfers, 1992-2026: best ever for the women, not for the men. 1,224 results, one chart.",
+       t_he='הנבחרת הכי טובה שהייתה לנו? חצי ממנה.',
+       b_he='גולשי הרוח האולימפיים של ישראל, 1992-2026: הכי טובים אי פעם אצל הנשים, לא אצל הגברים. 1,224 תוצאות, גרף אחד.'),
+  dict(slug='flyers', lang='en', img_en='flyers/preview.png', img_he='flyers/preview.png',
+       alt='Frequent Flyers title card: a map of the United States covered with the flight routes of all 30 NBA teams',
+       t_en='Frequent Flyers',
+       b_en='An NBA team flies 45,000 miles a season. Watch all 30 do it on one animated map, then see what the miles actually cost.',
+       t_he='נוסעים מתמידים',
+       b_he='קבוצת NBA טסה 45,000 מייל בעונה. צפו בכל 30 הקבוצות עושות את זה על מפה מונפשת אחת, ואז ראו כמה המיילים באמת עולים.'),
+  dict(slug='dogfight', lang='en', img_en='dogfight/preview.png', img_he='dogfight/preview.png',
+       alt='Dogfight Ground School title card: a blue jet follows a red jet around a turn over the sea',
+       t_en='Dogfight Ground School',
+       b_en="A beginner's ground school for anyone who has tried a flight simulator: why the jet you are chasing keeps getting away, and six classic maneuvers in 3D.",
+       t_he='קורס קרקע לקרב אוויר',
+       b_he='קורס קרקע למתחילים לכל מי שניסה סימולטור טיסה: למה המטוס שאתם רודפים אחריו ממשיך לברוח, ושישה תמרונים קלאסיים בתלת-ממד.'),
+  dict(slug='expected-goals', lang='en', img_en='expected-goals/preview.png', img_he='expected-goals/preview.png',
+       alt='Expected goals by the numbers title card',
+       t_en='Expected Goals by the Numbers',
+       b_en='What xG is, whether it predicts anything, and why the league table lies.',
+       t_he='שערים צפויים במספרים',
+       b_he='מה זה xG, האם הוא מנבא משהו, ולמה טבלת הליגה משקרת.'),
+  dict(slug='moreyball', lang='en', img_en='moreyball/preview.png', img_he='moreyball/preview.png',
+       alt='Moreyball by the numbers title card',
+       t_en='Moreyball by the Numbers',
+       b_en='How the NBA moved its shots to two places on the floor, told through 4.4 million shot locations.',
+       t_he='מוריבול במספרים',
+       b_he='איך ה-NBA העבירה את הזריקות לשני מקומות במגרש, דרך 4.4 מיליון מיקומי זריקה.'),
+  dict(slug='moneyball', lang='en', img_en='moneyball/preview.png', img_he='moneyball/preview.png',
+       alt='Moneyball by the numbers title card',
+       t_en='Moneyball by the Numbers',
+       b_en="The 2002 Oakland A's rebuilt from the raw season data: how a poor team bought wins cheaply.",
+       t_he='מאניבול במספרים',
+       b_he='אוקלנד אתלטיקס של 2002, משוחזרת מנתוני העונה הגולמיים: איך קבוצה ענייה קנתה ניצחונות בזול.'),
+  dict(slug='cousins', lang='en', img_en='cousins/cousins-preview.png', img_he='cousins/cousins-preview.png',
+       alt='World map with circles showing Jewish population by region around 1922',
+       t_en='A Nation of Cousins',
+       b_en='3,000 years of the Jewish people on one animated map, and why any two Ashkenazi Jews are about fourth cousins.',
+       t_he='עם של בני דודים',
+       b_he='3,000 שנה של העם היהודי על מפה מונפשת אחת, ולמה כל שני יהודים אשכנזים הם בערך בני דודים מדרגה רביעית.'),
+]
+
+UI = {
+  'en': dict(dir='ltr', base='', title="Yonatan's Data Stories",
+             desc='Interactive pages that explain one subject through its numbers.',
+             kicker='Interactive pages by Yonatan', h1='Data Stories',
+             intro='Each page takes one subject and explains it through its numbers, with charts and maps you can play with.',
+             other='he', other_label='עברית', other_href='he/',
+             tag='In Hebrew', open='Open &rarr;', follow_text='New stories go up on LinkedIn first.',
+             follow='Follow on LinkedIn &rarr;', linkedin='LinkedIn &#8599;'),
+  'he': dict(dir='rtl', base='../', title='סיפורי דאטה של יונתן',
+             desc='עמודים אינטראקטיביים שמסבירים נושא אחד דרך המספרים שלו.',
+             kicker='עמודים אינטראקטיביים מאת יונתן', h1='סיפורי דאטה',
+             intro='כל עמוד לוקח נושא אחד ומסביר אותו דרך המספרים, עם גרפים ומפות שאפשר לשחק איתם.',
+             other='en', other_label='English', other_href='../',
+             tag='באנגלית', open='לפתיחה &larr;', follow_text='סיפורים חדשים עולים קודם בלינקדאין.',
+             follow='לעקוב בלינקדאין &larr;', linkedin='LinkedIn &#8599;'),
+}
+
+FONTS = ('https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900'
+         '&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@600'
+         '&family=Heebo:wght@400;600;800;900&display=swap')
+
+CSS = """
+:root{--sea:#0e1730;--on:#e9edf7;--mut:#98a5c2;--line:#2a3860;--gold:#e8b93e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);color:var(--on);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin-inline:auto;padding-inline:20px;padding-block:48px 80px;display:flex;flex-direction:column;gap:32px}
+.k{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:900 clamp(52px,10vw,104px)/.92 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:10px 0 0;text-wrap:balance}
+p{margin:0;max-width:60ch}
+.card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);color:inherit;text-decoration:none}
+.card img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;min-width:0}
+.card>div{padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
+.card h2{font:800 40px/.95 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0}
+.card span{color:var(--mut);font-size:15.5px}
+.card b,.li b{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.card .meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card i{font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:4px 7px}
+.card:hover,.card:focus-visible{border-color:var(--on);outline:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.nav{display:flex;gap:18px}
+.tl{font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-decoration:none;white-space:nowrap}
+.tl:hover,.tl:focus-visible{color:var(--on);outline:none}
+.tl.lang{color:var(--on);border:1px solid var(--line);padding:5px 8px;margin-block:-5px}
+.tl.lang:hover,.tl.lang:focus-visible{border-color:var(--on)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--line);padding:20px 22px;color:inherit;text-decoration:none}
+.li span{color:var(--mut);font-size:15.5px}
+.li:hover,.li:focus-visible{border-color:var(--on);outline:none}
+.row{display:flex;flex-direction:column;gap:16px}
+.row .card{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.row .card h2{font-size:38px}
+/* Hebrew: Heebo for everything, no letter tracking */
+[lang=he] body{font-family:Heebo,system-ui,sans-serif}
+[lang=he] .k,[lang=he] .card b,[lang=he] .li b,[lang=he] .card i,[lang=he] .tl:not([lang=en]){font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
+[lang=he] h1{font-family:Heebo,system-ui,sans-serif;font-weight:900;line-height:1}
+[lang=he] .card img{height:auto;align-self:center}
+[lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
+[lang=he] .row .card h2{font-size:28px}
+[lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
+@media (max-width:700px){
+  main{padding-block:28px 56px;gap:22px}
+  h1{font-size:clamp(46px,15vw,72px)}
+  .row .card{grid-template-columns:minmax(0,1fr)}
+  .card img{height:auto}
+  .card>div{padding:16px 16px 18px;gap:8px}
+  .row .card h2{font-size:30px}
+  [lang=he] .row .card h2{font-size:24px}
+  .li{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+}
+"""
+
+GA = """<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>"""
+
+e = html.escape
+
+
+def card(s, lang):
+    u = UI[lang]
+    href = u['base'] + s['slug'] + '/'
+    img = u['base'] + (s['img_he'] if lang == 'he' else s['img_en'])
+    title, blurb = s['t_' + lang], s['b_' + lang]
+    tag = '' if s['lang'] == lang else f'<i>{u["tag"]}</i>'
+    hl = '' if s['lang'] == lang else f' hreflang="{s["lang"]}"'
+    return (f'    <a class="card" href="{href}"{hl}>\n'
+            f'      <img src="{img}" alt="{e(s["alt"])}" width="1200" height="630">\n'
+            f'      <div><h2>{e(title)}</h2><span>{e(blurb)}</span><div class="meta"><b>{u["open"]}</b>{tag}</div></div>\n'
+            f'    </a>')
+
+
+def page(lang):
+    u = UI[lang]
+    url = SITE + ('he/' if lang == 'he' else '')
+    rows = '\n'.join(card(s, lang) for s in STORIES)
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{u['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(u['title'])}</title>
+<meta name="description" content="{e(u['desc'])}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{SITE}">
+<link rel="alternate" hreflang="he" href="{SITE}he/">
+<link rel="alternate" hreflang="x-default" href="{SITE}">
+<meta property="og:title" content="{e(u['title'])}">
+<meta property="og:description" content="{e(u['desc'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{'he_IL' if lang == 'he' else 'en_US'}">
+<meta property="og:image" content="{SITE}preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1730">
+<link rel="stylesheet" href="{FONTS}">
+<style>{CSS}</style>
+{GA}
+</head>
+<body>
+<main>
+  <header>
+    <div class="top"><span class="k">{e(u['kicker'])}</span><nav class="nav"><a class="tl lang" href="{u['other_href']}" lang="{u['other']}" hreflang="{u['other']}">{u['other_label']}</a><a class="tl" lang="en" href="https://www.linkedin.com/in/yonatan-back/" target="_blank" rel="noopener">{u['linkedin']}</a></nav></div>
+    <h1>{e(u['h1'])}</h1>
+  </header>
+  <p>{e(u['intro'])}</p>
+  <div class="row">
+{rows}
+  </div>
+  <a class="li" href="https://www.linkedin.com/in/yonatan-back/" target="_blank" rel="noopener"><span>{e(u['follow_text'])}</span><b>{u['follow']}</b></a>
+</main>
+</body>
+</html>
+"""
+
+
+if __name__ == '__main__':
+    with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(page('en'))
+    os.makedirs(os.path.join(ROOT, 'he'), exist_ok=True)
+    with open(os.path.join(ROOT, 'he', 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(page('he'))
+    print('ok: index.html, he/index.html,', len(STORIES), 'stories')

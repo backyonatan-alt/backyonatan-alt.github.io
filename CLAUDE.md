@@ -7,7 +7,7 @@ Live at https://yonatanback.com/
 
 | Address | What | Edit this | Then run |
 |---|---|---|---|
-| `/` | Home page, one row per article | `index.html` directly | nothing |
+| `/`, `/he/` | Home page in English and Hebrew, one row per article, language switch at the top | `src/home/build.py` (`STORIES`, newest first, with English and Hebrew title and blurb) | `python3 src/home/build.py` |
 | `/cousins/` | A Nation of Cousins (animated Jewish population map) | `src/cousins/` (`page.html`, `app.js`, `data.js`) | `node src/cousins/build.js` |
 | `/moneyball/`, `/moreyball/`, `/expected-goals/` | Three sports analytics articles | `src/sports/sports-analytics-by-the-numbers.html` (one combined source) | `python3 src/sports/split.py` |
 | `/dogfight/` | Dogfight Ground School (beginner's air combat guide for any flight sim, with 3D clips) | `src/dogfight/` (`page.html`, `app.js`) | `python3 src/dogfight/build.py` |
@@ -26,7 +26,7 @@ Never hand-edit `cousins/index.html`, `dogfight/index.html`, `flyers/index.html`
 
 - Every article has a "← All stories" link back to `/`. Articles do not link to each other.
 - Every article opens with an abstract and a hook: a question or surprising fact, two or three short paragraphs of background for a reader who knows nothing about the subject, and what the page covers. The sports pages use the `.brief` block for this. New pages need one too.
-- Home page: one full-width row per article, all equal, no sections. Newest story first: add a new row at the top of the list. Stacks image over text on phones.
+- Home page: one full-width row per article, all equal, no sections. Newest story first: add a new entry at the top of `STORIES` in `src/home/build.py` with both languages. Never hand-edit `index.html` or `he/index.html`. Rows in the other language get a small tag (In Hebrew / באנגלית). Stacks image over text on phones.
 - Every page carries Google Analytics (`G-ZHETPL7EV5`). The build scripts add it. New pages need it too.
 - Every page needs Open Graph tags and a 1200x630 preview image (`preview.png` or `cousins-preview.png`) for link previews.
 - The home page has its own share image, `/preview.png` (a 3x3 grid of the first nine home-row images, so the newest nine). Re-render it whenever a story row is added: `NODE_PATH=$(npm root -g) node src/home/og.js`.
