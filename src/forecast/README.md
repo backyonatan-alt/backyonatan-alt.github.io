@@ -66,6 +66,11 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
 - He wants time to run left to right, like numbers, not right to left like Hebrew: the play slider goes week before
   (left) to day before (right), same as the line charts.
 
+- Yonatan asked for the changes on the map to be clearer (3 Dec 2026). Now: rain in eight stepped classes, not a
+  continuous ramp, so a change of class shows when it plays; under each map a big live share of the rain measured at
+  the stations with a bar (this replaced the average miss); playback moves and then holds on each day; days 7 to 1
+  numbered under the slider, left to right. He has not confirmed it or picked light or dark yet.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,

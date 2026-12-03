@@ -50,21 +50,23 @@ svg .ink{fill:var(--ink);font-weight:700}
 .bar.m .t i{background:var(--ink)}.bar.m{color:var(--ink);font-weight:700}
 .maps{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:rtl}
 .maps h4{margin:0 0 2px;font-size:15px;text-align:center}.maps h4.ai{color:var(--hi)}
-.maps .st{font-size:12px;color:var(--muted);text-align:center;margin:2px 0 0;line-height:1.3}.maps .st b{font-size:17px;color:var(--ink);display:block}
+.maps .st{font-size:12px;color:var(--muted);text-align:center;margin:2px 0 0;line-height:1.3}.maps .st b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;color:var(--ink);display:block}
+.sh{height:8px;background:var(--line);border-radius:4px;margin:4px 6px 0;direction:ltr;overflow:hidden}.sh i{display:block;height:100%;width:0;background:var(--gr)}.sh.ai i{background:var(--hi)}
+#fm.dark .sh{background:#27365c}
 .maps svg{display:block;width:100%;height:auto;direction:ltr}
 .maps rect{transition:fill .7s linear}
 .play{display:flex;align-items:center;gap:10px;margin:8px 0 6px;direction:ltr}
 .play button{white-space:nowrap;font:700 14px var(--body);border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
 .play input{flex:1;min-width:80px;accent-color:var(--hi);direction:ltr}
-.ends{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted);margin:-4px 0 6px;padding-left:84px}#fm.dark .ends{color:#a9b4cc}
+.ends{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--muted);margin:-4px 0 6px;padding:0 4px 0 92px}.ends b{font-weight:400;min-width:12px;text-align:center}.ends b.on{color:var(--hi);font-weight:700}#fm.dark .ends{color:#a9b4cc}
 .when{font-family:var(--display);font-weight:800;font-size:22px;margin:2px 0 6px}
-.ramp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:8px 0 0;direction:ltr;flex-wrap:wrap}
-.ramp i{display:inline-block;height:10px;width:120px;border-radius:2px}
-.ramp em{font-style:normal;direction:rtl}.ramp u{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:#78acd6;margin:0 2px 0 10px}
+.ramp{display:flex;direction:ltr;margin:10px 0 4px;font-size:11px;color:var(--muted)}
+.ramp span{flex:1;text-align:left}.ramp i{display:block;height:10px;margin-bottom:2px}
+.dotk{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:#60a5d8;margin-left:5px;vertical-align:-1px}
 #fm.dark{background:#0e1730;color:#e9edf7;border-radius:14px;padding:16px 14px 14px;margin-left:-8px;margin-right:-8px}
 #fm.dark .st,#fm.dark .ramp{color:#a9b4cc}#fm.dark .st b{color:#fff}#fm.dark .maps h4.ai{color:#ff8a6b}
 #fm.dark .btns button{background:transparent;color:#e9edf7;border-color:#3a4a72}#fm.dark .btns button.on{background:#e9edf7;color:#0e1730}
-#fm.dark .play button{background:#e9edf7;color:#0e1730}#fm.dark .ramp u{border-color:#e9edf7;background:#46bae2}
+#fm.dark .play button{background:#e9edf7;color:#0e1730}#fm.dark .dotk{border-color:#e9edf7;background:#40bce2}#fm.dark .key{color:#a9b4cc}#fm.dark .ends{color:#a9b4cc}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
 .method ul{padding-right:18px;margin:6px 0}
 footer{height:60px}
@@ -86,12 +88,13 @@ footer{height:60px}
 <div class="btns" id="b-st"></div>
 <div class="when" id="when"></div>
 <div class="play"><button id="pl">▶ נגן</button><input type="range" id="sl" min="0" max="6" step="1" value="0" aria-label="ימים לפני הסערה"></div>
-<div class="ends"><span>שבוע לפני</span><span>יום לפני</span></div>
+<div class="ends" id="ticks"></div>
 <div class="maps">
-<div><h4 class="ai">מודל AI</h4><div id="m-ai"></div><p class="st">טעות ממוצעת בתחנות<b id="s-ai"></b></p></div>
-<div><h4>מודל פיזיקלי</h4><div id="m-ifs"></div><p class="st">טעות ממוצעת בתחנות<b id="s-ifs"></b></p></div>
+<div><h4 class="ai">מודל AI</h4><div id="m-ai"></div><p class="st"><b id="s-ai"></b>מהגשם שנמדד בתחנות</p><div class="sh ai"><i id="h-ai"></i></div></div>
+<div><h4>מודל פיזיקלי</h4><div id="m-ifs"></div><p class="st"><b id="s-ifs"></b>מהגשם שנמדד בתחנות</p><div class="sh"><i id="h-ifs"></i></div></div>
 </div>
-<div class="ramp"><span>0</span><i id="ramp"></i><span>150 מ"מ ומעלה</span><u></u><em>עיגול: גשם שנמדד בתחנה</em></div>
+<div class="ramp" id="ramp"></div>
+<div class="key"><span>צבע: מ"מ גשם לכל הסערה</span><span><u class="dotk"></u>עיגול: גשם שנמדד בתחנה. עיגול כהה מהרקע: ירד יותר ממה שנחזה</span></div>
 </figure>
 <p>בדצמבר 2025 עברה כאן הסערה ביירון. בבאר שבע ירדו <b id="t-by-m"></b> מ"מ.</p>
 <p>שבוע לפני כן, מודל אחד כבר אמר <b id="t-by-ai"></b>.</p>
@@ -258,15 +261,17 @@ chart1();chart2();chart4();
 const GRID=/*GRID*/, MAP=/*MAP*/;
 const LOOK=new URLSearchParams(location.search).get('look')||'light';   // draft only: ?look=dark
 const STN={'Dec 26-29':'26-29 בדצמבר','Byron':'ביירון, 7-12 בדצמבר','Jan 12-13':'12-13 בינואר'};
-const RAMPS={light:[[0,[246,243,236]],[5,[226,235,241]],[15,[186,212,232]],[35,[120,172,214]],[70,[58,120,186]],[110,[30,78,146]],[150,[16,44,98]]],
-             dark:[[0,[14,23,48]],[5,[22,40,82]],[15,[28,72,132]],[35,[34,122,186]],[70,[70,186,226]],[110,[170,232,246]],[150,[255,255,255]]]};
+// rain classes: stepped on purpose, so a change of class is visible when the map plays
+const CUTS=[1,10,25,50,75,100,150];
+const RAMPS={light:[[246,243,236],[216,232,242],[164,205,231],[96,165,216],[44,120,190],[26,76,154],[60,42,140],[108,28,138]],
+             dark:[[14,23,48],[24,48,96],[28,84,150],[32,132,196],[64,188,226],[150,226,244],[236,246,170],[255,255,255]]};
 const STOPS=RAMPS[LOOK], INK=LOOK=='dark'?'#e9edf7':'#1d2230', BG=LOOK=='dark'?'#0e1730':'#f6f3ec';
 if(LOOK=='dark')$('fm').classList.add('dark');
-function rgb(v){v=Math.max(0,Math.min(150,v));for(let i=1;i<STOPS.length;i++)if(v<=STOPS[i][0]){const [a,c]=STOPS[i-1],[b,d]=STOPS[i],t=(v-a)/(b-a);return [c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t,c[2]+(d[2]-c[2])*t]}}
-const col=v=>'rgb('+rgb(v).map(Math.round).join(',')+')';
-$('ramp').style.background='linear-gradient(90deg,'+STOPS.map(([v,c])=>'rgb('+c.join(',')+') '+(v/1.5)+'%').join(',')+')';
+function rgb(v){let i=0;while(i<CUTS.length&&v>=CUTS[i])i++;return STOPS[i]}
+const col=v=>'rgb('+rgb(v).join(',')+')';
+$('ramp').innerHTML=STOPS.map((c,i)=>'<span><i style="background:rgb('+c.join(',')+')"></i>'+(i==0?'0':CUTS[i-1])+'</span>').join('');
 const PX=lon=>(lon-MAP.P.lon0)*MAP.P.k*MAP.P.S, PY=lat=>(MAP.P.lat0-lat)*MAP.P.S;
-const NLA=16,NLO=7,LA0=29.5,LO0=34.25, MH=784, RW=79, RH=196;        // field is computed at 79x196 and scaled up
+const NLA=16,NLO=7,LA0=29.5,LO0=34.25, MH=784, RW=158, RH=392;        // field is computed at 79x196 and scaled up
 const LAND=new Path2D(MAP.isr+MAP.pal);
 let storm='Dec 26-29', pos=0, playing=false, last=0; const ctx={}, lattice={};
 // lattice[key][lead-1] = 16x7 values. A square missing from the download gets the mean of its neighbours (display only).
@@ -303,20 +308,23 @@ function draw(key){
   c.globalAlpha=1;c.clip(LAND);c.drawImage(tmp,0,0,MAP.w,MH);c.restore();
 }
 function cellOf(g,la,lo){const a=Math.round(la*4)/4,o=Math.round(lo*4)/4;return g.cells.findIndex(c=>c[0]==a&&c[1]==o)}
+function share(key){const i0=Math.min(5,Math.floor(pos)),t=pos-i0;return stat(key,7-i0).share*(1-t)+stat(key,6-i0).share*t}
 function stat(key,lead){const g=GRID[storm];let e=0,n=0,f=0,m=0;g.stations.forEach(([_,la,lo,mm])=>{const i=cellOf(g,la,lo);if(i<0)return;const v=g.f[key][lead-1][i];e+=Math.abs(v-mm);f+=v;m+=mm;n++});return {miss:e/n,share:f/m}}
 function showFrame(){
   const lead=7-Math.round(pos);
-  for(const k of ['ai','ifs']){draw(k);set('s-'+k,Math.round(stat(k,lead).miss)+' מ"מ')}
+  for(const k of ['ai','ifs']){draw(k);const sh=share(k);set('s-'+k,Math.round(100*sh)+'%');$('h-'+k).style.width=Math.min(100,100*sh)+'%'}
+  [...$('ticks').children].forEach((t,i)=>t.className=i==Math.round(pos)?'on':'');
   set('when',lead==7?'שבוע לפני הסערה':lead==1?'יום לפני הסערה':lead+' ימים לפני הסערה'); $('sl').value=pos;
 }
 function stop(){playing=false;$('pl').textContent='▶ נגן'}
-function tick(ts){if(!playing)return;if(!last)last=ts;pos=Math.min(6,pos+(ts-last)/1300);last=ts;showFrame();if(pos>=6){stop();return}requestAnimationFrame(tick)}
-function play(){if(playing){stop();return} if(pos>=6)pos=0; playing=true;last=0;$('pl').textContent='❚❚ עצור';requestAnimationFrame(tick)}
+const MOVE=800,HOLD=700;let clock=0;
+function tick(ts){if(!playing)return;if(!last)last=ts;clock+=ts-last;last=ts;const i=Math.floor(clock/(MOVE+HOLD)),u=Math.min(1,(clock-i*(MOVE+HOLD))/MOVE);pos=Math.min(6,i+u*u*(3-2*u));showFrame();if(pos>=6){stop();return}requestAnimationFrame(tick)}
+function play(){if(playing){stop();return} if(pos>=6)pos=0; clock=Math.round(pos)*(MOVE+HOLD)+(pos>0?MOVE:0); playing=true;last=0;$('pl').textContent='❚❚ עצור';requestAnimationFrame(tick)}
 function setStorm(k){stop();storm=k;pos=0;makeLattice();buildMap('ai');buildMap('ifs');showFrame();
   const a=stat('ai',7).share,b=stat('ifs',7).share,pp=x=>Math.round(100*x)+'%';
   set('tm','שבוע לפני הסערה, מודל ה-AI חזה '+pp(a)+' מהגשם שנמדד בתחנות. המודל הפיזיקלי חזה '+pp(b));
   const bx=$('b-st');bx.innerHTML='';for(const e in STN){const t=document.createElement('button');t.textContent=STN[e].split(',')[0];if(e==storm)t.className='on';t.onclick=()=>setStorm(e);bx.appendChild(t)}}
-$('sl').step='any'; $('pl').onclick=play; $('sl').oninput=e=>{stop();pos=+e.target.value;showFrame()}; $('sl').onchange=e=>{pos=Math.round(pos);showFrame()};
+$('ticks').innerHTML=[7,6,5,4,3,2,1].map(d=>'<b>'+d+'</b>').join('');$('sl').step='any'; $('pl').onclick=play; $('sl').oninput=e=>{stop();pos=+e.target.value;showFrame()}; $('sl').onchange=e=>{pos=Math.round(pos);showFrame()};
 setStorm(storm);
 let auto=false;const startAuto=()=>{if(auto)return;auto=true;if(!playing&&pos==0)play()};
 try{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(startAuto,700)}}),{threshold:.15}).observe($('fm'))}catch(e){}
