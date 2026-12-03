@@ -123,24 +123,10 @@ footer{height:60px}
 
 <h2>{{h_late}}</h2>
 <p>{{l1a}}<span id="t-tot"></span>{{l1b}}</p>
-<figure id="f2">
-<div class="ftitle">{{f2a}}<span id="t-ai-p7"></span>{{f2b}}<span id="t-if-p7"></span></div>
-<div class="key"><span><b style="background:var(--hi)"></b>{{k_ai}}</span><span><b style="background:var(--gr)"></b>{{k_ph}}</span><span><b class="dash"></b>{{k_fell}}</span></div>
-<div class="chart" id="c2"></div>
-</figure>
+<p>{{f2a}}<span id="t-ai-p7"></span>{{f2b}}<span id="t-if-p7"></span>.</p>
 <p>{{l2}}<span id="t-ai-p1"></span>.</p>
 <p>{{l3a}}<span id="t-if-p1"></span>{{l3b}}</p>
 <p>{{l4}}</p>
-
-<h2>{{h_storms}}</h2>
-<p>{{p_pick}}</p>
-<figure id="f3">
-<div class="btns" id="b-ev"></div>
-<div class="btns" id="b-ct"></div>
-<div class="ftitle" id="t3"></div>
-<div class="key"><span><b style="background:var(--hi)"></b>{{k_ai_s}}</span><span><b style="background:var(--gr)"></b>{{k_ph_s}}</span><span><b style="background:var(--gr2)"></b>{{k_others}}</span><span><b class="dash"></b>{{k_fell}}</span></div>
-<div class="chart" id="c3"></div>
-</figure>
 
 <h2>{{h_jer}}</h2>
 <figure id="f4">
@@ -214,35 +200,6 @@ function chart1(){
     txt(s,X(7)+10,Y(a[6])-9,Math.round(a[6])+MM,cl,'start'); txt(s,X(1)+9,Y(a[0])+5,Math.round(a[0])+MM,cl,'start');
   }
 }
-function chart2(){
-  const {s,Y}=frame($('c2'),320,760,[0,250,500],T.mm);
-  el('line',{x1:L,x2:W-R,y1:Y(MT),y2:Y(MT),stroke:'var(--ink)','stroke-dasharray':'3 3'},s); txt(s,W-R,Y(MT)-6,T.fell_total+': '+MT+MM,'ink','end');
-  path(s,Y,S.ifs.total,'var(--gr)',2.5,1); path(s,Y,S.ai.total,'var(--hi)',3,1);
-  for(const [k,c,cl,dy] of [['ifs','var(--gr)','g fade',18],['ai','var(--hi)','hi fade',-9]]){
-    const a=S[k].total; dot(s,Y,7,a[6],c); dot(s,Y,1,a[0],c);
-    txt(s,X(7)+10,Y(a[6])+dy,pc(a[6]),cl,'start'); txt(s,X(1)+9,Y(a[0])+5,pc(a[0]),cl,'start');
-  }
-}
-let ev='Byron', ct='beer_sheva';
-function chart3(){
-  const c=find(ev,ct), all=Object.values(c.f).flat().concat(c.measured), top=Math.max(...all);
-  const step=top>120?50:top>60?25:top>24?10:5, ymax=Math.ceil(top*1.15/step)*step, ticks=[0,step,2*step].filter(v=>v<ymax);
-  const {s,Y}=frame($('c3'),300,ymax,ticks,T.mm);
-  el('line',{x1:L,x2:W-R,y1:Y(c.measured),y2:Y(c.measured),stroke:'var(--ink)','stroke-dasharray':'3 3'},s);
-  txt(s,W-R,Y(c.measured)-6,T.fell+': '+(c.measured<1?c.measured:Math.round(c.measured))+MM,'ink','end');
-  path(s,Y,c.f.gfs,'var(--gr2)',2); path(s,Y,c.f.icon,'var(--gr2)',2);
-  path(s,Y,c.f.ifs,'var(--gr)',2.5); path(s,Y,c.f.ai,'var(--hi)',3);
-  const a=c.f.ai[0],b=c.f.ifs[0],up=a>=b?1:-1, gap=Math.abs(Y(a)-Y(b))<16?8:0;
-  el('circle',{cx:X(1),cy:Y(a),r:4,fill:'var(--hi)'},s); el('circle',{cx:X(1),cy:Y(b),r:4,fill:'var(--gr)'},s);
-  txt(s,X(1)+9,Y(a)+5-up*gap,Math.round(a)+MM,'hi','start'); txt(s,X(1)+9,Y(b)+5+up*gap,Math.round(b)+MM,'g','start');
-  el('circle',{cx:X(7),cy:Y(c.f.ai[6]),r:4,fill:'var(--hi)'},s); el('circle',{cx:X(7),cy:Y(c.f.ifs[6]),r:4,fill:'var(--gr)'},s);
-  const m=c.measured, da=Math.abs(c.f.ai[6]-m), di=Math.abs(c.f.ifs[6]-m);
-  set('t3',CT[ct]+', '+EV[ev]+'. '+T.week_ahead+': '+(Math.round(da)==Math.round(di)?T.t3_same:da<di?T.t3_ai:T.t3_ph));
-}
-function buttons(id,map,get,setv){
-  const b=$(id);b.innerHTML='';
-  for(const k in map){const t=document.createElement('button');t.textContent=map[k].split(',')[0];if(k==get())t.className='on';t.onclick=()=>{setv(k);buttons(id,map,get,setv);chart3()};b.appendChild(t)}
-}
 function chart4(){
   const box=$('c4');box.innerHTML='';
   const max=Math.max(...Object.values(DATA.season).flatMap(r=>Object.values(r)));
@@ -256,8 +213,7 @@ function chart4(){
     box.appendChild(d);
   }
 }
-chart1();chart2();chart4();
-buttons('b-ev',EV,()=>ev,k=>ev=k);buttons('b-ct',CT,()=>ct,k=>ct=k);chart3();
+chart1();chart4();
 // playable map: forecast rain per 0.25 degree grid square, 7 days ahead to 1 day ahead, with measured rain at stations.
 // The field is smoothed between square centres for display (bilinear). It adds no detail: the model still has one value per ~25 km.
 const GRID=/*GRID*/, MAP=/*MAP*/;
@@ -334,8 +290,8 @@ setTimeout(startAuto,2500);
 // line draw-in: starts when a chart scrolls into view. If the browser never reports that (some preview frames don't),
 // the lines are shown anyway after a moment, so a chart can never stay empty.
 const reveal=id=>$(id).classList.add('in');
-try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});['f1','f2'].forEach(id=>io.observe($(id)))}catch(e){['f1','f2'].forEach(reveal)}
-setTimeout(()=>['f1','f2'].forEach(reveal),2500);
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});['f1'].forEach(id=>io.observe($(id)))}catch(e){['f1'].forEach(reveal)}
+setTimeout(()=>['f1'].forEach(reveal),2500);
 </script>
 </body>
 </html>

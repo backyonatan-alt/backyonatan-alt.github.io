@@ -116,6 +116,11 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   both home pages build and link to the right version. Not added to `src/home/build.py` yet, needs his go.
 - Yonatan approved the Hebrew and English text (3 Dec 2026). Open: which of the four charts under the map stay.
 
+- Yonatan's pick (3 Dec 2026): under the map keep chart A (average miss) and chart D (the whole winter, Jerusalem);
+  drop B (share of rain by day, it repeated the map) and C (storm by storm picker). B's finding stays as a sentence.
+  So the page has three figures: the map, A, D. Do not bring B or C back.
+- `check_page.js` checks both drafts (overflow, errors, empty texts, the charts actually drawn). Run it after any change.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
