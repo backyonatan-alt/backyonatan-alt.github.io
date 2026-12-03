@@ -1,7 +1,7 @@
-# Streams posts (draft, 2 Dec 2026)
+# Streams posts (final, 3 Dec 2026)
 
 Article: https://yonatanback.com/streams/
-Videos: the 4:5 cut for LinkedIn, the 9:16 cut for Instagram with "share to Facebook" on. X gets the 4:5 cut.
+Videos: `streams-reel-voice-4x5.mp4` for LinkedIn and X, `streams-reel-voice-9x16.mp4` for Instagram (with "share to Facebook" on) and TikTok. Both carry Yonatan's narration.
 The first line of each post is the same personal opening as the reel: Yonatan built this because of the storm, with all the rain and the floods (his words, 2 Dec 2026).
 
 ## LinkedIn (4:5 video, link in the first comment)
@@ -42,7 +42,7 @@ https://yonatanback.com/streams/
 
 לאן הולך הגשם שלכם? חפשו את היישוב שלכם ותכתבו לי לאיזה ים.
 
-yonatanback.com/streams
+המפה המלאה ב-yonatanback.com/streams
 
 #מפות #ישראל #נחלים #גשם #סיפורבנתונים #דאטה
 ```
@@ -67,4 +67,20 @@ https://yonatanback.com/streams/
 Reply with the link:
 ```
 https://yonatanback.com/streams/
+```
+
+## TikTok (9:16 video)
+
+Links in TikTok captions are not clickable, so the caption names the address.
+
+```
+בסערה האחרונה שאלתי את עצמי לאן כל המים האלה הולכים, אז בניתי מפה של כל הנחלים בארץ.
+
+46% מהשטח לא מגיע לים בכלל. הוא זורם לים המלח.
+
+לאן הולך הגשם שלכם? כתבו לי את היישוב ואגיד לכם לאיזה ים.
+
+המפה המלאה: yonatanback.com/streams
+
+#מפות #ישראל #נחלים #גשם #דאטה #סיפורבנתונים
 ```
