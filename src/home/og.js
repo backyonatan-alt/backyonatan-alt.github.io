@@ -12,7 +12,7 @@ const FF=ff('Sofia Sans Extra Condensed','sofia-sans-extra-condensed',900)+ff('I
   +[400,600,900].map(w=>fh('hebrew',w,HE)+fh('latin',w,LA)).join('');
 const LANGS={
   en:{src:'index.html',out:'preview.png',dir:'ltr',k:'Interactive pages by Yonatan',t:'Data<br>Stories',s:'One subject per page, explained through its numbers.',css:''},
-  he:{src:'he/index.html',out:'he/preview.png',dir:'rtl',k:'עמודים אינטראקטיביים מאת יונתן',t:'סיפורי<br>דאטה',s:'נושא אחד בכל עמוד, מוסבר דרך המספרים שלו.',
+  he:{src:'he/index.html',out:'he/preview.png',dir:'rtl',k:'מאת יונתן בק',t:'סיפורי<br>דאטה',s:'דברים שרציתי לדעת, ובדקתי.',
       css:'.k{font:600 24px/1 Heebo;letter-spacing:0}.t{font:900 150px/.95 Heebo;text-transform:none}.s{font:400 27px/1.4 Heebo}'},
 };
 const page=L=>{
