@@ -22,7 +22,7 @@ STORIES = [
        b_en='Almost every weather forecast rests on the same handful of global models. Four of them, one an AI, against the rain that fell in Israel last winter. Play the map: a week before the storm, the AI model already saw most of the rain.',
        t_he='מי ידע שיירד גשם?',
        b_he='כמעט כל תחזית מזג אוויר נשענת על אותו קומץ מודלים עולמיים. ארבעה מהם, אחד מהם AI, מול הגשם שירד בארץ בחורף שעבר. מפה שאפשר לנגן: שבוע לפני הסערה, מודל ה-AI כבר ראה את רוב הגשם.'),
-  dict(slug='geddes', lang='he', img_en='geddes/card.png', img_he='geddes/preview.png',
+  dict(slug='geddes', lang='he', langs=['he', 'en'], paths={'en': 'geddes/en/'}, img_en='geddes/card.png', img_he='geddes/preview.png',
        alt='Title card: I Looked for a Garden for My Daughter. I Found What It Is Worth. A map of central Tel Aviv with the blocks of the 1925 Geddes plan in orange and their small gardens in green',
        t_en='I Looked for a Garden for My Daughter. I Found What It Is Worth',
        b_en='In 1925 every block in Tel Aviv was promised a small garden. 27 of 64 got one. A live map of the blocks, and what a garden adds to the price of an apartment: 5.5% if you live right on it, nothing a few steps away.',

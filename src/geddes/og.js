@@ -7,7 +7,7 @@ const OUT=process.argv[3]||path.join(__dirname,'../../geddes');
 const ff=(fam,pkg,sub,w)=>'@font-face{font-family:"'+fam+'";font-weight:'+w+';src:url(data:font/woff2;base64,'+fs.readFileSync(path.join(FD,pkg,'files',pkg+'-'+sub+'-'+w+'-normal.woff2')).toString('base64')+')}';
 let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=ff('Heebo','heebo',sub,w);FF+=ff('IBM Plex Sans Hebrew','ibm-plex-sans-hebrew',sub,700)}
 const T={he:{dir:'rtl',k:'סיפור בנתונים · תל אביב',t:'חיפשתי גינה ללכת אליה עם הילדה.<br>מצאתי כמה היא שווה',ts:40,s:'לדירה שנמצאת עד 50 מטר מגינה.<br>מטר אחרי: כלום.',f:'12,179 דירות · 64 בלוקים · 29 גינות'},
-         en:{dir:'ltr',k:'DATA STORY · IN HEBREW',t:'I Looked for a Garden for My Daughter. I Found What It Is Worth',ts:36,s:'for an apartment within 50 m of a garden.<br>A few steps further: nothing.',f:'12,179 apartments · 64 blocks · 29 gardens · Tel Aviv'}};
+         en:{dir:'ltr',k:'DATA STORY · TEL AVIV',t:'I Looked for a Garden for My Daughter. I Found What It Is Worth',ts:36,s:'for an apartment within 50 m of a garden.<br>A few steps further: nothing.',f:'12,179 apartments · 64 blocks · 29 gardens · Tel Aviv'}};
 // Layout A (Yonatan's pick): the number leads, the map on the side.
 function html(L,map){const c=T[L],side=c.dir==='rtl'?'right':'left',other=c.dir==='rtl'?'left':'right';
  return `<!doctype html><html dir="${c.dir}"><head><meta charset="utf-8"><style>${FF}
@@ -23,11 +23,13 @@ function html(L,map){const c=T[L],side=c.dir==='rtl'?'right':'left',other=c.dir=
 <div class="map"><img src="${map}"></div>
 </body></html>`}
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();
-const m=await b.newPage({viewport:{width:1000,height:900},deviceScaleFactor:2});
+// the map comes from the page in the same language: Hebrew labels for preview.png, English labels for card.png
+async function grab(file){const m=await b.newPage({viewport:{width:1000,height:900},deviceScaleFactor:2});
 await m.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
-await m.goto('file://'+path.join(OUT,'index.html'));await m.addStyleTag({content:FF+'#stage{width:560px!important;height:578px!important;border-radius:0!important}.zb,#hint,#card{display:none!important}'});
+await m.goto('file://'+path.join(OUT,file));await m.addStyleTag({content:FF+'#stage{width:560px!important;height:578px!important;border-radius:0!important}.zb,#hint,#card{display:none!important}'});
 await m.evaluate(()=>document.fonts.ready);await m.evaluate(()=>{window.dispatchEvent(new Event('resize'));window.geddesMap.fly({x:-235,y:-60,s:0.23},0)});await m.waitForTimeout(700);
-const map='data:image/png;base64,'+(await (await m.$('#stage canvas')).screenshot()).toString('base64');await m.close();
+const map='data:image/png;base64,'+(await (await m.$('#stage canvas')).screenshot()).toString('base64');await m.close();return map}
+const MAPS={he:await grab('index.html'),en:await grab('en/index.html')};
 const p=await b.newPage({viewport:{width:1200,height:630}});
-for(const [L,out] of [['he','preview.png'],['en','card.png']]){await p.setContent(html(L,map));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:path.join(OUT,out)})}
+for(const [L,out] of [['he','preview.png'],['en','card.png']]){await p.setContent(html(L,MAPS[L]));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:path.join(OUT,out)})}
 await b.close();console.log('ok',OUT)})();
