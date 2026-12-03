@@ -76,6 +76,12 @@ Main measure: rain. Yonatan picked it, 2 Dec 2026.
   (light blue to deep blue to purple), continuous playback, no holds. Do not bring back steps or holds.
   The share number and bar under each map and the numbered days stayed.
 
+- Yonatan picked the dark map (3 Dec 2026). `LOOK` is fixed to dark in `page.html`. On the dark ramp more rain is
+  brighter, so the legend says a dot brighter than its background means more fell than forecast.
+- `grid.json` is now built from the second download (`~/forecast_raw/grid2`, nearest-cell selection). It still has
+  104 squares: the same 8 coastal points come back as a neighbouring square either way. They stay filled from
+  neighbours for display, and stations inside them are left out of the share number. Shares moved by a point or two.
+
 ## Open
 
 - Measured rain to compare against: station data (IMS, or NOAA GHCN-Daily for Bet Dagan,
