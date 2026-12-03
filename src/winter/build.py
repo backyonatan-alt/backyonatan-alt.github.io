@@ -1,39 +1,36 @@
-# Builds winter/index.html from page.html + data.json. Run: python3 src/winter/build.py
+# Builds winter/index.html (Hebrew) and winter/en/index.html (English) from page.html + strings.json + data.json.
+# Run: python3 src/winter/build.py
 # Data pipeline: data/*.csv are the collected figures (see README.md), prep.py writes data.json.
-import os, json
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# All text is in strings.json (he and en). page.html holds {{key}} placeholders and S_.key lookups.
+import os, sys, json
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(H, '..'))
+from i18n import fill, head
+os.chdir(H)
 page = open('page.html', encoding='utf8').read()
 data = open('data.json', encoding='utf8').read()
 json.loads(data)
+STR = json.load(open('strings.json', encoding='utf8'))
 page = page.replace('/*DATA*/', data, 1).replace('/*FONTS*/', '')
 assert '/*DATA*/' not in page
-
-T = "יום אחד מכל חמישה"
-D = "כמה פעמים פעוט בגן יהיה חולה החורף, מתי זה יקרה, ומה זה אומר לשנים הבאות. גן מדומה של 16 פעוטות, נתוני משרד הבריאות ומחקרים שעקבו אחרי אלפי ילדים."
-U = "https://yonatanback.com/winter/"
-meta = f'''<meta name="description" content="{D}">
-<link rel="canonical" href="{U}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="{U}">
-<meta property="og:title" content="{T}">
-<meta property="og:description" content="{D}">
-<meta property="og:image" content="{U}preview.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="he_IL">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{T}">
-<meta name="twitter:description" content="{D}">
-<meta name="twitter:image" content="{U}preview.png">
-<meta name="theme-color" content="#f6f3ec">
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
-'''
-anchor = f'<title>{T}</title>\n'
-assert anchor in page
-page = page.replace(anchor, anchor + meta, 1)
-page = page.replace('<a class="back" href="/">→ All stories</a>', '<a class="back" href="../">&larr; All stories</a>')
-assert 'href="../">&larr; All stories' in page
-os.makedirs('../../winter', exist_ok=True)
-open('../../winter/index.html', 'w', encoding='utf8').write(page)
-print('wrote winter/index.html', len(page))
+U = 'https://yonatanback.com/winter/'
+LANG = {
+  'he': dict(dir='rtl', url=U, out='../../winter/index.html', img=U + 'preview.png', locale='he_IL', back='../he/',
+             alt=('en/', 'en', 'English'), T='יום אחד מכל חמישה',
+             D='כמה פעמים פעוט בגן יהיה חולה החורף, מתי זה יקרה, ומה זה אומר לשנים הבאות. גן מדומה של 16 פעוטות, נתוני משרד הבריאות ומחקרים שעקבו אחרי אלפי ילדים.'),
+  'en': dict(dir='ltr', url=U + 'en/', out='../../winter/en/index.html', img=U + 'card.png', locale='en_US', back='../../',
+             alt=('../', 'he', 'עברית'), T='One Day in Five',
+             D="How many times a toddler in daycare will be sick this winter, when it will happen, and what it means for the years ahead. A simulated class of 16, Israel's Ministry of Health data, and studies that followed thousands of children."),
+}
+for lang, L in LANG.items():
+    p = fill(page, STR[lang], lang, L['dir'], *L['alt'])
+    anchor = '<title>%s</title>\n' % STR[lang]['title'][7:-8]
+    assert anchor in p, anchor
+    p = p.replace(anchor, anchor + head(L['T'], L['D'], L['url'], U, U + 'en/', L['img'], L['locale'], '#f6f3ec'), 1)
+    a = '<a class="back" href="/">→ All stories</a>'
+    assert p.count(a) == 1
+    p = p.replace(a, '<a class="back" href="%s">&larr; All stories</a>' % L['back'])
+    assert 'prefers-color-scheme' not in p and '—' not in p
+    os.makedirs(os.path.dirname(L['out']), exist_ok=True)
+    open(L['out'], 'w', encoding='utf8').write(p)
+    print('wrote', os.path.normpath(L['out']), len(p))

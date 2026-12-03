@@ -52,7 +52,7 @@ STORIES = [
        b_en='The wooden pirate ships that landed in Israeli playgrounds in 1988: a map of where they stood, who built them, how they ended, and a 3D ship to climb on.',
        t_he='כל ילד היה בטוח שרק לו יש ספינה',
        b_he='ספינות הפיראטים מעץ שנחתו בגני השעשועים בארץ ב-1988: מפה של המקומות שבהם עמדו, מי בנה אותן, מה עלה בגורלן, וספינה בתלת-ממד לטפס עליה.'),
-  dict(slug='winter', lang='he', img_en='winter/card.png', img_he='winter/preview.png',
+  dict(slug='winter', lang='he', langs=['he', 'en'], paths={'en': 'winter/en/'}, img_en='winter/card.png', img_he='winter/preview.png',
        alt='Title card: One Day in Five. A class of 16 toddlers, sick kids per day through one winter',
        t_en='One Day in Five',
        b_en='How often a toddler in daycare gets sick in winter, when it peaks, and whether it pays off later. A simulated class of 16, run through one winter.',

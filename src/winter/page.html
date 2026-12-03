@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>יום אחד מכל חמישה</title>
+{{title}}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
 a{color:inherit}
-.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 20px 0}
+.back{display:inline-block;font-size:14px;color:var(--muted);text-decoration:none}
+.lang{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 9px}
+.lang:hover{border-color:var(--ink)}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
 .wide{max-width:980px;margin:0 auto;padding:0 20px}
 header{padding:48px 0 12px}
@@ -32,15 +35,15 @@ figure{margin:26px 0 30px;padding:0}
 .ftitle{font-family:var(--body);font-weight:700;font-size:18px;line-height:1.35;margin:0 0 4px}
 .fsub{font-size:14px;color:var(--muted);margin:0 0 10px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:4px 0 8px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-left:6px}
-.key b{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-left:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.key b{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-inline-end:6px}
 .chart{direction:ltr;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .src{font-size:12px;color:var(--muted);margin-top:6px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .btns button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 11px;border-radius:999px;cursor:pointer}
 .btns button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;direction:rtl;opacity:0;transition:opacity .12s}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;direction:{{dir}};opacity:0;transition:opacity .12s}
 svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
 svg .ann{fill:var(--ink);font-size:13px;font-weight:500}
 svg .annhi{fill:var(--hi);font-size:13px;font-weight:700}
@@ -57,16 +60,17 @@ svg .annhi{fill:var(--hi);font-size:13px;font-weight:700}
 .ctrl button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .ctrl input[type=range]{flex:1;min-width:120px;accent-color:var(--hi)}
 @media(max-width:560px){.ctrl{flex-wrap:wrap}.ctrl .ghost{order:9;margin-left:auto}}
-.ctrl .date{font-size:13px;color:var(--muted);min-width:64px;text-align:center;direction:rtl}
-.mode{direction:rtl}
+.ctrl .date{font-size:13px;color:var(--muted);min-width:64px;text-align:center;direction:{{dir}}}
+.mode{direction:{{dir}}}
 .room{display:flex;align-items:center;gap:22px;margin:6px 0 4px}
 .room svg{width:190px;flex:none}
+.nown{text-align:right}[dir=ltr] .nown{text-align:left}
 .now .n{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:var(--hi)}
 .now .n small{font-size:28px;color:var(--ink)}
 .now .l{font-size:15px;color:var(--ink-2)}
 .now .d{font-size:13px;color:var(--muted);margin-top:4px}
 .kid{margin:2px 0 0;font-size:14px;color:var(--ink-2);min-height:22px}
-.seg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px;direction:rtl}
+.seg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px;direction:{{dir}}}
 .seg .btns{margin:0}
 @media(max-width:560px){.room{gap:14px}.room svg{width:150px}.now .n{font-size:48px}.now .n small{font-size:22px}}
 .method{font-size:15px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:60px;padding-top:16px}
@@ -77,24 +81,24 @@ footer{height:80px}
 </style>
 </head>
 <body>
-<a class="back" href="/">→ All stories</a>
+<div class="topnav"><a class="back" href="/">→ All stories</a><a class="lang" href="{{alt_href}}" lang="{{alt_lang}}">{{alt_label}}</a></div>
 <div class="wrap">
 <header>
-  <div class="kicker">סיפור בנתונים · חורף</div>
-  <h1>יום אחד מכל חמישה</h1>
-  <p class="dek">כמה פעמים פעוט בגן יהיה חולה החורף, מתי זה יקרה, ומה זה אומר לשנים הבאות.</p>
+  {{kicker}}
+  {{h1}}
+  <p class="dek">{{dek}}</p>
 </header>
 
-<p>כל הורה לפעוט בגן מכיר את זה. נזלת שלא נגמרת, חום באמצע הלילה, טלפון מהגננת בעשר בבוקר.</p>
-<p>והשאלה שחוזרת כל חורף: זה נורמלי? או שהילד הזה פשוט חולה יותר מאחרים?</p>
-<p>יש על זה מחקר טוב. בגרמניה ובפינלנד הורים מילאו יומן כל יום במשך שנתיים, ורשמו מתי הילד חולה וכמה זמן. בהולנד ובקוויבק עקבו אחרי אלפי ילדים עד בית הספר. ובישראל, משרד הבריאות סופר כל שבוע כמה מאושפזים חיוביים ל-RSV ולשפעת.</p>
-<p>מהמספרים האלה בניתי גן מדומה של 16 פעוטות, ונתתי לו לעבור חורף. אחריו: כמה מחלות זה בשנה, מה קורה בחודשים הראשונים בגן, מתי בחורף זה מגיע, ממה זה בא, ומה זה אומר לשנים הבאות.</p>
+{{i1}}
+{{i2}}
+{{i3}}
+{{i4}}
 
 <div class="hero">
-  <div class="ftitle">חורף אחד בגן של 16 פעוטות</div>
+  {{hero_t}}
   <div class="room">
     <div class="chart" id="room"></div>
-    <div class="now"><div class="n" id="nowN" dir="ltr" style="text-align:right"></div><div class="l">ילדים עם סימני מחלה</div><div class="d" id="nowD"></div></div>
+    <div class="now"><div class="n nown" id="nowN" dir="ltr"></div>{{now_l}}<div class="d" id="nowD"></div></div>
   </div>
   <div class="chart" id="cnt"></div>
   <div class="kid" id="kid"></div>
@@ -102,102 +106,102 @@ footer{height:80px}
     <button id="play">▶</button>
     <input type="range" id="scrub" min="1" max="151" value="151">
     <span class="date" id="date"></span>
-    <button class="ghost" id="again">עוד חורף ↻</button>
+    <button class="ghost" id="again">{{again}}</button>
   </div>
-  <div class="seg">כמה הם מדביקים זה את זה:<div class="btns" id="beta"><button data-b="0">בלי הדבקה</button><button data-b="0.5" class="on">קצת</button><button data-b="0.8">הרבה</button></div></div>
+  <div class="seg">{{beta}}</div>
 </div>
-<p class="src">מודל, לא גן אמיתי. כל ילד חולה בממוצע 7.7 פעמים בשנה, ומחלה נמשכת בחציון 9.7 ימים (LoewenKIDS, גרמניה). העונה לפי גילאי 0-4 בארה"ב. ההדבקה בין הילדים היא המחשה: אין מחקר שמודד אותה בגן, ולכן היא מזיזה את המחלות לגלים בלי לשנות את הממוצע. "סימני מחלה" זה לא בהכרח יום שהילד לא הגיע לגן.</p>
+{{model_note}}
 
-<p>בממוצע, בכל יום בחורף כחמישה מתוך 16 ילדים עם סימני מחלה. כמעט אין יום שכולם בריאים.</p>
-<p>ילדים בגן גם מדביקים זה את זה. זה לא משנה הרבה את הממוצע, אבל הופך את החורף לגלים. כשהגן "מדביק הרבה", יש יותר ימים שבהם חצי גן חולה, ויותר ימים שקטים ביניהם.</p>
+{{a1}}
+{{a2}}
 
-<h2>כמה</h2>
-<p>פעוט בשנה השנייה לחייו חולה בממוצע <span class="big">7.7</span> פעמים בשנה בזיהום נשימתי. זה ממחקר LoewenKIDS בגרמניה, שבו הורים מילאו יומן כל יום.</p>
-<p>מחלה אחת נמשכת בחצי מהמקרים כמעט עשרה ימים או יותר. נזלת לא נגמרת ביום-יומיים.</p>
+{{h_how}}
+{{b1}}
+{{b2}}
 <figure>
-  <div class="ftitle">בגיל שנה עד שנה וחצי, בערך יום מחלה אחד מכל ארבעה</div>
-  <div class="key" style="direction:rtl"><span>ימים עם סימני מחלה נשימתית בכל חצי שנה, בממוצע לילד</span></div>
+  {{f_half}}
+  <div class="key">{{k_half}}</div>
   <div class="chart" id="half"></div>
-  <div class="src">LoewenKIDS, גרמניה, 2014-2020. יומן יומי של הורים, כל הילדים בגיל הזה, בגן או בבית.</div>
+  {{s_half}}
 </figure>
-<p>על פני השנתיים הראשונות, ילד ממוצע מבלה יום אחד מכל חמישה עם סימני מחלה. ויש פיזור גדול. במחקר פיני, עשירית מהילדים עברו 98 ימי מחלה בשנה ויותר.</p>
-<p>הגן מוסיף, אבל פחות ממה שנדמה. ילדים שהתחילו מסגרת בגיל שנה עד שנתיים חלו <span class="big">14.1</span> פעמים בשנתיים הראשונות. ילדים שנשארו בבית: <span class="big">11.4</span>. כלומר גם בבית, פעוט חולה הרבה.</p>
+{{b3}}
+{{b4}}
 
-<h2>החודשים הראשונים</h2>
-<p>הקפיצה הכי חדה היא בהתחלה.</p>
+{{h_first}}
+{{c0}}
 <figure>
-  <div class="ftitle">חודשיים אחרי הכניסה למעון, פי שלושה ימי מחלה</div>
-  <div class="key" style="direction:rtl"><span><i style="background:var(--muted);border-radius:50%"></i>לפני הכניסה</span><span><i style="background:var(--hi);border-radius:50%"></i>חודשיים אחרי</span></div>
+  {{f_start}}
+  <div class="key">{{k_start}}</div>
   <div class="chart" id="start"></div>
-  <div class="src">ימי מחלה נשימתית בחודש. פעוטות שהתחילו מסגרת בגיל שנה ורבע בממוצע. STEPS, פינלנד.</div>
+  {{s_start}}
 </figure>
-<p>במחקר הפיני, פעוטות היו חולים כ-4 ימים בחודש לפני הכניסה למעון. חודשיים אחרי, כבר כ-10.5 ימים בחודש. במסגרת משפחתית קטנה, עם עד חמישה ילדים, הקפיצה הייתה קטנה יותר.</p>
-<p>והחדשות הטובות: אחרי חמישה חודשים הם חזרו לרמה של ילדים שנשארו בבית. מי שהתחיל גן בספטמבר עובר את הגל הזה בדיוק כשהחורף מגיע.</p>
+{{c1}}
+{{c2}}
 
-<h2>מתי</h2>
-<p>החורף בישראל מגיע בשני גלים. קודם RSV, הנגיף שאחראי לרוב דלקות הסימפונות אצל תינוקות. אחריו שפעת.</p>
+{{h_when}}
+{{d0}}
 <figure>
-  <div class="ftitle">בישראל החורף מגיע בשני גלים: קודם RSV, אחריו שפעת</div>
+  {{f_isr}}
   <div class="btns" id="isrBtns"></div>
-  <div class="key" style="direction:rtl"><span>כל עמודה היא שבוע. גובה ביחס לשבוע השיא של אותה עונה.</span><span><b style="background:var(--muted);height:1px"></b>אין נתון לשבוע הזה</span></div>
+  <div class="key">{{k_isr}}</div>
   <div class="chart" id="isr"></div>
-  <div class="src">מאושפזים חיוביים חדשים בשבוע, כל הגילים. משרד הבריאות, דוחות שבועיים. מאוקטובר 2024 הספירה מבוססת על 13 בתי חולים.</div>
+  {{s_isr}}
 </figure>
-<p>בשתי העונות האחרונות RSV התחיל לעלות בתחילת דצמבר והגיע לשיא בין סוף דצמבר לאמצע ינואר. השפעת הגיעה לשיא כמה שבועות אחריו, בין אמצע ינואר לאמצע פברואר.</p>
-<p>המספרים האלה הם מאושפזים, מכל הגילים. הם לא סופרים פעוט עם נזלת בבית. אבל הם מראים מתי הנגיפים מסתובבים.</p>
+{{d1}}
+{{d2}}
 <figure>
-  <div class="ftitle">בגילאי 0-4, ברוב השנים השיא נופל בסוף דצמבר</div>
+  {{f_cdc}}
   <div class="btns" id="cdcBtns"></div>
   <div class="chart" id="cdc"></div>
-  <div class="src">אחוז הביקורים אצל רופא בגלל מחלה דמוית שפעת, גילאי 0-4. CDC ILINet, ארה"ב.</div>
+  {{s_cdc}}
 </figure>
-<p>בישראל אין נתון שבועי פתוח לפי גיל, אז זה מארה"ב. שם, בגילאי 0-4, השיא נופל ברוב השנים בשבוע האחרון של דצמבר. בשנים חריגות הוא הקדים לסוף נובמבר או איחר לפברואר.</p>
-<p>ו-2020/21 נראה אחרת לגמרי. בשנת הקורונה הראשונה לא היה שיא חורף בכלל, והעלייה הגיעה רק בקיץ 2021.</p>
+{{d3}}
+{{d4}}
 
-<h2>ממה</h2>
+{{h_what}}
 <figure>
-  <div class="ftitle">שתיים מכל שלוש מחלות הן הצטננות פשוטה</div>
+  {{f_waf}}
   <div class="chart" id="waffle"></div>
-  <div class="src">מחלות נשימה בפעוטות עד גיל שנתיים שזוהה בהן נגיף, 761 מחלות. Vesa ועמיתים, פינלנד.</div>
+  {{s_waf}}
 </figure>
-<p>רוב מה שמסתובב בגן הוא רינו-וירוס, הנגיף של ההצטננות. RSV ושפעת הם החלק הקטן, אבל הם אלה ששולחים לבית החולים.</p>
-<p>הצטננות של פעוט לא תמיד נגמרת בנזלת. בין רבע לכמעט חצי מההצטננויות בגיל הזה הסתיימו גם בדלקת אוזניים.</p>
+{{e1}}
+{{e2}}
 
-<h2>ומה אחר כך</h2>
-<p>כאן יש חדשות טובות, עם הסתייגות.</p>
+{{h_after}}
+{{g0}}
 <figure>
-  <div class="ftitle">ילדי מעון חולים יותר בהתחלה, ופחות בגיל 4 עד 6</div>
-  <div class="key" style="direction:rtl"><span><b style="background:var(--hi)"></b>התחילו מעון בשנה הראשונה</span><span><b style="background:var(--ink)"></b>גדלו בבית</span></div>
+  {{f_pay}}
+  <div class="key">{{k_pay}}</div>
   <div class="chart" id="payback"></div>
-  <div class="src">ביקורים אצל רופא משפחה בגלל זיהום נשימתי עליון או דלקת אוזניים, ל-100 ילדים בשנה. WHISTLER, הולנד.</div>
+  {{s_pay}}
 </figure>
-<p>במחקר ההולנדי, ילדים שהתחילו מעון בשנה הראשונה הגיעו לרופא הרבה יותר בגיל שנה. משם הפער נסגר, ומגיל שנתיים הם הגיעו פחות מילדים שגדלו בבית. בגיל 5 עד 6, בערך חצי. על פני שש שנים הסכום כמעט זהה.</p>
-<p>מחקר גדול מקוויבק מצא אותו דבר: יותר זיהומים עד גיל שתיים וחצי במעון גדול, ופחות בבית הספר. מחקר רישומים מדנמרק לא מצא את התמורה. שם מעון הוסיף מעט זיהומים עד גיל 6, ואחר כך לא היה הבדל.</p>
-<p>אז הסיכום הזהיר: הגן לא בהכרח מוסיף מחלות. הוא בעיקר מקדים אותן.</p>
+{{g1}}
+{{g2}}
+{{g3}}
 
-<h2>בשורה התחתונה</h2>
-<p>שבע-שמונה מחלות בשנה לפעוט זה לא מזל רע. זה הממוצע. רובן הצטננויות שנמשכות כשבוע וחצי, והן מתרכזות בחודשים הראשונים בגן ובשיא החורף.</p>
-<p>בגן של 16 ילדים, ביום חורף רגיל כחמישה מהם עם סימני מחלה. ביום הכי גרוע, יותר מחצי.</p>
+{{h_bottom}}
+{{z1}}
+{{z2}}
 
 <div class="method">
-<h3 style="font-family:var(--display);font-size:20px;margin:0 0 8px">שיטה ומגבלות</h3>
+<h3 style="font-family:var(--display);font-size:20px;{{m_h}}
 <ul>
-<li><b>מספר מחלות, משך מחלה וימי מחלה לפי גיל:</b> <a href="https://www.mdpi.com/2076-2607/10/1/111">LoewenKIDS</a>, גרמניה, 2014-2020. יומן יומי של הורים. מחלה מסתיימת אחרי שלושה ימים בלי סימנים.</li>
-<li><b>לפני ואחרי כניסה למעון:</b> <a href="https://bmjopen.bmj.com/content/7/9/e014635">STEPS</a>, פינלנד (Schuez-Havupalo 2017). עשירית העליונה בימי מחלה: <a href="https://pubmed.ncbi.nlm.nih.gov/27455443/">Toivonen 2016</a>.</li>
-<li><b>פילוח נגיפים:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/11419498/">Vesa 2001</a>, פינלנד, פעוטות בני חודשיים עד שנתיים, 761 מחלות שזוהה בהן נגיף.</li>
-<li><b>מעון מול בית לאורך זמן:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4098954">WHISTLER</a>, הולנד (ביקורים אצל רופא בלבד, לכן המספרים נמוכים מיומן הורים). Côté 2010, קוויבק (יחסי סיכון בלבד, בלי מספרים מוחלטים). <a href="https://academic.oup.com/ije/article/52/2/466/6839854">Søegaard 2023</a>, דנמרק (מרשמי אנטיביוטיקה).</li>
-<li><b>ישראל:</b> מאושפזים חיוביים חדשים ל-RSV ולשפעת, מהדוחות השבועיים של משרד הבריאות. כל הגילים, בתי חולים בלבד. 17 מתוך 66 שבועות חסרים בדוחות שמצאתי ומוצגים כקו קטן. מאוקטובר 2024 הספירה מבוססת על 13 בתי חולים, ולכן כל עונה מוצגת ביחס לשיא שלה. בחלק מהשבועות הדוח מפרט רק שפעת A.</li>
-<li><b>ארה"ב:</b> CDC ILINet, אחוז הביקורים בגלל מחלה דמוית שפעת, גילאי 0-4, עונות 2019/20 עד 2025/26. לפני 2019 אין פילוח לפי גיל.</li>
-<li><b>הגן המדומה:</b> מודל, לא נתונים. כל ילד חולה בממוצע 7.7 פעמים בשנה, משך מחלה עם חציון של 9.7 ימים, והתפלגות לאורך השנה לפי הממוצע של גילאי 0-4 בארה"ב בלי עונות הקורונה. ההדבקה היא המחשה: אין מחקר שמודד אותה בגן, והיא מכוילת כך שהממוצע לא משתנה. המודל לא כולל את הקפיצה של החודשים הראשונים בגן.</li>
-<li>מספרי ביקורים בישראל לפי גיל (מכבי, גילאי 0-2) מתפרסמים בדוחות רק כגרף, ולכן לא נכללו.</li>
-<li>הנתונים וקוד הניתוח נמצאים בתיקייה <code>src/winter</code> במאגר של האתר.</li>
+{{m1}}
+{{m2}}
+{{m3}}
+{{m4}}
+{{m5}}
+{{m6}}
+{{m7}}
+{{m8}}
+{{m9}}
 </ul>
 </div>
 </div>
 <footer></footer>
 
 <script>
-const DATA=/*DATA*/;
+const DATA=/*DATA*/;const S_=/*STR*/null,LOC=S_.locale,TR=k=>S_.data[k]||k;
 const NS='http://www.w3.org/2000/svg';
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
@@ -210,7 +214,7 @@ const WID=host=>Math.max(330,Math.min(640,host.clientWidth||640));
 
 /* ---------- simulator ---------- */
 const START=new Date(2026,10,1), NDAYS=151;
-const MONTHS=['נוב׳','דצמ׳','ינו׳','פבר׳','מרץ'];
+const MONTHS=S_.months5;
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const W=DATA.weight_by_week; // epi week 1..52
 function epiWeek(d){const j=new Date(d.getFullYear(),0,1);return Math.min(52,Math.floor((d-j)/864e5/7)+1)}
@@ -252,7 +256,7 @@ function drawRoom(upto){
 function drawCnt(upto){
   const host=document.getElementById('cnt'),w=WID(host),n=narrow(),l=26,r=4,t=24,ch=n?150:180,stripH=sel>=0?14:0,h=t+ch+22+stripH,s=svg(host,w,h);
   const dw=(w-l-r)/NDAYS,x=d=>l+d*dw,y=v=>t+ch-(v/NK)*ch;
-  txt(s,w-r,12,'כמה ילדים עם סימני מחלה בכל יום','ann','end');
+  txt(s,w-r,12,S_.cnt_t,'ann','end');
   [0,4,8,12,16].forEach(v=>{el('line',{x1:l,x2:w-r,y1:y(v),y2:y(v),stroke:css('--line'),'stroke-width':v===0?1.2:.7},s);txt(s,l-6,y(v)+4,v,null,'end')});
   let lastM=-1;for(let d=0;d<NDAYS;d++){const m=new Date(+START+d*864e5).getMonth();if(m!==lastM){lastM=m;txt(s,x(d)+2,t+ch+16,MONTHS[(m+2)%12],null,'start')}}
   // faint whole season outline so the reader sees where it is going
@@ -260,21 +264,21 @@ function drawCnt(upto){
   for(let d=0;d<upto;d++)el('rect',{x:x(d),y:y(gan.counts[d]),width:Math.max(.8,dw-.3),height:t+ch-y(gan.counts[d]),fill:d===upto-1&&upto<NDAYS?css('--hi'):css('--hi'),opacity:d===upto-1?1:.75},s);
   const avg=gan.counts.reduce((a,b)=>a+b,0)/NDAYS;
   el('line',{x1:l,x2:w-r,y1:y(avg),y2:y(avg),stroke:css('--ink'),'stroke-dasharray':'4 4','stroke-width':1.2},s);
-  txt(s,l+4,y(avg)-5,'ממוצע החורף: '+avg.toFixed(1),'ann','start');
+  txt(s,l+4,y(avg)-5,S_.avg+avg.toFixed(1),'ann','start');
   if(upto>0&&upto<NDAYS)el('line',{x1:x(upto),x2:x(upto),y1:t-4,y2:t+ch,stroke:css('--ink'),'stroke-width':1},s);
   const mx=Math.max(...gan.counts),md=gan.counts.indexOf(mx);
-  if(upto>md){const xx=x(md),right=xx>w*.55;txt(s,xx+(right?-5:5),y(mx)-4,'הכי גרוע: '+mx+' מתוך 16','annhi',right?'end':'start')}
+  if(upto>md){const xx=x(md),right=xx>w*.55;txt(s,xx+(right?-5:5),y(mx)-4,S_.worst.replace('{n}',mx),'annhi',right?'end':'start')}
   if(sel>=0){const yy=t+ch+22;el('line',{x1:l,x2:w-r,y1:yy+4,y2:yy+4,stroke:css('--line'),'stroke-dasharray':'1 3'},s);for(let d=0;d<upto;d++)if(gan.sick[sel][d])el('rect',{x:x(d),y:yy,width:dw+.3,height:8,fill:css('--ink')},s)}}
 function draw(){
   const upto=Math.max(1,Math.min(shown,NDAYS));drawRoom(upto);drawCnt(upto);
   document.getElementById('nowN').innerHTML=gan.counts[upto-1]+'<small> / 16</small>';
-  const dd=new Date(+START+(upto-1)*864e5),ds=dd.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
-  document.getElementById('nowD').textContent='ב-'+ds;document.getElementById('date').textContent=dd.toLocaleDateString('he-IL',{day:'numeric',month:'short'});
+  const dd=new Date(+START+(upto-1)*864e5),ds=dd.toLocaleDateString(LOC,{day:'numeric',month:'long'});
+  document.getElementById('nowD').textContent=S_.on_date+ds;document.getElementById('date').textContent=dd.toLocaleDateString(LOC,{day:'numeric',month:'short'});
   document.getElementById('scrub').value=upto;
   const kid=document.getElementById('kid');
   if(sel>=0){const sd=gan.sick[sel].slice(0,upto).reduce((a,b)=>a+b,0);let ep=0;for(let d=0;d<upto;d++)if(gan.sick[sel][d]&&(d===0||!gan.sick[sel][d-1]))ep++;
-    kid.innerHTML=`<b>הילד שבחרתם</b> (הפס השחור): ${ep} מחלות, ${sd} ימים עם סימני מחלה עד עכשיו.`}
-  else kid.textContent='נגיעה בילד מסמנת את הימים שלו.'}
+    kid.innerHTML=S_.kid.replace('{e}',ep).replace('{d}',sd)}
+  else kid.textContent=S_.kid0}
 function play(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶';return}
   if(shown>=NDAYS)shown=1;document.getElementById('play').textContent='❚❚';
   timer=setInterval(()=>{shown++;draw();if(shown>=NDAYS){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶'}},50)}
@@ -291,8 +295,8 @@ try{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnec
 function drawStart(){
   const host=document.getElementById('start'),w=WID(host),h=150,l=narrow()?96:120,r=24,s=svg(host,w,h);
   const x=v=>l+(v/12)*(w-l-r);
-  [0,4,8,12].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:10,y2:h-24,stroke:css('--line')},s);txt(s,x(v),h-6,v+' ימים',null,'middle')});
-  if(narrow())[0,4,8,12].forEach(()=>0);const rows=[['מעון',S.start.centre_before,S.start.centre_peak],['משפחתון (עד 5)',S.start.family_before,S.start.family_peak]];
+  [0,4,8,12].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:10,y2:h-24,stroke:css('--line')},s);txt(s,x(v),h-6,S_.days.replace('{n}',v),null,'middle')});
+  if(narrow())[0,4,8,12].forEach(()=>0);const rows=[[S_.centre,S.start.centre_before,S.start.centre_peak],[S_.family,S.start.family_before,S.start.family_peak]];
   rows.forEach(([lab,a,b],i)=>{const y=40+i*52;
     txt(s,l-12,y+5,lab,'ann','end');
     const ln=el('line',{x1:x(a),x2:startSeen?x(b):x(a),y1:y,y2:y,stroke:css('--hi-soft'),'stroke-width':6,'stroke-linecap':'round',class:'grow'},s);
@@ -310,14 +314,14 @@ function drawHalf(){
   H.forEach(([lab,v],i)=>{const hi=v===Math.max(...H.map(q=>q[1])),cx=l+i*bw+bw/2;
     const rc=el('rect',{x:cx-bw*.32,y:halfSeen?y(v):h-b,width:bw*.64,height:halfSeen?h-b-y(v):0,rx:3,fill:hi?css('--hi'):css('--ink-2'),opacity:hi?1:.35,class:'grow'},s);
     if(!halfSeen)animH.push(()=>{rc.setAttribute('y',y(v));rc.setAttribute('height',h-b-y(v))});
-    txt(s,cx,y(v)-8,v.toFixed(1)+' ימים',hi?'annhi':'ann','middle');
+    txt(s,cx,y(v)-8,S_.days.replace('{n}',v.toFixed(1)),hi?'annhi':'ann','middle');
     txt(s,cx,y(v)-24,Math.round(v/182.5*100)+'%',null,'middle');
-    txt(s,cx,h-b+18,lab,null,'middle')})}
+    txt(s,cx,h-b+18,TR(lab),null,'middle')})}
 let halfSeen=false;const animH=[];onView('half',()=>{halfSeen=true;requestAnimationFrame(()=>animH.splice(0).forEach(f=>f()))});
 drawHalf();
 
 /* ---------- Israel two waves ---------- */
-const WKLAB=['אוק׳','נוב׳','דצמ׳','ינו׳','פבר׳','מרץ','אפר׳','מאי'];
+const WKLAB=S_.months8;
 function monthTicks(s,x,y){[0,4.5,9,13.5,17.8,22,26.5,31].forEach((i,k)=>{if(narrow()&&k%2)return;txt(s,x(i),y,WKLAB[k],null,'middle')})}
 function line(s,vals,x,y,attrs){let d='',pen=false;vals.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});return el('path',Object.assign({d,fill:'none'},attrs),s)}
 let isrSeason='2023/24';
@@ -325,7 +329,7 @@ function drawIsr(){
   const host=document.getElementById('isr'),w=WID(host),n=narrow(),l=n?44:56,r=6,rowH=n?78:96,gap=26,t=8,s=svg(host,w,t+2*rowH+gap+30);
   const D=DATA.israel[isrSeason],bw=(w-l-r)/33,x=i=>l+i*bw;
   const tp=tip(host);
-  [['rsv','RSV',css('--hi')],['flu','שפעת',css('--ink')]].forEach(([k,lab,col],ri)=>{
+  [['rsv','RSV',css('--hi')],['flu',S_.flu,css('--ink')]].forEach(([k,lab,col],ri)=>{
     const y0=t+ri*(rowH+gap),base=y0+rowH,raw=D['raw_'+k],mx=Math.max(...raw.filter(v=>v!=null));
     txt(s,l-8,y0+rowH/2+5,lab,k==='rsv'?'annhi':'ann','end');
     el('line',{x1:l,x2:w-r,y1:base,y2:base,stroke:css('--line')},s);
@@ -333,11 +337,11 @@ function drawIsr(){
       if(v==null){el('line',{x1:x(i)+bw*.3,x2:x(i)+bw*.7,y1:base-3,y2:base-3,stroke:css('--muted'),'stroke-width':1},s);return}
       const hh=v/mx*(rowH-14),rc=el('rect',{x:x(i)+bw*.12,y:base-hh,width:bw*.76,height:Math.max(.5,hh),fill:col,rx:1},s);
       const wk=i<=12?i+40:i-12;
-      rc.onmouseenter=rc.ontouchstart=()=>{tp.innerHTML=`שבוע ${wk} · ${lab}: ${v} מאושפזים`;tp.style.opacity=1;const bb=s.getBoundingClientRect();tp.style.left=Math.min(bb.width-170,Math.max(0,x(i)/w*bb.width-70))+'px';tp.style.top=(y0/(t+2*rowH+gap+30)*bb.height-6)+'px'};
+      rc.onmouseenter=rc.ontouchstart=()=>{tp.innerHTML=S_.wk_tip.replace('{w}',wk).replace('{l}',lab).replace('{v}',v);tp.style.opacity=1;const bb=s.getBoundingClientRect();tp.style.left=Math.min(bb.width-170,Math.max(0,x(i)/w*bb.width-70))+'px';tp.style.top=(y0/(t+2*rowH+gap+30)*bb.height-6)+'px'};
       rc.onmouseleave=()=>tp.style.opacity=0;
-      if(v===mx){const right=x(i)>w*.6;txt(s,x(i)+bw/2+(right?-4:4),base-hh-5,'שיא: '+v,k==='rsv'?'annhi':'ann',right?'end':'start')}
+      if(v===mx){const right=x(i)>w*.6;txt(s,x(i)+bw/2+(right?-4:4),base-hh-5,S_.peak+v,k==='rsv'?'annhi':'ann',right?'end':'start')}
     })});
-  const MT=[[0,'אוק׳'],[4.5,'נוב׳'],[9,'דצמ׳'],[13.5,'ינו׳'],[17.8,'פבר׳'],[22,'מרץ'],[26.5,'אפר׳'],[31,'מאי']];
+  const MT=[0,4.5,9,13.5,17.8,22,26.5,31].map((i,k)=>[i,S_.months8[k]]);
   MT.forEach(([i,m],k)=>{if(n&&k%2)return;txt(s,x(i)+bw/2,t+2*rowH+gap+20,m,null,'middle')})}
 const ib=document.getElementById('isrBtns');Object.keys(DATA.israel).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.className=k===isrSeason?'on':'';b.onclick=()=>{isrSeason=k;[...ib.children].forEach(c=>c.classList.toggle('on',c===b));drawIsr()};ib.appendChild(b)});
 drawIsr();
@@ -349,18 +353,18 @@ function drawCdc(){
   const x=i=>l+i/32*(w-l-r),y=v=>t+(1-v/22)*(h-t-b);
   [0,5,10,15,20].forEach(v=>{el('line',{x1:l,x2:w-r,y1:y(v),y2:y(v),stroke:css('--line')},s);txt(s,l-6,y(v)+4,v+'%',null,'end')});
   monthTicks(s,x,h-8);
-  const xmas=12;el('line',{x1:x(xmas),x2:x(xmas),y1:t,y2:h-b,stroke:css('--muted'),'stroke-dasharray':'3 4'},s);txt(s,x(xmas)+4,t+10,'סוף דצמבר','ann','start');
+  const xmas=12;el('line',{x1:x(xmas),x2:x(xmas),y1:t,y2:h-b,stroke:css('--muted'),'stroke-dasharray':'3 4'},s);txt(s,x(xmas)+4,t+10,S_.xmas,'ann','start');
   for(const k in DATA.cdc){if(k===cdcSel)continue;line(s,DATA.cdc[k],x,y,{stroke:k==='2020-21'?css('--ink-2'):'#c9c3b3','stroke-width':k==='2020-21'?1.5:1.5,'stroke-dasharray':k==='2020-21'?'4 4':''})}
-  const v=DATA.cdc['2020-21'];txt(s,x(20),y(v[20])-8,'2020-21: אין חורף','ann','middle');
+  const v=DATA.cdc['2020-21'];txt(s,x(20),y(v[20])-8,S_.nowinter,'ann','middle');
   const sel=DATA.cdc[cdcSel];line(s,sel,x,y,{stroke:css('--hi'),'stroke-width':3.5});
-  const mx=Math.max(...sel.filter(v=>v!=null)),mi=sel.indexOf(mx);el('circle',{cx:x(mi),cy:y(mx),r:5,fill:css('--hi')},s);txt(s,x(mi)+8,y(mx)+4,'שיא '+mx+'% ('+cdcSel+')','annhi','start')}
+  const mx=Math.max(...sel.filter(v=>v!=null)),mi=sel.indexOf(mx);el('circle',{cx:x(mi),cy:y(mx),r:5,fill:css('--hi')},s);txt(s,x(mi)+8,y(mx)+4,S_.cdc_peak.replace('{v}',mx).replace('{s}',cdcSel),'annhi','start')}
 const cb=document.getElementById('cdcBtns');Object.keys(DATA.cdc).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.className=k===cdcSel?'on':'';b.onclick=()=>{cdcSel=k;[...cb.children].forEach(c=>c.classList.toggle('on',c===b));drawCdc()};cb.appendChild(b)});
 drawCdc();
 
 /* ---------- waffle ---------- */
 function drawWaffle(){
   const host=document.getElementById('waffle'),n=narrow(),cs=n?17:30,cols=10,w=WID(host),s=svg(host,w,cols*cs+10);
-  const V=S.viruses.map(([k,v])=>[k,Math.round(v)]);const rest=100-V.reduce((a,b)=>a+b[1],0);V.push(['אחר',rest]);
+  const V=S.viruses.map(([k,v])=>[TR(k),Math.round(v)]);const rest=100-V.reduce((a,b)=>a+b[1],0);V.push([S_.other,rest]);
   const colors=[css('--hi'),css('--ink'),'#8d8a80','#aaa69a','#c4bfb1','#dcd6c8'];
   let i=0;V.forEach(([k,v],j)=>{for(let q=0;q<v;q++,i++){const c=Math.floor(i/10),r=i%10;el('rect',{x:c*cs,y:r*cs,width:cs-3,height:cs-3,rx:3,fill:colors[j]},s)}});
   let yy=n?14:18;const lx=10*cs+(n?14:24);V.forEach(([k,v],j)=>{el('rect',{x:lx,y:yy-11,width:12,height:12,rx:2,fill:colors[j]},s);txt(s,lx+18,yy,v+'% '+k,j===0?'annhi':'ann','start');yy+=n?24:26})}
@@ -371,15 +375,15 @@ function drawPay(){
   const host=document.getElementById('payback'),w=WID(host),h=270,l=34,r=60,t=16,b=30,s=svg(host,w,h);
   const P=S.payback,x=i=>l+i/5*(w-l-r),y=v=>t+(1-v/110)*(h-t-b);
   [0,25,50,75,100].forEach(v=>{el('line',{x1:l,x2:w-r,y1:y(v),y2:y(v),stroke:css('--line')},s);txt(s,l-6,y(v)+4,v,null,'end')});
-  P.ages.forEach((a,i)=>txt(s,x(i),h-8,'גיל '+a,null,'middle'));
+  P.ages.forEach((a,i)=>txt(s,x(i),h-8,S_.age+a,null,'middle'));
   // shaded gap
   let d='M'+P.daycare.map((v,i)=>x(i)+','+y(v)).join('L')+'L'+P.home.map((v,i)=>x(i)+','+y(v)).reverse().join('L')+'Z';
   el('path',{d,fill:css('--hi-soft'),opacity:.45},s);
   line(s,P.home,x,y,{stroke:css('--ink'),'stroke-width':2.5});line(s,P.daycare,x,y,{stroke:css('--hi'),'stroke-width':3.5});
   P.daycare.forEach((v,i)=>el('circle',{cx:x(i),cy:y(v),r:4,fill:css('--hi')},s));P.home.forEach((v,i)=>el('circle',{cx:x(i),cy:y(v),r:3.5,fill:css('--ink')},s));
-  txt(s,x(0)+10,y(P.daycare[0])-6,'גיל 0-1: '+P.daycare[0]+' מול '+P.home[0],'annhi','start');
-  txt(s,x(5),y(P.daycare[5])+20,'גיל 5-6: '+P.daycare[5]+' מול '+P.home[5],'annhi','end');
-  txt(s,x(5),y(92),'מגיל שנתיים ילדי המעון','ann','end');txt(s,x(5),y(92)+17,'מגיעים לרופא פחות','ann','end')}
+  txt(s,x(0)+10,y(P.daycare[0])-6,S_.vs.replace('{a}','0-1').replace('{x}',P.daycare[0]).replace('{y}',P.home[0]),'annhi','start');
+  txt(s,x(5),y(P.daycare[5])+20,S_.vs.replace('{a}','5-6').replace('{x}',P.daycare[5]).replace('{y}',P.home[5]),'annhi','end');
+  txt(s,x(5),y(92),S_.pay1,'ann','end');txt(s,x(5),y(92)+17,S_.pay2,'ann','end')}
 drawPay();
 
 addEventListener('resize',()=>{draw();drawHalf();drawStart();drawIsr();drawCdc();drawWaffle();drawPay()});

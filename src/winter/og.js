@@ -7,7 +7,7 @@ const ff=(fam,pkg,sub,w)=>'@font-face{font-family:"'+fam+'";font-weight:'+w+';sr
 let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=ff('Heebo','heebo',sub,w);for(const w of [700,800])FF+=ff('Rubik','rubik',sub,w)}
 const G=JSON.parse(fs.readFileSync(path.join(__dirname,'../social/reel/winter/gan.json')));
 const T={he:{dir:'rtl',k:'סיפור בנתונים · חורף',t:'יום אחד<br>מכל חמישה',s:'כמה פעוט בגן חולה בחורף,<br>ומתי זה מגיע',lab:'ילדים חולים בכל יום, גן של 16'},
-         en:{dir:'ltr',k:'DATA STORY · IN HEBREW',t:'One Day<br>in Five',s:'How often a toddler in daycare<br>gets sick in winter',lab:'Sick kids per day, a class of 16'}};
+         en:{dir:'ltr',k:'DATA STORY · WINTER',t:'One Day<br>in Five',s:'How often a toddler in daycare<br>gets sick in winter',lab:'Sick kids per day, a class of 16'}};
 function html(L){const c=T[L];
  // daily bars
  const W=520,H=250,dw=W/151,mx=16;let bars='';G.counts.forEach((v,i)=>{const h=v/mx*H;bars+=`<rect x="${(i*dw).toFixed(2)}" y="${(H-h).toFixed(1)}" width="${(dw-.5).toFixed(2)}" height="${h.toFixed(1)}" fill="#e0482b" opacity=".85"/>`});
