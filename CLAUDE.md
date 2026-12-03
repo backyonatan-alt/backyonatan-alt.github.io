@@ -34,6 +34,20 @@ Never hand-edit `cousins/index.html`, `settlements/en/index.html`, `dogfight/ind
 - Phones matter. Check every change at about 390px wide for sideways overflow before pushing.
 - Copy style: short plain sentences, no em dashes.
 
+## Languages
+
+Every article ships in Hebrew and English. New articles do it from day one. Older ones get translated one at a time, with settlements as the model.
+
+- Addresses: the original language at `/name/`, the other one at `/name/en/` or `/name/he/`. Home is `/` (English) and `/he/` (Hebrew).
+- One source per article: `page.html` holds `{{key}}` placeholders and `S.key` lookups, `strings.json` holds the text for `he` and `en`, and one `build.py` writes both pages. Never keep two copies of the page. Any text change goes into both languages in `strings.json`.
+- Each version has a language link at the top (`עברית` / `English`) and `hreflang` tags pointing at the other one. The Hebrew page's "All stories" link goes to `/he/`, the English one to `/`.
+- SVG labels and anchors: use `DIR` and `A()` (swaps start/end) from the settlements page so labels sit right in both directions. Check both versions at 390px.
+- Share images: one per language (`preview.png` Hebrew, `card.png` English).
+- Home page: in `STORIES` set `langs=['he','en']` and `paths={'en': 'name/en/'}` (or `'he'`) so each home links to its own language and drops the language tag.
+- Translations are full translations, not summaries. Hebrew rules still apply (never שדה for field size, no chapter numbers). In English, add a short line where a Hebrew term needs explaining (kibbutz, moshav), and use everyday English spelling for place names.
+
+In both languages: settlements. Hebrew only: windsurf, winter, ships, block, streams, geddes. English only: cousins, moneyball, moreyball, expected-goals, dogfight, flyers.
+
 ## Cousins map notes
 
 - `data.js` holds the dataset: 36 regions and 9 color families (`GROUPS`), each region with a population series per family in thousands at anchor years, plus chapters, events and migration arcs. `node src/cousins/check.js` prints world totals by year to compare against published figures.
@@ -123,9 +137,9 @@ Never hand-edit `cousins/index.html`, `settlements/en/index.html`, `dogfight/ind
 
 ## Adding a new article
 
-1. Make a folder at the root (`/name/`) with `index.html` and a `preview.png`.
+1. Make a folder at the root (`/name/`) with `index.html` and a `preview.png`, plus the other language at `/name/en/` or `/name/he/` (see Languages).
 2. Add the GA tag, OG tags, and the "← All stories" link.
-3. Add an entry at the top of `STORIES` in `src/home/build.py` (newest first, English and Hebrew), run it, and a line to `README.md`. Re-render the home share images.
+3. Add an entry at the top of `STORIES` in `src/home/build.py` (newest first, English and Hebrew, with `langs` and `paths`), run it, and a line to `README.md`. Re-render the home share images.
 
 ## Launch material
 
