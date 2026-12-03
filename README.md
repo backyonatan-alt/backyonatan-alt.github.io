@@ -2,7 +2,7 @@
 
 Interactive data stories.
 
-- [A Nation of Cousins](https://yonatanback.com/cousins/): 3,000 years of the Jewish people on one animated map.
+- [A Nation of Cousins](https://yonatanback.com/cousins/): 3,000 years of the Jewish people on one animated map. In English and [Hebrew](https://yonatanback.com/cousins/he/).
 - [Moneyball by the Numbers](https://yonatanback.com/moneyball/)
 - [Moreyball by the Numbers](https://yonatanback.com/moreyball/)
 - [Expected Goals by the Numbers](https://yonatanback.com/expected-goals/)

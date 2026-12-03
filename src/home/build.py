@@ -94,7 +94,7 @@ STORIES = [
        b_en="The 2002 Oakland A's rebuilt from the raw season data: how a poor team bought wins cheaply.",
        t_he='מאניבול במספרים',
        b_he='אוקלנד אתלטיקס של 2002, משוחזרת מנתוני העונה הגולמיים: איך קבוצה ענייה קנתה ניצחונות בזול.'),
-  dict(slug='cousins', lang='en', img_en='cousins/cousins-preview.png', img_he='cousins/cousins-preview.png',
+  dict(slug='cousins', lang='en', langs=['en', 'he'], paths={'he': 'cousins/he/'}, img_en='cousins/cousins-preview.png', img_he='cousins/he/preview.png',
        alt='World map with circles showing Jewish population by region around 1922',
        t_en='A Nation of Cousins',
        b_en='3,000 years of the Jewish people on one animated map, and why any two Ashkenazi Jews are about fourth cousins.',

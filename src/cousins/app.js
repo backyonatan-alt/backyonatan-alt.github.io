@@ -1,8 +1,12 @@
 (function(){
 'use strict';
-const A=ATLAS,G=A.GROUPS,NG=G.length,GI={};G.forEach((g,i)=>GI[g.id]=i);
+/* language: L_ holds the UI text (strings.json), HE picks the Hebrew display names that sit next to the English ones in data.js */
+const HE=document.documentElement.lang==='he',DIR=HE?'rtl':'ltr',AN=a=>HE?({start:'end',end:'start'}[a]||a):a;
+const tr=(o,k)=>HE&&o[k+'_he']||o[k],fill=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const FS=HE?'"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,sans-serif':'"IBM Plex Sans",system-ui,sans-serif',FM=HE?'"IBM Plex Sans Hebrew","IBM Plex Mono",ui-monospace,monospace':'"IBM Plex Mono",ui-monospace,monospace';
+const A=ATLAS,G=A.GROUPS.map(g=>Object.assign({},g,{name:tr(g,'name'),note:tr(g,'note')})),NG=G.length,GI={};G.forEach((g,i)=>GI[g.id]=i);
 /* communities, ordered by family so pie slices of one family sit together */
-const COM=A.COMMUNITIES.map(c=>Object.assign({fi:GI[c.fam]},c)).sort((a,b)=>a.fi-b.fi);
+const COM=A.COMMUNITIES.map(c=>Object.assign({fi:GI[c.fam]},c,{name:tr(c,'name'),bio:tr(c,'bio')})).sort((a,b)=>a.fi-b.fi);
 const NC=COM.length,CI={};COM.forEach((c,i)=>CI[c.id]=i);
 const FAMCOMS=G.map((g,i)=>COM.map((c,j)=>c.fi===i?j:-1).filter(j=>j>=0));
 const $=id=>document.getElementById(id);
@@ -25,11 +29,11 @@ function lin(s,y){
   if(y<=s[0][0])return s[0][1];const n=s.length;if(y>=s[n-1][0])return s[n-1][1];
   let i=1;while(s[i][0]<y)i++;const a=s[i-1],b=s[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);
 }
-function fmtYear(y){const r=Math.round(y);if(r<=0)return{n:String(Math.max(1,-r)),e:'BCE'};if(r<1000)return{n:String(r),e:'CE'};return{n:String(r),e:''}}
+function fmtYear(y){const r=Math.round(y);if(r<=0)return{n:String(Math.max(1,-r)),e:L_.bce};if(r<1000)return{n:String(r),e:L_.ce};return{n:String(r),e:''}}
 function yearText(y){const f=fmtYear(y);return f.n+(f.e?' '+f.e:'')}
 function fmtPop(k){
-  if(k>=9950)return (k/1000).toFixed(1)+'M';if(k>=995)return (k/1000).toFixed(2)+'M';
-  if(k>=10)return Math.round(k)+'K';if(k>=1)return k.toFixed(1)+'K';
+  if(k>=9950)return (k/1000).toFixed(1)+L_.m;if(k>=995)return (k/1000).toFixed(2)+L_.m;
+  if(k>=10)return Math.round(k)+L_.k;if(k>=1)return k.toFixed(1)+L_.k;
   if(k>=0.05)return String(Math.round(k*10)*100);return '0';
 }
 
@@ -48,7 +52,7 @@ const REG=A.REGIONS.map(r=>{
     else{part.ci=FAMCOMS[GI[f]][0];part.home=part.ci}
     return part;
   });
-  return{id:r.id,name:r.name,lon:r.lon,lat:r.lat,x:r.lon,y:PY(r.lat),parts,c:new Float64Array(NC),all:0,tot:0,sx:0,sy:0,rad:0,grad:0,peak:0,peakY:0};
+  return{id:r.id,name:tr(r,'name'),lon:r.lon,lat:r.lat,x:r.lon,y:PY(r.lat),parts,c:new Float64Array(NC),all:0,tot:0,sx:0,sy:0,rad:0,grad:0,peak:0,peakY:0};
 });
 const RID={};REG.forEach(r=>RID[r.id]=r);
 /* fill out[community] for a region at a year; returns the region total */
@@ -79,8 +83,8 @@ const FLOWS=A.FLOWS.map(f=>{
   }
 })();
 const arcW=f=>Math.max(1,Math.min(13,(0.8+0.42*Math.sqrt(f.vol))*Math.max(.6,Math.min(1,W/1000))));
-const EVENTS=A.EVENTS.map(e=>({x:e.lon,y:PY(e.lat),p:y2p(e.y),yr:e.y,t:e.t}));
-const CH=A.CHAPTERS.map(c=>Object.assign({p0:y2p(c.y0),p1:y2p(c.y1)},c));
+const EVENTS=A.EVENTS.map(e=>({x:e.lon,y:PY(e.lat),p:y2p(e.y),yr:e.y,t:tr(e,'t')}));
+const CH=A.CHAPTERS.map(c=>Object.assign({p0:y2p(c.y0),p1:y2p(c.y1)},c,{title:tr(c,'title'),text:tr(c,'text')}));
 
 /* ---------- state and colors ---------- */
 /* focus: null, or {fam:i} for a whole family, or {com:i} for one community */
@@ -136,7 +140,7 @@ function focusCam(){
 const placed=[];
 function free(x,y,w,h){if(x<2||y<2||x+w>W-2||y+h>H-2)return false;for(const b of placed)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;return true}
 function hitsCircle(x,y,w,h,self){for(const r of REG){if(r===self||r.rad<9)continue;const cx=Math.max(x,Math.min(r.sx,x+w)),cy=Math.max(y,Math.min(r.sy,y+h));if(Math.hypot(cx-r.sx,cy-r.sy)<r.rad*0.85)return true}return false}
-function halo(text,x,y,fill){ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=C.sea;ctx.strokeText(text,x,y);ctx.fillStyle=fill;ctx.fillText(text,x,y)}
+function halo(text,x,y,fill){ctx.direction=DIR;ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=C.sea;ctx.strokeText(text,x,y);ctx.fillStyle=fill;ctx.fillText(text,x,y)}
 function scr(o){return[(o.x-cam.x)*cam.k+W/2,(o.y-cam.y)*cam.k+H/2]}
 function arc(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<14)return null;const bend=Math.min(d*0.22,90);
   return{d,cx:(a[0]+b[0])/2+dy/d*bend*(dx>0?1:-1),cy:(a[1]+b[1])/2-Math.abs(dx)/d*bend}}
@@ -205,7 +209,7 @@ function draw(now){
   }
 
   /* event pulses and labels */
-  placed.length=0;placed.push([0,0,Math.min(W*.5,300),H*.2]);placed.push([W-52,0,52,130]);
+  placed.length=0;if(HE){placed.push([W-Math.min(W*.5,300),0,Math.min(W*.5,300),H*.2]);placed.push([0,0,52,130])}else{placed.push([0,0,Math.min(W*.5,300),H*.2]);placed.push([W-52,0,52,130])}
   ctx.textBaseline='middle';
   const win=0.02;
   if(!S.focus)for(const e of EVENTS){
@@ -214,7 +218,7 @@ function draw(now){
     const al=age<.75?1:(1-age)/.25;
     ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.globalAlpha=al*(1-age*.6);ctx.beginPath();ctx.arc(q[0],q[1],6+age*30,0,6.2832);ctx.stroke();
     ctx.globalAlpha=al;ctx.fillStyle=C.gold;ctx.beginPath();ctx.arc(q[0],q[1],3,0,6.2832);ctx.fill();
-    const txt=yearText(e.yr)+' · '+e.t;ctx.font='600 12.5px "IBM Plex Mono",ui-monospace,monospace';
+    const txt=yearText(e.yr)+' · '+e.t;ctx.font='600 12.5px '+FM;
     const tw=ctx.measureText(txt).width;let lx=q[0]+12,ly=q[1]-16;if(lx+tw>W-6)lx=q[0]-12-tw;if(lx<6)lx=6;if(ly<H*.2+10)ly=q[1]+18;
     ctx.textAlign='left';halo(txt,lx,ly,C.gold);placed.push([lx-4,ly-10,tw+8,20]);ctx.globalAlpha=1;
   }
@@ -225,16 +229,16 @@ function draw(now){
     if(!r.rad||shown>=14)break;
     if(r.sx<0||r.sx>W||r.sy<0||r.sy>H)continue;
     if(r.rad<7&&shown>=5&&r!==S.hover)continue;
-    ctx.font='600 12.5px "IBM Plex Sans",system-ui,sans-serif';
-    const nm=r.name,nw=ctx.measureText(nm).width;ctx.font='400 11px "IBM Plex Mono",ui-monospace,monospace';
+    ctx.font='600 12.5px '+FS;
+    const nm=r.name,nw=ctx.measureText(nm).width;ctx.font='400 11px '+FM;
     const pv=fmtPop(r.tot),pw=ctx.measureText(pv).width,w=Math.max(nw,pw),h=29;
     const opts=[[r.sx+r.rad+6,r.sy-h/2,'left'],[r.sx-r.rad-6-w,r.sy-h/2,'right'],[r.sx-w/2,r.sy+r.rad+4,'center'],[r.sx-w/2,r.sy-r.rad-4-h,'center']];
     if(r.rad>w/2+10)opts.unshift([r.sx-w/2,r.sy-h/2,'center']);
     for(const o of opts){
       if(!free(o[0]-2,o[1]-1,w+4,h+2)||hitsCircle(o[0],o[1],w,h,r))continue;
       const tx=o[2]==='left'?o[0]:o[2]==='right'?o[0]+w:o[0]+w/2;
-      ctx.textAlign=o[2];ctx.font='600 12.5px "IBM Plex Sans",system-ui,sans-serif';halo(nm,tx,o[1]+8,C.on);
-      ctx.font='400 11px "IBM Plex Mono",ui-monospace,monospace';halo(pv,tx,o[1]+22,C.on);
+      ctx.textAlign=o[2];ctx.font='600 12.5px '+FS;halo(nm,tx,o[1]+8,C.on);
+      ctx.font='400 11px '+FM;halo(pv,tx,o[1]+22,C.on);
       placed.push([o[0]-2,o[1]-1,w+4,h+2]);shown++;break;
     }
   }
@@ -258,7 +262,7 @@ function setFocus(f){
   if(f){const j=Math.round(S.p*NS);if(S.journey.tot[Math.min(NS,j)]<0.05)S.p=Math.min(1,(S.journey.first+1)/NS)}
   setAuto(true);
   $('chips').hidden=!!f;$('chprev').hidden=!!f;$('chnext').hidden=!!f;$('exitfocus').hidden=!f;
-  $('chplay').textContent=f?'Play this journey':'Play this chapter';
+  $('chplay').textContent=f?L_.jplay:L_.chplay;
   legendRows.forEach(o=>{const on=!!f&&(o.com!=null?f.com===o.com:(f.com==null&&f.fam===o.fam));o.b.setAttribute('aria-pressed',String(on));o.b.classList.toggle('dim',!!f&&!on&&!(o.fam===f.fam&&(f.com==null||o.sub)))});
   S.cardDirty=true;stackDirty=true;lastPanel=0;resizeTL();
   /* on a phone the list sits below the map, so bring the map back into view */
@@ -271,7 +275,7 @@ const legendRows=[],barSegs=[],famBtns=[];
   const ul=$('legend'),bar=$('sharebar'),sw=$('swgrid');
   G.forEach((g,i)=>{
     const li=document.createElement('li'),b=document.createElement('button'),many=FAMCOMS[i].length>1;b.type='button';b.className='frow';b.setAttribute('aria-pressed','false');b.title=g.note;
-    b.innerHTML='<i style="background:var(--g-'+g.id+')"></i><span class="n">'+esc(g.name)+(many?'<em class="chev" aria-hidden="true">▸</em>':'')+'</span><span class="v">0</span><span class="s">0%</span>';
+    b.innerHTML='<i style="background:var(--g-'+g.id+')"></i><span class="n">'+esc(g.name)+(many?'<em class="chev" aria-hidden="true">'+(HE?'◂':'▸')+'</em>':'')+'</span><span class="v">0</span><span class="s">0%</span>';
     li.appendChild(b);ul.appendChild(li);
     const row={b,v:b.querySelector('.v'),s:b.querySelector('.s'),fam:i,com:many?null:FAMCOMS[i][0],sub:null};legendRows.push(row);famBtns.push(row);
     if(many){
@@ -304,23 +308,23 @@ function updatePanel(now){
   for(const r of REG){for(let i=0;i<NC;i++){wc[i]+=r.c[i]}tot+=r.all;ftot+=r.tot}
   for(let i=0;i<NC;i++)wf[COM[i].fi]+=wc[i];
   $('tot').textContent=fmtPop(S.focus?ftot:tot);
-  $('totlab').textContent=S.focus?focusName()+' Jews in the world':'Jews in the world';
+  $('totlab').textContent=S.focus?fill(L_.tot_f,{n:focusName()}):L_.tot;
   for(const o of legendRows){const v=o.com!=null?wc[o.com]:wf[o.fam];o.v.textContent=fmtPop(v);o.s.textContent=pct(v,tot);o.b.classList.toggle('zero',!(v>=0.05))}
   for(let i=0;i<NG;i++){const v=wf[i];barSegs[i].style.flex=(v>0?v/tot*100:0)+' 1 0%';barSegs[i].hidden=!(v>0);barSegs[i].style.opacity=(S.focus&&S.focus.fam!==i)?'.25':'1'}
   if(S.focus){
     if(S.cardDirty){S.cardDirty=false;S.ch=-1;const J=S.journey,isCom=S.focus.com!=null,c=isCom?COM[S.focus.com]:null,g=G[S.focus.fam];
       $('chno').textContent='';$('chtitle').textContent=focusName();
-      $('chyrs').textContent='Journey · '+(isCom&&FAMCOMS[g ? S.focus.fam : 0].length>1?g.name+' family':'follow one community');
+      $('chyrs').textContent=isCom&&FAMCOMS[g ? S.focus.fam : 0].length>1?fill(L_.j_fam,{g:g.name}):L_.j_one;
       const bio=isCom?c.bio:(A.FAMILY_BIO[g.id]||COM[FAMCOMS[S.focus.fam][0]].bio);
-      let st=' At its peak, around '+yearText(J.peakY)+', it numbered about '+fmtPop(J.peak)+'.';
-      if(J.today>=0.05)st+=' Today: about '+fmtPop(J.today)+(J.now.length?', mostly in '+J.now.slice(0,2).map(o=>o.name).join(' and ')+'.':'.');else st+=' No community by this name is counted today.';
+      let st=fill(L_.j_peak,{y:yearText(J.peakY),n:fmtPop(J.peak)});
+      if(J.today>=0.05)st+=fill(L_.j_today,{n:fmtPop(J.today)})+(J.now.length?fill(L_.j_most,{p:J.now.slice(0,2).map(o=>fill(L_.j_in,{p:o.name})).join(L_.j_and)}):'.');else st+=L_.j_none;
       $('chtext').textContent=bio+st;}
-    $('yrsub').textContent='Following: '+focusName();
+    $('yrsub').textContent=fill(L_.following,{n:focusName()});
   }else{
     const ci=chapterAt(S.p);
     if(ci!==S.ch){S.ch=ci;const c=CH[ci];
       $('chno').textContent=ci+1;$('chtitle').textContent=c.title;$('chtext').textContent=c.text;$('yrsub').textContent=c.title;
-      $('chyrs').textContent='Chapter '+(ci+1)+' of '+CH.length+' · '+yearText(c.y0)+' to '+yearText(c.y1);
+      $('chyrs').textContent=fill(L_.ch_yrs,{i:ci+1,n:CH.length,a:yearText(c.y0),b:yearText(c.y1)});
       chipBtns.forEach((b,j)=>{b.setAttribute('aria-current',String(j===ci))});
     }
   }
@@ -346,7 +350,7 @@ $('exitfocus').addEventListener('click',()=>{legendRows.forEach(o=>{if(o.sub){o.
 /* ---------- controls ---------- */
 function setPlaying(on){
   if(on&&S.p>=0.9995){S.p=S.focus?Math.max(0,(S.journey.first-1)/NS):0;S.stopAt=null}
-  S.playing=on;$('playlab').textContent=on?'Pause':'Play';
+  S.playing=on;$('playlab').textContent=on?L_.pause:L_.play;
   $('playicon').setAttribute('d',on?'M3 1.5h3.5v13H3zM9.5 1.5H13v13H9.5z':'M3 1.5v13l11-6.5z');
 }
 $('play').addEventListener('click',()=>{if(!S.playing)S.stopAt=null;setPlaying(!S.playing)});
@@ -384,8 +388,8 @@ function showTip(r){
   const rows=[];for(let i=0;i<NC;i++)if(inFocus(i)&&r.c[i]>=0.05&&r.c[i]>r.tot*0.004)rows.push(i);
   rows.sort((a,b)=>r.c[b]-r.c[a]);
   for(const i of rows.slice(0,8))h+='<div class="row"><i style="background:'+comColor[i]+'"></i>'+esc(COM[i].name)+'<span>'+fmtPop(r.c[i])+'</span></div>';
-  if(rows.length>8)h+='<div class="pk">and '+(rows.length-8)+' smaller groups</div>';
-  h+='<div class="pk">Peak '+fmtPop(r.peak)+' in '+yearText(r.peakY)+'</div>';
+  if(rows.length>8)h+='<div class="pk">'+fill(L_.tip_more,{n:rows.length-8})+'</div>';
+  h+='<div class="pk">'+fill(L_.tip_peak,{v:fmtPop(r.peak),y:yearText(r.peakY)})+'</div>';
   tip.innerHTML=h;tip.hidden=false;
   const tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.sx+r.rad+12,y=r.sy-th/2;if(x+tw>W-6)x=r.sx-r.rad-12-tw;if(x<6)x=6;y=Math.max(6,Math.min(H-th-6,y));
   tip.style.left=x+'px';tip.style.top=y+'px';
@@ -398,11 +402,11 @@ let TW=600,TH=86,stack=null,stackDirty=true;
 const TLAB=22;
 function ticks(c,bot){
   c.strokeStyle=C.line;c.lineWidth=1;c.beginPath();c.moveTo(0,bot+.5);c.lineTo(TW,bot+.5);c.stroke();
-  c.font='400 10.5px "IBM Plex Mono",ui-monospace,monospace';c.textBaseline='middle';c.fillStyle=C.mut;
-  const tk=[[-1000,'1000 BCE'],[2025,'2025'],[1,'1 CE'],[1492,'1492'],[1939,'1939'],[-586,'586 BCE'],[1000,'1000'],[1800,'1800'],[650,'650'],[1945,'1945'],[1880,'1880'],[135,'135']];
+  c.font='400 10.5px '+FM;c.textBaseline='middle';c.fillStyle=C.mut;
+  const tk=[-1000,2025,1,1492,1939,-586,1000,1800,650,1945,1880,135].map(y=>[y,y===1?'1 '+L_.ce:y<0?yearText(y):String(y)]);
   const used=[];
   for(const [y,t] of tk){const x=y2p(y)*TW,w=c.measureText(t).width;let lx=x-w/2;if(lx<4)lx=4;if(lx+w>TW-4)lx=TW-4-w;
-    if(used.some(u=>lx<u[1]+10&&lx+w>u[0]-10))continue;used.push([lx,lx+w]);c.textAlign='left';c.fillText(t,lx,bot+TLAB/2+1);
+    if(used.some(u=>lx<u[1]+10&&lx+w>u[0]-10))continue;used.push([lx,lx+w]);c.textAlign='left';c.direction=DIR;c.fillText(t,lx,bot+TLAB/2+1);
     c.strokeStyle=C.mut;c.beginPath();c.moveTo(x+.5,bot);c.lineTo(x+.5,bot+4);c.stroke()}
 }
 function lum(hex){const n=parseInt(hex.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255}
@@ -482,23 +486,24 @@ const sum=a=>{let s=0;for(const v of a)s+=v;return s};
 
 /* ---------- bottleneck chart ---------- */
 (function bottleneck(){
-  const svg=$('bchart'),Wd=860,Hd=400,L=52,Rr=96,T=16,B=34,x0=900,x1=2025,ASH=GI.ash;
+  const svg=$('bchart'),Wd=860,Hd=400,L=HE?70:52,Rr=96,T=16,B=34,x0=900,x1=2025,ASH=GI.ash;
   const sx=y=>L+(y-x0)/(x1-x0)*(Wd-L-Rr),lg=v=>Math.log10(Math.max(v,0.3)),sy=v=>T+(1-(lg(v)-lg(1))/(lg(20000)-lg(1)))*(Hd-T-B);
   const pts=[];for(let y=x0;y<=x1;y+=(y>=1930&&y<1950?1:5)){const w=worldAt(y),a=w[ASH];pts.push([y,a,sum(w)-a])}
   if(pts[pts.length-1][0]!==2025){const w=worldAt(2025);pts.push([2025,w[ASH],sum(w)-w[ASH]])}
   let g='';
-  for(const [v,t] of [[1,'1K'],[10,'10K'],[100,'100K'],[1000,'1M'],[10000,'10M']])g+='<line x1="'+L+'" x2="'+(Wd-Rr)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="var(--on-line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(sy(v)+4)+'" text-anchor="end">'+t+'</text>';
+  [1,10,100,1000,10000].forEach((v,i)=>{const t=L_.bn_ticks[i];g+='<line x1="'+L+'" x2="'+(Wd-Rr)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="var(--on-line)" stroke-width="1"/><text x="'+(L-8)+'" y="'+(sy(v)+4)+'" text-anchor="'+AN('end')+'"'+(HE?' direction="rtl"':'')+'>'+t+'</text>'});
   for(let y=1000;y<=2000;y+=200)g+='<text x="'+sx(y)+'" y="'+(Hd-B+18)+'" text-anchor="middle">'+y+'</text><line x1="'+sx(y)+'" x2="'+sx(y)+'" y1="'+(Hd-B)+'" y2="'+(Hd-B+4)+'" stroke="var(--on-muted)"/>';
   const path=k=>pts.filter(p=>p[k]>=0.3).map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+','+sy(p[k]).toFixed(1)).join('');
   g+='<path d="'+path(2)+'" fill="none" stroke="var(--on-muted)" stroke-width="2" stroke-linejoin="round"/>';
   g+='<path d="'+path(1)+'" fill="none" stroke="var(--g-ash)" stroke-width="2.5" stroke-linejoin="round"/>';
   const lastP=pts[pts.length-1];
-  g+='<text class="strong" x="'+(Wd-Rr+8)+'" y="'+(sy(lastP[1])+4)+'">Ashkenazi</text><text x="'+(Wd-Rr+8)+'" y="'+(sy(lastP[1])+18)+'">'+fmtPop(lastP[1])+'</text>';
-  g+='<text class="strong" x="'+(Wd-Rr+8)+'" y="'+(sy(lastP[2])+10)+'">All others</text><text x="'+(Wd-Rr+8)+'" y="'+(sy(lastP[2])+24)+'">'+fmtPop(lastP[2])+'</text>';
+    const lt=(x,y,t,cl,an)=>'<text'+(cl?' class="'+cl+'"':'')+' x="'+x+'" y="'+y+'"'+(HE?' direction="rtl" text-anchor="'+AN(an||'start')+'"':(an?' text-anchor="'+an+'"':''))+'>'+t+'</text>';
+  g+=lt(Wd-Rr+8,sy(lastP[1])+4,L_.bn_ash,'strong')+lt(Wd-Rr+8,sy(lastP[1])+18,fmtPop(lastP[1]));
+  g+=lt(Wd-Rr+8,sy(lastP[2])+10,L_.bn_oth,'strong')+lt(Wd-Rr+8,sy(lastP[2])+24,fmtPop(lastP[2]));
   const at=y=>{const w=worldAt(y);return w[ASH]};
-  const notes=[[1096,'1096 Crusade',-1,0],[1306,'1306 France expels',-1,0],[1348,'1348 Black Death',1,0],[1648,'1648 massacres',1,0],[1945,'1939–45 Shoah',1,0]];
+  const notes=[[1096,L_.bn_n[0],-1,0],[1306,L_.bn_n[1],-1,0],[1348,L_.bn_n[2],1,0],[1648,L_.bn_n[3],1,0],[1945,L_.bn_n[4],1,0]];
   for(const [y,t,dir,dx] of notes){const v=at(y),px=sx(y),py=sy(v),ty=py+dir*34;
-    g+='<line x1="'+px+'" x2="'+px+'" y1="'+(py+dir*5)+'" y2="'+(ty-dir*(dir>0?11:4))+'" stroke="var(--gold-n)" stroke-width="1"/><circle cx="'+px+'" cy="'+py+'" r="3.5" fill="var(--gold-n)" stroke="var(--sea)" stroke-width="1.5"/><text x="'+(px+dx)+'" y="'+(ty+(dir>0?4:0))+'" text-anchor="'+(dx<0?'end':'middle')+'" style="fill:var(--gold-n)">'+t+'</text>'}
+    g+='<line x1="'+px+'" x2="'+px+'" y1="'+(py+dir*5)+'" y2="'+(ty-dir*(dir>0?11:4))+'" stroke="var(--gold-n)" stroke-width="1"/><circle cx="'+px+'" cy="'+py+'" r="3.5" fill="var(--gold-n)" stroke="var(--sea)" stroke-width="1.5"/><text x="'+(px+dx)+'" y="'+(ty+(dir>0?4:0))+'" text-anchor="'+(dx<0?AN('end'):'middle')+'"'+(HE?' direction="rtl"':'')+' style="fill:var(--gold-n)">'+t+'</text>'}
   g+='<line id="bx" y1="'+T+'" y2="'+(Hd-B)+'" stroke="var(--on)" stroke-width="1" visibility="hidden"/><circle id="bd1" r="4.5" fill="var(--g-ash)" stroke="var(--sea)" stroke-width="2" visibility="hidden"/><circle id="bd2" r="4.5" fill="var(--on-muted)" stroke="var(--sea)" stroke-width="2" visibility="hidden"/>';
   g+='<rect id="bhit" x="'+L+'" y="'+T+'" width="'+(Wd-L-Rr)+'" height="'+(Hd-T-B)+'" fill="transparent"/>';
   svg.innerHTML=g;
@@ -508,7 +513,7 @@ const sum=a=>{let s=0;for(const v of a)s+=v;return s};
     bx.setAttribute('x1',px);bx.setAttribute('x2',px);bx.setAttribute('visibility','visible');
     d1.setAttribute('cx',px);d1.setAttribute('cy',sy(a));d1.setAttribute('visibility',a>=0.3?'visible':'hidden');
     d2.setAttribute('cx',px);d2.setAttribute('cy',sy(o));d2.setAttribute('visibility','visible');
-    bt.innerHTML='<b>'+y+'</b><br>Ashkenazi '+fmtPop(a)+'<br>All others '+fmtPop(o)+'<br>Ashkenazi share '+(a/(a+o)*100).toFixed(a/(a+o)<.1?1:0)+'%';bt.hidden=false;
+    bt.innerHTML='<b>'+y+'</b><br>'+L_.bn_ash+' '+fmtPop(a)+'<br>'+L_.bn_oth+' '+fmtPop(o)+'<br>'+L_.bn_share+' '+(a/(a+o)*100).toFixed(a/(a+o)<.1?1:0)+'%';bt.hidden=false;
     const cx=px/Wd*r.width;let lx=cx+12;if(lx+bt.offsetWidth>r.width-4)lx=cx-12-bt.offsetWidth;bt.style.left=lx+'px';bt.style.top='8px'}
   function out(){bt.hidden=true;[bx,d1,d2].forEach(n=>n.setAttribute('visibility','hidden'))}
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',out);
@@ -517,17 +522,15 @@ const sum=a=>{let s=0;for(const v of a)s+=v;return s};
 /* ---------- pedigree ---------- */
 (function pedigree(){
   const inp=$('gen'),ASH=GI.ash;
-  function big(n){if(n>=1e12)return (n/1e12).toFixed(n>=1e13?0:1)+'T';if(n>=1e9)return (n/1e9).toFixed(n>=1e10?0:2)+'B';if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1)+'M';if(n>=1e4)return Math.round(n/1e3)+'K';return n.toLocaleString('en-US')}
+  function big(n){if(n>=1e12)return (n/1e12).toFixed(n>=1e13?0:1)+L_.t;if(n>=1e9)return (n/1e9).toFixed(n>=1e10?0:2)+L_.b;if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1)+L_.m;if(n>=1e4)return Math.round(n/1e3)+L_.k;return n.toLocaleString('en-US')}
   function upd(){
-    const g=+inp.value,yr=2000-25*g,slots=Math.pow(2,g),w=worldAt(yr);let pop=w[ASH]*1000,lab='Ashkenazi Jews alive';
-    if(pop<1000){pop=sum(w)*1000;lab='Jews alive, all communities'}
+    const g=+inp.value,yr=2000-25*g,slots=Math.pow(2,g),w=worldAt(yr);let pop=w[ASH]*1000,lab=L_.ped_ash;
+    if(pop<1000){pop=sum(w)*1000;lab=L_.ped_all}
     $('genv').textContent=g;$('pyr').textContent=yearText(yr);$('pslots').textContent=big(slots);$('ppop').textContent=fmtPop(pop/1000);$('ppoplab').textContent=lab;
     $('bar1').style.width=Math.min(100,Math.log10(slots)/12*100)+'%';$('bar2').style.width=Math.min(100,Math.log10(pop)/12*100)+'%';
     const ratio=slots/pop,v=$('pverdict');
-    if(lab!=='Ashkenazi Jews alive')v.textContent='Before about 950 there is no Ashkenaz to count. The tree runs back into the wider Jewish and European populations of late antiquity, and it needs '+big(slots)+' slots from a Jewish world of '+fmtPop(pop/1000)+'.';
-    else if(ratio<0.02)v.textContent='Plenty of room. The tree needs '+big(slots)+' people and there are '+fmtPop(pop/1000)+' to choose from. Your ancestors here can all be different people.';
-    else if(ratio<1)v.textContent='Getting tight. The tree needs '+big(slots)+' people out of '+fmtPop(pop/1000)+'. Some ancestors already appear more than once.';
-    else v.textContent='Impossible without repeats. The tree has '+big(slots)+' slots and only '+fmtPop(pop/1000)+' people to fill them. On average each person would have to appear '+big(Math.round(ratio))+' times. Any two people who descend from this group share ancestors here.';
+    const o={s:big(slots),p:fmtPop(pop/1000),r:big(Math.round(ratio))};
+    v.textContent=fill(lab!==L_.ped_ash?L_.ped_v0:ratio<0.02?L_.ped_v1:ratio<1?L_.ped_v2:L_.ped_v3,o);
   }
   inp.addEventListener('input',upd);upd();
 })();
@@ -535,7 +538,7 @@ const sum=a=>{let s=0;for(const v of a)s+=v;return s};
 /* ---------- data table ---------- */
 (function table(){
   const ys=[-1000,-750,-586,-500,-300,-100,1,66,150,300,650,1000,1170,1300,1400,1491,1500,1600,1700,1800,1850,1880,1900,1914,1939,1945,1950,1970,1990,2000,2010,2025];
-  let h='<thead><tr><th>Year</th><th>World</th>'+G.map(g=>'<th>'+esc(g.name)+'</th>').join('')+'</tr></thead><tbody>';
+  let h='<thead><tr><th>'+L_.tbl_year+'</th><th>'+L_.tbl_world+'</th>'+G.map(g=>'<th>'+esc(g.name)+'</th>').join('')+'</tr></thead><tbody>';
   for(const y of ys){const w=worldAt(y);h+='<tr><td>'+yearText(y)+'</td><td>'+fmtPop(sum(w))+'</td>'+Array.from(w).map(v=>'<td>'+(v>=0.05?fmtPop(v):'')+'</td>').join('')+'</tr>'}
   $('dtable').innerHTML=h+'</tbody>';
 })();

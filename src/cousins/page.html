@@ -1,4 +1,4 @@
-<title>A Nation of Cousins</title>
+<title>{{title}}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light}
@@ -204,41 +204,73 @@ th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white
 th{font-weight:600;color:var(--muted);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
 th:first-child,td:first-child{text-align:left}
 footer{border-top:3px solid var(--ink);padding-block:22px 60px;font-size:14px;color:var(--muted)}
+/* ---------- Hebrew, right to left ---------- */
+/* The timeline, the chapter chips and the prev/next arrows keep time running left to right, like the other Hebrew pages. */
+[dir=rtl]{--display:"Sofia Sans Extra Condensed","IBM Plex Sans Hebrew","Arial Narrow",sans-serif;--body:"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Sans Hebrew","IBM Plex Mono",ui-monospace,monospace}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] .clock{left:auto;right:14px;align-items:flex-end}
+[dir=rtl] .clock b small{margin-left:0;margin-right:.18em}
+[dir=rtl] .zoom{right:auto;left:10px}
+[dir=rtl] #tip .row span{margin-left:0;margin-right:auto}
+[dir=rtl] .legend button{text-align:right}
+[dir=rtl] .legend .v,[dir=rtl] .legend .s{text-align:left}
+[dir=rtl] .legend button[aria-pressed="true"]{box-shadow:inset -3px 0 0 var(--gold-n)}
+[dir=rtl] .legend .chev{margin-left:0;margin-right:6px}
+[dir=rtl] .legend button[aria-expanded="true"] .chev{transform:rotate(-90deg)}
+[dir=rtl] .subs{padding:0 14px 0 0}
+[dir=rtl] .seg .txtbtn{margin-left:0;margin-right:-1px}
+[dir=rtl] .seg .txtbtn:first-child{margin-right:0}
+[dir=rtl] #speed{direction:ltr}
+[dir=rtl] #speed .txtbtn{margin-right:0;margin-left:-1px}
+[dir=rtl] #speed .txtbtn:first-child{margin-left:0}
+[dir=rtl] .tlwrap,[dir=rtl] .chips,[dir=rtl] .chapter .nav div{direction:ltr}
+[dir=rtl] .chips button{direction:rtl;text-align:right}
+[dir=rtl] .chips button b{font-size:clamp(11px,.98vw,14.5px);font-weight:700;line-height:1.12;overflow-wrap:break-word}
+[dir=rtl] .chapter .no{display:none}
+@media (min-width:901px){[dir=rtl] .chapter{grid-template-columns:minmax(0,1fr) auto}}
+[dir=rtl] section.read ul{padding-left:0;padding-right:22px}
+[dir=rtl] .keyrow i{margin-right:0;margin-left:6px}
+[dir=rtl] .bars .t i{left:auto;right:0;border-radius:4px 0 0 4px}
+[dir=rtl] .verdict{border-left:0;border-right:4px solid var(--gold-n);padding:4px 12px 4px 0}
+[dir=rtl] th,[dir=rtl] td{text-align:left}
+[dir=rtl] th:first-child,[dir=rtl] td:first-child{text-align:right}
+[dir=rtl] .fig svg{direction:ltr}
+[dir=rtl] .read3 b{font-size:28px;overflow-wrap:normal}
 </style>
 
 <div class="night">
 <header class="hero"><div class="wrap">
-  <span class="kicker">3,000 years · 36 regions · 29 communities</span>
-  <h1>A Nation of <span>Cousins</span></h1>
-  <p class="lede">Pick any two Ashkenazi Jews on earth and their DNA says they are about fourth or fifth cousins. This map shows how that happened: where the Jewish people lived, how many they were, and the few narrow doorways everyone alive today came through.</p>
+  <span class="kicker">{{kicker}}</span>
+  <h1>{{h1}}</h1>
+  <p class="lede">{{lede}}</p>
 </div></header>
 
-<section class="atlas" aria-label="Animated population map"><div class="wrap">
+<section class="atlas" aria-label="{{atlas_aria}}"><div class="wrap">
   <div class="stage">
     <div class="mapbox" id="mapbox">
-      <canvas id="map" role="img" aria-label="World map with one circle per region, sized by Jewish population and colored by community"></canvas>
-      <div class="clock"><b id="yr">1000<small>BCE</small></b><span id="yrsub">Two small kingdoms</span></div>
+      <canvas id="map" role="img" aria-label="{{map_aria}}"></canvas>
+      <div class="clock"><b id="yr">{{clock0}}</b><span id="yrsub">{{chap0}}</span></div>
       <div class="zoom">
-        <button type="button" id="zin" aria-label="Zoom in">+</button>
-        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
-        <button type="button" id="zworld" aria-label="Show the whole world" title="Whole world"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2.4 2 2.4 10.4 0 12.4M8 1.8c-2.4 2-2.4 10.4 0 12.4"/></svg></button>
+        <button type="button" id="zin" aria-label="{{zin}}">+</button>
+        <button type="button" id="zout" aria-label="{{zout}}">&minus;</button>
+        <button type="button" id="zworld" aria-label="{{zworld}}" title="{{zworld_t}}"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2.4 2 2.4 10.4 0 12.4M8 1.8c-2.4 2-2.4 10.4 0 12.4"/></svg></button>
       </div>
-      <div id="lost" hidden><span>No communities in this view</span><button type="button" class="txtbtn" id="lostbtn">Back to the story</button></div>
+      <div id="lost" hidden><span>{{lost}}</span><button type="button" class="txtbtn" id="lostbtn">{{lostbtn}}</button></div>
       <div id="tip" hidden></div>
     </div>
     <aside class="side" aria-live="off">
-      <div class="tot"><span class="lab" id="totlab">Jews in the world</span><b id="tot">120K</b></div>
+      <div class="tot"><span class="lab" id="totlab">{{totlab0}}</span><b id="tot">{{tot0}}</b></div>
       <div class="sharebar" id="sharebar" aria-hidden="true"></div>
-      <div><span class="lab">By community · tap to follow its journey</span><ul class="legend" id="legend"></ul></div>
-      <details class="colors"><summary>Change colors</summary>
+      <div><span class="lab">{{legend_l}}</span><ul class="legend" id="legend"></ul></div>
+      <details class="colors"><summary>{{colors}}</summary>
         <div class="swgrid" id="swgrid"></div>
-        <button type="button" class="txtbtn" id="creset" style="margin-top:10px">Reset colors</button>
+        <button type="button" class="txtbtn" id="creset" style="margin-top:10px">{{creset}}</button>
       </details>
     </aside>
 
   <div class="controls">
-    <button type="button" class="play" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playicon" d="M3 1.5v13l11-6.5z"/></svg><span id="playlab">Play</span></button>
-    <div class="grp g-speed"><span class="lab">Speed</span>
+    <button type="button" class="play" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playicon" d="M3 1.5v13l11-6.5z"/></svg><span id="playlab">{{play}}</span></button>
+    <div class="grp g-speed"><span class="lab">{{speed}}</span>
       <div class="seg" id="speed">
         <button type="button" class="txtbtn" data-s="0.5" aria-pressed="false">&frac12;&times;</button>
         <button type="button" class="txtbtn" data-s="1" aria-pressed="true">1&times;</button>
@@ -246,22 +278,22 @@ footer{border-top:3px solid var(--ink);padding-block:22px 60px;font-size:14px;co
         <button type="button" class="txtbtn" data-s="4" aria-pressed="false">4&times;</button>
       </div>
     </div>
-    <button type="button" class="txtbtn" id="auto" aria-pressed="true" title="The camera moves to wherever the story is">Auto zoom</button>
-    <div class="grp g-views"><span class="lab">Look at</span>
+    <button type="button" class="txtbtn" id="auto" aria-pressed="true" title="{{auto_t}}">{{auto}}</button>
+    <div class="grp g-views"><span class="lab">{{lookat}}</span>
       <div class="seg" id="views">
-        <button type="button" class="txtbtn" data-v="29,58,12,42">Middle East</button>
-        <button type="button" class="txtbtn" data-v="-12,46,34,60">Europe</button>
-        <button type="button" class="txtbtn" data-v="-125,-35,-40,55">Americas</button>
+        <button type="button" class="txtbtn" data-v="29,58,12,42">{{v_me}}</button>
+        <button type="button" class="txtbtn" data-v="-12,46,34,60">{{v_eu}}</button>
+        <button type="button" class="txtbtn" data-v="-125,-35,-40,55">{{v_am}}</button>
       </div>
     </div>
-    <button type="button" class="txtbtn" id="arcs" aria-pressed="true">Migration arcs</button>
+    <button type="button" class="txtbtn" id="arcs" aria-pressed="true">{{arcs}}</button>
   </div>
 
-  <div class="tlwrap" id="tlwrap" role="slider" tabindex="0" aria-label="Year" aria-valuemin="-1000" aria-valuemax="2025" aria-valuenow="-1000" aria-valuetext="1000 BCE">
+  <div class="tlwrap" id="tlwrap" role="slider" tabindex="0" aria-label="{{year_aria}}" aria-valuemin="-1000" aria-valuemax="2025" aria-valuenow="-1000" aria-valuetext="{{tl_val0}}">
     <canvas id="tl"></canvas>
   </div>
 
-  <div class="chips" id="chips" aria-label="Chapters"></div>
+  <div class="chips" id="chips" aria-label="{{chips_aria}}"></div>
 
   <div class="chapter">
     <div class="no" id="chno">1</div>
@@ -271,9 +303,9 @@ footer{border-top:3px solid var(--ink);padding-block:22px 60px;font-size:14px;co
       <p id="chtext"></p>
     </div>
     <div class="nav">
-      <button type="button" class="txtbtn" id="exitfocus" hidden>&larr; Show everyone</button>
-      <button type="button" class="txtbtn" id="chplay">Play this chapter</button>
-      <div><button type="button" class="ibtn" id="chprev" aria-label="Previous chapter">&larr;</button><button type="button" class="ibtn" id="chnext" aria-label="Next chapter">&rarr;</button></div>
+      <button type="button" class="txtbtn" id="exitfocus" hidden>{{exitfocus}}</button>
+      <button type="button" class="txtbtn" id="chplay">{{chplay0}}</button>
+      <div><button type="button" class="ibtn" id="chprev" aria-label="{{chprev}}">&larr;</button><button type="button" class="ibtn" id="chnext" aria-label="{{chnext}}">&rarr;</button></div>
     </div>
   </div>
   </div>
@@ -282,99 +314,99 @@ footer{border-top:3px solid var(--ink);padding-block:22px 60px;font-size:14px;co
 
 <main>
 <section class="read col" id="reading">
-  <div class="head"><span class="lab">Reading the map</span><h2>What the circles mean</h2></div>
+  <div class="head"><span class="lab">{{reading_1}}</span><h2>{{reading_2}}</h2></div>
   <ul>
-    <li><strong>Area is people.</strong> A circle four times the area holds four times as many Jews. Circles grow a little when you zoom so small communities stay visible.</li>
-    <li><strong>Color is ancestry.</strong> Each color is one of the families that geneticists find when they compare Jewish communities. Shades of one color are the communities inside that family, such as Polish, Litvak and Hungarian within Ashkenazi. A circle with several colors is a place where they live side by side, as in Israel today.</li>
-    <li><strong>Follow one community.</strong> Tap any name in the list beside the map. The map then shows only that group, the camera follows it, and the routes it has travelled stay drawn on the map.</li>
-    <li><strong>Lines are migrations.</strong> A moving line is a migration happening in that period. Its width is how many people moved. The big modern waves use known figures. Older ones are estimated from how much the destination grew.</li>
-    <li><strong>Old numbers are soft.</strong> After 1880 the figures follow censuses and the standard demographic series. Before 1500 they are scholarly estimates with wide error bars, and ancient figures are disputed by a factor of two or more.</li>
-    <li><strong>The timeline is stretched.</strong> The six years of the Shoah get as much room as six centuries of late antiquity, so playback slows down where the map changes fastest.</li>
+    <li>{{reading_3}}</li>
+    <li>{{reading_4}}</li>
+    <li>{{reading_5}}</li>
+    <li>{{reading_6}}</li>
+    <li>{{reading_7}}</li>
+    <li>{{reading_8}}</li>
   </ul>
 </section>
 
 <section class="read col" id="bottleneck">
-  <div class="head"><span class="lab">The genetics</span><h2>The bottleneck up close</h2></div>
-  <p>In 2014 a team led by Shai Carmi sequenced 128 Ashkenazi genomes and found long stretches of DNA that are identical from person to person. Stretches that long only survive when a population has been very small very recently. Their model put the squeeze 25 to 32 generations back and its size at the genetic equivalent of about 350 people.</p>
+  <div class="head"><span class="lab">{{bottleneck_1}}</span><h2>{{bottleneck_2}}</h2></div>
+  <p>{{bottleneck_3}}</p>
   <div class="stats">
-    <div class="stat"><b>~350</b><span>Effective size of the Ashkenazi founding population. The model's range is 250 to 420.</span></div>
-    <div class="stat"><b>25&ndash;32</b><span>Generations since the bottleneck: roughly 600 to 800 years.</span></div>
-    <div class="stat"><b>40%</b><span>Share of Ashkenazi Jews whose direct maternal line goes back to just four women.</span></div>
-    <div class="stat"><b>4th&ndash;5th</b><span>Cousin degree that matches the DNA two random members of one Jewish community share.</span></div>
+    <div class="stat"><b>{{bottleneck_4}}</b><span>{{bottleneck_5}}</span></div>
+    <div class="stat"><b>{{bottleneck_6}}</b><span>{{bottleneck_7}}</span></div>
+    <div class="stat"><b>{{bottleneck_8}}</b><span>{{bottleneck_9}}</span></div>
+    <div class="stat"><b>{{bottleneck_10}}</b><span>{{bottleneck_11}}</span></div>
   </div>
   <div class="fig">
-    <div class="fig-title">Ashkenazi Jews went from the smallest branch to nine in ten</div>
-    <div class="fig-sub">Estimated population, 900 to 2025. The vertical scale is logarithmic: each gridline is ten times the one below.</div>
-    <div class="keyrow"><span><i style="background:var(--g-ash)"></i>Ashkenazi</span><span><i style="background:var(--on-muted)"></i>All other Jewish communities</span></div>
-    <div class="figwrap"><svg id="bchart" viewBox="0 0 860 400" role="img" aria-label="Line chart of Ashkenazi population against all other Jewish communities, 900 to 2025"></svg><div id="btip" hidden></div></div>
-    <div class="fig-note">Headcounts from this page's dataset. The genetic figure of 350 is not a headcount. See the first correction below.</div>
+    <div class="fig-title">{{bottleneck_12}}</div>
+    <div class="fig-sub">{{bottleneck_13}}</div>
+    <div class="keyrow"><span><i style="background:var(--g-ash)"></i>{{bottleneck_14}}</span><span><i style="background:var(--on-muted)"></i>{{bottleneck_15}}</span></div>
+    <div class="figwrap"><svg id="bchart" viewBox="0 0 860 400" role="img" aria-label="{{bottleneck_16}}"></svg><div id="btip" hidden></div></div>
+    <div class="fig-note">{{bottleneck_17}}</div>
   </div>
-  <p>The second half of the story is the rebound. From about 1500 the Jews of Poland-Lithuania doubled roughly every two generations for four centuries. A small founding group followed by fast growth and marriage inside the community is exactly the recipe that makes everyone a relative. It is also why a handful of rare mutations, such as those behind Tay-Sachs and Gaucher disease and several BRCA variants, became common in one population.</p>
+  <p>{{bottleneck_18}}</p>
 </section>
 
 <section class="read col" id="cousins">
-  <div class="head"><span class="lab">Try it</span><h2>Why everyone is a cousin</h2></div>
-  <p>Your family tree doubles every generation: two parents, four grandparents, eight great-grandparents. Go back far enough and the tree needs more people than existed. The only way out is that the same ancestors fill many slots at once. Genealogists call this pedigree collapse. In a small, closed community it happens fast.</p>
+  <div class="head"><span class="lab">{{cousins_1}}</span><h2>{{cousins_2}}</h2></div>
+  <p>{{cousins_3}}</p>
   <div class="fig">
-    <div class="fig-title">Slots in your tree against people who were alive</div>
-    <div class="fig-sub">Assumes 25 years per generation and a person born in 2000 whose ancestors are all Ashkenazi.</div>
+    <div class="fig-title">{{cousins_4}}</div>
+    <div class="fig-sub">{{cousins_5}}</div>
     <div class="ped">
       <div>
-        <label for="gen">Generations back <b id="genv">30</b></label>
+        <label for="gen">{{cousins_6}} <b id="genv">30</b></label>
         <input type="range" id="gen" min="1" max="40" step="1" value="30">
         <div class="read3">
-          <div><b id="pyr">1250</b><span>about this year</span></div>
-          <div><b id="pslots">1.07B</b><span>ancestor slots in that generation</span></div>
-          <div><b id="ppop">25K</b><span id="ppoplab">Ashkenazi Jews alive</span></div>
+          <div><b id="pyr">1250</b><span>{{cousins_7}}</span></div>
+          <div><b id="pslots">1.07B</b><span>{{cousins_8}}</span></div>
+          <div><b id="ppop">25K</b><span id="ppoplab">{{cousins_9}}</span></div>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
         <div class="bars">
-          <div class="b"><span>Slots to fill</span><div class="t"><i id="bar1" style="background:var(--gold-n)"></i></div></div>
-          <div class="b"><span>People available</span><div class="t"><i id="bar2" style="background:var(--g-ash)"></i></div></div>
-          <span class="fig-note">Bars use a logarithmic scale from 1 to 1 trillion.</span>
+          <div class="b"><span>{{cousins_10}}</span><div class="t"><i id="bar1" style="background:var(--gold-n)"></i></div></div>
+          <div class="b"><span>{{cousins_11}}</span><div class="t"><i id="bar2" style="background:var(--g-ash)"></i></div></div>
+          <span class="fig-note">{{cousins_12}}</span>
         </div>
         <p class="verdict" id="pverdict"></p>
       </div>
     </div>
   </div>
-  <p>This is why Columbia geneticist Itsik Pe'er could say that among Ashkenazi Jews &ldquo;everyone is a 30th cousin.&rdquo; On paper, any two share ancestors from the founding group. In the DNA, the overlap from all those shared ancestors adds up to about what two real fourth or fifth cousins share.</p>
-  <p>The same holds inside the other communities. A 2010 study of seven groups, from Iranian and Iraqi to Italian, Greek, Turkish, Syrian and Ashkenazi Jews, found that members of each share DNA like fourth or fifth cousins, about ten times more than two strangers on a New York street. It also found that Ashkenazi and Sephardi Jews are closer to each other than their thousand years apart would suggest.</p>
+  <p>{{cousins_13}}</p>
+  <p>{{cousins_14}}</p>
 </section>
 
 <section class="read col" id="fixes">
-  <div class="head"><span class="lab">Fact check</span><h2>Where the popular story slips</h2></div>
-  <p>The usual telling goes: the Black Death pogroms drove a few hundred survivors east to Poland, where clean hands and kosher kitchens let them multiply into millions. Parts of that hold up. Parts do not.</p>
+  <div class="head"><span class="lab">{{fixes_1}}</span><h2>{{fixes_2}}</h2></div>
+  <p>{{fixes_3}}</p>
   <div class="fixes">
-    <div class="fix"><span class="lab">The number</span><h3>350 is not a headcount</h3><p>It is an effective population size: the size of an idealized population that would leave the same genetic trace. Real populations are always larger than their effective size, often several times larger. Nobody counted 350 people walking to Poland.</p></div>
-    <div class="fix"><span class="lab">The timing</span><h3>It came before the plague</h3><p>In 2022 researchers read DNA from 33 people buried in the medieval Jewish cemetery of Erfurt. They already carried the founder signature: a third shared one maternal lineage and eight carried disease variants known in Ashkenazi Jews today. The founder event predates the 14th century.</p></div>
-    <div class="fix"><span class="lab">The mothers</span><h3>Four women, 40 percent</h3><p>Four maternal lineages account for about 40% of Ashkenazi Jews, not most of them. Where those four women came from is disputed. The 2006 study that found them argued for the Near East. A 2013 study argued for prehistoric Europe, which would point to local women joining the community.</p></div>
-    <div class="fix"><span class="lab">The cousins</span><h3>Fourth cousins in DNA only</h3><p>Two random Ashkenazi Jews are not literally fourth cousins. They share as much DNA as fourth or fifth cousins would, spread over many distant shared ancestors. The founders themselves were mixed, roughly half Middle Eastern and half European in ancestry.</p></div>
-    <div class="fix"><span class="lab">The growth</span><h3>Hygiene is a guess</h3><p>Hand-washing, ritual baths and quick burial are a popular explanation for the boom in Poland. There is no demographic record that tests it. Historians give at least equal weight to early marriage, communal welfare and a protected economic role.</p></div>
-    <div class="fix"><span class="lab">The ancient peak</span><h3>Five million is the high end</h3><p>The first-century figures on this map follow Botticini and Eckstein, who use 5 to 5.5 million. Archaeologists who estimate from settlement remains argue Roman Judea could not have fed 2.5 million people. If they are right, the ancient circles should be much smaller and the later shrinking less dramatic.</p></div>
+    <div class="fix"><span class="lab">{{fixes_4}}</span><h3>{{fixes_5}}</h3><p>{{fixes_6}}</p></div>
+    <div class="fix"><span class="lab">{{fixes_7}}</span><h3>{{fixes_8}}</h3><p>{{fixes_9}}</p></div>
+    <div class="fix"><span class="lab">{{fixes_10}}</span><h3>{{fixes_11}}</h3><p>{{fixes_12}}</p></div>
+    <div class="fix"><span class="lab">{{fixes_13}}</span><h3>{{fixes_14}}</h3><p>{{fixes_15}}</p></div>
+    <div class="fix"><span class="lab">{{fixes_16}}</span><h3>{{fixes_17}}</h3><p>{{fixes_18}}</p></div>
+    <div class="fix"><span class="lab">{{fixes_19}}</span><h3>{{fixes_20}}</h3><p>{{fixes_21}}</p></div>
   </div>
 </section>
 
 <section class="read col" id="method">
-  <div class="head"><span class="lab">Method</span><h2>How this was built</h2></div>
-  <p>The map holds 36 regions with fixed outlines. Poland, for example, always means its 1921 to 1939 borders, so its circle does not jump when frontiers move. Each region has a population figure at anchor years, split by community. Between anchors the page interpolates along a smooth growth curve.</p>
-  <p>World totals from 1880 onward match the series published by Sergio DellaPergola and the American Jewish Year Book to within about 2%. Regional figures before 1800 are a reconstruction from standard reference estimates, and should be read as orders of magnitude. Converts out of Judaism, including the conversos of Spain and Portugal, are not counted after they convert. The split of Israel's population by origin is rough, because a large and growing share of Israelis have parents from different communities.</p>
-  <p>The 29 communities are the names people use today. In their home countries the count is direct: the Jews of Poland are the Polish community. In countries built by immigration, such as the United States, Israel, France and Argentina, nobody counts Litvaks or Galicians separately. Those shares are estimated from where the immigrants came from, and are the softest numbers on the page. The sub-groups of one family are cultural and geographic. Genetically, Polish, Litvak and Hungarian Jews are nearly indistinguishable.</p>
-  <details class="tbl"><summary>Show the numbers as a table</summary><div class="scroll"><table id="dtable"></table></div></details>
+  <div class="head"><span class="lab">{{method_1}}</span><h2>{{method_2}}</h2></div>
+  <p>{{method_3}}</p>
+  <p>{{method_4}}</p>
+  <p>{{method_5}}</p>
+  <details class="tbl"><summary>{{method_6}}</summary><div class="scroll"><table id="dtable"></table></div></details>
   <ul class="src">
-    <li>Carmi et al., <a href="https://doi.org/10.1038/ncomms5835">Sequencing an Ashkenazi reference panel</a>, Nature Communications, 2014. The bottleneck of about 350, 25 to 32 generations ago.</li>
-    <li>Waldman et al., <a href="https://doi.org/10.1016/j.cell.2022.11.002">Genome-wide data from medieval German Jews</a>, Cell, 2022. The Erfurt cemetery.</li>
-    <li>Atzmon et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3032072">Abraham's Children in the Genome Era</a>, American Journal of Human Genetics, 2010. Seven communities compared.</li>
-    <li>Behar et al., 2006, reported in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1336798">The BMJ</a>. The four founding mothers.</li>
-    <li>Costa et al., <a href="https://link.springer.com/article/10.1038/ncomms3543">A substantial prehistoric European ancestry amongst Ashkenazi maternal lineages</a>, Nature Communications, 2013.</li>
-    <li>Botticini and Eckstein, <a href="https://econ.biu.ac.il/sites/econ/files/seminars/book_summary.pdf">The Chosen Few: How Education Shaped Jewish History, 70&ndash;1492</a>, Princeton, 2012. Population from 65 to 1490.</li>
-    <li>DellaPergola, <a href="https://www.cbs.gov.il/he/Documents/World%20DellaPergola%202024%20complete.pdf">World Jewish Population 2024</a>, American Jewish Year Book. Modern figures by country.</li>
-    <li>Jewish Virtual Library, <a href="https://www.jewishvirtuallibrary.org/jsource/Judaism/jewpop.html">Jewish Population of the World</a>. World totals, 1880 to today.</li>
-    <li>Coastlines and borders: Natural Earth. Borders shown are modern, for orientation only.</li>
+    <li>{{method_7}}</li>
+    <li>{{method_8}}</li>
+    <li>{{method_9}}</li>
+    <li>{{method_10}}</li>
+    <li>{{method_11}}</li>
+    <li>{{method_12}}</li>
+    <li>{{method_13}}</li>
+    <li>{{method_14}}</li>
+    <li>{{method_15}}</li>
   </ul>
 </section>
 </main>
-<footer><div class="col">Estimates, not a census. Corrections welcome.</div></footer>
+<footer><div class="col">{{foot_1}}</div></footer>
 
 <script>
 /*DATA*/

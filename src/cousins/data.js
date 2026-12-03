@@ -3,15 +3,15 @@
    Negative years are BCE. Regions use fixed outlines over time (Poland = its 1921-39 borders, and so on). */
 const ATLAS = (function () {
   const GROUPS = [
-    { id: 'isr', name: 'Judean / Levantine', note: 'Israelites, Judeans and the Jews who stayed in the Levant', color: '#c98500' },
-    { id: 'miz', name: 'Mizrahi', note: 'The Babylonian and Persian line: Iraq, Iran, Bukhara, the Caucasus', color: '#d95926' },
-    { id: 'yem', name: 'Yemenite', note: 'South Arabia, isolated for about 1,500 years', color: '#d55181' },
-    { id: 'med', name: 'Greco-Roman diaspora', note: 'Hellenistic and Roman communities; today the Italkim and Romaniotes', color: '#199e70' },
-    { id: 'sef', name: 'Sephardi', note: 'Iberia, then the Ottoman lands and the Atlantic ports', color: '#008300' },
-    { id: 'mag', name: 'North African', note: 'Moroccan, Algerian, Tunisian, Libyan', color: '#e66767' },
-    { id: 'ash', name: 'Ashkenazi', note: 'The Rhineland, then Eastern Europe, then everywhere', color: '#3987e5' },
-    { id: 'eth', name: 'Ethiopian', note: 'Beta Israel', color: '#9085e9' },
-    { id: 'ind', name: 'Indian', note: 'Bene Israel and Cochin Jews', color: '#8a93a8' }
+    { id: 'isr', name: 'Judean / Levantine', note: 'Israelites, Judeans and the Jews who stayed in the Levant', name_he: 'יהודה וארץ ישראל', note_he: 'בני ישראל, בני יהודה והיהודים שנשארו בארץ', color: '#c98500' },
+    { id: 'miz', name: 'Mizrahi', note: 'The Babylonian and Persian line: Iraq, Iran, Bukhara, the Caucasus', name_he: 'מזרחים', note_he: 'הענף הבבלי והפרסי: עיראק, איראן, בוכרה, הקווקז', color: '#d95926' },
+    { id: 'yem', name: 'Yemenite', note: 'South Arabia, isolated for about 1,500 years', name_he: 'תימנים', note_he: 'דרום חצי האי ערב, מבודדים כ-1,500 שנה', color: '#d55181' },
+    { id: 'med', name: 'Greco-Roman diaspora', note: 'Hellenistic and Roman communities; today the Italkim and Romaniotes', name_he: 'תפוצה יוונית-רומית', note_he: 'הקהילות ההלניסטיות והרומיות. היום: האיטלקים והרומניוטים', color: '#199e70' },
+    { id: 'sef', name: 'Sephardi', note: 'Iberia, then the Ottoman lands and the Atlantic ports', name_he: 'ספרדים', note_he: 'חצי האי האיברי, אחר כך ארצות העות׳מאנים ונמלי האוקיינוס האטלנטי', color: '#008300' },
+    { id: 'mag', name: 'North African', note: 'Moroccan, Algerian, Tunisian, Libyan', name_he: 'צפון אפריקאים', note_he: 'מרוקו, אלג׳יריה, תוניסיה, לוב', color: '#e66767' },
+    { id: 'ash', name: 'Ashkenazi', note: 'The Rhineland, then Eastern Europe, then everywhere', name_he: 'אשכנזים', note_he: 'ארץ הריין, אחר כך מזרח אירופה, ואחר כך כל העולם', color: '#3987e5' },
+    { id: 'eth', name: 'Ethiopian', note: 'Beta Israel', name_he: 'יוצאי אתיופיה', note_he: 'ביתא ישראל', color: '#9085e9' },
+    { id: 'ind', name: 'Indian', note: 'Bene Israel and Cochin Jews', name_he: 'יוצאי הודו', note_he: 'בני ישראל ויהודי קוצ׳ין', color: '#8a93a8' }
   ];
 
   /* helper: split a total series by share tables (shares interpolated linearly, then normalised) */
@@ -36,35 +36,35 @@ const ATLAS = (function () {
 
   /* ---------- Communities: the names people use today, grouped under the color families above ---------- */
   const COMMUNITIES = [
-    { id: 'jud', fam: 'isr', name: 'Judean / Levantine', bio: 'The people of the kingdoms of Israel and Judah, and the Jews who stayed in the Levant after the revolts against Rome. By the Middle Ages they were a small Arabic-speaking community, later absorbed by Sephardi arrivals.' },
-    { id: 'irq', fam: 'miz', name: 'Iraqi', bio: 'Descendants of the Judeans exiled to Babylon in 586 BCE. For about a thousand years this was the center of the Jewish world and the home of the Babylonian Talmud. Almost the whole community left for Israel in 1950 to 1952.' },
-    { id: 'kur', fam: 'miz', name: 'Kurdish', bio: 'Aramaic-speaking Jews of the mountains of northern Iraq. They are counted here as a share of the Iraq circle. Nearly all moved to Israel in the early 1950s.' },
-    { id: 'per', fam: 'miz', name: 'Persian', bio: 'Jews of Iran since the Persian Empire, the setting of the Book of Esther. Most left after the 1979 revolution, many for Los Angeles and Israel. About 9,000 remain.' },
-    { id: 'buk', fam: 'miz', name: 'Bukharan', bio: 'Persian-speaking Jews of Bukhara, Samarkand and Tashkent on the Silk Road. Almost all left when the Soviet Union fell, mainly for Israel and New York.' },
-    { id: 'geo', fam: 'miz', name: 'Georgian', bio: 'Jews of Georgia, by their own tradition there since the Babylonian exile. Most left for Israel in the 1970s and 1990s.' },
-    { id: 'mtn', fam: 'miz', name: 'Mountain Jews', bio: 'Jews of Dagestan and Azerbaijan in the eastern Caucasus, speakers of a Persian language called Judeo-Tat. Today most live in Israel, Russia and Azerbaijan.' },
-    { id: 'yem', fam: 'yem', name: 'Yemenite', bio: 'Jews of Yemen, present by the time of the Himyarite kingdom, whose kings adopted Judaism around 380 CE. Isolated for centuries, then flown to Israel in 1949 and 1950.' },
-    { id: 'hel', fam: 'med', name: 'Hellenistic', bio: 'Greek-speaking Jews of Alexandria, Cyrene and the eastern Mediterranean. This was the largest diaspora of antiquity. It was broken by the failed revolt of 115 to 117 CE.' },
-    { id: 'rmn', fam: 'med', name: 'Romaniote', bio: 'Greek-speaking Jews of the Byzantine world, in Greece and Asia Minor for about 2,000 years. Most were absorbed by Sephardi exiles after 1492, and the Holocaust destroyed most of the rest.' },
-    { id: 'ita', fam: 'med', name: 'Italian', bio: 'Italkim: Jews of Rome and Italy since the second century BCE, one of the oldest continuous communities in Europe. They are neither Ashkenazi nor Sephardi. Roman-era Jews of Spain, Gaul and the Rhine are counted with them.' },
-    { id: 'spa', fam: 'sef', name: 'Spanish-Portuguese', bio: 'Jews of Spain and Portugal, and after 1492 the exiles who kept that identity in Amsterdam, London, Livorno, North Africa and the Americas.' },
-    { id: 'tur', fam: 'sef', name: 'Turkish', bio: 'Sephardi exiles taken in by the Ottoman Empire after 1492. In Istanbul and Izmir they kept their Spanish, known as Ladino, for 500 years.' },
-    { id: 'bal', fam: 'sef', name: 'Greek & Balkan', bio: 'Sephardi Jews of Salonika, Sarajevo and Sofia. Salonika was for centuries a city where Jews were the largest group. Most of Greece’s Jews were murdered in the Holocaust. Bulgaria’s survived and left for Israel.' },
-    { id: 'syr', fam: 'sef', name: 'Syrian', bio: 'Jews of Aleppo and Damascus: an ancient local community joined by Sephardi exiles after 1492. Today they are centered in Brooklyn, Mexico City, Panama and Israel.' },
-    { id: 'egy', fam: 'sef', name: 'Egyptian', bio: 'A community rebuilt in the 19th century in Cairo and Alexandria by Jews from all around the Mediterranean. It left almost entirely between 1948 and 1967.' },
-    { id: 'mor', fam: 'mag', name: 'Moroccan', bio: 'The largest Jewish community of the Muslim world in the 20th century: old local communities joined by exiles from Spain. Most moved to Israel, France and Canada between 1948 and 1970.' },
-    { id: 'alg', fam: 'mag', name: 'Algerian', bio: 'Jews of Algeria became French citizens in 1870. At independence in 1962 almost all of them left for France within months.' },
-    { id: 'tun', fam: 'mag', name: 'Tunisian', bio: 'From Roman Carthage to the scholars of Kairouan and the island of Djerba, where a small community still lives. Most left for Israel and France after 1948.' },
-    { id: 'lib', fam: 'mag', name: 'Libyan', bio: 'Jews of Tripoli and Benghazi, successors to the ancient community of Cyrene. Most left for Israel between 1949 and 1951, and the last after 1967.' },
-    { id: 'ger', fam: 'ash', name: 'German (Yekke)', bio: 'The first Ashkenazim: Jews of the Rhineland and northern France from about the 10th century, and later the German-speaking Jews of Central Europe. On this map that means Germany, Alsace, the Low Countries, Bohemia and Austria.' },
-    { id: 'pol', fam: 'ash', name: 'Polish', bio: 'From a few thousand medieval migrants to 3.3 million in 1939, the largest Jewish community in Europe. Galicia is included. About nine in ten were murdered in the Holocaust.' },
-    { id: 'lit', fam: 'ash', name: 'Litvak', bio: 'Jews of Lithuania, Latvia and Belarus, known for their yeshivas and their own Yiddish dialect. Mass emigration took them to the United States, South Africa and Israel.' },
-    { id: 'ukr', fam: 'ash', name: 'Ukrainian', bio: 'Jews of Ukraine: the birthplace of Hasidism, the target of the pogroms of 1648, 1881 and 1919, and the source of a large part of American Jewry.' },
-    { id: 'hun', fam: 'ash', name: 'Hungarian', bio: 'Jews of Hungary and Slovakia. Most of those outside Budapest were deported to Auschwitz in the spring of 1944. Budapest still has one of the largest Jewish communities in Central Europe.' },
-    { id: 'rom', fam: 'ash', name: 'Romanian', bio: 'Jews of Romania, Bessarabia and Bukovina. About half survived the war, and most of the survivors left for Israel under communism.' },
-    { id: 'rus', fam: 'ash', name: 'Russian', bio: 'Before 1917 Jews were mostly barred from Russia proper. The community grew from migrants out of Belarus and Ukraine in Soviet times. About a million Soviet Jews left after 1989.' },
-    { id: 'eth', fam: 'eth', name: 'Ethiopian', bio: 'Beta Israel of the Ethiopian highlands. Their early history is debated, and the early numbers here are guesses. Most were flown to Israel in 1984 and 1991.' },
-    { id: 'ind', fam: 'ind', name: 'Indian', bio: 'Bene Israel of the Konkan coast and the Jews of Cochin, joined later by traders from Baghdad. Most moved to Israel after 1948.' }
+    { id: 'jud', fam: 'isr', name: 'Judean / Levantine', bio: 'The people of the kingdoms of Israel and Judah, and the Jews who stayed in the Levant after the revolts against Rome. By the Middle Ages they were a small Arabic-speaking community, later absorbed by Sephardi arrivals.', name_he: 'יהודה וארץ ישראל', bio_he: 'בני ממלכות ישראל ויהודה, והיהודים שנשארו בארץ אחרי המרידות ברומא. בימי הביניים הם היו קהילה קטנה דוברת ערבית, שנבלעה מאוחר יותר בין המגיעים מספרד.' },
+    { id: 'irq', fam: 'miz', name: 'Iraqi', bio: 'Descendants of the Judeans exiled to Babylon in 586 BCE. For about a thousand years this was the center of the Jewish world and the home of the Babylonian Talmud. Almost the whole community left for Israel in 1950 to 1952.', name_he: 'עיראקים', bio_he: 'צאצאי בני יהודה שהוגלו לבבל ב-586 לפנה״ס. במשך כאלף שנה זה היה מרכז העולם היהודי, וכאן נכתב התלמוד הבבלי. כמעט כל הקהילה עלתה לישראל בין 1950 ל-1952.' },
+    { id: 'kur', fam: 'miz', name: 'Kurdish', bio: 'Aramaic-speaking Jews of the mountains of northern Iraq. They are counted here as a share of the Iraq circle. Nearly all moved to Israel in the early 1950s.', name_he: 'כורדים', bio_he: 'יהודים דוברי ארמית מההרים של צפון עיראק. כאן הם נספרים כחלק מהעיגול של עיראק. כמעט כולם עלו לישראל בתחילת שנות ה-50.' },
+    { id: 'per', fam: 'miz', name: 'Persian', bio: 'Jews of Iran since the Persian Empire, the setting of the Book of Esther. Most left after the 1979 revolution, many for Los Angeles and Israel. About 9,000 remain.', name_he: 'פרסים', bio_he: 'יהודי איראן מאז ימי האימפריה הפרסית, שבה מתרחשת מגילת אסתר. רובם עזבו אחרי המהפכה של 1979, רבים ללוס אנג׳לס ולישראל. נשארו כ-9,000.' },
+    { id: 'buk', fam: 'miz', name: 'Bukharan', bio: 'Persian-speaking Jews of Bukhara, Samarkand and Tashkent on the Silk Road. Almost all left when the Soviet Union fell, mainly for Israel and New York.', name_he: 'בוכרים', bio_he: 'יהודים דוברי פרסית מבוכרה, סמרקנד וטשקנט שעל דרך המשי. כמעט כולם עזבו כשברית המועצות התפרקה, בעיקר לישראל ולניו יורק.' },
+    { id: 'geo', fam: 'miz', name: 'Georgian', bio: 'Jews of Georgia, by their own tradition there since the Babylonian exile. Most left for Israel in the 1970s and 1990s.', name_he: 'גרוזינים', bio_he: 'יהודי גאורגיה, שלפי המסורת שלהם חיים שם מאז גלות בבל. רובם עלו לישראל בשנות ה-70 וה-90.' },
+    { id: 'mtn', fam: 'miz', name: 'Mountain Jews', bio: 'Jews of Dagestan and Azerbaijan in the eastern Caucasus, speakers of a Persian language called Judeo-Tat. Today most live in Israel, Russia and Azerbaijan.', name_he: 'יהודי ההרים', bio_he: 'יהודי דגסטן ואזרבייג׳ן במזרח הקווקז, דוברי שפה פרסית שנקראת ג׳והורי. היום רובם חיים בישראל, ברוסיה ובאזרבייג׳ן.' },
+    { id: 'yem', fam: 'yem', name: 'Yemenite', bio: 'Jews of Yemen, present by the time of the Himyarite kingdom, whose kings adopted Judaism around 380 CE. Isolated for centuries, then flown to Israel in 1949 and 1950.', name_he: 'תימנים', bio_he: 'יהודי תימן, שחיו שם כבר בימי ממלכת חמיר, שמלכיה קיבלו את היהדות בסביבות 380 לספירה. הם היו מבודדים מאות שנים, ואז הוטסו לישראל ב-1949 וב-1950.' },
+    { id: 'hel', fam: 'med', name: 'Hellenistic', bio: 'Greek-speaking Jews of Alexandria, Cyrene and the eastern Mediterranean. This was the largest diaspora of antiquity. It was broken by the failed revolt of 115 to 117 CE.', name_he: 'הלניסטים', bio_he: 'יהודים דוברי יוונית באלכסנדריה, בקירני ובמזרח הים התיכון. זו הייתה התפוצה הגדולה ביותר בעת העתיקה. היא נשברה במרד שנכשל, בין 115 ל-117 לספירה.' },
+    { id: 'rmn', fam: 'med', name: 'Romaniote', bio: 'Greek-speaking Jews of the Byzantine world, in Greece and Asia Minor for about 2,000 years. Most were absorbed by Sephardi exiles after 1492, and the Holocaust destroyed most of the rest.', name_he: 'רומניוטים', bio_he: 'יהודים דוברי יוונית בעולם הביזנטי, ביוון ובאסיה הקטנה, כ-2,000 שנה. רובם נבלעו בין מגורשי ספרד אחרי 1492, והשואה השמידה את רוב הנותרים.' },
+    { id: 'ita', fam: 'med', name: 'Italian', bio: 'Italkim: Jews of Rome and Italy since the second century BCE, one of the oldest continuous communities in Europe. They are neither Ashkenazi nor Sephardi. Roman-era Jews of Spain, Gaul and the Rhine are counted with them.', name_he: 'איטלקים', bio_he: 'יהודי רומא ואיטליה מאז המאה השנייה לפנה״ס, מהקהילות הרציפות העתיקות באירופה. הם לא אשכנזים ולא ספרדים. יהודי ספרד, גאליה והריין בתקופה הרומית נספרים איתם.' },
+    { id: 'spa', fam: 'sef', name: 'Spanish-Portuguese', bio: 'Jews of Spain and Portugal, and after 1492 the exiles who kept that identity in Amsterdam, London, Livorno, North Africa and the Americas.', name_he: 'ספרדים-פורטוגזים', bio_he: 'יהודי ספרד ופורטוגל, ואחרי 1492 המגורשים ששמרו על הזהות הזאת באמסטרדם, בלונדון, בליבורנו, בצפון אפריקה וביבשת אמריקה.' },
+    { id: 'tur', fam: 'sef', name: 'Turkish', bio: 'Sephardi exiles taken in by the Ottoman Empire after 1492. In Istanbul and Izmir they kept their Spanish, known as Ladino, for 500 years.', name_he: 'טורקים', bio_he: 'מגורשי ספרד שהאימפריה העות׳מאנית קלטה אחרי 1492. באיסטנבול ובאיזמיר הם שמרו 500 שנה על הספרדית שלהם, הלדינו.' },
+    { id: 'bal', fam: 'sef', name: 'Greek & Balkan', bio: 'Sephardi Jews of Salonika, Sarajevo and Sofia. Salonika was for centuries a city where Jews were the largest group. Most of Greece’s Jews were murdered in the Holocaust. Bulgaria’s survived and left for Israel.', name_he: 'יוון והבלקן', bio_he: 'יהודים ספרדים בסלוניקי, בסרייבו ובסופיה. במשך מאות שנים היהודים היו הקבוצה הגדולה בסלוניקי. רוב יהודי יוון נרצחו בשואה. יהודי בולגריה ניצלו ועלו לישראל.' },
+    { id: 'syr', fam: 'sef', name: 'Syrian', bio: 'Jews of Aleppo and Damascus: an ancient local community joined by Sephardi exiles after 1492. Today they are centered in Brooklyn, Mexico City, Panama and Israel.', name_he: 'סורים', bio_he: 'יהודי חלב ודמשק: קהילה מקומית עתיקה שאליה הצטרפו מגורשי ספרד אחרי 1492. היום המרכזים שלה בברוקלין, במקסיקו סיטי, בפנמה ובישראל.' },
+    { id: 'egy', fam: 'sef', name: 'Egyptian', bio: 'A community rebuilt in the 19th century in Cairo and Alexandria by Jews from all around the Mediterranean. It left almost entirely between 1948 and 1967.', name_he: 'יוצאי מצרים', bio_he: 'קהילה שנבנתה מחדש במאה ה-19 בקהיר ובאלכסנדריה, בידי יהודים מכל אגן הים התיכון. כמעט כולה עזבה בין 1948 ל-1967.' },
+    { id: 'mor', fam: 'mag', name: 'Moroccan', bio: 'The largest Jewish community of the Muslim world in the 20th century: old local communities joined by exiles from Spain. Most moved to Israel, France and Canada between 1948 and 1970.', name_he: 'מרוקאים', bio_he: 'הקהילה היהודית הגדולה בעולם המוסלמי במאה ה-20: קהילות מקומיות ותיקות שאליהן הצטרפו מגורשי ספרד. רובם עברו לישראל, לצרפת ולקנדה בין 1948 ל-1970.' },
+    { id: 'alg', fam: 'mag', name: 'Algerian', bio: 'Jews of Algeria became French citizens in 1870. At independence in 1962 almost all of them left for France within months.', name_he: 'אלג׳יראים', bio_he: 'יהודי אלג׳יריה קיבלו אזרחות צרפתית ב-1870. עם העצמאות ב-1962 כמעט כולם עברו לצרפת בתוך חודשים.' },
+    { id: 'tun', fam: 'mag', name: 'Tunisian', bio: 'From Roman Carthage to the scholars of Kairouan and the island of Djerba, where a small community still lives. Most left for Israel and France after 1948.', name_he: 'תוניסאים', bio_he: 'מקרתגו הרומית, דרך חכמי קירואן ועד האי ג׳רבה, שבו עדיין חיה קהילה קטנה. רובם עזבו לישראל ולצרפת אחרי 1948.' },
+    { id: 'lib', fam: 'mag', name: 'Libyan', bio: 'Jews of Tripoli and Benghazi, successors to the ancient community of Cyrene. Most left for Israel between 1949 and 1951, and the last after 1967.', name_he: 'לובים', bio_he: 'יהודי טריפולי ובנגזי, ממשיכי הקהילה העתיקה של קירני. רובם עלו לישראל בין 1949 ל-1951, והאחרונים עזבו אחרי 1967.' },
+    { id: 'ger', fam: 'ash', name: 'German (Yekke)', bio: 'The first Ashkenazim: Jews of the Rhineland and northern France from about the 10th century, and later the German-speaking Jews of Central Europe. On this map that means Germany, Alsace, the Low Countries, Bohemia and Austria.', name_he: 'ייקים', bio_he: 'האשכנזים הראשונים: יהודי ארץ הריין וצפון צרפת מהמאה העשירית בערך, ואחר כך יהודי מרכז אירופה דוברי הגרמנית. במפה הזאת זה גרמניה, אלזס, ארצות השפלה, בוהמיה ואוסטריה.' },
+    { id: 'pol', fam: 'ash', name: 'Polish', bio: 'From a few thousand medieval migrants to 3.3 million in 1939, the largest Jewish community in Europe. Galicia is included. About nine in ten were murdered in the Holocaust.', name_he: 'פולנים', bio_he: 'מכמה אלפי מהגרים בימי הביניים ל-3.3 מיליון ב-1939, הקהילה היהודית הגדולה באירופה. גליציה כלולה. כתשעה מכל עשרה נרצחו בשואה.' },
+    { id: 'lit', fam: 'ash', name: 'Litvak', bio: 'Jews of Lithuania, Latvia and Belarus, known for their yeshivas and their own Yiddish dialect. Mass emigration took them to the United States, South Africa and Israel.', name_he: 'ליטאים', bio_he: 'יהודי ליטא, לטביה ובלארוס, הידועים בישיבות שלהם ובניב היידיש שלהם. ההגירה ההמונית לקחה אותם לארצות הברית, לדרום אפריקה ולישראל.' },
+    { id: 'ukr', fam: 'ash', name: 'Ukrainian', bio: 'Jews of Ukraine: the birthplace of Hasidism, the target of the pogroms of 1648, 1881 and 1919, and the source of a large part of American Jewry.', name_he: 'אוקראינים', bio_he: 'יהודי אוקראינה: מקום הולדתה של החסידות, יעד הפרעות של 1648, 1881 ו-1919, ומקור לחלק גדול מיהדות ארצות הברית.' },
+    { id: 'hun', fam: 'ash', name: 'Hungarian', bio: 'Jews of Hungary and Slovakia. Most of those outside Budapest were deported to Auschwitz in the spring of 1944. Budapest still has one of the largest Jewish communities in Central Europe.', name_he: 'הונגרים', bio_he: 'יהודי הונגריה וסלובקיה. רוב היהודים מחוץ לבודפשט גורשו לאושוויץ באביב 1944. בבודפשט עדיין יש אחת הקהילות היהודיות הגדולות במרכז אירופה.' },
+    { id: 'rom', fam: 'ash', name: 'Romanian', bio: 'Jews of Romania, Bessarabia and Bukovina. About half survived the war, and most of the survivors left for Israel under communism.', name_he: 'רומנים', bio_he: 'יהודי רומניה, בסרביה ובוקובינה. כמחציתם שרדו את המלחמה, ורוב השורדים עלו לישראל בתקופה הקומוניסטית.' },
+    { id: 'rus', fam: 'ash', name: 'Russian', bio: 'Before 1917 Jews were mostly barred from Russia proper. The community grew from migrants out of Belarus and Ukraine in Soviet times. About a million Soviet Jews left after 1989.', name_he: 'רוסים', bio_he: 'לפני 1917 נאסר על רוב היהודים לגור ברוסיה עצמה. הקהילה גדלה בתקופה הסובייטית ממהגרים מבלארוס ומאוקראינה. כמיליון יהודים מברית המועצות עזבו אחרי 1989.' },
+    { id: 'eth', fam: 'eth', name: 'Ethiopian', bio: 'Beta Israel of the Ethiopian highlands. Their early history is debated, and the early numbers here are guesses. Most were flown to Israel in 1984 and 1991.', name_he: 'יוצאי אתיופיה', bio_he: 'ביתא ישראל מהרמות של אתיופיה. ההיסטוריה המוקדמת שלהם שנויה במחלוקת, והמספרים המוקדמים כאן הם ניחוש. רובם הוטסו לישראל ב-1984 וב-1991.' },
+    { id: 'ind', fam: 'ind', name: 'Indian', bio: 'Bene Israel of the Konkan coast and the Jews of Cochin, joined later by traders from Baghdad. Most moved to Israel after 1948.', name_he: 'יוצאי הודו', bio_he: 'בני ישראל מחוף קונקן ויהודי קוצ׳ין, שאליהם הצטרפו אחר כך סוחרים מבגדד. רובם עלו לישראל אחרי 1948.' }
   ];
   const FAMILY_BIO = {
     ash: 'All the Ashkenazi communities together. Genetically they are almost one population, descended from the same small founding group. The split into Polish, Litvak, German and the rest is by country and culture.',
@@ -72,6 +72,13 @@ const ATLAS = (function () {
     mag: 'The Jews of Morocco, Algeria, Tunisia and Libya. Geneticists find them a distinct cluster, related to the Sephardim who joined them after 1492.',
     miz: 'The eastern line that begins with the exile to Babylon: Iraq, Kurdistan, Iran, Central Asia and the Caucasus.',
     med: 'The Greek- and Latin-speaking diaspora of the ancient Mediterranean, and its two survivors: the Italian and Romaniote Jews.'
+  };
+  const FAMILY_BIO_HE = {
+    ash: 'כל הקהילות האשכנזיות יחד. מבחינה גנטית הן כמעט אוכלוסייה אחת, צאצאי אותה קבוצת מייסדים קטנה. החלוקה לפולנים, ליטאים, ייקים וכל השאר היא לפי ארץ ותרבות.',
+    sef: 'צאצאי יהדות ספרד והקהילות שהצטרפו אליהם אחרי 1492, מאמסטרדם ועד חלב.',
+    mag: 'יהודי מרוקו, אלג׳יריה, תוניסיה ולוב. גנטיקאים מוצאים בהם קבוצה נפרדת, קרובה לספרדים שהצטרפו אליהם אחרי 1492.',
+    miz: 'הענף המזרחי שמתחיל בגלות בבל: עיראק, כורדיסטן, איראן, מרכז אסיה והקווקז.',
+    med: 'התפוצה דוברת היוונית והלטינית של הים התיכון העתיק, ושני השרידים שלה: יהודי איטליה והרומניוטים.'
   };
 
   /* Which community a family's people in each region belong to.
@@ -119,7 +126,7 @@ const ATLAS = (function () {
   };
 
   const R = [];
-  function reg(id, name, lat, lon, series) { R.push({ id, name, lat, lon, series }); }
+  function reg(id, name, name_he, lat, lon, series) { R.push({ id, name, name_he, lat, lon, series }); }
 
   /* ---------- Levant and Middle East ---------- */
   const israelModern = split(
@@ -135,30 +142,30 @@ const ATLAS = (function () {
       eth: [[1977, 0], [1984, 0.2], [1986, 0.5], [1990, 0.6], [1992, 1.0], [2000, 1.7], [2010, 2.1], [2025, 2.3]]
     });
   israelModern.isr = [[-1000, 120], [-750, 450], [-722, 450], [-720, 250], [-701, 240], [-700, 200], [-600, 180], [-587, 150], [-582, 50], [-500, 40], [-400, 60], [-300, 120], [-200, 200], [-100, 600], [1, 1800], [66, 2500], [74, 1800], [131, 1500], [136, 1200], [300, 500], [400, 300], [550, 200], [614, 150], [650, 100], [800, 60], [1000, 30], [1098, 20], [1100, 6], [1170, 5], [1300, 4], [1400, 4], [1500, 4.9]].concat(israelModern.isr.slice(1));
-  reg('israel', 'Land of Israel', 31.8, 35.0, israelModern);
+  reg('israel', 'Land of Israel', 'ארץ ישראל', 31.8, 35.0, israelModern);
 
-  reg('iraq', 'Babylonia / Iraq', 33.0, 44.4, {
+  reg('iraq', 'Babylonia / Iraq', 'בבל / עיראק', 33.0, 44.4, {
     miz: [[-598, 0], [-597, 10], [-580, 20], [-500, 40], [-300, 100], [-100, 300], [1, 500], [66, 700], [150, 800], [300, 850], [500, 800], [650, 650], [800, 700], [900, 750], [1000, 700], [1170, 650], [1250, 500], [1257, 480], [1260, 160], [1300, 130], [1393, 110], [1402, 70], [1500, 70], [1600, 50], [1700, 40], [1800, 40], [1850, 50], [1900, 80], [1920, 90], [1939, 110], [1948, 135], [1950, 125], [1952, 6], [1960, 5], [1970, 2.5], [1980, 0.3], [2003, 0.03], [2010, 0]]
   });
-  reg('iran', 'Persia / Iran', 32.6, 52.5, {
+  reg('iran', 'Persia / Iran', 'פרס / איראן', 32.6, 52.5, {
     miz: [[-539, 0], [-500, 15], [-300, 50], [-100, 120], [66, 300], [300, 300], [500, 280], [650, 200], [1000, 250], [1170, 300], [1219, 280], [1260, 120], [1300, 100], [1400, 80], [1500, 100], [1600, 90], [1655, 85], [1665, 60], [1700, 60], [1800, 50], [1850, 40], [1900, 50], [1939, 80], [1948, 100], [1953, 80], [1970, 72], [1978, 80], [1986, 28], [1990, 22], [2000, 12], [2010, 10], [2025, 9]]
   });
-  reg('casia', 'Bukhara & Central Asia', 39.8, 65.5, {
+  reg('casia', 'Bukhara & Central Asia', 'בוכרה ומרכז אסיה', 39.8, 65.5, {
     miz: [[400, 0], [500, 5], [900, 20], [1170, 40], [1219, 35], [1230, 10], [1400, 8], [1600, 10], [1800, 12], [1850, 16], [1900, 22], [1939, 35], [1970, 45], [1989, 45], [1995, 15], [2000, 6], [2025, 1.5]],
     ash: [[1860, 0], [1900, 3], [1939, 60], [1941, 65], [1943, 220], [1946, 130], [1959, 110], [1989, 90], [1995, 35], [2000, 15], [2025, 4]]
   });
-  reg('caucasus', 'Georgia & the Caucasus', 41.9, 45.5, {
+  reg('caucasus', 'Georgia & the Caucasus', 'גאורגיה והקווקז', 41.9, 45.5, {
     miz: [[0, 0], [100, 3], [500, 10], [1000, 15], [1500, 15], [1800, 25], [1850, 30], [1900, 45], [1939, 75], [1970, 105], [1979, 85], [1989, 60], [1995, 30], [2000, 20], [2025, 11]],
     ash: [[1820, 0], [1850, 2], [1900, 15], [1939, 60], [1959, 55], [1970, 50], [1989, 30], [1995, 12], [2000, 8], [2025, 2]]
   });
-  reg('syria', 'Syria & Lebanon', 34.6, 37.2, {
+  reg('syria', 'Syria & Lebanon', 'סוריה ולבנון', 34.6, 37.2, {
     isr: [[-300, 0], [-200, 30], [-100, 100], [66, 300], [150, 250], [300, 150], [500, 60], [650, 8], [900, 15], [1170, 15], [1300, 10], [1400, 9], [1402, 6], [1500, 8], [1600, 4], [1700, 0]],
     sef: [[1500, 0], [1550, 6], [1600, 12], [1700, 18], [1800, 25], [1850, 25], [1900, 30], [1939, 30], [1947, 35], [1952, 15], [1960, 13], [1970, 7], [1980, 5], [1991, 4.5], [1995, 0.3], [2010, 0.05], [2025, 0]]
   });
-  reg('yemen', 'Yemen', 15.4, 44.2, {
+  reg('yemen', 'Yemen', 'תימן', 15.4, 44.2, {
     yem: [[100, 0], [200, 5], [400, 30], [525, 40], [650, 30], [1000, 30], [1170, 40], [1500, 30], [1678, 35], [1681, 25], [1800, 40], [1850, 45], [1900, 60], [1914, 55], [1939, 55], [1949, 52], [1951, 4], [1960, 2], [1990, 1.2], [1995, 0.4], [2010, 0.2], [2021, 0.01], [2025, 0]]
   });
-  reg('egypt', 'Egypt', 30.3, 31.0, {
+  reg('egypt', 'Egypt', 'מצרים', 30.3, 31.0, {
     isr: [[-590, 0], [-580, 5], [-400, 10], [-300, 15], [-200, 0]],
     med: [[-331, 0], [-250, 60], [-100, 300], [1, 600], [66, 800], [115, 800], [118, 60], [300, 40], [415, 30], [650, 15], [800, 0]],
     isr2: null,
@@ -168,53 +175,53 @@ const ATLAS = (function () {
   R[R.length - 1].series.isr = R[R.length - 1].series.isr.concat([[650, 0], [800, 15], [1000, 25], [1170, 30], [1300, 20], [1500, 8], [1600, 3], [1700, 0]]);
   delete R[R.length - 1].series.isr2;
 
-  reg('turkey', 'Asia Minor / Turkey', 39.6, 30.5, {
+  reg('turkey', 'Asia Minor / Turkey', 'אסיה הקטנה / טורקיה', 39.6, 30.5, {
     med: [[-250, 0], [-200, 10], [-100, 80], [66, 200], [150, 180], [300, 120], [500, 60], [650, 25], [1000, 15], [1170, 20], [1300, 12], [1453, 10], [1500, 8], [1600, 5], [1700, 2], [1800, 1], [1900, 0]],
     sef: [[1492, 0], [1493, 12], [1500, 30], [1550, 55], [1600, 65], [1700, 65], [1800, 75], [1850, 85], [1900, 120], [1914, 120], [1927, 80], [1939, 78], [1948, 80], [1950, 45], [1960, 40], [1970, 35], [1980, 23], [1990, 20], [2000, 18], [2010, 17], [2025, 14]]
   });
-  reg('india', 'India', 16.5, 74.5, {
+  reg('india', 'India', 'הודו', 16.5, 74.5, {
     ind: [[900, 0], [1000, 1], [1500, 2], [1700, 5], [1800, 8], [1900, 18], [1948, 28], [1960, 15], [1970, 9], [2000, 5.5], [2025, 4.8]]
   });
 
   /* ---------- Africa ---------- */
-  reg('libya', 'Cyrenaica / Libya', 32.6, 20.5, {
+  reg('libya', 'Cyrenaica / Libya', 'קירנאיקה / לוב', 32.6, 20.5, {
     med: [[-320, 0], [-300, 5], [-100, 40], [66, 100], [115, 100], [118, 5], [300, 5], [650, 0]],
     mag: [[300, 0], [650, 5], [1000, 8], [1500, 5], [1800, 10], [1850, 12], [1900, 20], [1939, 30], [1948, 38], [1952, 4], [1967, 4], [1970, 0.1], [2003, 0]]
   });
-  reg('tunisia', 'Tunisia', 35.6, 10.0, {
+  reg('tunisia', 'Tunisia', 'תוניסיה', 35.6, 10.0, {
     mag: [[-150, 0], [100, 10], [300, 30], [650, 15], [900, 30], [1050, 30], [1100, 15], [1170, 8], [1300, 10], [1500, 12], [1700, 20], [1800, 20], [1850, 25], [1900, 60], [1939, 85], [1948, 105], [1956, 80], [1960, 60], [1967, 20], [1970, 9], [1990, 2], [2025, 1]]
   });
-  reg('algeria', 'Algeria', 36.2, 3.2, {
+  reg('algeria', 'Algeria', 'אלג׳יריה', 36.2, 3.2, {
     mag: [[0, 0], [100, 3], [300, 10], [650, 8], [1000, 15], [1170, 8], [1390, 10], [1500, 14], [1600, 20], [1700, 22], [1800, 25], [1850, 26], [1880, 35], [1900, 57], [1914, 70], [1939, 120], [1948, 140], [1960, 130], [1963, 5], [1970, 1], [2000, 0]],
     sef: [[1390, 0], [1392, 4], [1500, 9], [1600, 6], [1700, 3], [1800, 0]]
   });
-  reg('morocco', 'Morocco', 33.3, -6.3, {
+  reg('morocco', 'Morocco', 'מרוקו', 33.3, -6.3, {
     mag: [[0, 0], [100, 2], [300, 10], [650, 15], [1000, 40], [1147, 40], [1170, 20], [1300, 30], [1490, 40], [1600, 50], [1700, 50], [1800, 70], [1850, 95], [1900, 110], [1939, 200], [1948, 265], [1956, 200], [1960, 160], [1967, 60], [1970, 40], [1980, 17], [1990, 8], [2000, 5.5], [2010, 2.7], [2025, 2]],
     sef: [[1492, 0], [1493, 20], [1600, 25], [1700, 20], [1800, 10], [1850, 5], [1900, 0]]
   });
-  reg('ethiopia', 'Ethiopia', 12.8, 37.6, {
+  reg('ethiopia', 'Ethiopia', 'אתיופיה', 12.8, 37.6, {
     eth: [[1200, 0], [1300, 40], [1600, 100], [1630, 80], [1700, 80], [1800, 80], [1850, 70], [1888, 65], [1900, 50], [1939, 30], [1970, 28], [1984, 25], [1986, 17], [1990, 22], [1991, 22], [1992, 5], [2000, 3], [2010, 2], [2025, 0.1]]
   });
-  reg('safrica', 'South Africa', -28.5, 26.5, {
+  reg('safrica', 'South Africa', 'דרום אפריקה', -28.5, 26.5, {
     ash: [[1820, 0], [1850, 0.5], [1880, 4], [1900, 30], [1914, 50], [1925, 65], [1939, 91], [1950, 105], [1960, 115], [1970, 118], [1980, 118], [1990, 100], [2000, 80], [2010, 70], [2025, 50]]
   });
 
   /* ---------- Mediterranean Europe ---------- */
-  reg('balkans', 'Greece & the Balkans', 41.0, 22.6, {
+  reg('balkans', 'Greece & the Balkans', 'יוון והבלקן', 41.0, 22.6, {
     med: [[-200, 0], [-100, 15], [66, 80], [150, 70], [300, 50], [500, 30], [650, 15], [1000, 15], [1170, 20], [1300, 15], [1450, 12], [1500, 10], [1600, 8], [1800, 8], [1900, 10], [1939, 8], [1941, 8], [1945, 2], [2025, 1]],
     sef: [[1492, 0], [1493, 10], [1500, 30], [1550, 50], [1600, 65], [1700, 70], [1800, 70], [1850, 95], [1900, 150], [1914, 155], [1939, 150], [1941, 150], [1943, 120], [1945, 65], [1948, 60], [1950, 15], [1970, 12], [2000, 9], [2025, 7]],
     ash: [[1780, 0], [1800, 2], [1850, 10], [1900, 35], [1939, 45], [1941, 45], [1945, 10], [1950, 5], [2025, 3]]
   });
-  reg('italy', 'Italy', 42.2, 12.6, {
+  reg('italy', 'Italy', 'איטליה', 42.2, 12.6, {
     med: [[-160, 0], [-100, 5], [1, 50], [66, 100], [300, 60], [650, 15], [1000, 30], [1170, 40], [1300, 50], [1490, 70], [1493, 40], [1500, 35], [1600, 15], [1700, 15], [1800, 17], [1900, 20], [1939, 24], [1943, 22], [1945, 15], [1970, 16], [2025, 14]],
     sef: [[1492, 0], [1493, 9], [1500, 10], [1600, 9], [1700, 9], [1800, 10], [1900, 12], [1939, 14], [1945, 9], [1970, 10], [2025, 8]],
     ash: [[1300, 0], [1400, 3], [1500, 5], [1600, 6], [1800, 7], [1900, 8], [1939, 9], [1945, 5], [1970, 6], [2025, 5]]
   });
-  reg('iberia', 'Spain & Portugal', 39.6, -4.2, {
+  reg('iberia', 'Spain & Portugal', 'ספרד ופורטוגל', 39.6, -4.2, {
     med: [[50, 0], [100, 3], [300, 20], [650, 20], [750, 10], [850, 0]],
     sef: [[711, 0], [750, 12], [850, 35], [1000, 60], [1170, 100], [1300, 180], [1390, 250], [1392, 200], [1400, 190], [1491, 250], [1493, 80], [1496, 80], [1498, 0], [1870, 0], [1900, 1], [1939, 6], [1970, 9], [2000, 12.5], [2025, 16]]
   });
-  reg('france', 'France', 47.0, 2.6, {
+  reg('france', 'France', 'צרפת', 47.0, 2.6, {
     med: [[200, 0], [300, 2], [650, 3], [900, 4], [1000, 0]],
     ash: [[880, 0], [900, 2], [1000, 8], [1100, 20], [1200, 40], [1300, 60], [1305, 60], [1307, 3], [1330, 10], [1394, 6], [1396, 3], [1500, 3], [1600, 4], [1700, 8], [1800, 32], [1850, 62], [1880, 72], [1900, 100], [1914, 135], [1939, 290], [1941, 285], [1945, 160], [1950, 205], [1960, 230], [1970, 230], [1980, 225], [1990, 215], [2000, 200], [2010, 185], [2025, 165]],
     sef: [[900, 0], [1000, 5], [1200, 20], [1300, 30], [1310, 14], [1400, 10], [1500, 4], [1502, 3], [1600, 3], [1700, 5], [1800, 8], [1850, 12], [1900, 12], [1939, 30], [1945, 20], [1960, 30], [1970, 30], [2000, 30], [2025, 25]],
@@ -222,64 +229,64 @@ const ATLAS = (function () {
   });
 
   /* ---------- Ashkenaz and its daughters ---------- */
-  reg('germany', 'Rhineland / Germany', 50.6, 9.3, {
+  reg('germany', 'Rhineland / Germany', 'ארץ הריין / גרמניה', 50.6, 9.3, {
     med: [[250, 0], [321, 1], [900, 2], [1000, 0]],
     ash: [[880, 0], [900, 1], [1000, 4], [1095, 20], [1097, 16], [1200, 25], [1300, 40], [1348, 42], [1351, 18], [1400, 22], [1500, 25], [1600, 35], [1700, 60], [1800, 170], [1850, 330], [1880, 500], [1900, 550], [1914, 570], [1925, 564], [1933, 505], [1939, 215], [1941, 165], [1943, 30], [1945, 20], [1950, 30], [1970, 30], [1990, 30], [2000, 92], [2010, 119], [2025, 125]]
   });
-  reg('uk', 'England / Britain', 52.2, -1.2, {
+  reg('uk', 'England / Britain', 'אנגליה / בריטניה', 52.2, -1.2, {
     ash: [[1066, 0], [1100, 2], [1200, 5], [1289, 3], [1291, 0], [1680, 0], [1700, 0.5], [1800, 20], [1850, 32], [1880, 57], [1900, 245], [1914, 295], [1939, 338], [1945, 345], [1950, 412], [1970, 382], [1990, 306], [2000, 288], [2010, 282], [2025, 300]],
     sef: [[1655, 0], [1660, 0.2], [1700, 1], [1800, 3], [1900, 5], [1950, 8], [2000, 9], [2025, 12]]
   });
-  reg('benelux', 'Netherlands & Belgium', 52.0, 4.8, {
+  reg('benelux', 'Netherlands & Belgium', 'הולנד ובלגיה', 52.0, 4.8, {
     sef: [[1590, 0], [1610, 1], [1650, 3], [1700, 4], [1800, 4.5], [1900, 6], [1939, 5], [1941, 5], [1945, 1], [2025, 2]],
     ash: [[1620, 0], [1650, 2], [1700, 7], [1800, 47], [1850, 65], [1900, 110], [1939, 195], [1941, 190], [1944, 70], [1945, 59], [1950, 61], [2000, 58], [2025, 57]]
   });
-  reg('bohemia', 'Bohemia, Moravia & Austria', 49.2, 15.6, {
+  reg('bohemia', 'Bohemia, Moravia & Austria', 'בוהמיה, מורביה ואוסטריה', 49.2, 15.6, {
     ash: [[950, 0], [1000, 1], [1100, 2], [1300, 12], [1400, 15], [1500, 15], [1600, 25], [1700, 55], [1800, 75], [1850, 120], [1880, 220], [1900, 306], [1914, 340], [1925, 340], [1937, 310], [1939, 160], [1941, 140], [1943, 40], [1945, 30], [1950, 25], [1970, 17], [2000, 12], [2025, 14]]
   });
-  reg('hungary', 'Hungary & Slovakia', 47.6, 19.6, {
+  reg('hungary', 'Hungary & Slovakia', 'הונגריה וסלובקיה', 47.6, 19.6, {
     ash: [[1050, 0], [1100, 1], [1300, 3], [1500, 8], [1600, 6], [1700, 10], [1800, 100], [1850, 280], [1880, 500], [1900, 640], [1914, 700], [1925, 700], [1939, 684], [1941, 680], [1944, 560], [1945, 235], [1950, 165], [1960, 100], [1970, 75], [1990, 60], [2000, 52], [2025, 49]]
   });
-  reg('poland', 'Poland', 51.8, 20.6, {
+  reg('poland', 'Poland', 'פולין', 51.8, 20.6, {
     ash: [[1050, 0], [1100, 0.2], [1200, 0.5], [1264, 1], [1300, 2], [1350, 4], [1400, 6], [1500, 20], [1550, 50], [1600, 100], [1648, 170], [1660, 150], [1700, 200], [1764, 430], [1800, 700], [1850, 1350], [1880, 2100], [1900, 2870], [1914, 3100], [1921, 2850], [1931, 3114], [1939, 3300], [1941, 3150], [1942, 2800], [1943, 700], [1944, 350], [1945, 80], [1946, 220], [1948, 100], [1950, 45], [1960, 30], [1967, 25], [1970, 9], [1990, 4], [2025, 4.5]]
   });
-  reg('lita', 'Lithuania, Latvia & Belarus', 54.6, 26.6, {
+  reg('lita', 'Lithuania, Latvia & Belarus', 'ליטא, לטביה ובלארוס', 54.6, 26.6, {
     ash: [[1350, 0], [1388, 0.5], [1400, 1], [1495, 6], [1500, 5], [1600, 25], [1648, 50], [1660, 40], [1700, 70], [1764, 150], [1800, 220], [1850, 450], [1880, 800], [1900, 1000], [1914, 1000], [1925, 660], [1939, 630], [1941, 640], [1942, 330], [1945, 190], [1959, 217], [1970, 214], [1979, 190], [1989, 152], [1995, 60], [2000, 39], [2010, 22], [2025, 15]]
   });
-  reg('ukraine', 'Ukraine', 49.3, 31.0, {
+  reg('ukraine', 'Ukraine', 'אוקראינה', 49.3, 31.0, {
     ash: [[900, 0], [930, 0.3], [1100, 1], [1240, 0.3], [1400, 1], [1500, 4], [1600, 35], [1648, 80], [1660, 40], [1700, 80], [1764, 170], [1800, 300], [1850, 750], [1880, 1350], [1900, 1680], [1914, 1800], [1921, 1500], [1926, 1574], [1939, 1533], [1941, 1550], [1942, 1050], [1945, 780], [1959, 840], [1970, 777], [1979, 634], [1989, 487], [1995, 220], [2000, 100], [2010, 71], [2020, 45], [2025, 32]]
   });
-  reg('romania', 'Romania & Moldova', 46.2, 26.4, {
+  reg('romania', 'Romania & Moldova', 'רומניה ומולדובה', 46.2, 26.4, {
     ash: [[1500, 0], [1600, 2], [1700, 8], [1800, 45], [1850, 250], [1880, 550], [1900, 770], [1914, 800], [1925, 770], [1939, 760], [1941, 750], [1945, 480], [1950, 370], [1956, 240], [1966, 140], [1977, 115], [1989, 85], [1995, 30], [2000, 15], [2025, 10.5]]
   });
-  reg('russia', 'Russia', 56.0, 38.5, {
+  reg('russia', 'Russia', 'רוסיה', 56.0, 38.5, {
     ash: [[1790, 0], [1850, 15], [1880, 70], [1900, 200], [1914, 250], [1926, 590], [1939, 950], [1941, 960], [1945, 850], [1959, 875], [1970, 808], [1979, 701], [1989, 550], [1995, 380], [2000, 290], [2010, 205], [2020, 155], [2025, 125]]
   });
 
   /* ---------- New worlds ---------- */
   const usTot = [[1654, 0.02], [1700, 0.3], [1776, 2], [1820, 3], [1850, 50], [1880, 250], [1900, 1058], [1914, 2930], [1925, 4200], [1939, 4800], [1945, 5000], [1950, 5000], [1960, 5500], [1970, 5400], [1980, 5650], [1990, 5515], [2000, 5600], [2010, 5800], [2020, 6000], [2025, 6300]];
-  reg('usa', 'United States', 39.5, -83.0, split(usTot, {
+  reg('usa', 'United States', 'ארצות הברית', 39.5, -83.0, split(usTot, {
     sef: [[1654, 100], [1776, 60], [1820, 40], [1850, 8], [1900, 1], [1925, 1.2], [1950, 1.6], [2000, 2.8], [2025, 3.2]],
     ash: [[1654, 0], [1776, 40], [1820, 60], [1850, 92], [1900, 99], [1925, 98.8], [1950, 98.2], [1980, 96], [2000, 94], [2025, 92.8]],
     miz: [[1950, 0.2], [1980, 1.2], [2000, 3.2], [2025, 4]]
   }));
-  reg('canada', 'Canada', 48.5, -72.0, {
+  reg('canada', 'Canada', 'קנדה', 48.5, -72.0, {
     ash: [[1760, 0], [1850, 0.5], [1900, 16], [1914, 100], [1925, 130], [1939, 168], [1950, 200], [1960, 251], [1970, 271], [1990, 285], [2000, 336], [2010, 346], [2025, 370]],
     mag: [[1955, 0], [1960, 3], [1970, 15], [1990, 25], [2000, 28], [2025, 30]]
   });
-  reg('mexcar', 'Mexico & the Caribbean', 16.5, -84.0, {
+  reg('mexcar', 'Mexico & the Caribbean', 'מקסיקו והקריביים', 16.5, -84.0, {
     sef: [[1640, 0], [1650, 0.5], [1700, 4], [1800, 6], [1850, 5], [1900, 5], [1925, 15], [1950, 35], [1970, 45], [2000, 40], [2025, 36]],
     ash: [[1890, 0], [1900, 1], [1925, 15], [1939, 30], [1950, 45], [1960, 55], [1970, 50], [2000, 45], [2025, 36]]
   });
-  reg('brazil', 'Brazil', -22.5, -45.5, {
+  reg('brazil', 'Brazil', 'ברזיל', -22.5, -45.5, {
     sef: [[1629, 0], [1645, 1.5], [1654, 0.02], [1800, 0.05], [1850, 0.5], [1900, 2], [1939, 12], [1960, 25], [2000, 24], [2025, 22]],
     ash: [[1880, 0], [1900, 1], [1914, 5], [1925, 22], [1939, 43], [1950, 55], [1960, 75], [1980, 76], [2000, 73], [2025, 68]]
   });
-  reg('cone', 'Argentina, Uruguay & Chile', -34.4, -60.0, {
+  reg('cone', 'Argentina, Uruguay & Chile', 'ארגנטינה, אורוגוואי וצ׳ילה', -34.4, -60.0, {
     ash: [[1860, 0], [1890, 2], [1900, 15], [1914, 102], [1925, 187], [1939, 280], [1950, 340], [1960, 332], [1970, 298], [1980, 255], [1990, 221], [2000, 200], [2010, 184], [2025, 172]],
     sef: [[1880, 0], [1900, 2], [1914, 18], [1925, 33], [1939, 50], [1950, 60], [1960, 58], [1970, 52], [1980, 45], [1990, 39], [2000, 35], [2010, 33], [2025, 31]]
   });
-  reg('australia', 'Australia & New Zealand', -34.5, 148.5, {
+  reg('australia', 'Australia & New Zealand', 'אוסטרליה וניו זילנד', -34.5, 148.5, {
     ash: [[1788, 0], [1800, 0.05], [1850, 2], [1880, 10], [1900, 16], [1939, 27], [1950, 50], [1960, 65], [1970, 70], [1990, 90], [2000, 102], [2010, 112], [2025, 124]]
   });
 
@@ -287,57 +294,83 @@ const ATLAS = (function () {
   /* cam = [lonWest, lonEast, latSouth, latNorth] */
   const CHAPTERS = [
     { id: 'kingdoms', y0: -1000, y1: -722, cam: [29, 41, 28.5, 36], title: 'Two small kingdoms',
-      text: 'The map opens around 1000 BCE in the hill country between the Jordan and the sea. At their height in the 700s BCE, the kingdoms of Israel and Judah together held perhaps 400,000 to 450,000 people. Every circle that appears later traces part of its ancestry back to this one.' },
+      text: 'The map opens around 1000 BCE in the hill country between the Jordan and the sea. At their height in the 700s BCE, the kingdoms of Israel and Judah together held perhaps 400,000 to 450,000 people. Every circle that appears later traces part of its ancestry back to this one.',
+      title_he: 'שתי ממלכות קטנות',
+      text_he: 'המפה נפתחת בסביבות 1000 לפנה״ס, בהרים שבין הירדן לים. בשיאן, במאה השמינית לפנה״ס, היו בממלכות ישראל ויהודה יחד אולי 400 עד 450 אלף איש. לכל עיגול שיופיע אחר כך יש חלק מהשורשים כאן.' },
     { id: 'exile', y0: -722, y1: -539, cam: [27, 53, 26, 39], title: 'Exile to Babylon',
-      text: 'Assyria destroys the northern kingdom in 722 BCE. Babylon takes Jerusalem in 586 BCE and deports its elite to Mesopotamia. Many never return. Their community lasts 2,500 years and becomes the Jews of Iraq and Iran. Geneticists date the split of those two groups from other Jews to about this moment.' },
+      text: 'Assyria destroys the northern kingdom in 722 BCE. Babylon takes Jerusalem in 586 BCE and deports its elite to Mesopotamia. Many never return. Their community lasts 2,500 years and becomes the Jews of Iraq and Iran. Geneticists date the split of those two groups from other Jews to about this moment.',
+      title_he: 'גלות בבל',
+      text_he: 'אשור מחריבה את ממלכת ישראל ב-722 לפנה״ס. בבל כובשת את ירושלים ב-586 לפנה״ס ומגלה את האליטה שלה למסופוטמיה. רבים לא חוזרים. הקהילה שלהם מחזיקה מעמד 2,500 שנה, והופכת ליהודי עיראק ואיראן. גנטיקאים מתארכים את ההיפרדות של שתי הקבוצות האלה משאר היהודים בערך לרגע הזה.' },
     { id: 'hellas', y0: -539, y1: 66, cam: [-8, 58, 23, 47], title: 'A Mediterranean people',
-      text: 'Under Persia, Greece and Rome, Jews settle along the trade routes: Alexandria, Antioch, Asia Minor, Rome. One widely cited estimate puts the first-century total near 5 million, half of it outside Judea. Other scholars think the true figure was far lower. Treat these big circles as an upper bound.' },
+      text: 'Under Persia, Greece and Rome, Jews settle along the trade routes: Alexandria, Antioch, Asia Minor, Rome. One widely cited estimate puts the first-century total near 5 million, half of it outside Judea. Other scholars think the true figure was far lower. Treat these big circles as an upper bound.',
+      title_he: 'עם של הים התיכון',
+      text_he: 'תחת פרס, יוון ורומא, יהודים מתיישבים לאורך דרכי המסחר: אלכסנדריה, אנטיוכיה, אסיה הקטנה, רומא. הערכה אחת, שמצוטטת הרבה, מעמידה את מספרם במאה הראשונה על כ-5 מיליון, חציים מחוץ ליהודה. חוקרים אחרים חושבים שהמספר האמיתי היה נמוך בהרבה. כדאי לקרוא את העיגולים הגדולים האלה כגבול עליון.' },
     { id: 'revolts', y0: 66, y1: 136, cam: [8, 52, 24, 44], title: 'Rome breaks Judea',
-      text: 'Three failed revolts in seventy years. The Temple burns in 70 CE. The diaspora revolt of 115 to 117 ends the great communities of Egypt and Cyrenaica. After Bar Kokhba falls in 135, much of Judea is emptied and the center of Jewish life moves to the Galilee and to Babylonia.' },
+      text: 'Three failed revolts in seventy years. The Temple burns in 70 CE. The diaspora revolt of 115 to 117 ends the great communities of Egypt and Cyrenaica. After Bar Kokhba falls in 135, much of Judea is emptied and the center of Jewish life moves to the Galilee and to Babylonia.',
+      title_he: 'רומא שוברת את יהודה',
+      text_he: 'שלושה מרדות שנכשלו, בתוך שבעים שנה. בית המקדש נשרף ב-70 לספירה. מרד התפוצות של 115 עד 117 מחסל את הקהילות הגדולות של מצרים וקירנאיקה. אחרי נפילת בר כוכבא ב-135 חלק גדול מיהודה מתרוקן, ומרכז החיים היהודיים עובר לגליל ולבבל.' },
     { id: 'shrink', y0: 136, y1: 650, cam: [-10, 62, 12, 48], title: 'The great shrinking',
-      text: 'Between the first and seventh centuries the Jewish world shrinks from about 5 million to about 1.2 million. War and plague explain roughly half of the loss. Economists Botticini and Eckstein argue that much of the rest left quietly, converting instead of paying for the schooling that rabbinic Judaism now required. Babylonia becomes the center, with about three in four of the world’s Jews.' },
+      text: 'Between the first and seventh centuries the Jewish world shrinks from about 5 million to about 1.2 million. War and plague explain roughly half of the loss. Economists Botticini and Eckstein argue that much of the rest left quietly, converting instead of paying for the schooling that rabbinic Judaism now required. Babylonia becomes the center, with about three in four of the world’s Jews.',
+      title_he: 'ההצטמקות הגדולה',
+      text_he: 'בין המאה הראשונה למאה השביעית העולם היהודי מצטמק מכ-5 מיליון לכ-1.2 מיליון. מלחמות ומגפות מסבירות בערך חצי מהירידה. הכלכלנים בוטיצ׳יני ואקשטיין טוענים שחלק גדול מהשאר עזב בשקט: הם המירו את דתם במקום לשלם על החינוך שהיהדות הרבנית דרשה עכשיו. בבל הופכת למרכז, ובה כשלושה מכל ארבעה יהודים בעולם.' },
     { id: 'islam', y0: 650, y1: 1096, cam: [-12, 66, 12, 54], title: 'One empire, two roads',
-      text: 'The Arab conquests put most of the world’s Jews under a single rule. Some follow the conquest west across North Africa into Spain, which they call Sepharad. A much smaller group moves north from Italy and France to the Rhine, which they call Ashkenaz. By 1000 the two families exist. Ashkenaz is a rounding error, a few percent of all Jews.' },
+      text: 'The Arab conquests put most of the world’s Jews under a single rule. Some follow the conquest west across North Africa into Spain, which they call Sepharad. A much smaller group moves north from Italy and France to the Rhine, which they call Ashkenaz. By 1000 the two families exist. Ashkenaz is a rounding error, a few percent of all Jews.',
+      title_he: 'אימפריה אחת, שתי דרכים',
+      text_he: 'הכיבושים הערביים מביאים את רוב יהודי העולם תחת שלטון אחד. חלקם הולכים בעקבות הכיבוש מערבה, לאורך צפון אפריקה ועד חצי האי האיברי, שאותו הם מכנים ספרד. קבוצה קטנה בהרבה עוברת צפונה מאיטליה ומצרפת אל הריין, שאותו הם מכנים אשכנז. עד שנת 1000 שתי המשפחות כבר קיימות. אשכנז היא עדיין זניחה, אחוזים בודדים מכלל היהודים.' },
     { id: 'bottleneck', y0: 1096, y1: 1391, cam: [-11, 40, 34, 58], title: 'The bottleneck',
-      text: 'Ashkenaz stays small and is hit again and again: the Crusade massacres of 1096, expulsion from England in 1290 and from France in 1306, the Black Death pogroms of 1348. In their DNA, today’s Ashkenazi Jews look like the descendants of only about 350 people. Bones from a 14th-century cemetery in Erfurt show that this squeeze had already happened by then.' },
+      text: 'Ashkenaz stays small and is hit again and again: the Crusade massacres of 1096, expulsion from England in 1290 and from France in 1306, the Black Death pogroms of 1348. In their DNA, today’s Ashkenazi Jews look like the descendants of only about 350 people. Bones from a 14th-century cemetery in Erfurt show that this squeeze had already happened by then.',
+      title_he: 'צוואר הבקבוק',
+      text_he: 'אשכנז נשארת קטנה ונפגעת שוב ושוב: הטבח במסע הצלב ב-1096, הגירוש מאנגליה ב-1290 ומצרפת ב-1306, פרעות המוות השחור ב-1348. לפי ה-DNA, האשכנזים של היום נראים כמו צאצאים של כ-350 איש בלבד. עצמות מבית קברות בארפורט מהמאה ה-14 מראות שהצמצום הזה כבר קרה עד אז.' },
     { id: 'sepharad', y0: 1391, y1: 1520, cam: [-12, 46, 28, 54], title: '1492',
-      text: 'Spain’s Jews, the largest community in Europe, must convert or leave. The exiles carry their Spanish to Salonika, Istanbul, Fez and later Amsterdam. In the Ottoman lands they absorb many of the older local communities, and “Sephardi” becomes the name for half the Jewish world. The world total falls below one million, its lowest since antiquity.' },
+      text: 'Spain’s Jews, the largest community in Europe, must convert or leave. The exiles carry their Spanish to Salonika, Istanbul, Fez and later Amsterdam. In the Ottoman lands they absorb many of the older local communities, and “Sephardi” becomes the name for half the Jewish world. The world total falls below one million, its lowest since antiquity.',
+      title_he: '1492',
+      text_he: 'יהודי ספרד, הקהילה הגדולה באירופה, חייבים להתנצר או לעזוב. המגורשים לוקחים את הספרדית שלהם לסלוניקי, לאיסטנבול, לפאס ומאוחר יותר לאמסטרדם. בארצות העות׳מאנים הם בולעים רבות מהקהילות המקומיות הוותיקות, ו״ספרדים״ הופך לשם של חצי מהעולם היהודי. מספר היהודים בעולם יורד מתחת למיליון, הנמוך ביותר מאז העת העתיקה.' },
     { id: 'boom', y0: 1520, y1: 1880, cam: [-12, 50, 30, 62], title: 'The eastern boom',
-      text: 'A few tens of thousands of Jews in Poland-Lithuania around 1500 become 750,000 by the census of 1764 and more than five million under the tsars by 1897. Even the massacres of 1648 are only a dent in the curve. Nobody has fully explained the growth. Early marriage, lower child mortality and a secure economic role on the noble estates are the usual candidates.' },
+      text: 'A few tens of thousands of Jews in Poland-Lithuania around 1500 become 750,000 by the census of 1764 and more than five million under the tsars by 1897. Even the massacres of 1648 are only a dent in the curve. Nobody has fully explained the growth. Early marriage, lower child mortality and a secure economic role on the noble estates are the usual candidates.',
+      title_he: 'הפריחה במזרח',
+      text_he: 'כמה עשרות אלפי יהודים בפולין-ליטא בסביבות 1500 הופכים ל-750 אלף במפקד של 1764, וליותר מחמישה מיליון תחת הצארים עד 1897. אפילו הטבח של 1648 הוא רק שקע קטן בעקומה. איש עוד לא הסביר עד הסוף את הגידול הזה. ההסברים הרגילים: נישואים מוקדמים, פחות תמותת ילדים ומעמד כלכלי בטוח באחוזות האצילים.' },
     { id: 'ocean', y0: 1880, y1: 1939, cam: [-100, 52, 12, 62], title: 'Crossing the ocean',
-      text: 'Pogroms and poverty push more than two million Jews out of the Russian Empire between 1881 and 1924. Most land in New York. Others go to Buenos Aires, Johannesburg, London and Jaffa. In 1939 the world Jewish population reaches its all-time peak, about 16.6 million. About nine in ten are Ashkenazi.' },
+      text: 'Pogroms and poverty push more than two million Jews out of the Russian Empire between 1881 and 1924. Most land in New York. Others go to Buenos Aires, Johannesburg, London and Jaffa. In 1939 the world Jewish population reaches its all-time peak, about 16.6 million. About nine in ten are Ashkenazi.',
+      title_he: 'חציית האוקיינוס',
+      text_he: 'פוגרומים ועוני דוחפים יותר משני מיליון יהודים אל מחוץ לאימפריה הרוסית בין 1881 ל-1924. רובם מגיעים לניו יורק. אחרים לבואנוס איירס, ליוהנסבורג, ללונדון וליפו. ב-1939 מספר היהודים בעולם מגיע לשיא של כל הזמנים, כ-16.6 מיליון. כתשעה מכל עשרה הם אשכנזים.' },
     { id: 'shoah', y0: 1939, y1: 1945, cam: [-6, 46, 36, 60], title: 'The Shoah',
-      text: 'In six years Germany and its collaborators murder about six million Jews, two of every three in Europe. The circle over Poland, 3.3 million people, almost disappears. Sephardi Salonika is destroyed. The world total falls to 11 million.' },
+      text: 'In six years Germany and its collaborators murder about six million Jews, two of every three in Europe. The circle over Poland, 3.3 million people, almost disappears. Sephardi Salonika is destroyed. The world total falls to 11 million.',
+      title_he: 'השואה',
+      text_he: 'בתוך שש שנים גרמניה ומשתפי הפעולה שלה רוצחים כשישה מיליון יהודים, שניים מכל שלושה יהודים באירופה. העיגול של פולין, 3.3 מיליון איש, כמעט נעלם. סלוניקי הספרדית נחרבת. מספר היהודים בעולם יורד ל-11 מיליון.' },
     { id: 'ingather', y0: 1945, y1: 1989, cam: [-20, 62, 8, 58], title: 'Ingathering',
-      text: 'Israel is founded in 1948. Within three years nearly all the Jews of Iraq, Yemen and Libya arrive. Morocco, Tunisia, Algeria, Egypt and later Iran follow, to Israel and to France. About 850,000 Jews leave the Arab and Muslim world. Communities 2,500 years old vanish from the map in a decade.' },
+      text: 'Israel is founded in 1948. Within three years nearly all the Jews of Iraq, Yemen and Libya arrive. Morocco, Tunisia, Algeria, Egypt and later Iran follow, to Israel and to France. About 850,000 Jews leave the Arab and Muslim world. Communities 2,500 years old vanish from the map in a decade.',
+      title_he: 'קיבוץ גלויות',
+      text_he: 'מדינת ישראל קמה ב-1948. בתוך שלוש שנים מגיעים כמעט כל יהודי עיראק, תימן ולוב. אחריהם מרוקו, תוניסיה, אלג׳יריה, מצרים ומאוחר יותר איראן, לישראל ולצרפת. כ-850 אלף יהודים עוזבים את העולם הערבי והמוסלמי. קהילות בנות 2,500 שנה נעלמות מהמפה בתוך עשור.' },
     { id: 'today', y0: 1989, y1: 2025, cam: [-128, 156, -42, 66], title: 'Two centers',
-      text: 'After 1989 about a million Soviet Jews leave, most for Israel. Ethiopian Jews are airlifted out in 1984 and 1991. Today there are about 15.8 million Jews, still fewer than in 1939. About 46% live in Israel and 40% in the United States. In Israel the old communities are marrying each other, and the colors on this map are starting to blur.' }
+      text: 'After 1989 about a million Soviet Jews leave, most for Israel. Ethiopian Jews are airlifted out in 1984 and 1991. Today there are about 15.8 million Jews, still fewer than in 1939. About 46% live in Israel and 40% in the United States. In Israel the old communities are marrying each other, and the colors on this map are starting to blur.',
+      title_he: 'שני מרכזים',
+      text_he: 'אחרי 1989 כמיליון יהודים עוזבים את ברית המועצות, רובם לישראל. יהודי אתיופיה מוטסים לישראל ב-1984 וב-1991. היום יש כ-15.8 מיליון יהודים, עדיין פחות מב-1939. כ-46% חיים בישראל ו-40% בארצות הברית. בישראל הקהילות הוותיקות מתחתנות זו עם זו, והצבעים במפה הזאת מתחילים להיטשטש.' }
   ];
 
   const EVENTS = [
-    { y: -722, lat: 32.28, lon: 35.19, t: 'Samaria falls to Assyria' },
-    { y: -586, lat: 31.78, lon: 35.22, t: 'Jerusalem falls to Babylon' },
-    { y: -539, lat: 32.5, lon: 44.4, t: 'Cyrus allows the return' },
-    { y: -331, lat: 31.2, lon: 29.9, t: 'Alexandria founded' },
-    { y: 70, lat: 31.78, lon: 35.22, t: 'The Temple is destroyed' },
-    { y: 117, lat: 31.2, lon: 29.9, t: 'Diaspora revolt crushed' },
-    { y: 135, lat: 31.73, lon: 35.13, t: 'Bar Kokhba defeated' },
-    { y: 500, lat: 32.0, lon: 44.4, t: 'Babylonian Talmud takes shape' },
-    { y: 711, lat: 37.9, lon: -4.8, t: 'Muslim conquest of Spain' },
-    { y: 1096, lat: 50.0, lon: 8.27, t: 'Rhineland massacres' },
-    { y: 1258, lat: 33.3, lon: 44.4, t: 'Mongols sack Baghdad' },
-    { y: 1290, lat: 51.5, lon: -0.1, t: 'England expels its Jews' },
-    { y: 1306, lat: 48.86, lon: 2.35, t: 'France expels its Jews' },
-    { y: 1348, lat: 48.58, lon: 7.75, t: 'Black Death pogroms' },
-    { y: 1492, lat: 39.86, lon: -4.03, t: 'Spain expels its Jews' },
-    { y: 1648, lat: 49.0, lon: 31.0, t: 'Khmelnytsky uprising' },
-    { y: 1881, lat: 48.5, lon: 32.3, t: 'Pogroms, and the exodus begins' },
-    { y: 1942, lat: 52.63, lon: 22.05, t: 'The death camps' },
-    { y: 1948, lat: 32.08, lon: 34.78, t: 'State of Israel declared' },
-    { y: 1950, lat: 33.3, lon: 44.4, t: 'Iraq’s Jews airlifted out' },
-    { y: 1962, lat: 36.75, lon: 3.06, t: 'Algeria’s Jews leave for France' },
-    { y: 1990, lat: 55.75, lon: 37.6, t: 'The Soviet gates open' },
-    { y: 1991, lat: 9.0, lon: 38.75, t: 'Operation Solomon' }
+    { y: -722, lat: 32.28, lon: 35.19, t: 'Samaria falls to Assyria', t_he: 'שומרון נופלת לאשור' },
+    { y: -586, lat: 31.78, lon: 35.22, t: 'Jerusalem falls to Babylon', t_he: 'ירושלים נופלת לבבל' },
+    { y: -539, lat: 32.5, lon: 44.4, t: 'Cyrus allows the return', t_he: 'כורש מתיר לשוב' },
+    { y: -331, lat: 31.2, lon: 29.9, t: 'Alexandria founded', t_he: 'ייסוד אלכסנדריה' },
+    { y: 70, lat: 31.78, lon: 35.22, t: 'The Temple is destroyed', t_he: 'חורבן בית המקדש' },
+    { y: 117, lat: 31.2, lon: 29.9, t: 'Diaspora revolt crushed', t_he: 'דיכוי מרד התפוצות' },
+    { y: 135, lat: 31.73, lon: 35.13, t: 'Bar Kokhba defeated', t_he: 'תבוסת בר כוכבא' },
+    { y: 500, lat: 32.0, lon: 44.4, t: 'Babylonian Talmud takes shape', t_he: 'התלמוד הבבלי מתגבש' },
+    { y: 711, lat: 37.9, lon: -4.8, t: 'Muslim conquest of Spain', t_he: 'הכיבוש המוסלמי של ספרד' },
+    { y: 1096, lat: 50.0, lon: 8.27, t: 'Rhineland massacres', t_he: 'הטבח בארץ הריין' },
+    { y: 1258, lat: 33.3, lon: 44.4, t: 'Mongols sack Baghdad', t_he: 'המונגולים בוזזים את בגדד' },
+    { y: 1290, lat: 51.5, lon: -0.1, t: 'England expels its Jews', t_he: 'גירוש אנגליה' },
+    { y: 1306, lat: 48.86, lon: 2.35, t: 'France expels its Jews', t_he: 'גירוש צרפת' },
+    { y: 1348, lat: 48.58, lon: 7.75, t: 'Black Death pogroms', t_he: 'פרעות המוות השחור' },
+    { y: 1492, lat: 39.86, lon: -4.03, t: 'Spain expels its Jews', t_he: 'גירוש ספרד' },
+    { y: 1648, lat: 49.0, lon: 31.0, t: 'Khmelnytsky uprising', t_he: 'מרד חמלניצקי' },
+    { y: 1881, lat: 48.5, lon: 32.3, t: 'Pogroms, and the exodus begins', t_he: 'הפוגרומים, וההגירה מתחילה' },
+    { y: 1942, lat: 52.63, lon: 22.05, t: 'The death camps', t_he: 'מחנות ההשמדה' },
+    { y: 1948, lat: 32.08, lon: 34.78, t: 'State of Israel declared', t_he: 'הכרזת המדינה' },
+    { y: 1950, lat: 33.3, lon: 44.4, t: 'Iraq’s Jews airlifted out', t_he: 'יהודי עיראק מוטסים לישראל' },
+    { y: 1962, lat: 36.75, lon: 3.06, t: 'Algeria’s Jews leave for France', t_he: 'יהודי אלג׳יריה עוברים לצרפת' },
+    { y: 1990, lat: 55.75, lon: 37.6, t: 'The Soviet gates open', t_he: 'שערי ברית המועצות נפתחים' },
+    { y: 1991, lat: 9.0, lon: 38.75, t: 'Operation Solomon', t_he: 'מבצע שלמה' }
   ];
 
   /* migration arcs: [fromRegion, toRegion, startYear, endYear, group] */
@@ -396,6 +429,6 @@ const ATLAS = (function () {
   /* timeline warp: [year, position 0..1]. Dense eras get more room, so playback slows there. */
   const WARP = [[-1000, 0], [-600, 0.07], [-330, 0.11], [1, 0.17], [136, 0.225], [650, 0.28], [1000, 0.33], [1492, 0.455], [1800, 0.565], [1880, 0.64], [1939, 0.755], [1945, 0.815], [1952, 0.865], [2025, 1]];
 
-  return { GROUPS, COMMUNITIES, FAMILY_BIO, SPLIT, FLOW_VOL, REGIONS: R, CHAPTERS, EVENTS, FLOWS, WARP, Y0: -1000, Y1: 2025 };
+  return { GROUPS, COMMUNITIES, FAMILY_BIO, FAMILY_BIO_HE, SPLIT, FLOW_VOL, REGIONS: R, CHAPTERS, EVENTS, FLOWS, WARP, Y0: -1000, Y1: 2025 };
 })();
 if (typeof module !== 'undefined') module.exports = ATLAS;
