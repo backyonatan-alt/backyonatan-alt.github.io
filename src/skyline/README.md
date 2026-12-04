@@ -1,0 +1,32 @@
+# Skyline (working notes)
+
+Story idea (Yonatan, 2026-12-04): the tower skyline of Gush Dan and its explosive growth in height.
+Status: data collection. Nothing built, nothing published.
+
+## Sources collected
+
+- `data/wiki_israel_2026-12-04.csv`: English Wikipedia "List of tallest buildings in Israel", read 2026-12-04.
+  Completed buildings 120 m and up (sections Main, Additional) with city, height, floors, year, use,
+  plus under construction 150 m and up (UC). Years for UC rows are expected years, many blank.
+- English Wikipedia "List of tallest buildings in Ramat Gan" (100 m and up, Ramat Gan only) and
+  "List of tallest buildings in Tel Aviv" (older, stale under-construction table). Not saved yet.
+- Skyscraperpage city lists (Ramat Gan cityID=886): floors and year, many years blank, status stale.
+- CTBUH Skyscraper Center: only the top 10 per city is free, the rest needs CVU membership.
+
+## Known conflicts
+
+- Shalom Meir Tower: 120 m, 129 m and 142 m in different Wikipedia tables.
+- Moshe Aviv Tower: 235 m (Wikipedia) vs 244 m (CTBUH).
+- Tallest-building record: Wikipedia Israel list says Shalom Meir 1965-1987, Marganit 1987-1999
+  (138 m with its mast, 17 floors), Azrieli Circular 1999-2001, Moshe Aviv 2001-2017, Sarona 2017-2024, Beyond 2024 on.
+
+## Not reachable from the cloud workspace
+
+Tel Aviv GIS (gisn.tel-aviv.gov.il), the Tel Aviv open data portal, OpenStreetMap Overpass, Wikipedia API.
+Pull these from Yonatan's Mac when it is connected.
+
+## First count (Gush Dan cities, completed, 120 m and up, Wikipedia)
+
+94 towers. By completion year: 1 in 1965-69, 1 in 1985-89, 2 in 1995-99, 19 in 2000-09,
+11 in 2010-14, 23 in 2015-19, 31 in 2020-24, 6 in 2025-26.
+Outside Tel Aviv: 9 before 2015, 31 from 2015.
