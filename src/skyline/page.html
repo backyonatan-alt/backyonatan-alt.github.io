@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@300;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#fff;--ink:#16202a;--mut:#6b7480;--line:#e3e6ea;--sky1:#eaf1f7;--sky2:#fbfcfd;--hi:#e8590c;--old:#97a1ad;--land:#f3f4f6;--hf:"IBM Plex Sans Hebrew",Heebo,Arial,sans-serif}
+:root{--paper:#fff;--ink:#16202a;--mut:#6b7480;--line:#e3e6ea;--sky1:#eaf1f7;--sky2:#fbfcfd;--hi:#e8590c;--old:#7c8794;--land:#f3f4f6;--hf:"IBM Plex Sans Hebrew",Heebo,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif;color-scheme:light}
@@ -96,7 +96,7 @@ button{font-family:inherit;cursor:pointer}
  <h2 class="vt">{{bar_t}}</h2>
  <p class="vs">{{bar_s}}</p>
  <div class="key"><span><i style="background:var(--old)"></i>{{k_tlv}}</span><span><i style="background:var(--hi)"></i>{{k_oth}}</span></div>
- <div class="chart"><svg id="bars" viewBox="0 0 1000 360"></svg></div>
+ <div class="chart" style="position:relative"><svg id="bars" viewBox="0 0 1000 300"></svg><div class="tip" id="tip2"></div></div>
 </div>
 
 <div class="sect prose" style="margin-top:46px">
@@ -139,17 +139,18 @@ const done=D.filter(t=>!t.u&&t.y), uc=D.filter(t=>t.u);
    tx(s,lx,Y(t.h)-8,NARROW&&!(i===0||last)?`${t.y} · ${fmt(t.h)} ${S.m}`:`${fmt(t.h)} ${S.m}`,{'text-anchor':an,'font-size':12})});
 })();
 
-/* ---------- bars by five-year period ---------- */
-(()=>{const s=document.getElementById('bars');s.setAttribute('viewBox',`0 0 ${W} 360`);const bins=[];for(let y=1965;y<=2025;y+=5)bins.push(y);
- const v=bins.map(b=>{const inb=done.filter(t=>t.y>=b&&t.y<(b===2025?2027:b+5));return{b,tlv:inb.filter(t=>t.c==='tlv').length,oth:inb.filter(t=>t.c!=='tlv').length}});
- const mx=Math.max(...v.map(d=>d.tlv+d.oth)),x0=34,x1=W-10,y0=310,y1=30,bw=(x1-x0)/bins.length;
- const Y=n=>y0-n/mx*(y0-y1);
- for(let n=0;n<=mx;n+=10){el('line',{x1:x0,x2:x1,y1:Y(n),y2:Y(n),stroke:'#e3e6ea'},s);tx(s,x0-8,Y(n)+4,n,{'text-anchor':'end','font-size':12,direction:'ltr'})}
- v.forEach((d,i)=>{const x=x0+i*bw+bw*.15,w=bw*.7;
-  el('rect',{x,y:Y(d.tlv),width:w,height:y0-Y(d.tlv),fill:'#97a1ad'},s);
-  el('rect',{x,y:Y(d.tlv+d.oth),width:w,height:Y(d.tlv)-Y(d.tlv+d.oth),fill:'#e8590c'},s);
-  if(d.tlv+d.oth)tx(s,x+w/2,Y(d.tlv+d.oth)-6,d.tlv+d.oth,{'text-anchor':'middle','font-size':12,fill:'#16202a','font-weight':700,direction:'ltr'});
-  if(!NARROW||i%2===0||d.b===2025)tx(s,x+w/2,y0+20,d.b===2025?S.partial:(NARROW?d.b:`${d.b}-${String(d.b+4).slice(2)}`),{'text-anchor':'middle','font-size':11.5,direction:'ltr'})});
+/* ---------- one block per tower, by year finished ---------- */
+(()=>{const s=document.getElementById('bars'),box=s.parentNode,tip=document.getElementById('tip2'),H=NARROW?330:300;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const y0=H-34,x0=8,x1=W-8,Y0=1965,Y1=2026,cw=(x1-x0)/(Y1-Y0+1),bh=NARROW?17:16,X=y=>x0+(y-Y0)*cw;
+ el('line',{x1:x0,x2:x1,y1:y0+1,y2:y0+1,stroke:'#16202a','stroke-width':1.5},s);
+ for(let y=1970;y<=2020;y+=10)tx(s,X(y)+cw/2,y0+20,y,{'text-anchor':'middle','font-size':12,direction:'ltr'});
+ const top={};
+ for(let y=Y0;y<=Y1;y++){const inb=done.filter(t=>t.y===y).sort((a,b)=>(a.c!=='tlv')-(b.c!=='tlv')||b.h-a.h);top[y]=inb.length;
+  inb.forEach((t,i)=>{const r=el('rect',{x:X(y)+cw*.1,y:y0-(i+1)*bh+2,width:cw*.8,height:bh-2,rx:1.5,fill:t.c==='tlv'?'#7c8794':'#e8590c'},s);
+   r.addEventListener('pointerenter',()=>{const b=box.getBoundingClientRect(),q=r.getBoundingClientRect();tip.style.display='block';tip.style.left=Math.max(90,Math.min(b.width-90,q.left+q.width/2-b.left))+'px';tip.style.top=(q.top-b.top)+'px';tip.innerHTML=`<b>${nm(t)}</b><br>${cn(t.c)} · ${fmt(t.h)} ${S.m} · ${t.y}`;r.setAttribute('stroke','#16202a');r.setAttribute('stroke-width',1.5)});
+   r.addEventListener('pointerleave',()=>{tip.style.display='none';r.removeAttribute('stroke')})})}
+ const note=(y,txt,anchor)=>{const yy=y0-top[y]*bh-8;return tx(s,X(y)+(anchor==='start'?0:anchor==='end'?cw*2.5:cw/2),yy-(NARROW?6:4),txt,{'text-anchor':A(anchor),'font-size':12.5,fill:'#16202a','font-weight':700})};
+ {const e=note(1965,S.bar_a1,'start');if(RTL){e.setAttribute('text-anchor','start');e.setAttribute('x',X(1965)+e.getComputedTextLength())}}note(2017,S.bar_a2,NARROW?'end':'middle');
 })();
 
 /* ---------- 3D hero ---------- */

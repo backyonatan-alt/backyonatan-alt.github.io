@@ -2,7 +2,7 @@
  "he": {
   "title": "טיוטה: קו הרקיע של גוש דן",
   "draft": "טיוטה, לא לפרסום",
-  "h1": "העיר שצמחה לגובה",
+  "h1": "34 שנה כמעט כלום. ואז מאה מגדלים",
   "sub": "כל מגדל מעל 120 מטר בגוש דן, במקום שלו על המפה. סובבו, התקרבו, והריצו את השנים.",
   "play": "הפעל",
   "pause": "עצור",
@@ -15,10 +15,9 @@
   "rec_t": "34 שנה אף בניין לא עבר 140 מטר",
   "rec_s": "הבניין הגבוה בגוש דן בכל שנה, בגובה מטרים.",
   "bar_t": "מאז 2015, יותר ממחצית המגדלים החדשים קמו מחוץ לתל אביב",
-  "bar_s": "מגדלים מעל 120 מטר שהושלמו, לפי תקופה של חמש שנים.",
+  "bar_s": "כל ריבוע הוא מגדל מעל 120 מטר, בשנה שבה הושלם. געו בריבוע כדי לראות איזה.",
   "k_tlv": "תל אביב",
   "k_oth": "ערים אחרות בגוש דן",
-  "partial": "2025-26",
   "k_old": "הושלם עד 2014",
   "k_new": "הושלם מ־2015",
   "k_uc": "בבנייה",
@@ -78,12 +77,14 @@
    "מתחם BBC",
    "פתח תקווה",
    "חוף בת ים"
-  ]
+  ],
+  "bar_a1": "מגדל שלום מאיר, לבד 22 שנה",
+  "bar_a2": "13 מגדלים בשנה אחת"
  },
  "en": {
   "title": "Draft: the Gush Dan skyline",
   "draft": "Draft, not for publishing",
-  "h1": "The City That Grew Up",
+  "h1": "Almost Nothing for 34 Years. Then a Hundred Towers",
   "sub": "Every tower over 120 meters in Gush Dan, the Tel Aviv metro area, in its place on the map. Turn it, zoom in, and run the years.",
   "play": "Play",
   "pause": "Pause",
@@ -96,10 +97,9 @@
   "rec_t": "For 34 years, no building passed 140 meters",
   "rec_s": "The tallest building in Gush Dan each year, in meters.",
   "bar_t": "Since 2015, more than half of new towers went up outside Tel Aviv",
-  "bar_s": "Towers over 120 m finished, by five-year period.",
+  "bar_s": "Each block is one tower over 120 m, in the year it was finished. Tap a block to see which.",
   "k_tlv": "Tel Aviv",
   "k_oth": "Other Gush Dan cities",
-  "partial": "2025-26",
   "k_old": "Finished by 2014",
   "k_new": "Finished 2015 on",
   "k_uc": "Under construction",
@@ -159,6 +159,8 @@
    "BBC, Bnei Brak",
    "Petah Tikva",
    "Bat Yam seafront"
-  ]
+  ],
+  "bar_a1": "Shalom Meir Tower, alone for 22 years",
+  "bar_a2": "13 towers in one year"
  }
 }
