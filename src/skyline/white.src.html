@@ -53,13 +53,13 @@ canvas{display:block;width:100%;height:100%}
   <div class="ctrl"><button class="play">▶ הפעל</button><input type="range" min="1960" max="2027" value="2027" aria-label="שנה"></div>
   <div class="views">מבט: <button data-p="sea">מהים</button><button data-p="top">מלמעלה</button><button data-p="ayalon">לאורך איילון</button><button data-p="roth">רוטשילד</button></div>
   <div class="key" id="key"></div>
-  <div class="src">מפה: © תורמי OpenStreetMap. גובה המגדלים מוגדל פי 5 כדי שייראו.</div>
+  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. כדי שייראו, הגובה מוגדל פי 2.6 והרוחב פי 1.6.</div>
  </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const D=/*DATA*/null, MAP=/*MAP*/null, BASE=/*BASE*/null;
+const D=/*DATA*/null, MAP=/*MAP*/null, BASE=/*BASE*/null, FPS=/*FP*/null;
 const CITY={tlv:'תל אביב',rg:'רמת גן',giv:'גבעתיים',bb:'בני ברק',pt:'פתח תקווה',by:'בת ים'};
 const RAMP=[[1999,'עד 1999'],[2009,'2000-09'],[2014,'2010-14'],[2019,'2015-19'],[2099,'מ־2020']];
 const BASEC={page:'#eef1f4',ink:'#1b232c',mut:'#55606c',halo:'#ffffff',ground:'#dfe3e8',land:'#fbfcfd',sea:'#9fc3da',border:'#aeb7c1',M:'#aab3bd',R:'#c3cad2',S:'#d9dee4',W:'#9fc3da',P:'#cfe5c8',B:'#8fc486'};
@@ -68,7 +68,7 @@ const COL={orange:{name:'כתום',old:'#8d97a3',nw:'#e8590c'},blue:{name:'כח�
 const LIGHT={soft:{name:'אור רך',hemi:.62,sun:.42,c:'#ffffff',p:[-70,120,90]},low:{name:'שקיעה מהים',hemi:.66,sun:.5,c:'#ffe0bd',p:[-170,70,25]},noon:{name:'צהריים חדים',hemi:.5,sun:.52,c:'#ffffff',p:[-40,170,60]}};
 const MARK=['מגדל שלום מאיר','מגדל מרגנית','עזריאלי עגול','מגדל משה אביב','מגדל עזריאלי שרונה','מגדל ביונד משרדים'];
 const vis=(t,Y)=>t.u?Y>=2027:(t.y==null?Y>=2027:t.y<=Y);
-const root=document.getElementById('C'),st=root.querySelector('.stage'),cv=root.querySelector('canvas'),NARROW=innerWidth<640,SX=.094,SZ=.111,EX=5;
+const root=document.getElementById('C'),st=root.querySelector('.stage'),cv=root.querySelector('canvas'),NARROW=innerWidth<640,SX=.094,SZ=.111,EX=2.6;
 let ok=true,R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){ok=false;root.querySelector('.drag').textContent='התלת־ממד לא נטען בדפדפן הזה'}
 if(ok){
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -92,23 +92,22 @@ function ribbon(lines,w,y,m){const pos=[],nor=[];for(const l of lines)for(let i=
   ax-=ux*w/2;az-=uz*w/2;bx+=ux*w/2;bz+=uz*w/2;pos.push(ax+nx,y,az+nz,bx+nx,y,bz+nz,bx-nx,y,bz-nz,ax+nx,y,az+nz,bx-nx,y,bz-nz,ax-nx,y,az-nz);for(let k=0;k<6;k++)nor.push(0,1,0)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));const o=new THREE.Mesh(g,m);o.receiveShadow=true;sc.add(o)}
 ribbon(BASE.W,.55,.21,mat('W'));ribbon(BASE.B,.42,.25,mat('B'));ribbon(BASE.S,.22,.22,mat('S'));ribbon(BASE.R,.34,.23,mat('R'));ribbon(BASE.M,.6,.24,mat('M'));
-const box=new THREE.BoxGeometry(1,1,1);box.translate(0,.5,0);const edge=new THREE.EdgesGeometry(box);
-const fc=document.createElement('canvas');fc.width=4;fc.height=32;{const g=fc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,4,32);g.fillStyle='#cfd4da';g.fillRect(0,0,4,7)}
-const hc=document.createElement('canvas');hc.width=hc.height=32;{const g=hc.getContext('2d');g.fillStyle='#ffe9d6';g.fillRect(0,0,32,32);g.strokeStyle='#e8590c';g.lineWidth=7;for(const o of[-32,0,32]){g.beginPath();g.moveTo(o-4,36);g.lineTo(o+36,-4);g.stroke()}}
-const items=D.filter(t=>t.x!=null).map(t=>{const h=(t.h||150)/100*EX,m=new THREE.Mesh(box,new THREE.MeshLambertMaterial());m.position.set(t.x*SX,.18,-t.yy*SZ);m.scale.set(.62,.001,.62);
- const e=new THREE.LineSegments(edge,new THREE.LineBasicMaterial());m.add(e);m.castShadow=true;const tx=new THREE.CanvasTexture(fc);tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,Math.round((t.h||150)/9));tx.magFilter=THREE.NearestFilter;const hx=new THREE.CanvasTexture(hc);hx.wrapS=hx.wrapT=THREE.RepeatWrapping;hx.repeat.set(1,Math.round((t.h||150)/22));m.userData={t,h,s:0,g:0,e,tx,hx};sc.add(m);return m});
+const box=new THREE.BoxGeometry(.56,1,.56);box.translate(0,.5,0);const FK=1.6/100;
+const geo=t=>{const f=FPS[t.en];if(!f)return box;const sh=new THREE.Shape();f.forEach((p,i)=>i?sh.lineTo(p[0]*FK,p[1]*FK):sh.moveTo(p[0]*FK,p[1]*FK));const g=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);return g};
+const items=D.filter(t=>t.x!=null).map(t=>{const h=(t.h||150)/100*EX,m=new THREE.Mesh(geo(t),new THREE.MeshLambertMaterial());m.position.set(t.x*SX,.18,-t.yy*SZ);m.scale.set(1,.001,1);
+ m.castShadow=true;m.userData={t,h,s:0,g:0};sc.add(m);return m});
 const labs=root.querySelector('.labs');
 const LP=[['תל אביב',640,1080],['בת ים',430,120],['רמת גן',1320,540],['גבעתיים',1110,690],['בני ברק',1370,960],['פתח תקווה',1870,960],
  ['איילון',905,640,1],['פארק הירקון',1120,1020,1],['יפו',520,540,1],['הקריה',860,735,1],['הבורסה',1040,850,1],['כביש גהה',1470,820,1],['דרך נמיר',930,1160,1],['כביש 5',1400,1335,1],['ז׳בוטינסקי',1250,905,1],['שדרות רוטשילד',770,690,1]].filter((l,i)=>!NARROW||i<10||i==15);
 const L=LP.map(l=>{const d=document.createElement('div');d.className='lab'+(l[3]?' s':'');d.textContent=l[0];labs.appendChild(d);return{d,v:new THREE.Vector3(l[1]*SX,.3,-l[2]*SZ)}});
 const tags=MARK.map(n=>{const m=items.find(m=>m.userData.t.he===n);if(!m)return null;const t=m.userData.t,d=document.createElement('div');d.className='tag';d.innerHTML=n+'<small>'+(t.y||'')+' · '+Math.round(t.h)+' מ׳</small>';labs.appendChild(d);return{d,m}}).filter(Boolean);
-let fly=null,colK='orange',litK='soft',floors=false;const VIEW={sea:[0,.3,NARROW?120:88,930,760],top:[0,1.25,NARROW?150:110,1000,780],ayalon:[-1.25,.3,NARROW?70:52,940,760],roth:[.9,.42,NARROW?60:42,800,690]};
-let az=.35,elv=.52,rad=NARROW?125:92,auto=true,Y=2027,cur=null;
+let fly=null,colK='orange',litK='soft',floors=false;const VIEW={sea:[0,.28,NARROW?100:72,930,760],top:[0,1.25,NARROW?150:110,1000,780],ayalon:[-1.25,.3,NARROW?52:36,950,770],roth:[.9,.42,NARROW?44:30,800,690]};
+let az=.35,elv=.52,rad=NARROW?105:74,auto=true,Y=2027,cur=null;
 const col=(t,c)=>c.ramp?c.ramp[RAMP.findIndex(r=>(t.y||2030)<=r[0])]:(t.u||t.y==null||t.y>=2015?c.nw:c.old);
 function paint(){const c=COL[colK],l=LIGHT[litK];root.style.setProperty('--acc',c.nw);
  hemi.intensity=l.hemi;sun.intensity=l.sun;sun.color.set(l.c);sun.position.set(T.x+l.p[0],l.p[1],T.z+l.p[2]);
- for(const m of items){const t=m.userData.t,k=col(t,c);m.material.color.set(t.u?'#ffffff':k);m.material.map=t.u?m.userData.hx:floors?m.userData.tx:null;if(t.u){m.material.emissive.set('#ffffff');m.material.emissiveMap=m.userData.hx;m.material.emissiveIntensity=.3}m.material.needsUpdate=true;m.userData.e.visible=!!c.edges&&!t.u;m.userData.e.material.color.set(t.u?k:'#8d97a3')}
- document.getElementById('key').innerHTML=(c.ramp?RAMP.map((r,i)=>`<span><i style="background:${c.ramp[i]}"></i>${r[1]}</span>`).join(''):`<span><i style="background:${c.old};outline:1px solid #aeb7c1"></i>הושלם עד 2014</span><span><i style="background:${c.nw}"></i>הושלם מ־2015</span>`)+`<span><i style="background:repeating-linear-gradient(135deg,${c.nw} 0 3px,#fbe3d0 3px 6px)"></i>בבנייה</span>`;
+ for(const m of items){const t=m.userData.t;m.material.color.set(t.u?'#ffc9a6':col(t,c));if(t.u){m.material.emissive.set('#ffc9a6');m.material.emissiveIntensity=.22}}
+ document.getElementById('key').innerHTML=(c.ramp?RAMP.map((r,i)=>`<span><i style="background:${c.ramp[i]}"></i>${r[1]}</span>`).join(''):`<span><i style="background:${c.old};outline:1px solid #aeb7c1"></i>הושלם עד 2014</span><span><i style="background:${c.nw}"></i>הושלם מ־2015</span>`)+`<span><i style="background:#ffc9a6"></i>בבנייה</span>`;
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.c===colK||b.dataset.l===litK||(!!b.dataset.f&&floors)))}
 for(const p of['page','ink','mut','halo'])root.style.setProperty('--'+p,BASEC[p]);
 sc.background=new THREE.Color(BASEC.page);sc.fog.color.set(BASEC.page);R.shadowMap.enabled=true;

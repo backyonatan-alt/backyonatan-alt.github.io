@@ -7,6 +7,6 @@ open(os.path.join(D, 'options.html'), 'w', encoding='utf-8').write(h); print('wr
 h = rd('options3d.src.html').replace('/*DATA*/null', rd('data.json')).replace('/*MAP*/null', rd('map.json')).replace('/*BASE*/null', rd('basemap.json'))
 assert '—' not in h
 open(os.path.join(D, 'options3d.html'), 'w', encoding='utf-8').write(h); print('wrote options3d.html', len(h) // 1024, 'KB')
-h = rd('white.src.html').replace('/*DATA*/null', rd('data.json')).replace('/*MAP*/null', rd('map.json')).replace('/*BASE*/null', rd('basemap.json'))
+h = rd('white.src.html').replace('/*FP*/null', rd('footprints.json')).replace('/*DATA*/null', rd('data.json')).replace('/*MAP*/null', rd('map.json')).replace('/*BASE*/null', rd('basemap.json'))
 assert '—' not in h
 open(os.path.join(D, 'white.html'), 'w', encoding='utf-8').write(h); print('wrote white.html', len(h) // 1024, 'KB')
