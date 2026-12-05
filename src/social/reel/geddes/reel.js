@@ -26,6 +26,7 @@ const L=FEED?{capTop:70,capF:46,mapTop:330,mapH:1020,tagTop:30}:{capTop:150,capF
 const site=fs.readFileSync(path.join(D,'../../../../geddes/index.html'),'utf8');
 const html=site.replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'')
  .replace('<head>','<head><script>window.__t=1000;window.__raf=[];window.requestAnimationFrame=function(f){window.__raf.push(f);return window.__raf.length};window.cancelAnimationFrame=function(){window.__raf=[]};performance.now=function(){return window.__t};</script>')
+ .replace("(b.kind=='n'?a*.55:a)","(b.kind=='n'?a*.95:a)")   // blocks with no public plot: stronger tint than on the page, so video compression does not turn them grey
  .replace('window.geddesMap={','window.geddesMap={ramp:function(r){BCOL=r;draw()},S:S,')
  .replace('</head>',`<style>${FF}
 html,body{margin:0!important;padding:0!important;width:1080px;height:${H}px;overflow:hidden;background:#fff!important}
