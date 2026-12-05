@@ -44,7 +44,6 @@ canvas{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
-<div class="tabs" id="tabs"></div>
 
 <section id="C">
  <div class="head"><h1>העיר שצמחה לגובה</h1><p class="sub">כל מגדל מעל 120 מטר בגוש דן, במקום שלו על המפה. סובבו, התקרבו, והריצו את השנים.</p></div>
@@ -95,8 +94,9 @@ function ribbon(lines,w,y,m){const pos=[],nor=[];for(const l of lines)for(let i=
 ribbon(BASE.W,.55,.21,mat('W'));ribbon(BASE.B,.42,.25,mat('B'));ribbon(BASE.S,.22,.22,mat('S'));ribbon(BASE.R,.34,.23,mat('R'));ribbon(BASE.M,.6,.24,mat('M'));
 const box=new THREE.BoxGeometry(1,1,1);box.translate(0,.5,0);const edge=new THREE.EdgesGeometry(box);
 const fc=document.createElement('canvas');fc.width=4;fc.height=32;{const g=fc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,4,32);g.fillStyle='#cfd4da';g.fillRect(0,0,4,7)}
-const items=D.filter(t=>t.x!=null).map(t=>{const h=(t.h||150)/100*EX,m=new THREE.Mesh(box,new THREE.MeshLambertMaterial({transparent:!!t.u,opacity:t.u?.22:1}));m.position.set(t.x*SX,.18,-t.yy*SZ);m.scale.set(.62,.001,.62);
- const e=new THREE.LineSegments(edge,new THREE.LineBasicMaterial());m.add(e);m.castShadow=!t.u;const tx=new THREE.CanvasTexture(fc);tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,Math.round((t.h||150)/9));tx.magFilter=THREE.NearestFilter;m.userData={t,h,s:0,g:0,e,tx};sc.add(m);return m});
+const hc=document.createElement('canvas');hc.width=hc.height=32;{const g=hc.getContext('2d');g.fillStyle='#ffe9d6';g.fillRect(0,0,32,32);g.strokeStyle='#e8590c';g.lineWidth=7;for(const o of[-32,0,32]){g.beginPath();g.moveTo(o-4,36);g.lineTo(o+36,-4);g.stroke()}}
+const items=D.filter(t=>t.x!=null).map(t=>{const h=(t.h||150)/100*EX,m=new THREE.Mesh(box,new THREE.MeshLambertMaterial());m.position.set(t.x*SX,.18,-t.yy*SZ);m.scale.set(.62,.001,.62);
+ const e=new THREE.LineSegments(edge,new THREE.LineBasicMaterial());m.add(e);m.castShadow=true;const tx=new THREE.CanvasTexture(fc);tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,Math.round((t.h||150)/9));tx.magFilter=THREE.NearestFilter;const hx=new THREE.CanvasTexture(hc);hx.wrapS=hx.wrapT=THREE.RepeatWrapping;hx.repeat.set(1,Math.round((t.h||150)/22));m.userData={t,h,s:0,g:0,e,tx,hx};sc.add(m);return m});
 const labs=root.querySelector('.labs');
 const LP=[['תל אביב',640,1080],['בת ים',430,120],['רמת גן',1320,540],['גבעתיים',1110,690],['בני ברק',1370,960],['פתח תקווה',1870,960],
  ['איילון',905,640,1],['פארק הירקון',1120,1020,1],['יפו',520,540,1],['הקריה',860,735,1],['הבורסה',1040,850,1],['כביש גהה',1470,820,1],['דרך נמיר',930,1160,1],['כביש 5',1400,1335,1],['ז׳בוטינסקי',1250,905,1],['שדרות רוטשילד',770,690,1]].filter((l,i)=>!NARROW||i<10||i==15);
@@ -107,16 +107,12 @@ let az=.35,elv=.52,rad=NARROW?125:92,auto=true,Y=2027,cur=null;
 const col=(t,c)=>c.ramp?c.ramp[RAMP.findIndex(r=>(t.y||2030)<=r[0])]:(t.u||t.y==null||t.y>=2015?c.nw:c.old);
 function paint(){const c=COL[colK],l=LIGHT[litK];root.style.setProperty('--acc',c.nw);
  hemi.intensity=l.hemi;sun.intensity=l.sun;sun.color.set(l.c);sun.position.set(T.x+l.p[0],l.p[1],T.z+l.p[2]);
- for(const m of items){const t=m.userData.t,k=col(t,c);m.material.color.set(k);m.material.map=floors&&!t.u?m.userData.tx:null;m.material.needsUpdate=true;m.userData.e.visible=t.u||!!c.edges;m.userData.e.material.color.set(t.u?k:'#8d97a3')}
- document.getElementById('key').innerHTML=(c.ramp?RAMP.map((r,i)=>`<span><i style="background:${c.ramp[i]}"></i>${r[1]}</span>`).join(''):`<span><i style="background:${c.old};outline:1px solid #aeb7c1"></i>הושלם עד 2014</span><span><i style="background:${c.nw}"></i>הושלם מ־2015</span>`)+`<span><i style="border:1.5px dashed ${c.nw}"></i>בבנייה</span>`;
+ for(const m of items){const t=m.userData.t,k=col(t,c);m.material.color.set(t.u?'#ffffff':k);m.material.map=t.u?m.userData.hx:floors?m.userData.tx:null;if(t.u){m.material.emissive.set('#ffffff');m.material.emissiveMap=m.userData.hx;m.material.emissiveIntensity=.3}m.material.needsUpdate=true;m.userData.e.visible=!!c.edges&&!t.u;m.userData.e.material.color.set(t.u?k:'#8d97a3')}
+ document.getElementById('key').innerHTML=(c.ramp?RAMP.map((r,i)=>`<span><i style="background:${c.ramp[i]}"></i>${r[1]}</span>`).join(''):`<span><i style="background:${c.old};outline:1px solid #aeb7c1"></i>הושלם עד 2014</span><span><i style="background:${c.nw}"></i>הושלם מ־2015</span>`)+`<span><i style="background:repeating-linear-gradient(135deg,${c.nw} 0 3px,#fbe3d0 3px 6px)"></i>בבנייה</span>`;
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.c===colK||b.dataset.l===litK||(!!b.dataset.f&&floors)))}
 for(const p of['page','ink','mut','halo'])root.style.setProperty('--'+p,BASEC[p]);
 sc.background=new THREE.Color(BASEC.page);sc.fog.color.set(BASEC.page);R.shadowMap.enabled=true;
 for(const k in M)M[k].color.set(BASEC[k[0]==='P'?'P':k]);borders.forEach(b=>b.material.color.set(BASEC.border));
-const tabs=document.getElementById('tabs');const grp=(title)=>{const g=document.createElement('div');g.className='grp';g.innerHTML='<span>'+title+'</span>';tabs.appendChild(g);return g};
-{const g=grp('צבע');for(const k in COL){const b=document.createElement('button');b.className='tab';b.dataset.c=k;b.innerHTML='<i style="background:'+COL[k].nw+'"></i>'+COL[k].name;b.onclick=()=>{colK=k;paint()};g.appendChild(b)}
- const g2=grp('אור');for(const k in LIGHT){const b=document.createElement('button');b.className='tab';b.dataset.l=k;b.textContent=LIGHT[k].name;b.onclick=()=>{litK=k;paint()};g2.appendChild(b)}
- const g3=grp('פרטים');const b=document.createElement('button');b.className='tab';b.dataset.f=1;b.textContent='פסי קומות';b.onclick=()=>{floors=!floors;paint()};g3.appendChild(b)}
 root.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;fly=VIEW[b.dataset.p]});
 const size=()=>{const b=st.getBoundingClientRect();R.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;cam.updateProjectionMatrix()};
 const hudEl=root.querySelector('.hud');const frame=()=>{requestAnimationFrame(frame);if(auto)az+=.0014;if(fly){az+=(fly[0]-az)*.07;elv+=(fly[1]-elv)*.07;rad+=(fly[2]-rad)*.07;T.x+=(fly[3]*SX-T.x)*.07;T.z+=(-fly[4]*SZ-T.z)*.07;if(Math.abs(fly[0]-az)+Math.abs(fly[2]-rad)<.02)fly=null}
