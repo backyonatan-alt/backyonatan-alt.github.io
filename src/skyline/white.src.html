@@ -53,7 +53,7 @@ canvas{display:block;width:100%;height:100%}
   <div class="ctrl"><button class="play">▶ הפעל</button><input type="range" min="1960" max="2027" value="2027" aria-label="שנה"></div>
   <div class="views">מבט: <button data-p="sea">מהים</button><button data-p="top">כל גוש דן</button><button data-p="ayalon">לאורך איילון</button><button data-p="roth">רוטשילד</button></div>
   <div class="key" id="key"></div>
-  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. המגדלים בפרופורציות אמיתיות, מוגדלים פי 1.9 כדי שייראו. שבעה מגדלים מוכרים (שלום מאיר, מרגנית, עזריאלי העגול ושרונה, משה אביב, הקריה, הספירלה) עוצבו ביד לפי המראה שלהם. זו המחשה, לא מדידה.</div>
+  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. המגדלים בפרופורציות אמיתיות, מוגדלים פי 1.9 כדי שייראו. עשרה מגדלים בנויים מחלקי התלת־ממד שמופו ב־OpenStreetMap. חמישה (שלום מאיר, מרגנית, עזריאלי העגול, הקריה, הספירלה) עוצבו ביד לפי המראה שלהם. זו המחשה, לא מדידה.</div>
  </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -98,14 +98,15 @@ const ext=(f,y0,y1,k=1,rot=0)=>{const sh=new THREE.Shape();f.forEach((p,i)=>i?sh
 const cyl=(r,y0,y1,seg=24)=>{const g=new THREE.CylinderGeometry(r*FK,r*FK,y1-y0,seg).toNonIndexed();g.translate(0,(y0+y1)/2,0);return g};
 const sq=s=>[[-s,-s],[s,-s],[s,s],[-s,s]],rd=f=>Math.max(...f.map(p=>Math.hypot(p[0],p[1])));
 const merge=gs=>{const P=[],N=[];for(const g of gs){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g};
-const SPECIAL={'Shalom Meir Tower':f=>[ext(f,0,.1,1.9),ext(f,0,1)],
- 'Marganit Tower':f=>[ext(sq(8),0,.6),ext(sq(11),.6,.7),cyl(1.6,.7,1,8)],
- 'Moshe Aviv Tower':f=>[ext(f,0,.87),cyl(rd(f)*.5,.87,1)],
- 'Azrieli Sarona Tower':f=>[ext(f,0,.34),ext(f,.34,.67,1,.14),ext(f,.67,1)],
- 'Kirya Tower':f=>[ext(f,0,.96),cyl(rd(f)*1.05,.96,1)],
- 'Azrieli Center Circular Tower':f=>[cyl(rd(f),0,1,36)],
- 'Azrieli Spiral Tower':f=>Array.from({length:10},(_,i)=>ext(f,i/10,(i+1)/10,1-i*.045,i*.16))};
-const geo=t=>{const f=FPS[t.en];if(SPECIAL[t.en])return merge(SPECIAL[t.en](f||sq(17)));return f?ext(f,0,1):box};
+const parts=(e,H)=>{const g=e.p.map(q=>ext(q[2],q[0]/H,q[1]/H)),lo=Math.min(...e.p.map(q=>q[0]));if(lo>0&&e.o)g.push(ext(e.o,0,lo/H));return g};
+const SPECIAL={'Shalom Meir Tower':e=>[ext(e.o,0,.1,1.9),ext(e.o,0,1)],
+ 'Marganit Tower':e=>[ext(sq(8),0,.6),ext(sq(11),.6,.7),cyl(1.6,.7,1,8)],
+ 'Moshe Aviv Tower':(e,H)=>[...parts(e,H),ext(e.o,0,1)],
+ 'Azrieli Sarona Tower':(e,H)=>[...parts(e,H),ext(e.p[3][2],185/H,1)],
+ 'Kirya Tower':e=>[ext(e.o,0,.96),cyl(rd(e.o)*1.02,.96,1)],
+ 'Azrieli Center Circular Tower':e=>[cyl(rd(e.o),0,1,36)],
+ 'Azrieli Spiral Tower':e=>Array.from({length:10},(_,i)=>ext(e.o,i/10,(i+1)/10,1-i*.045,i*.16))};
+const geo=t=>{const e=FPS[t.en]||{},H=Math.max(t.h||150,...(e.p||[]).map(q=>q[1]));if(SPECIAL[t.en])return merge(SPECIAL[t.en](e,H));if(e.p)return merge(parts(e,H));return e.o?ext(e.o,0,1):box};
 const items=D.filter(t=>t.x!=null).map(t=>{const h=(t.h||150)/100*EX,m=new THREE.Mesh(geo(t),new THREE.MeshLambertMaterial());m.position.set(t.x*SX,.18,-t.yy*SZ);m.scale.set(1,.001,1);
  m.castShadow=true;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,24),new THREE.LineBasicMaterial({color:t.u?'#c9743f':'#1b232c',transparent:true,opacity:t.u?.55:.45})));m.userData={t,h,s:0,g:0};sc.add(m);return m});
 const labs=root.querySelector('.labs');
