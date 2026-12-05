@@ -32,6 +32,20 @@ Status: data collection. Nothing built, nothing published.
 - Tallest-building record: Wikipedia Israel list says Shalom Meir 1965-1987, Marganit 1987-1999
   (138 m with its mast, 17 floors), Azrieli Circular 1999-2001, Moshe Aviv 2001-2017, Sarona 2017-2024, Beyond 2024 on.
 
+## Tower table (data/towers.csv)
+
+`build_table.py` joins the Wikipedia list with OpenStreetMap positions (`data/osm_towers_2026-12-05.psv`,
+buildings 110 m+ or 32+ floors in the Gush Dan box, pulled 2026-12-05 from the Overpass mirror maps.mail.ru
+through the browser on Yonatan's Mac; overpass-api.de answered 406). Data (c) OpenStreetMap contributors, ODbL.
+Matches are by hand; `match=hf` means matched by height, floors and place, not by name.
+125 towers (Wikipedia, Gush Dan cities, duplicates dropped), 98 located. Not located: 6 completed
+(The Park Tower, H Recital, Gibor Sport House, East End 2, Aviv Rothschild, ToHa 1) and 21 under construction.
+
+The Wikipedia list is not complete. Towers 120 m+ in OSM or the Ramat Gan list but not in it:
+Tel Aviv Towers 4 (140), Acro (140), Sky Tower (135), Hadar Al HaYam, Bat Yam (135), Marom Negba 1, Ramat Gan (132),
+Savyon Mofet (122.5), Al HaPark (120), Beyond Residential (200, under construction?), and unnamed OSM buildings of
+150, 194, 165 (x4) m. Each needs a year from a source before it goes in.
+
 ## Not reachable from the cloud workspace
 
 Tel Aviv GIS (gisn.tel-aviv.gov.il), the Tel Aviv open data portal, OpenStreetMap Overpass, Wikipedia API.
