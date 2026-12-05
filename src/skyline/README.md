@@ -38,12 +38,13 @@ Status: data collection. Nothing built, nothing published.
 buildings 110 m+ or 32+ floors in the Gush Dan box, pulled 2026-12-05 from the Overpass mirror maps.mail.ru
 through the browser on Yonatan's Mac; overpass-api.de answered 406). Data (c) OpenStreetMap contributors, ODbL.
 Matches are by hand; `match=hf` means matched by height, floors and place, not by name.
-125 towers (Wikipedia, Gush Dan cities, duplicates dropped), 98 located. Not located: 6 completed
-(The Park Tower, H Recital, Gibor Sport House, East End 2, Aviv Rothschild, ToHa 1) and 21 under construction.
+130 towers: Wikipedia (Gush Dan cities, duplicates dropped) plus `data/additions.csv` (5 towers missing from Wikipedia,
+a source per row), with `data/overrides.csv` for status/year fixes from CTBUH. 113 located; not located: Aviv Rothschild
+(completed) and 16 under construction. Completed, without Ramat HaSharon: 100 towers, 64 of them from 2015 on.
+Outside Tel Aviv: 10 before 2015, 33 from 2015. `preview.py` draws a rough check chart (not the design).
 
 The Wikipedia list is not complete. Towers 120 m+ in OSM or the Ramat Gan list but not in it:
-Tel Aviv Towers 4 (140), Acro (140), Sky Tower (135), Hadar Al HaYam, Bat Yam (135), Marom Negba 1, Ramat Gan (132),
-Savyon Mofet (122.5), Al HaPark (120), Beyond Residential (200, under construction?), and unnamed OSM buildings of
+Sky Tower (OSM 135, but CTBUH 105 m: left out), Hadar Al HaYam, Bat Yam (135, no source yet), Beyond Residential (200, under construction?), and unnamed OSM buildings of
 150, 194, 165 (x4) m. Each needs a year from a source before it goes in.
 
 ## Not reachable from the cloud workspace
@@ -56,3 +57,6 @@ Pull these from Yonatan's Mac when it is connected.
 94 towers. By completion year: 1 in 1965-69, 1 in 1985-89, 2 in 1995-99, 19 in 2000-09,
 11 in 2010-14, 23 in 2015-19, 31 in 2020-24, 6 in 2025-26.
 Outside Tel Aviv: 9 before 2015, 31 from 2015.
+
+- Neve Nof Tower: 158.5 m (Wikipedia) vs 168.3 m and 2014 (CTBUH).
+- Beyond Residential: Wikipedia under construction, CTBUH completed (year not given).

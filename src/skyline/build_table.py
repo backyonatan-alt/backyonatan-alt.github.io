@@ -39,6 +39,7 @@ MATCH={
 'Tzameret Tower 3':('w503324650','hf'),'BSR Tower 2':'w91062568','Maslawi Elite Tower':'w1562004594',
 'Azrieli Spiral Tower':'w1421220023','Bavli Beresheet Tower':'w1032475917','Solelim Tower 1':'w1534839274',
 'Rothschild 10':'w1551687619','Ahuzat Givatayim':'w1250693014','Landmark Tower 2':('w501035895','hf'),
+'Totzeret HaAretz 1':'w596325030','H Recital Tower':'w860931335','Gibor Sport House':'w1182741435','The Park Tower':'w1250289015','East End Tower 2':('w1254526182','hf'),'Kikar HaMedina Tower 1':'w1180213994','Kikar HaMedina Tower 2':'w1180213995','Kikar HaMedina Tower 3':'w1180213996','Mazeh Tower':'w1576174331',
 'Rova Ayalon Tower 1':('w1427658277','hf'),'Rova Ayalon Tower 2':('w1427658278','hf'),'Rova Ayalon Tower 3':('w1427658279','hf'),
 }
 O={o['osm_ids'].split(',')[0]:o for o in csv.DictReader(open('data/osm_towers_2026-12-05.psv'),delimiter='|')}
@@ -54,10 +55,23 @@ for w in csv.DictReader(open('data/wiki_israel_2026-12-04.csv')):
         height_m=w['height_m'],floors=w['floors'],year=w['year'],use=w['use'],
         lat=o['lat'] if o else '',lon=o['lon'] if o else '',osm=m or '',match=how if o else '',
         osm_name_he=o['name_he'] if o else '',osm_height=o['height'] if o else '',src='en.wikipedia List of tallest buildings in Israel, 2026-12-04'))
+ov={}
+for r in csv.DictReader(open('data/overrides.csv')): ov.setdefault(r['name'],[]).append(r)
+for t in out:
+    for r in ov.get(t['name'],[]):
+        if r['field']=='osm':
+            o=O[r['value']];used.add(r['value']);t.update(osm=r['value'],lat=o['lat'],lon=o['lon'],match='override',osm_name_he=o['name_he'],osm_height=o['height'])
+        else: t[r['field']]=r['value']
+        t['src']+='; '+r['src']
+for a in csv.DictReader(open('data/additions.csv')):
+    o=O[a['osm']];used.add(a['osm'])
+    out.append(dict(name=a['name'],city=a['city'],status=a['status'],height_m=a['height_m'],floors=a['floors'],year=a['year'],use=a['use'],
+        lat=o['lat'],lon=o['lon'],osm=a['osm'],match='name',osm_name_he=o['name_he'],osm_height=o['height'],src=a['src']))
 with open('data/towers.csv','w',newline='') as f:
     wr=csv.DictWriter(f,fieldnames=list(out[0]));wr.writeheader();wr.writerows(out)
 print(len(out),'towers;',sum(1 for r in out if r['lat']),'located')
 print('NOT LOCATED:',[r['name'] for r in out if not r['lat']])
 extra=[o for k,o in O.items() if k not in used and o['height'] and float(o['height'])>=120]
+import sys;sys.stdout.flush()
 print('\nOSM 120m+ not in the Wikipedia list:')
 for o in extra: print(' ',o['osm_ids'].split(',')[0],o['lat'],o['lon'],o['name_he'] or '-',o['name_en'] or '-',o['height'],o['levels'])
