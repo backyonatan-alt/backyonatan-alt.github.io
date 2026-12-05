@@ -53,7 +53,7 @@ canvas{display:block;width:100%;height:100%}
   <div class="ctrl"><button class="play">▶ הפעל</button><input type="range" min="1960" max="2027" value="2027" aria-label="שנה"></div>
   <div class="views">מבט: <button data-p="sea">מהים</button><button data-p="top">כל גוש דן</button><button data-p="ayalon">לאורך איילון</button><button data-p="roth">רוטשילד</button></div>
   <div class="key" id="key"></div>
-  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. המגדלים בפרופורציות אמיתיות, מוגדלים פי 1.9 כדי שייראו. עשרה מגדלים בנויים מחלקי התלת־ממד שמופו ב־OpenStreetMap. חמישה (שלום מאיר, מרגנית, עזריאלי העגול, הקריה, הספירלה) עוצבו ביד לפי המראה שלהם. זו המחשה, לא מדידה.</div>
+  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. המגדלים בפרופורציות אמיתיות, מוגדלים פי 1.9 כדי שייראו. תשעה מגדלים בנויים מחלקי התלת־ממד שמופו ב־OpenStreetMap. שישה (שלום מאיר, מרגנית, עזריאלי העגול ושרונה, הקריה, הספירלה) עוצבו ביד לפי המראה שלהם. זו המחשה, לא מדידה.</div>
  </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -73,7 +73,7 @@ let ok=true,R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e)
 if(ok){
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.type=THREE.PCFSoftShadowMap;
 const sc=new THREE.Scene();sc.fog=new THREE.Fog('#fff',190,460);
-const cam=new THREE.PerspectiveCamera(32,1,1,1500),T=new THREE.Vector3(930*SX,1.2,-770*SZ);
+const cam=new THREE.PerspectiveCamera(32,1,1,1500),T=new THREE.Vector3(890*SX,1.2,-745*SZ);
 const hemi=new THREE.HemisphereLight(0xffffff,0xb9c3cd,.6);sc.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,.4);sun.position.set(T.x-70,120,T.z+90);sun.target.position.copy(T);sun.castShadow=true;
 Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:10,far:400});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sc.add(sun,sun.target);
@@ -99,10 +99,19 @@ const cyl=(r,y0,y1,seg=24)=>{const g=new THREE.CylinderGeometry(r*FK,r*FK,y1-y0,
 const sq=s=>[[-s,-s],[s,-s],[s,s],[-s,s]],rd=f=>Math.max(...f.map(p=>Math.hypot(p[0],p[1])));
 const merge=gs=>{const P=[],N=[];for(const g of gs){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g};
 const parts=(e,H)=>{const g=e.p.map(q=>ext(q[2],q[0]/H,q[1]/H)),lo=Math.min(...e.p.map(q=>q[0]));if(lo>0&&e.o)g.push(ext(e.o,0,lo/H));return g};
+/* loft: straight facets between plan sections [height 0..1, outline in metres]; all sections have the same number of points */
+const loft=secs=>{const P=[],N=[],V=(y,p)=>[p[0]*FK,y,-p[1]*FK],tri=(a,b,c,o)=>{let n=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);
+  const m=[(a[0]+b[0]+c[0])/3-o[0],(a[1]+b[1]+c[1])/3-o[1],(a[2]+b[2]+c[2])/3-o[2]];if(n[0]*m[0]+n[1]*m[1]+n[2]*m[2]<0){[b,c]=[c,b];n=n.map(v=>-v)}P.push(...a,...b,...c);N.push(...n,...n,...n)};
+ for(let k=0;k<secs.length-1;k++){const [y0,a]=secs[k],[y1,b]=secs[k+1],o=[0,(y0+y1)/2,0];for(let i=0;i<a.length;i++){const j=(i+1)%a.length;tri(V(y0,a[i]),V(y0,a[j]),V(y1,b[j]),o);tri(V(y0,a[i]),V(y1,b[j]),V(y1,b[i]),o)}}
+ const [yt,t]=secs[secs.length-1];for(let i=1;i<t.length-1;i++)tri(V(yt,t[0]),V(yt,t[i]),V(yt,t[i+1]),[0,yt-1,0]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g};
+/* Azrieli Sarona: a rectangle on the real OSM axis; the two long halves slide against each other, so the glass folds on diagonals */
+const sarona=()=>{const u=[.48,-.88],v=[.88,.48],L=26,W=21,sec=(y,s,k=1)=>[y,[[L+s,W],[L-s,-W],[-L-s,-W],[-L+s,W]].map(q=>[(q[0]*u[0]+q[1]*v[0])*k,(q[0]*u[1]+q[1]*v[1])*k])];
+ return [loft([sec(0,0,1.25),sec(.06,0,1.25)]),loft([sec(0,-5),sec(.3,5),sec(.64,-5),sec(.97,4),sec(1,4,.92)])]};
 const SPECIAL={'Shalom Meir Tower':e=>[ext(e.o,0,.1,1.9),ext(e.o,0,1)],
  'Marganit Tower':e=>[ext(sq(8),0,.6),ext(sq(11),.6,.7),cyl(1.6,.7,1,8)],
  'Moshe Aviv Tower':(e,H)=>[...parts(e,H),ext(e.o,0,1)],
- 'Azrieli Sarona Tower':(e,H)=>[...parts(e,H),ext(e.p[3][2],185/H,1)],
+ 'Azrieli Sarona Tower':sarona,
  'Kirya Tower':e=>[ext(e.o,0,.96),cyl(rd(e.o)*1.02,.96,1)],
  'Azrieli Center Circular Tower':e=>[cyl(rd(e.o),0,1,36)],
  'Azrieli Spiral Tower':e=>Array.from({length:10},(_,i)=>ext(e.o,i/10,(i+1)/10,1-i*.045,i*.16))};
@@ -114,8 +123,8 @@ const LP=[['תל אביב',640,1080],['בת ים',430,120],['רמת גן',1320,5
  ['איילון',905,640,1],['פארק הירקון',1120,1020,1],['יפו',520,540,1],['הקריה',860,735,1],['הבורסה',1040,850,1],['כביש גהה',1470,820,1],['דרך נמיר',930,1160,1],['כביש 5',1400,1335,1],['ז׳בוטינסקי',1250,905,1],['שדרות רוטשילד',770,690,1]].filter((l,i)=>!NARROW||i<10||i==15);
 const L=LP.map(l=>{const d=document.createElement('div');d.className='lab'+(l[3]?' s':'');d.textContent=l[0];labs.appendChild(d);return{d,v:new THREE.Vector3(l[1]*SX,.3,-l[2]*SZ)}});
 const tags=MARK.map(n=>{const m=items.find(m=>m.userData.t.he===n);if(!m)return null;const t=m.userData.t,d=document.createElement('div');d.className='tag';d.innerHTML=n+'<small>'+(t.y||'')+' · '+Math.round(t.h)+' מ׳</small>';labs.appendChild(d);return{d,m}}).filter(Boolean);
-let fly=null,colK='orange',litK='soft',floors=false;const VIEW={sea:[0,.3,NARROW?78:54,930,770],top:[0,1.25,NARROW?150:115,1100,780],ayalon:[-1.3,.22,NARROW?40:27,950,775],roth:[.9,.3,NARROW?36:24,790,690]};
-let az=.25,elv=.36,rad=NARROW?78:54,auto=true,Y=2027,cur=null;
+let fly=null,colK='orange',litK='soft',floors=false;const VIEW={sea:[0,.34,NARROW?104:70,890,745],top:[0,1.25,NARROW?150:115,1100,780],ayalon:[-1.3,.22,NARROW?40:27,950,775],roth:[.9,.3,NARROW?36:24,790,690]};
+let az=.25,elv=.4,rad=NARROW?104:70,auto=true,Y=2027,cur=null;
 const col=(t,c)=>c.ramp?c.ramp[RAMP.findIndex(r=>(t.y||2030)<=r[0])]:(t.u||t.y==null||t.y>=2015?c.nw:c.old);
 function paint(){const c=COL[colK],l=LIGHT[litK];root.style.setProperty('--acc',c.nw);
  hemi.intensity=l.hemi;sun.intensity=l.sun;sun.color.set(l.c);sun.position.set(T.x+l.p[0],l.p[1],T.z+l.p[2]);
@@ -125,7 +134,7 @@ function paint(){const c=COL[colK],l=LIGHT[litK];root.style.setProperty('--acc',
 for(const p of['page','ink','mut','halo'])root.style.setProperty('--'+p,BASEC[p]);
 sc.background=new THREE.Color(BASEC.page);sc.fog.color.set(BASEC.page);R.shadowMap.enabled=true;
 for(const k in M)M[k].color.set(BASEC[k[0]==='P'?'P':k]);borders.forEach(b=>b.material.color.set(BASEC.border));
-root.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;fly=VIEW[b.dataset.p]});
+window.__fly=v=>{auto=false;fly=v};window.__only=n=>items.forEach(m=>m.userData.g=m.userData.t.en===n?1:0);root.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;fly=VIEW[b.dataset.p]});
 const size=()=>{const b=st.getBoundingClientRect();R.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;cam.updateProjectionMatrix()};
 const hudEl=root.querySelector('.hud');const frame=()=>{requestAnimationFrame(frame);if(auto)az+=.0014;if(fly){az+=(fly[0]-az)*.07;elv+=(fly[1]-elv)*.07;rad+=(fly[2]-rad)*.07;T.x+=(fly[3]*SX-T.x)*.07;T.z+=(-fly[4]*SZ-T.z)*.07;if(Math.abs(fly[0]-az)+Math.abs(fly[2]-rad)<.02)fly=null}
  cam.position.set(T.x-rad*Math.cos(elv)*Math.cos(az),rad*Math.sin(elv),T.z+rad*Math.cos(elv)*Math.sin(az));cam.lookAt(T);
