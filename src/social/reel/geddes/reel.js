@@ -48,7 +48,7 @@ ${FEED?'.cap{text-wrap:balance;top:80px}':''}
 .end .t2 em{font-style:normal;color:#2e9e47}
 .end .u{font-weight:700;font-size:${FEED?44:54}px;color:#d9652a;margin-top:${FEED?18:34}px;direction:ltr;text-align:right}
 </style></head>`)
- .replace('</body>',`<div class="r tag">סיפור בנתונים</div><div class="r cap" id="rcap"></div>
+ .replace('</body>',`<div class="r cap" id="rcap"></div>
 <div class="r big" id="rb1"><b id="rb1n"></b><span>בלוקים עם גינת גדס</span></div>
 <div class="r big" id="rb2"><b id="rb2n"></b><span>יותר למטר, לדירה דומה<br>עד 50 מטר מהגינה</span></div>
 <div class="r big" id="rb3"><b>0</b><span>פער מעבר ל-50 מטר</span></div>
