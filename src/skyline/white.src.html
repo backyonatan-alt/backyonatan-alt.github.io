@@ -53,7 +53,7 @@ canvas{display:block;width:100%;height:100%}
   <div class="ctrl"><button class="play">▶ הפעל</button><input type="range" min="1960" max="2027" value="2027" aria-label="שנה"></div>
   <div class="views">מבט: <button data-p="sea">מהים</button><button data-p="top">מלמעלה</button><button data-p="ayalon">לאורך איילון</button><button data-p="roth">רוטשילד</button></div>
   <div class="key" id="key"></div>
-  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. כדי שייראו, הגובה מוגדל פי 2.6 והרוחב פי 1.6.</div>
+  <div class="src">מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. כדי שייראו, הגובה מוגדל פי 2.6 והרוחב פי 1.6. שבעה מגדלים מוכרים (שלום מאיר, מרגנית, עזריאלי העגול ושרונה, משה אביב, הקריה, הספירלה) עוצבו ביד לפי המראה שלהם. זו המחשה, לא מדידה.</div>
  </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -93,7 +93,19 @@ function ribbon(lines,w,y,m){const pos=[],nor=[];for(const l of lines)for(let i=
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));const o=new THREE.Mesh(g,m);o.receiveShadow=true;sc.add(o)}
 ribbon(BASE.W,.55,.21,mat('W'));ribbon(BASE.B,.42,.25,mat('B'));ribbon(BASE.S,.22,.22,mat('S'));ribbon(BASE.R,.34,.23,mat('R'));ribbon(BASE.M,.6,.24,mat('M'));
 const box=new THREE.BoxGeometry(.56,1,.56);box.translate(0,.5,0);const FK=1.6/100;
-const geo=t=>{const f=FPS[t.en];if(!f)return box;const sh=new THREE.Shape();f.forEach((p,i)=>i?sh.lineTo(p[0]*FK,p[1]*FK):sh.moveTo(p[0]*FK,p[1]*FK));const g=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);return g};
+/* Hand-shaped landmark towers: an illustration from how they look, not measured. Parts are in metres wide and 0..1 of the height. */
+const ext=(f,y0,y1,k=1,rot=0)=>{const sh=new THREE.Shape();f.forEach((p,i)=>i?sh.lineTo(p[0]*FK,p[1]*FK):sh.moveTo(p[0]*FK,p[1]*FK));const g=new THREE.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.scale(k,1,k);g.rotateY(rot);g.translate(0,y0,0);return g};
+const cyl=(r,y0,y1,seg=24)=>{const g=new THREE.CylinderGeometry(r*FK,r*FK,y1-y0,seg).toNonIndexed();g.translate(0,(y0+y1)/2,0);return g};
+const sq=s=>[[-s,-s],[s,-s],[s,s],[-s,s]],rd=f=>Math.max(...f.map(p=>Math.hypot(p[0],p[1])));
+const merge=gs=>{const P=[],N=[];for(const g of gs){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g};
+const SPECIAL={'Shalom Meir Tower':f=>[ext(f,0,.1,1.9),ext(f,0,1)],
+ 'Marganit Tower':f=>[ext(sq(8),0,.6),ext(sq(11),.6,.7),cyl(1.6,.7,1,8)],
+ 'Moshe Aviv Tower':f=>[ext(f,0,.87),cyl(rd(f)*.5,.87,1)],
+ 'Azrieli Sarona Tower':f=>[ext(f,0,.34),ext(f,.34,.67,1,.14),ext(f,.67,1)],
+ 'Kirya Tower':f=>[ext(f,0,.96),cyl(rd(f)*1.05,.96,1)],
+ 'Azrieli Center Circular Tower':f=>[cyl(rd(f),0,1,36)],
+ 'Azrieli Spiral Tower':f=>Array.from({length:10},(_,i)=>ext(f,i/10,(i+1)/10,1-i*.045,i*.16))};
+const geo=t=>{const f=FPS[t.en];if(SPECIAL[t.en])return merge(SPECIAL[t.en](f||sq(17)));return f?ext(f,0,1):box};
 const items=D.filter(t=>t.x!=null).map(t=>{const h=(t.h||150)/100*EX,m=new THREE.Mesh(geo(t),new THREE.MeshLambertMaterial());m.position.set(t.x*SX,.18,-t.yy*SZ);m.scale.set(1,.001,1);
  m.castShadow=true;m.userData={t,h,s:0,g:0};sc.add(m);return m});
 const labs=root.querySelector('.labs');
