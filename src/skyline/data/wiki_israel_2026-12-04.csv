@@ -1,0 +1,143 @@
+section,name,city,height_m,floors,year,use
+Main,Beyond Office Tower,Givatayim,308.3,72,2026,Office
+Main,ToHa Tower 2,Tel Aviv,301.6,76,2026,Office
+Main,Azrieli Sarona Tower,Tel Aviv,238.4,61,2017,Office
+Main,Moshe Aviv Tower,Ramat Gan,235,68,2001,Office/Residential
+Main,Hi Tower,Givatayim,226.7,58,2024,Residential
+Main,Nimrodi Tower,Bnei Brak,211.3,52,2023,Office
+Main,EXchange Residences,Ramat Gan,206.5,59,2025,Residential
+Main,HaShahar Tower,Givatayim,201,54,2016,Mixed-use
+Main,EXchange Offices,Ramat Gan,197,59,2025,Office
+Main,Midtown Office,Tel Aviv,196,50,2017,Office
+Main,Big Fashion Glilot 1,Ramat HaSharon,190,45,2024,Office
+Main,Azrieli Center Circular Tower,Tel Aviv,187,49,1999,Office
+Main,Dan Center Tower,Bnei Brak,187,44,2023,Office
+Main,The Park Tower,Bnei Brak,186.7,47,2025,Office
+Main,Midtown Residences,Tel Aviv,183,50,2018,Residential
+Main,Hachsharat HaYishuv Tower,Bnei Brak,180,45,2019,Office
+Main,Lyfe Tower B,Bnei Brak,175,42,2022,Office
+Main,Rom Tel Aviv,Tel Aviv,173.1,50,2021,Residential
+Main,Arlozorov Young Towers 1,Tel Aviv,170,53,2020,Residential
+Main,Azrieli Town Residences,Tel Aviv,170,50,2022,Residential
+Main,Azrieli Center Triangular Tower,Tel Aviv,169,46,1999,Office
+Main,Electra Tower,Tel Aviv,169,45,2011,Office
+Main,Eden Tower,Bat Yam,168.5,47,2022,Residential
+Main,Alon Towers 1,Tel Aviv,165,42,2017,Office
+Main,Alon Towers 2,Tel Aviv,165,42,2017,Office
+Main,Landmark Tower 1,Tel Aviv,165,45,2024,Office
+Main,Lighthouse Tower,Bat Yam,163.7,49,2021,Residential
+Main,Sapir Tower,Ramat Gan,163.6,42,2019,Office
+Main,Uptown Tower,Bat Yam,162,48,2017,Residential
+Main,HaArba'a Tower 1,Tel Aviv,160,38,2017,Office
+Main,Champion Motors Tower,Bnei Brak,160,40,2013,Office
+Main,Wholesale Market Tower 1,Tel Aviv,160,48,2020,Residential
+Main,Wholesale Market Tower 2,Tel Aviv,160,48,2020,Residential
+Main,Wholesale Market Tower 3,Tel Aviv,160,48,2023,Residential
+Main,Lyfe Tower A,Bnei Brak,160,37,2022,Office
+Main,Neve Nof Tower,Bat Yam,158.5,42,2013,Residential
+Main,Kirya Tower,Tel Aviv,158,42,2005,Office
+Main,Amot Atrium Tower,Ramat Gan,158,40,2015,Office
+Main,Meier on Rothschild,Tel Aviv,158,38,2014,Residential
+Main,One Tower,Ramat Gan,158,38,2022,Office
+Main,Leonardo City Tower,Ramat Gan,157,37,2000,Hotel/Residential
+Main,W-Tower,Tel Aviv,156,46,2010,Residential
+Main,Da Vinci North Tower,Tel Aviv,155.2,42,2022,Residential/Office
+Main,Da Vinci South Tower,Tel Aviv,155.2,42,2022,Residential/Office
+Main,Azrieli Town 1,Tel Aviv,155,40,2021,Office
+Main,Azrieli Center Square Tower,Tel Aviv,154,42,2007,Office
+Main,Dimri Tower,Ashdod,154,44,2020,Residential
+Main,H Recital Tower,Tel Aviv,153,34,2019,Office
+Main,Gibor Sport House,Ramat Gan,152.5,37,2000,Office
+Main,East End Tower 2,Tel Aviv,152.5,36,2025,Mixed-use
+Main,Global Towers 1,Petah Tikva,152,36,2020,Office
+Main,Arlozorov Young Towers 2,Tel Aviv,151.7,47,2020,Residential
+Main,Park Bavli 1,Tel Aviv,150,44,2018,Residential
+Main,Park Bavli 2,Tel Aviv,150,44,2023,Residential
+Main,Vision Tower,Tel Aviv,150,42,2011,Office
+Main,W-Prime Tower,Tel Aviv,150,44,2016,Residential
+Main,HaArba'a Tower 2,Tel Aviv,146,34,2017,Office
+Additional,Edgar 360 Tower,Tel Aviv,147,35,"2001, 2015",Office
+Additional,Neve Tzedek Tower,Tel Aviv,147,44,2008,Residential
+Additional,Delek Motors Tower,Tel Aviv,146,36,2020,Office
+Additional,Menora Mivtahim Tower,Ramat Gan,146,35,2017,Office
+Additional,BSR Tower 4,Bnei Brak,144,38,2013,Office
+Additional,K Tower 1,Ashdod,142,40,2014,Mixed-use
+Additional,Yoo Tel Aviv 2,Tel Aviv,142,41,2009,Residential
+Additional,Pisgat Dan,Ramat Gan,140,42,2020,Residential
+Additional,Manhattan Tower,Tel Aviv,140,40,2009,Residential
+Additional,TOU Tower 1,Tel Aviv,140,36,2021,Mixed-use
+Additional,TOU Tower 2,Tel Aviv,140,36,2021,Mixed-use
+Additional,Tel Aviv Tower 1,Tel Aviv,140,34,2000,Residential
+Additional,Tel Aviv Tower 2,Tel Aviv,140,34,2000,Residential
+Additional,Tel Aviv Tower 3,Tel Aviv,140,34,2013,Residential
+Additional,Lagoon Towers 2,Netanya,140,40,2016,Residential
+Additional,White City Residence,Tel Aviv,139,33,2015,Residential
+Additional,Azorim Hof Bat Yam,Bat Yam,138,38,2016,Residential
+Additional,K Tower 2,Ashdod,138,40,2014,Mixed-use
+Additional,Marganit Tower,Tel Aviv,138,17,1987,Office
+Additional,Vision Tower,Bat Yam,138,41,2016,Residential
+Additional,Infinity Campus Tower,Ra'anana,137,33,2024,Office
+Additional,Sail Tower,Haifa,137,26,2002,Office
+Additional,Time Tower,Ramat Gan,135,38,2017,Office/Residential
+Additional,BSR Tower 3,Bnei Brak,133.9,35,2013,Office
+Additional,First International Bank Tower,Tel Aviv,132,35,2009,Office
+Additional,Uptown Tower 2,Bat Yam,131,34,2020,Office
+Additional,Ashdar Bat Yam,Bat Yam,130,36,2017,Residential
+Additional,Ayalon Tower,Ramat Gan,130,35,2008,Office
+Additional,IEC Tower,Haifa,130,37,2003,Office
+Additional,Lagoon Towers 1,Netanya,130,37,2014,Residential
+Additional,M Tower,Beersheba,130,32,2020,Office
+Additional,Shalom Meir Tower,Tel Aviv,129,34,1965,Office
+Additional,Yoo Tel Aviv 1,Tel Aviv,128,40,2007,Residential
+Additional,1 Rothschild Boulevard,Tel Aviv,125,34,2010,Residential
+Additional,Aviv Rothschild Tower,Tel Aviv,125,30,2013,Office
+Additional,BSR City 1,Petah Tikva,125,32,2022,Office
+Additional,BSR City 2,Petah Tikva,125,32,2022,Office
+Additional,BSR City 3,Petah Tikva,125,32,2022,Office
+Additional,BSR City 4,Petah Tikva,125,32,2022,Office
+Additional,Levinstein Tower,Tel Aviv,125,35,2000,Office
+Additional,Totzeret HaAretz 1,Tel Aviv,125,30,2019,Office
+Additional,Tzameret Tower 1,Tel Aviv,123,34,2002,Residential
+Additional,Tzameret Tower 2,Tel Aviv,123,34,2002,Residential
+Additional,Briga Towers 1,Netanya,125,36,2019,Residential
+Additional,Briga Towers 2,Netanya,125,36,2019,Residential
+Additional,Tzameret Tower 3,Tel Aviv,123,34,2005,Residential
+Additional,BSR Tower 2,Bnei Brak,121,30,2004,Office
+Additional,Holyland Tower 1,Jerusalem,121,32,2011,Residential
+Additional,Maslawi Elite Tower,Ramat Gan,120,32,2017,Residential
+Additional,Om Tower,Beersheba,120,33,2018,Residential
+UC,Azrieli Spiral Tower,Tel Aviv,336,88,2028,Office
+UC,Totzeret HaAretz 2,Tel Aviv,303.6,77,2026,Office
+UC,Beyond 2,Givatayim,248.9,70,,Office
+UC,Duo Tel Aviv Tower 1,Tel Aviv,200,54,2026,Residential
+UC,Duo Tel Aviv Tower 2,Tel Aviv,200,54,2026,Residential
+UC,H Infinity Tower 1,Tel Aviv,197,51,,Residential
+UC,Semel North,Tel Aviv,186,50,,Residential
+UC,Ma'ariv Tower,Tel Aviv,180,45,,Office
+UC,Masterpiece Bavli Tower 1,Tel Aviv,174.8,48,,Residential
+UC,Masterpiece Bavli Tower 2,Tel Aviv,174.8,48,,Residential
+UC,K Tower,Jerusalem,172.15,40,2029,Office
+UC,Global Towers 2,Petah Tikva,171,41,,Office
+UC,Lexus Tower,Tel Aviv,170,48,,Office
+UC,Landmark Tower 2,Tel Aviv,165,,2026,Office
+UC,She,Tel Aviv,164,40,,
+UC,Solelim Tower 1,Tel Aviv,164,40,2025,Office
+UC,Sarona Hotel,Tel Aviv,163,46,,
+UC,Rothschild 10,Tel Aviv,161.4,42,2026,
+UC,Avraham Tower,Bat Yam,161,45,,Residential
+UC,Wholesale Market Tower 4,Tel Aviv,160,48,2025,Residential
+UC,G City Tower,Rishon LeZion,160,40,,Office/Hotel
+UC,Ahuzat Givatayim,Givatayim,159,40,2025,Mixed-use
+UC,Bavli Beresheet Tower,Tel Aviv,158,45,2026,Residential
+UC,Kikar HaMedina Tower 1,Tel Aviv,156,42,2027,Residential
+UC,Kikar HaMedina Tower 2,Tel Aviv,156,42,2027,Residential
+UC,Kikar HaMedina Tower 3,Tel Aviv,156,42,2027,Residential
+UC,Vie Tower,Bat Yam,155,44,,Office
+UC,Rova Ayalon Tower 1,Bat Yam,152,45,,Residential
+UC,Rova Ayalon Tower 2,Bat Yam,152,45,,Residential
+UC,Rova Ayalon Tower 3,Bat Yam,152,45,,Residential
+UC,Benchmark Tower,Tel Aviv,,42,,Office
+UC,Mazeh Tower,Tel Aviv,,41,,Residential
+UC,YBox Gat Rimon Tower 1,Tel Aviv,,41,,Residential
+UC,Metropolin Netanya,Netanya,,40,,Office
+UC,YBox Begin,Tel Aviv,,40,,Mixed-use
