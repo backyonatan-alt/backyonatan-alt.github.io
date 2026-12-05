@@ -1,0 +1,104 @@
+// Geddes reel: the article's own live map, filmed frame by frame, Hebrew subtitles burnt in.
+// It loads the built geddes/index.html, so blocks, gardens, houses and numbers are the page's own.
+// The page clock and requestAnimationFrame are replaced with a virtual clock, so every frame is exact.
+// usage: NODE_PATH=$(npm root -g) FONTS=<node_modules>/@fontsource/ node reel.js [45]        -> frames in f/ or f45/
+//        ... node reel.js [45] 2,8,16                                                      -> preview stills
+// then: ffmpeg -framerate 30 -i f/%04d.jpg -f lavfi -i anullsrc=r=44100:cl=stereo -shortest -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -movflags +faststart geddes-reel-silent-9x16.mp4
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const D=__dirname;
+const FD=process.env.FONTS||'/home/claude/fonts/node_modules/@fontsource/';
+const ff=(fam,pkg,sub,w)=>'@font-face{font-family:"'+fam+'";font-weight:'+w+';src:url(data:font/woff2;base64,'+fs.readFileSync(path.join(FD,pkg,'files',pkg+'-'+sub+'-'+w+'-normal.woff2')).toString('base64')+')}';
+let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=ff('Heebo','heebo',sub,w);FF+=ff('IBM Plex Sans Hebrew','ibm-plex-sans-hebrew',sub,700)}
+const args=process.argv.slice(2),FEED=args.includes('45'),H=FEED?1350:1920;
+const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
+// Lines: [start, end, subtitle]. DRAFT TIMING from reading speed, not from a recording yet. {G} {N} {P} {K} come from the page.
+const SC=[
+ [0.4,4.6,'כשנהייתי אבא התחלתי לחפש גינה<br>קרובה ללכת אליה עם הילדה'],
+ [4.9,10.9,'ואז גיליתי שב-1925 פטריק גדס תכנן<br>את תל אביב ככה שבלב כל בלוק<br>תהיה <em>גינה קטנה לשכנים</em>'],
+ [11.2,16.4,'את החנויות הוא שם ברחובות האורך,<br>מדרום לצפון: <em>הירקון, בן יהודה,<br>דיזנגוף ואבן גבירול</em>'],
+ [16.7,21.0,'ורחובות הרוחב מחברים את העיר לים:<br><em class="e">פרישמן, גורדון, ארלוזורוב</em>'],
+ [21.3,24.1,'אז בדקתי בלוק אחרי בלוק<br>מה נשאר מזה היום'],
+ [24.4,30.1,'רק ב-{G} מתוך {N} בלוקים יש היום גינה.<br>בהרבה מהשאר נבנו<br>בתי ספר ובתי כנסת'],
+ [30.4,37.7,'ואז בדקתי כמה זה שווה. דירה<br>עד 50 מטר מהגינה נמכרת ב-<em>{P}%</em><br>יותר מדירה דומה. בערך {K} אלף שקל'],
+ [38.0,42.1,'50 מטר אחרי, הפער נעלם.<br>או שאתה ממש על הגינה,<br>או שהיא לא נספרת'],
+ [42.4,46.1,'והגינה הכי מוצלחת, <em>גינת רות</em>,<br>בכלל לא הייתה בתוכנית'],
+ [46.4,49.3,'יש לכם גינה בלב הבלוק?<br>איך קוראים לה?']];
+if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});
+const T={plan:4.7,ns:11.1,ew:16.6,blocks:21.1,big1:24.4,dist:30.3,big2:30.9,past:38.0,rut:42.3,back:46.3,END:49.7,DUR:53.6};
+const L=FEED?{capTop:70,capF:46,mapTop:330,mapH:1020,tagTop:30}:{capTop:150,capF:56,mapTop:560,mapH:930,tagTop:90};
+const site=fs.readFileSync(path.join(D,'../../../../geddes/index.html'),'utf8');
+const html=site.replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'')
+ .replace('<head>','<head><script>window.__t=1000;window.__raf=[];window.requestAnimationFrame=function(f){window.__raf.push(f);return window.__raf.length};window.cancelAnimationFrame=function(){window.__raf=[]};performance.now=function(){return window.__t};</script>')
+ .replace('window.geddesMap={','window.geddesMap={ramp:function(r){BCOL=r;draw()},S:S,')
+ .replace('</head>',`<style>${FF}
+html,body{margin:0!important;padding:0!important;width:1080px;height:${H}px;overflow:hidden;background:#fff!important}
+.wrap>*:not(#stage){display:none!important}.wrap{padding:0!important;max-width:none!important;margin:0!important}
+#stage{position:absolute!important;left:0;top:${L.mapTop}px;width:1080px;height:${L.mapH}px!important;border-radius:0!important}
+#stage .zb,#hint,#card{display:none!important}
+.r{position:absolute;font-family:Heebo;color:#1c1f24;direction:rtl}
+.tag{top:${L.tagTop}px;right:60px;font-weight:700;font-size:28px;color:#d9652a}
+.cap{top:${L.capTop}px;right:60px;left:60px;font-family:"IBM Plex Sans Hebrew";font-weight:700;font-size:${L.capF}px;line-height:1.22;opacity:0}
+${FEED?'.cap{text-wrap:balance;top:80px}':''}
+.cap em{font-style:normal;color:#d9652a}.cap em.e{color:#55627a}
+#rov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.big{right:50px;top:${L.mapTop+40}px;background:rgba(255,255,255,.94);border-radius:18px;padding:22px 30px;box-shadow:0 6px 24px rgba(0,0,0,.14);opacity:0;text-align:right}
+.big b{display:block;font-family:"IBM Plex Sans Hebrew";font-weight:700;font-size:110px;line-height:1;color:#d9652a}
+.big span{display:block;font-size:32px;line-height:1.25;color:#3f4753;margin-top:8px}
+.src{top:${L.mapTop+L.mapH+14}px;right:60px;left:60px;font-size:22px;color:#8b919d}
+.end{inset:0;background:#fff;opacity:0;display:flex;flex-direction:column;justify-content:center;padding:0 70px ${FEED?0:200}px}
+.end .t2{font-family:"IBM Plex Sans Hebrew";font-weight:700;font-size:${FEED?84:92}px;line-height:1.1}
+.end .s2{font-size:42px;color:#3f4753;margin-top:34px;line-height:1.3}
+.end .u{font-weight:700;font-size:52px;color:#d9652a;margin-top:56px;direction:ltr;text-align:right}
+</style></head>`)
+ .replace('</body>',`<div class="r tag">סיפור בנתונים</div><div class="r cap" id="rcap"></div>
+<div class="r big" id="rb1"><b id="rb1n"></b><span>בלוקים עם גינת גדס</span></div>
+<div class="r big" id="rb2"><b id="rb2n"></b><span>יותר למטר, לדירה דומה<br>עד 50 מטר מהגינה</span></div>
+<div class="r big" id="rb3"><b>0</b><span>פער מעבר ל-50 מטר</span></div>
+${FEED?'':'<div class="r src">מפה: © OpenStreetMap · מחירים: עסקאות נדל״ן 2003-2024</div>'}
+<div class="r end" id="rend"><div class="t2">חיפשתי גינה ללכת אליה עם הילדה. מצאתי כמה היא שווה</div><div class="s2">64 בלוקים, 29 גינות,<br>מפה חיה של תוכנית גדס.</div><div class="u">yonatanback.com/geddes</div></div>
+<script>(function(){
+var G=window.geddesMap,SC=${JSON.stringify(SC)},T=${JSON.stringify(T)},$=function(i){return document.getElementById(i)},ease=function(x){return Math.max(0,Math.min(1,x))};
+var P=D.prices,b50=P.bands[0].pct,K=$('p_nis').textContent;
+window.nums={g:G.S.g,n:G.S.n,p:b50,k:K};
+$('rb1n').innerHTML=G.S.g+' <small style="font-size:52px;color:#3f4753">מתוך '+G.S.n+'</small>';$('rb2n').textContent=b50+'%';
+SC.forEach(function(s){s[2]=s[2].replace('{G}',G.S.g).replace('{N}',G.S.n).replace('{P}',b50).replace('{K}',K)});
+var RAMP=['#b8501f','#dd7a42','#f0aa7f','#f3d6c2','#dcdde3'],ONLY50=['#b8501f','#dcdde3','#dcdde3','#dcdde3','#dcdde3'];
+var rut=G.D.blocks.filter(function(b){return b.c=='I 4'})[0],plan=G.fit(bbAll(),.04),st={};
+function bbAll(){var a=[1e9,1e9,-1e9,-1e9];G.D.blocks.forEach(function(b){if(b.kind=='x')return;a[0]=Math.min(a[0],b.bb[0]);a[1]=Math.min(a[1],b.bb[1]);a[2]=Math.max(a[2],b.bb[2]);a[3]=Math.max(a[3],b.bb[3])});return a}
+// opening: close on the Rut block area with houses visible, then pull back to the whole plan
+var ov=document.createElement('canvas');ov.id='rov';ov.width=1080*2;ov.height=${L.mapH}*2;document.getElementById('stage').appendChild(ov);var oc=ov.getContext('2d');
+var NSN={'הירקון':1,'בן יהודה':1,'דיזנגוף':1,'אבן גבירול':1},EWN={'פרישמן':1,'גורדון':1,'ארלוזורוב':1};
+function streets(){oc.setTransform(1,0,0,1,0,0);oc.clearRect(0,0,ov.width,ov.height);if(!st.ns)return;var W=1080,H=${L.mapH},c=G.cam,X=function(x){return W/2+(x-c.x)*c.s},Y=function(y){return H/2-(y-c.y)*c.s};
+ oc.setTransform(2,0,0,2,0,0);oc.lineCap='round';oc.lineJoin='round';
+ function route(L,col,wd,names){L.forEach(function(q){if(!names[q[0]])return;[['#fff',wd+4],[col,wd]].forEach(function(k){oc.strokeStyle=k[0];oc.lineWidth=k[1];oc.beginPath();q[1].forEach(function(r){for(var i=0;i<r.length;i+=2){var x=X(r[i]),y=Y(r[i+1]);if(i)oc.lineTo(x,y);else oc.moveTo(x,y)}});oc.stroke()})})}
+ function tag(L,names,col,pick){L.forEach(function(q){if(!names[q[0]])return;var e=pick(q);if(!e)return;var x=X(e[0]),y=Y(e[1]);oc.font='700 26px Heebo';var w=oc.measureText(q[0]).width+24;x=Math.max(w/2+6,Math.min(W-w/2-6,x));oc.fillStyle='#fff';oc.shadowColor='rgba(0,0,0,.2)';oc.shadowBlur=8;oc.beginPath();oc.roundRect(x-w/2,y-20,w,40,10);oc.fill();oc.shadowBlur=0;oc.fillStyle=col;oc.textAlign='center';oc.textBaseline='middle';oc.fillText(q[0],x,y+1)})}
+ var dim=st.ew?0.35:1;oc.globalAlpha=dim;route(G.D.grid.ns,'#d9652a',7,NSN);oc.globalAlpha=1;
+ if(st.ew)route(G.D.grid.ew,'#55627a',6,EWN);
+ function mid(q){var pts=[];q[1].forEach(function(r){for(var i=0;i<r.length;i+=2)pts.push([r[i],r[i+1]])});pts.sort(function(a,b){return a[1]-b[1]});return pts[Math.floor(pts.length*({'הירקון':.8,'בן יהודה':.6,'דיזנגוף':.35,'אבן גבירול':.5}[q[0]]||.5))]}
+ function west(q){var b=null;q[1].forEach(function(r){for(var i=0;i<r.length;i+=2)if(!b||r[i]<b[0])b=[r[i],r[i+1]]});return b}
+ if(!st.ew)tag(G.D.grid.ns,NSN,'#b04c18',mid);else tag(G.D.grid.ew,EWN,'#3d4759',west)}
+var rf=G.fit(rut.bb,1.6);G.setMode('none');G.cam.x=rf.x;G.cam.y=rf.y;G.cam.s=rf.s;G.draw();
+window.reel=function(t){__t=1000+t*1000;
+ if(t<T.plan){var k=t/T.plan;G.cam.s=rf.s*Math.pow(1.12,k);G.draw()}
+ if(t>=T.plan&&!st.plan){st.plan=1;G.fly(plan,5200)}
+ st.ns=t>=T.ns&&t<T.blocks;st.ew=t>=T.ew&&t<T.blocks;
+ if(t>=T.blocks&&!st.bl){st.bl=1;G.setMode('blocks')}
+ if(t>=T.dist&&!st.dist){st.dist=1;G.ramp(ONLY50);G.setMode('dist');var f=G.fit(rut.bb,2.2);G.fly(f,2200)}
+ if(t>=T.past&&!st.past){st.past=1;G.ramp(['#b8501f','#9aa0aa','#9aa0aa','#dcdde3','#dcdde3'])}
+ if(t>=T.rut&&!st.rut){st.rut=1;G.ramp(RAMP);G.setMode('blocks');G.fly(G.fit(rut.bb,.9),2400)}
+ if(t>=T.back&&!st.back){st.back=1;G.fly(plan,2600)}
+ var q=__raf;__raf=[];q.forEach(function(f){f(__t)});streets();
+ var s=null;for(var i=0;i<SC.length;i++)if(t>=SC[i][0]&&t<SC[i][1])s=SC[i];
+ if(s){$('rcap').innerHTML=s[2];$('rcap').style.opacity=ease((t-s[0])/0.3)*ease((s[1]-t)/0.25)}else $('rcap').style.opacity=0;
+ $('rb1').style.opacity=ease((t-T.big1-0.4)/0.4)*ease((T.dist-t)/0.3);
+ $('rb2').style.opacity=ease((t-T.big2-0.4)/0.4)*ease((T.past-t)/0.3);
+ $('rb3').style.opacity=ease((t-T.past-0.3)/0.4)*ease((T.rut-t)/0.3);
+ $('rend').style.opacity=ease((t-T.END)/0.5);
+};})();</script></body>`);
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:H}});
+ p.on('pageerror',e=>console.log('PAGE ERROR',e.message));
+ await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+ console.log('numbers from the page:',JSON.stringify(await p.evaluate(()=>nums)));
+ if(still){const ts=still.split(',').map(Number);let i=0;for(const t of ts){for(;i<=Math.round(t*30);i++)await p.evaluate(x=>reel(x),i/30);await p.screenshot({path:path.join(D,'p'+(FEED?'45_':'')+t+'.png')})}}
+ else{const dir=path.join(D,FEED?'f45':'f');fs.mkdirSync(dir,{recursive:true});const N=Math.round(T.DUR*30);
+  for(let i=0;i<N;i++){await p.evaluate(x=>reel(x),i/30);await p.screenshot({path:path.join(dir,String(i).padStart(4,'0')+'.jpg'),type:'jpeg',quality:92})}}
+ await b.close();console.log('done')})();
