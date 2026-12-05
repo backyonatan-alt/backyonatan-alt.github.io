@@ -24,8 +24,8 @@
   "uc_t": "ועוד 29 בדרך",
   "uc_p": "29 מגדלים מעל 120 מטר נמצאים עכשיו בבנייה בגוש דן. הגבוה שבהם הוא מגדל הספירלה של עזריאלי בתל אביב, יותר מ־320 מטר.",
   "src_t": "על הנתונים",
-  "src_p1": "רשימת המגדלים, הגובה, מספר הקומות ושנת הסיום: ויקיפדיה האנגלית, רשימת הבניינים הגבוהים בישראל (דצמבר 2026). חמישה מגדלים שחסרו בה נוספו מאתר CTBUH ומרשימת הבניינים הגבוהים ברמת גן, עם מקור לכל אחד. כשהמקורות לא מסכימים על הגובה, נלקח הגובה מוויקיפדיה.",
-  "src_p2": "המיקומים וגבולות הערים: OpenStreetMap. גובה בכל הגרפים הוא הגובה הארכיטקטוני, בלי אנטנות. מגדל בלי שנת סיום ידועה לא מופיע בגרפים לפי שנה.",
+  "src_p1": "המגדלים, הגבהים והשנים: ויקיפדיה האנגלית (דצמבר 2026), עם השלמות מ־CTBUH.",
+  "src_p2": "מיקומים ומפה: OpenStreetMap. הגובה נמדד בלי אנטנות.",
   "city": {
    "tlv": "תל אביב",
    "rg": "רמת גן",
@@ -49,8 +49,8 @@
   "new_": "חדש:",
   "more": "ועוד {n}",
   "uc_more": "ועוד {n} בבנייה",
-  "k_zone": "ריכוז מגדלים ומספר המגדלים בו",
-  "note3d": "מפה: © תורמי OpenStreetMap. צורת הבסיס של כל מגדל מ־OpenStreetMap. המגדלים בפרופורציות אמיתיות, מוגדלים פי 1.5 כדי שייראו. תשעה מגדלים בנויים מחלקי התלת־ממד שמופו ב־OpenStreetMap. שישה (שלום מאיר, מרגנית, עזריאלי העגול ושרונה, הקריה, הספירלה) עוצבו ביד לפי המראה שלהם. זו המחשה, לא מדידה.",
+  "k_zone": "ריכוז מגדלים",
+  "note3d": "מפה וצורות המגדלים: © תורמי OpenStreetMap. המגדלים מוגדלים פי 1.5, וחלק מהצורות עוצבו ביד. זו המחשה, לא מדידה.",
   "lp": [
    "תל אביב",
    "בת ים",
@@ -107,8 +107,8 @@
   "uc_t": "And 29 more on the way",
   "uc_p": "29 towers over 120 meters are under construction in Gush Dan right now. The tallest is the Azrieli Spiral Tower in Tel Aviv, over 320 meters.",
   "src_t": "About the data",
-  "src_p1": "Tower list, height, floors and year finished: English Wikipedia, List of tallest buildings in Israel (December 2026). Five towers missing from it were added from CTBUH and the list of tallest buildings in Ramat Gan, each with a source. Where sources disagree on height, the Wikipedia height is used.",
-  "src_p2": "Positions and city borders: OpenStreetMap. Height in every chart is architectural height, without antennas. A tower with no known year finished is left out of the charts by year.",
+  "src_p1": "Towers, heights and years: English Wikipedia (December 2026), with additions from CTBUH.",
+  "src_p2": "Positions and map: OpenStreetMap. Heights are without antennas.",
   "city": {
    "tlv": "Tel Aviv",
    "rg": "Ramat Gan",
@@ -132,8 +132,8 @@
   "new_": "New:",
   "more": "and {n} more",
   "uc_more": "and {n} more under construction",
-  "k_zone": "Tower cluster and the number of towers in it",
-  "note3d": "Map: © OpenStreetMap contributors. The outline of each tower is from OpenStreetMap. The towers keep their real proportions and are enlarged 1.5 times so they show. Nine towers are built from 3D parts mapped in OpenStreetMap. Six (Shalom Meir, Marganit, the round Azrieli tower, Azrieli Sarona, HaKirya, the Spiral) were shaped by hand from how they look. It is an illustration, not a survey.",
+  "k_zone": "Tower cluster",
+  "note3d": "Map and tower outlines: © OpenStreetMap contributors. Towers are enlarged 1.5 times, and some shapes are drawn by hand. An illustration, not a survey.",
   "lp": [
    "Tel Aviv",
    "Bat Yam",
