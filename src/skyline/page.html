@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#16202a;--mut:#6b7480;--line:#e3e6ea;--sky1:#eaf1f7;--sky2:#fbfcfd;--hi:#e8590c;--old:#97a1ad;--land:#f3f4f6;--hf:"IBM Plex Sans Hebrew",Heebo,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif;color-scheme:light}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 18px 48px}
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.back{font-size:14px;color:var(--mut);text-decoration:none}
+.lang{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+.draft{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--mut);border-radius:3px;padding:1px 8px;margin-bottom:10px}
+h1{font-family:var(--hf);font-weight:700;font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 8px}
+.sub{font-size:17px;opacity:.82;max-width:660px;margin:0 0 16px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+
+/* hero */
+.sky{position:relative;background:linear-gradient(var(--sky1),var(--sky2));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sky svg{display:block;width:100%;height:auto;direction:ltr}
+.hud{position:absolute;top:12px;inset-inline-start:16px;pointer-events:none}
+.yr{font-family:var(--hf);font-weight:700;font-size:clamp(40px,8vw,76px);line-height:1;direction:ltr;unicode-bidi:plaintext}
+.stat{font-size:14px;color:var(--mut);margin-top:4px}
+.stat b{font-size:22px;color:var(--ink);font-family:var(--hf)}
+.top{font-size:14px;margin-top:2px}
+.ctrl{display:flex;align-items:center;gap:12px;margin:12px 0 4px;flex-wrap:wrap}
+.play{background:var(--ink);color:#fff;border:0;border-radius:20px;padding:8px 18px;font-size:15px;font-weight:700;min-width:92px}
+.ctrl input[type=range]{flex:1;min-width:180px;accent-color:var(--ink);direction:ltr}
+.hint{font-size:13.5px;color:var(--mut);margin:2px 0 0}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:4px;white-space:nowrap;display:none;z-index:3;transform:translate(-50%,-115%)}
+
+.prose{max-width:660px;font-size:17px;line-height:1.65;margin-top:30px}
+.prose p{margin:0 0 12px}
+.prose .hook{font-family:var(--hf);font-weight:700;font-size:clamp(21px,2.8vw,26px);line-height:1.35}
+.sect{margin-top:46px;border-top:2px solid var(--ink);padding-top:18px}
+.vt{font-family:var(--hf);font-weight:700;font-size:clamp(21px,3vw,28px);line-height:1.2;margin:0 0 4px}
+.vs{font-size:15px;opacity:.8;margin:0 0 12px;max-width:640px;line-height:1.5}
+.chart svg{display:block;width:100%;height:auto;direction:ltr;overflow:visible}
+#map{overflow:hidden}
+@media(max-width:640px){.hud{position:static;padding:10px 12px 0}.yr{font-size:40px}}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+.key i.c{border-radius:50%}
+.key i.d{background:none;border:1.5px dashed var(--hi)}
+.mapbox{position:relative;max-width:820px}
+.small{font-size:14px;color:var(--mut);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topnav"><a class="back" href="/">&larr; All stories</a><a class="lang" href="{{alt_href}}" lang="{{alt_lang}}">{{alt_label}}</a></div>
+<div class="draft">{{draft}}</div>
+<h1>{{h1}}</h1>
+<p class="sub">{{sub}}</p>
+
+<div class="sky" id="sky">
+ <div class="hud"><div class="yr" id="yr">1965</div><div class="stat"><b id="cnt">1</b> {{n_lbl}}</div><div class="top" id="top"></div></div>
+ <svg id="skysvg" viewBox="0 0 1000 440" role="img" aria-label="{{view}}"></svg>
+ <div class="tip" id="tip"></div>
+</div>
+<div class="ctrl"><button class="play" id="play">{{play}}</button><input type="range" id="slider" min="1960" max="2027" step="1" value="2027" aria-label="year"></div>
+<p class="hint">{{hint}}</p>
+
+<div class="prose">
+ <p class="hook">{{hook}}</p>
+ <p>{{p1}}</p>
+ <p>{{p2}}</p>
+ <p>{{p3}}</p>
+</div>
+
+<div class="sect">
+ <h2 class="vt">{{rec_t}}</h2>
+ <p class="vs">{{rec_s}}</p>
+ <div class="chart"><svg id="rec" viewBox="0 0 1000 380"></svg></div>
+</div>
+
+<div class="sect">
+ <h2 class="vt">{{bar_t}}</h2>
+ <p class="vs">{{bar_s}}</p>
+ <div class="key"><span><i style="background:var(--old)"></i>{{k_tlv}}</span><span><i style="background:var(--hi)"></i>{{k_oth}}</span></div>
+ <div class="chart"><svg id="bars" viewBox="0 0 1000 360"></svg></div>
+</div>
+
+<div class="sect">
+ <h2 class="vt">{{map_t}}</h2>
+ <p class="vs">{{map_s}}</p>
+ <div class="key"><span><i class="c" style="background:var(--old)"></i>{{k_old}}</span><span><i class="c" style="background:var(--hi)"></i>{{k_new}}</span><span><i class="c d"></i>{{k_uc}}</span></div>
+ <div class="mapbox chart" id="mapbox"><svg id="map"></svg><div class="tip" id="tip2"></div></div>
+</div>
+
+<div class="sect prose" style="margin-top:46px">
+ <h2 class="vt">{{uc_t}}</h2>
+ <p>{{uc_p}}</p>
+</div>
+
+<div class="sect prose" style="margin-top:46px">
+ <h2 class="vt">{{src_t}}</h2>
+ <p class="small">{{src_p1}}</p>
+ <p class="small">{{src_p2}}</p>
+</div>
+</div>
+
+<script>
+const S=/*STR*/null, D=/*DATA*/null, MAP=/*MAP*/null;
+const RTL=document.documentElement.dir==='rtl', DIR=RTL?'rtl':'ltr';
+const A=a=>RTL?(a==='start'?'end':a==='end'?'start':a):a;   // swap text anchors for RTL labels
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const NARROW=innerWidth<640, W=NARROW?560:1000, FS=NARROW?1.5:1;
+const tx=(p,x,y,s,a={})=>{if(a['font-size'])a['font-size']*=FS;const e=el('text',Object.assign({x,y,'font-size':13*FS,fill:'#6b7480',direction:DIR,'font-family':'Heebo,Arial'},a),p);e.textContent=s;return e};
+const nm=t=>RTL?t.he:t.en, cn=c=>S.city[c];
+const fmt=v=>Math.round(v);
+const done=D.filter(t=>!t.u&&t.y), uc=D.filter(t=>t.u);
+
+/* ---------- hero skyline ---------- */
+const sky=document.getElementById('skysvg'), G=380, Hs=1.0;sky.setAttribute('viewBox',`0 0 ${W} ${NARROW?420:440}`);
+const sk=D.filter(t=>t.yy!=null&&t.h);
+const la0=Math.min(...sk.map(t=>t.yy))-20, la1=Math.max(...sk.map(t=>t.yy))+20;
+const X=yy=>14+(la1-yy)/(la1-la0)*(W-28);          // north on the left, as seen from the sea
+const lo0=Math.min(...sk.map(t=>t.x)), lo1=Math.max(...sk.map(t=>t.x));
+el('line',{x1:0,x2:W,y1:G,y2:G,stroke:'#16202a','stroke-width':1.5},sky);
+for(const h of [100,200,300]){el('line',{x1:0,x2:W,y1:G-h*Hs,y2:G-h*Hs,stroke:'#16202a','stroke-opacity':.07},sky);tx(sky,W-6,G-h*Hs-4,h+' '+S.m,{'text-anchor':'end','font-size':11,direction:'ltr'})}
+tx(sky,12,G+22,'← '+S.north,{'font-size':12,direction:'ltr'});tx(sky,W-12,G+22,S.south+' →',{'font-size':12,'text-anchor':'end',direction:'ltr'});
+if(!NARROW)tx(sky,W/2,G+22,S.view,{'font-size':12,'text-anchor':'middle'});
+const tg=el('g',{},sky);
+const order=sk.slice().sort((a,b)=>b.x-a.x);      // far (east) first, near (west) last
+const R=order.map(t=>{const d=(t.x-lo0)/(lo1-lo0||1);const w=NARROW?4.5:7;
+  const r=el('rect',{x:X(t.yy)-w/2,y:G-t.h*Hs,width:w,height:t.h*Hs,rx:.5},tg);
+  r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';r.style.transition='transform .55s ease-out, fill .6s';
+  r._t=t;r._shade=`rgb(${Math.round(40+d*120)},${Math.round(50+d*118)},${Math.round(62+d*112)})`;return r});
+const yrEl=document.getElementById('yr'),cnt=document.getElementById('cnt'),top_=document.getElementById('top'),slider=document.getElementById('slider');
+function show(Y){
+  const ucOn=Y>=2027; let n=0,best=null;
+  for(const r of R){const t=r._t;let on,isuc=false;
+    if(t.u){on=ucOn;isuc=true}else on=t.y!=null?t.y<=Y:ucOn;
+    r.style.transform=on?'scaleY(1)':'scaleY(0)';
+    if(isuc){r.setAttribute('fill','none');r.setAttribute('stroke','#e8590c');r.setAttribute('stroke-dasharray','3 2');r.setAttribute('stroke-width',1.2)}
+    else{r.setAttribute('fill',(t.y!=null&&t.y>Y-3&&t.y<=Y)?'#e8590c':r._shade)}
+  }
+  for(const t of D){if(!t.u&&(t.y!=null?t.y<=Y:ucOn)){n++;if(t.h&&(!best||t.h>best.h))best=t}}
+  yrEl.textContent=ucOn?S.uc_year:Y;cnt.textContent=n;
+  top_.textContent=best?`${S.top_lbl}: ${nm(best)}, ${fmt(best.h)} ${S.m}`:'';
+}
+let timer=null;const playB=document.getElementById('play');
+function stop(){clearInterval(timer);timer=null;playB.textContent=S.play}
+playB.onclick=()=>{if(timer){stop();return}
+  let Y=+slider.value>=2027?1960:+slider.value;playB.textContent=S.pause;
+  timer=setInterval(()=>{Y++;slider.value=Y;show(Y);if(Y>=2027)stop()},Y<2000?160:340);};
+slider.oninput=()=>{stop();show(+slider.value)};
+const tip=document.getElementById('tip'),skyBox=document.getElementById('sky');
+sky.addEventListener('pointermove',e=>{const r=e.target._t?e.target:null;if(!r||r.style.transform==='scaleY(0)'){tip.style.display='none';return}
+  const t=r._t,b=skyBox.getBoundingClientRect();tip.style.display='block';tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';
+  tip.innerHTML=`<b>${nm(t)}</b><br>${cn(t.c)} · ${fmt(t.h)} ${S.m}${t.y?' · '+t.y:t.u?' · '+S.k_uc:''}`});
+sky.addEventListener('pointerleave',()=>tip.style.display='none');
+show(1965);setTimeout(()=>{slider.value=2027;show(2027)},50);
+
+/* ---------- record step chart ---------- */
+(()=>{const s=document.getElementById('rec');s.setAttribute('viewBox',`0 0 ${W} 380`);const x0=NARROW?40:50,x1=W-(NARROW?20:40),y0=330,y1=30,Y0=100,Y1=320;
+ const X=y=>x0+(y-1960)/(2027-1960)*(x1-x0),Y=h=>y0-(h-Y0)/(Y1-Y0)*(y0-y1);
+ for(const h of [100,150,200,250,300]){el('line',{x1:x0,x2:x1,y1:Y(h),y2:Y(h),stroke:'#e3e6ea'},s);tx(s,x0-8,Y(h)+4,h,{'text-anchor':'end','font-size':12,direction:'ltr'})}
+ for(let y=1960;y<=2020;y+=NARROW?20:10)tx(s,X(y),y0+22,y,{'text-anchor':'middle','font-size':12,direction:'ltr'});
+ const rec=[];let b=0;for(const t of done.slice().sort((a,b)=>a.y-b.y))if(t.h>b){b=t.h;rec.push(t)}
+ let d=`M${X(rec[0].y)},${Y(rec[0].h)}`;rec.forEach((t,i)=>{if(i)d+=`H${X(t.y)}V${Y(t.h)}`});d+=`H${X(2026.9)}`;
+ el('rect',{x:X(1965),y:Y(140),width:X(1999)-X(1965),height:Y(Y0)-Y(140),fill:'#16202a','fill-opacity':.04},s);
+ el('path',{d,fill:'none',stroke:'#16202a','stroke-width':2.5},s);
+ rec.forEach((t,i)=>{const last=i===rec.length-1;el('circle',{cx:X(t.y),cy:Y(t.h),r:5,fill:last?'#e8590c':'#16202a'},s);
+   const right=i<2, lx=right?X(t.y)+8:X(t.y)-8, an=A(right?'start':'end');
+   if(!NARROW||i===0||last)tx(s,lx,Y(t.h)-24,`${nm(t)}, ${t.y}`,{'text-anchor':an,'font-size':13,fill:'#16202a','font-weight':700});
+   tx(s,lx,Y(t.h)-8,NARROW&&!(i===0||last)?`${t.y} · ${fmt(t.h)} ${S.m}`:`${fmt(t.h)} ${S.m}`,{'text-anchor':an,'font-size':12})});
+})();
+
+/* ---------- bars by five-year period ---------- */
+(()=>{const s=document.getElementById('bars');s.setAttribute('viewBox',`0 0 ${W} 360`);const bins=[];for(let y=1965;y<=2025;y+=5)bins.push(y);
+ const v=bins.map(b=>{const inb=done.filter(t=>t.y>=b&&t.y<(b===2025?2027:b+5));return{b,tlv:inb.filter(t=>t.c==='tlv').length,oth:inb.filter(t=>t.c!=='tlv').length}});
+ const mx=Math.max(...v.map(d=>d.tlv+d.oth)),x0=34,x1=W-10,y0=310,y1=30,bw=(x1-x0)/bins.length;
+ const Y=n=>y0-n/mx*(y0-y1);
+ for(let n=0;n<=mx;n+=10){el('line',{x1:x0,x2:x1,y1:Y(n),y2:Y(n),stroke:'#e3e6ea'},s);tx(s,x0-8,Y(n)+4,n,{'text-anchor':'end','font-size':12,direction:'ltr'})}
+ v.forEach((d,i)=>{const x=x0+i*bw+bw*.15,w=bw*.7;
+  el('rect',{x,y:Y(d.tlv),width:w,height:y0-Y(d.tlv),fill:'#97a1ad'},s);
+  el('rect',{x,y:Y(d.tlv+d.oth),width:w,height:Y(d.tlv)-Y(d.tlv+d.oth),fill:'#e8590c'},s);
+  if(d.tlv+d.oth)tx(s,x+w/2,Y(d.tlv+d.oth)-6,d.tlv+d.oth,{'text-anchor':'middle','font-size':12,fill:'#16202a','font-weight':700,direction:'ltr'});
+  if(!NARROW||i%2===0||d.b===2025)tx(s,x+w/2,y0+20,d.b===2025?S.partial:(NARROW?d.b:`${d.b}-${String(d.b+4).slice(2)}`),{'text-anchor':'middle','font-size':11.5,direction:'ltr'})});
+})();
+
+/* ---------- map ---------- */
+(()=>{const s=document.getElementById('map'),k=.848;
+ const P=D.filter(t=>t.x!=null);const xs=P.map(t=>t.x*k),ys=P.map(t=>-t.yy);
+ const mx0=Math.min(...xs)-260,mx1=Math.max(...xs)+90,my0=Math.min(...ys)-90,my1=Math.max(...ys)+70;
+ s.setAttribute('viewBox',`${mx0} ${my0} ${mx1-mx0} ${my1-my0}`);
+ el('rect',{x:mx0,y:my0,width:mx1-mx0,height:my1-my0,fill:'#eef3f7'},s);
+ const ck={'Tel-Aviv':'tlv','Bat Yam':'by','Holon':'hol','Ramat Gan':'rg','Givatayim':'giv','Bnei Brak':'bb','Petah Tikva':'pt'};
+ for(const c of MAP.cities)for(const r of c[2])el('path',{d:'M'+r.map(p=>`${p[0]*k},${-p[1]}`).join('L')+'Z',fill:'#fff',stroke:'#c9d0d8','stroke-width':3},s);
+ const lab={'Tel-Aviv':[560,-1000],'Bat Yam':[470,-170],'Holon':[800,-170],'Ramat Gan':[1290,-420],'Givatayim':[1095,-700],'Bnei Brak':[1360,-1000],'Petah Tikva':[1760,-830],'Ramat HaSharon':[1250,-1380]};
+ for(const c of MAP.cities){const p=lab[c[0]];if(p)tx(s,p[0]*k,p[1],ck[c[0]]?cn(ck[c[0]]):(RTL?c[1]:c[0]),{'text-anchor':'middle','font-size':30,fill:'#8a939e','font-weight':500})}
+ tx(s,mx0+30,-620,S.sea,{'font-size':28,fill:'#8fa7bd','text-anchor':A('start')});
+ const pts=P.slice().sort((a,b)=>(b.h||150)-(a.h||150));
+ for(const t of pts){const r=9+((t.h||150)-110)/7;const new_=t.y>=2015||(!t.u&&t.y==null);
+  const c=el('circle',{cx:t.x*k,cy:-t.yy,r:r,fill:t.u?'#fff':(new_?'#e8590c':'#97a1ad'),'fill-opacity':t.u?.6:.9,stroke:t.u?'#e8590c':'#fff','stroke-width':t.u?3:2,'stroke-dasharray':t.u?'6 4':''},s);c._t=t}
+ const tip=document.getElementById('tip2'),box=document.getElementById('mapbox');
+ s.addEventListener('pointermove',e=>{const t=e.target._t;if(!t){tip.style.display='none';return}const b=box.getBoundingClientRect();
+  tip.style.display='block';tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';
+  tip.innerHTML=`<b>${nm(t)}</b><br>${cn(t.c)} · ${t.h?fmt(t.h)+' '+S.m:''}${t.y?' · '+t.y:t.u?' · '+S.k_uc:''}`});
+ s.addEventListener('pointerleave',()=>tip.style.display='none');
+})();
+</script>
+</body>
+</html>
