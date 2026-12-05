@@ -13,7 +13,7 @@
   "p2": "אז זה התחיל. מגדלי עזריאלי ב־1999, מגדל משה אביב ברמת גן ב־2001. ומאז 2015 קמים בגוש דן בממוצע יותר מחמישה מגדלים כאלה בשנה, ורובם כבר לא בתל אביב.",
   "p3": "בעמוד הזה: קו הרקיע משנה לשנה, איך שיא הגובה זינק, איפה המגדלים קמים, ומה עוד בדרך. נספרו כל הבניינים הגמורים בגובה 120 מטר ומעלה בתל אביב, רמת גן, גבעתיים, בני ברק, פתח תקווה, חולון ובת ים. בחולון אין עדיין אף אחד.",
   "rec_t": "34 שנה אף בניין לא עבר 140 מטר",
-  "rec_s": "הבניין הגבוה בגוש דן בכל שנה, בגובה מטרים.",
+  "rec_s": "כל מגדל שהיה הגבוה בגוש דן, זה ליד זה בגובה אמיתי. הצורות הן המחשה.",
   "bar_t": "מאז 2015, יותר ממחצית המגדלים החדשים קמו מחוץ לתל אביב",
   "bar_s": "כל ריבוע הוא מגדל מעל 120 מטר, בשנה שבה הושלם. געו בריבוע כדי לראות איזה.",
   "k_tlv": "תל אביב",
@@ -22,7 +22,7 @@
   "k_new": "הושלם מ־2015",
   "k_uc": "בבנייה",
   "uc_t": "ועוד 29 בדרך",
-  "uc_p": "29 מגדלים מעל 120 מטר נמצאים עכשיו בבנייה בגוש דן. הגבוה שבהם הוא מגדל הספירלה של עזריאלי בתל אביב, יותר מ־320 מטר.",
+  "uc_p": "29 מגדלים מעל 120 מטר נמצאים עכשיו בבנייה בגוש דן. הגבוה שבהם הוא מגדל הספירלה של עזריאלי בתל אביב, יותר מ־320 מטר. ארבעה מהם מופיעים בנגן למעלה לפי שנת הסיום הצפויה: שלושה בכיכר המדינה ב־2027 והספירלה ב־2028.",
   "src_t": "על הנתונים",
   "src_p1": "המגדלים, הגבהים והשנים: ויקיפדיה האנגלית (דצמבר 2026), עם השלמות מ־CTBUH.",
   "src_p2": "מיקומים ומפה: OpenStreetMap. הגובה נמדד בלי אנטנות.",
@@ -80,7 +80,18 @@
   ],
   "bar_a1": "מגדל שלום מאיר, לבד 22 שנה",
   "bar_a2": "13 מגדלים בשנה אחת",
-  "desc": "ב־1999 היו בגוש דן ארבעה בניינים מעל 120 מטר. היום יש מאה. מודל תלת־ממדי שאפשר לסובב ולהריץ בשנים: כל מגדל במקום שלו, מתל אביב ועד בני ברק, פתח תקווה ובת ים."
+  "desc": "ב־1999 היו בגוש דן ארבעה בניינים מעל 120 מטר. היום יש מאה. מודל תלת־ממדי שאפשר לסובב ולהריץ בשנים: כל מגדל במקום שלו, מתל אביב ועד בני ברק, פתח תקווה ובת ים.",
+  "exp": "צפוי:",
+  "rec_n": [
+   "מגדל שלום",
+   "מגדל המרגנית",
+   "עזריאלי העגול",
+   "משה אביב",
+   "עזריאלי שרונה",
+   "ביונד",
+   "הספירלה"
+  ],
+  "rec_a": "34 שנה מתחת ל־140 מטר"
  },
  "en": {
   "title": "Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv",
@@ -96,7 +107,7 @@
   "p2": "Then it began. The Azrieli towers in 1999, Moshe Aviv Tower in Ramat Gan in 2001. Since 2015 Gush Dan has added more than five of these towers a year on average, and most are no longer in Tel Aviv.",
   "p3": "On this page: the skyline year by year, how the height record jumped, where the towers go up, and what is still coming. It counts every finished building 120 meters and up in Tel Aviv, Ramat Gan, Givatayim, Bnei Brak, Petah Tikva, Holon and Bat Yam. Holon has none yet.",
   "rec_t": "For 34 years, no building passed 140 meters",
-  "rec_s": "The tallest building in Gush Dan each year, in meters.",
+  "rec_s": "Every tower that was the tallest in Gush Dan, side by side at true height. The shapes are an illustration.",
   "bar_t": "Since 2015, more than half of new towers went up outside Tel Aviv",
   "bar_s": "Each block is one tower over 120 m, in the year it was finished. Tap a block to see which.",
   "k_tlv": "Tel Aviv",
@@ -105,7 +116,7 @@
   "k_new": "Finished 2015 on",
   "k_uc": "Under construction",
   "uc_t": "And 29 more on the way",
-  "uc_p": "29 towers over 120 meters are under construction in Gush Dan right now. The tallest is the Azrieli Spiral Tower in Tel Aviv, over 320 meters.",
+  "uc_p": "29 towers over 120 meters are under construction in Gush Dan right now. The tallest is the Azrieli Spiral Tower in Tel Aviv, over 320 meters. Four of them appear in the player above by their expected year: three at Kikar HaMedina in 2027 and the Spiral in 2028.",
   "src_t": "About the data",
   "src_p1": "Towers, heights and years: English Wikipedia (December 2026), with additions from CTBUH.",
   "src_p2": "Positions and map: OpenStreetMap. Heights are without antennas.",
@@ -163,6 +174,17 @@
   ],
   "bar_a1": "Shalom Meir Tower, alone for 22 years",
   "bar_a2": "13 towers in one year",
-  "desc": "In 1999 the Tel Aviv area had four buildings over 120 meters. Today it has a hundred. A 3D model you can turn and play through the years: every tower in its place, from Tel Aviv to Bnei Brak, Petah Tikva and Bat Yam."
+  "desc": "In 1999 the Tel Aviv area had four buildings over 120 meters. Today it has a hundred. A 3D model you can turn and play through the years: every tower in its place, from Tel Aviv to Bnei Brak, Petah Tikva and Bat Yam.",
+  "exp": "Expected:",
+  "rec_n": [
+   "Shalom Meir",
+   "Marganit",
+   "Azrieli Round",
+   "Moshe Aviv",
+   "Azrieli Sarona",
+   "Beyond",
+   "Spiral"
+  ],
+  "rec_a": "34 years under 140 meters"
  }
 }

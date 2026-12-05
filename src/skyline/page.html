@@ -73,7 +73,7 @@ button{font-family:inherit;cursor:pointer}
 <div id="C">
   <div class="stage"><div class="hud"><div class="yr">1965</div><div class="cnt"><b>1</b> {{n_lbl}}</div><div class="news"></div></div><canvas></canvas><div class="labs"></div>
    <div class="zoom"><button data-z="0.8" aria-label="{{zin}}">+</button><button data-z="1.25" aria-label="{{zout}}">−</button></div><div class="drag">{{drag}}</div><div class="tip"></div></div>
-  <div class="ctrl"><button class="play">▶ {{play}}</button><input type="range" min="1960" max="2027" value="2027" aria-label="{{year}}"></div>
+  <div class="ctrl"><button class="play">▶ {{play}}</button><input type="range" min="1960" max="2029" value="2029" aria-label="{{year}}"></div>
   <div class="views">{{view_l}} <button data-p="sea">{{v_sea}}</button><button data-p="top">{{v_all}}</button><button data-p="ayalon">{{v_ayalon}}</button><button data-p="roth">{{v_roth}}</button></div>
   <div class="key" id="key"></div>
   <div class="src">{{note3d}}</div>
@@ -124,19 +124,35 @@ const nm=t=>RTL?t.he:t.en, cn=c=>S.city[c];
 const fmt=v=>Math.round(v);
 const done=D.filter(t=>!t.u&&t.y), uc=D.filter(t=>t.u);
 
-/* ---------- record step chart ---------- */
-(()=>{const s=document.getElementById('rec');s.setAttribute('viewBox',`0 0 ${W} 380`);const x0=NARROW?40:50,x1=W-(NARROW?20:40),y0=330,y1=30,Y0=100,Y1=320;
- const X=y=>x0+(y-1960)/(2027-1960)*(x1-x0),Y=h=>y0-(h-Y0)/(Y1-Y0)*(y0-y1);
- for(const h of [100,150,200,250,300]){el('line',{x1:x0,x2:x1,y1:Y(h),y2:Y(h),stroke:'#e3e6ea'},s);tx(s,x0-8,Y(h)+4,h,{'text-anchor':'end','font-size':12,direction:'ltr'})}
- for(let y=1960;y<=2020;y+=NARROW?20:10)tx(s,X(y),y0+22,y,{'text-anchor':'middle','font-size':12,direction:'ltr'});
+/* ---------- record towers side by side, true height ---------- */
+(()=>{const s=document.getElementById('rec'),H=NARROW?486:440;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x0=NARROW?34:46,x1=W-6,y0=H-(NARROW?90:58),k=(y0-(NARROW?40:34))/345,Y=h=>y0-h*k;
  const rec=[];let b=0;for(const t of done.slice().sort((a,b)=>a.y-b.y))if(t.h>b){b=t.h;rec.push(t)}
- let d=`M${X(rec[0].y)},${Y(rec[0].h)}`;rec.forEach((t,i)=>{if(i)d+=`H${X(t.y)}V${Y(t.h)}`});d+=`H${X(2026.9)}`;
- el('rect',{x:X(1965),y:Y(140),width:X(1999)-X(1965),height:Y(Y0)-Y(140),fill:'#16202a','fill-opacity':.04},s);
- el('path',{d,fill:'none',stroke:'#16202a','stroke-width':2.5},s);
- rec.forEach((t,i)=>{const last=i===rec.length-1;el('circle',{cx:X(t.y),cy:Y(t.h),r:5,fill:last?'#e8590c':'#16202a'},s);
-   const right=i<2, lx=right?X(t.y)+8:X(t.y)-8, an=A(right?'start':'end');
-   if(!NARROW||i===0||last)tx(s,lx,Y(t.h)-24,`${nm(t)}, ${t.y}`,{'text-anchor':an,'font-size':13,fill:'#16202a','font-weight':700});
-   tx(s,lx,Y(t.h)-8,NARROW&&!(i===0||last)?`${t.y} · ${fmt(t.h)} ${S.m}`:`${fmt(t.h)} ${S.m}`,{'text-anchor':an,'font-size':12})});
+ const sp=uc.find(t=>t.en==='Azrieli Spiral Tower');if(sp&&sp.h>b)rec.push(sp);
+ // silhouettes: [x from -1..1 of half width, y 0..1 of height]; widths in metres, drawn from how the towers look
+ const SH={'Shalom Meir Tower':[66,[[-1,0],[-1,.16],[-.72,.16],[-.72,1],[.72,1],[.72,.16],[1,.16],[1,0]]],
+  'Marganit Tower':[26,[[-.5,0],[-.5,.62],[-1,.66],[-1,.8],[-.45,.83],[-.12,.86],[-.12,1],[.12,1],[.12,.86],[.45,.83],[1,.8],[1,.66],[.5,.62],[.5,0]]],
+  'Azrieli Center Circular Tower':[44,[[-1,0],[-1,1],[1,1],[1,0]]],
+  'Moshe Aviv Tower':[40,[[-1,0],[-1,.86],[-.55,.86],[-.55,1],[.55,1],[.55,.9],[1,.9],[1,0]]],
+  'Azrieli Sarona Tower':[54,[[-1,0],[-.82,.36],[-1,.7],[-.6,1],[.7,.96],[1,.66],[.84,.34],[1,0]]],
+  'Beyond Office Tower':[50,[[-1,0],[-1,.93],[-.7,1],[.7,1],[1,.93],[1,0]]],
+  'Azrieli Spiral Tower':[62,[[-1,0],[-.9,.3],[-.72,.6],[-.45,.88],[-.1,1],[.1,1],[.42,.9],[.66,.62],[.88,.3],[1,0]]]};
+ for(const h of [100,200,300]){el('line',{x1:x0,x2:x1,y1:Y(h),y2:Y(h),stroke:'#e3e6ea'},s);tx(s,x0-6,Y(h)+4,h,{'text-anchor':'end','font-size':12,direction:'ltr'})}
+ el('line',{x1:x0,x2:x1,y1:y0,y2:y0,stroke:'#16202a','stroke-width':1.5},s);
+ const n=rec.length,cw=(x1-x0)/n,ws=NARROW?.92:1.9;
+ rec.forEach((t,i)=>{const cx=x0+cw*(i+.5),[w,pts]=SH[t.en]||[44,[[-1,0],[-1,1],[1,1],[1,0]]],hw=w/2*k*ws,top=i===n-1-(sp?1:0)&&!t.u;
+  const g=el('polygon',{points:pts.map(q=>`${(cx+q[0]*hw).toFixed(1)},${Y(q[1]*t.h).toFixed(1)}`).join(' '),fill:t.u?'#ffc9a6':top?'#e8590c':'#7c8794',stroke:t.u?'#e8590c':'none','stroke-width':1.5,'stroke-dasharray':t.u?'5 4':'none'},s);
+  el('title',{},g).textContent=`${nm(t)} · ${fmt(t.h)} ${S.m} · ${t.u?S.k_uc+' · '+S.exp+' ':''}${t.y}`;
+  tx(s,cx,Y(t.h)-9,`${fmt(t.h)} ${S.m}`,{'text-anchor':'middle','font-size':NARROW?10.5:14,fill:'#16202a','font-weight':700});
+  tx(s,cx,y0+(NARROW?22:21),t.y,{'text-anchor':'middle','font-size':NARROW?11:14,fill:'#16202a','font-weight':700,direction:'ltr'});
+  const nmv=S.rec_n[i]||nm(t),ws2=nmv.split(' '),ln=NARROW&&ws2.length>1?[ws2.slice(0,Math.ceil(ws2.length/2)).join(' '),ws2.slice(Math.ceil(ws2.length/2)).join(' ')]:[nmv];
+  ln.forEach((l,j)=>tx(s,cx,y0+(NARROW?42:39)+j*(NARROW?15:16),l,{'text-anchor':'middle','font-size':NARROW?9.2:12.5}));
+  if(t.u)(NARROW?S.k_uc.split(' '):[S.k_uc]).forEach((l,j)=>tx(s,cx,y0+(NARROW?42:39)+(ln.length+j)*(NARROW?15:16),l,{'text-anchor':'middle','font-size':NARROW?9.2:12,fill:'#c2410c'}));
+ });
+ // 34 years under 140 m: bracket over the first two towers
+ const xa=x0+cw*.5,xb=x0+cw*1.5,yb=Y(138)-(NARROW?30:34);el('path',{d:`M${xa},${yb+6}V${yb}H${xb}V${yb+6}`,fill:'none',stroke:'#16202a'},s);
+ const aw=S.rec_a.split(' '),al=NARROW?[aw.slice(0,2).join(' '),aw.slice(2).join(' ')]:[S.rec_a];
+ al.forEach((l,j)=>tx(s,(xa+xb)/2,yb-8-(al.length-1-j)*(NARROW?15:16),l,{'text-anchor':'middle','font-size':NARROW?9.6:13,fill:'#16202a'}));
 })();
 
 /* ---------- one block per tower, by year finished ---------- */
@@ -163,7 +179,7 @@ const COL={orange:{old:'#8d97a3',nw:'#e8590c'},blue:{old:'#b9c0c9',nw:'#1f4fff'}
  clay:{old:'#ffffff',nw:'#f2a900',edges:true},age:{ramp:['#c3c9d1','#f6cfae','#f3a367','#e8590c','#a8231b'],nw:'#e8590c'}};
 const LIGHT={soft:{hemi:.62,sun:.42,c:'#ffffff',p:[-70,120,90]},low:{hemi:.66,sun:.5,c:'#ffe0bd',p:[-170,70,25]},noon:{hemi:.5,sun:.52,c:'#ffffff',p:[-40,170,60]}};
 const MARK=['Shalom Meir Tower','Marganit Tower','Azrieli Center Circular Tower','Moshe Aviv Tower','Azrieli Sarona Tower','Beyond Office Tower'];
-const vis=(t,Y)=>t.u?Y>=2027:(t.y==null?Y>=2027:t.y<=Y);
+const LAST=2029,vis=(t,Y)=>t.u?(t.y>=2027?Y>=t.y:Y>=LAST):(t.y==null?Y>=2026:t.y<=Y);
 const root=document.getElementById('C'),st=root.querySelector('.stage'),cv=root.querySelector('canvas'),NARROW=innerWidth<640,SX=.094,SZ=.111,EX=1.5;
 let ok=true,R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){ok=false;root.querySelector('.drag').textContent=S.nogl}
 if(ok){
@@ -228,7 +244,7 @@ for(const z of zones){const n=z.m.length;z.x=z.m.reduce((s,m)=>s+m.position.x,0)
  for(const o of[fill,ring]){o.rotation.x=-Math.PI/2;o.position.set(z.x,o===ring?.29:.28,z.z);sc.add(o)}z.o=[fill,ring];
  z.d=document.createElement('div');z.d.className='zn';labs.appendChild(z.d);z.c=0}
 let fly=null,colK='orange',litK='soft',floors=false;const VIEW={sea:[0,.34,NARROW?98:64,890,745],top:[0,1.25,NARROW?150:115,1100,780],ayalon:[-1.3,.22,NARROW?40:27,950,775],roth:[.9,.3,NARROW?36:24,790,690]};
-let az=.25,elv=.4,rad=NARROW?98:64,auto=true,Y=2027,cur=null;
+let az=.25,elv=.4,rad=NARROW?98:64,auto=true,Y=2029,cur=null;
 const col=(t,c)=>c.ramp?c.ramp[RAMP.findIndex(r=>(t.y||2030)<=r[0])]:(t.u||t.y==null||t.y>=2015?c.nw:c.old);
 function paint(){const c=COL[colK],l=LIGHT[litK];root.style.setProperty('--acc',c.nw);
  hemi.intensity=l.hemi;sun.intensity=l.sun;sun.color.set(l.c);sun.position.set(T.x+l.p[0],l.p[1],T.z+l.p[2]);
@@ -254,14 +270,14 @@ root.querySelectorAll('.zoom button').forEach(b=>b.onclick=()=>{fly=null;rad=Mat
 const ray=new THREE.Raycaster(),pt=new THREE.Vector2(),tip=root.querySelector('.tip');
 const mv=e=>{const b=cv.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(items.filter(m=>m.visible))[0];
  if(!h){tip.style.display='none';return}const t=h.object.userData.t;tip.style.display='block';tip.style.left=Math.max(90,Math.min(b.width-90,e.clientX-b.left))+'px';tip.style.top=Math.max(50,e.clientY-b.top)+'px';
- tip.innerHTML=`<b>${nm(t)}</b><br>${CITY[t.c]}${t.h?' · '+Math.round(t.h)+' '+S.m:''}${t.u?' · '+S.k_uc:t.y?' · '+t.y:''}`};
+ tip.innerHTML=`<b>${nm(t)}</b><br>${CITY[t.c]}${t.h?' · '+Math.round(t.h)+' '+S.m:''}${t.u?' · '+S.k_uc+(t.y>=2027?' · '+S.exp+' '+t.y:''):t.y?' · '+t.y:''}`};
 cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',()=>tip.style.display='none');
 /* timeline */
 const pb=root.querySelector('.play'),rg=root.querySelector('input[type=range]'),yr=root.querySelector('.yr'),cn=root.querySelector('.cnt b');let tm=null;const news=root.querySelector('.news');
-const set=y=>{Y=y;rg.value=y;yr.textContent=y>=2027?'2026+':y;cn.textContent=D.filter(t=>!t.u&&vis(t,y)).length;for(const m of items)m.userData.g=vis(m.userData.t,y)?1:0;for(const z of zones){z.c=z.m.filter(m=>m.userData.g).length;z.d.innerHTML='<bdi>'+z.n+'</bdi><b>'+z.c+'</b>'}const nw=y>=2027?[]:D.filter(t=>!t.u&&t.y===y);news.innerHTML=y>=2027?S.uc_more.replace('{n}','<b>'+D.filter(t=>t.u).length+'</b>'):nw.length?'<b>'+S.new_+'</b> '+nw.slice(0,2).map(nm).join(', ')+(nw.length>2?' '+S.more.replace('{n}',nw.length-2):''):''};
+const set=y=>{Y=y;rg.value=y;yr.textContent=y>=LAST?'2028+':y;cn.textContent=D.filter(t=>!t.u&&vis(t,y)).length;for(const m of items)m.userData.g=vis(m.userData.t,y)?1:0;for(const z of zones){z.c=z.m.filter(m=>m.userData.g).length;z.d.innerHTML='<bdi>'+z.n+'</bdi><b>'+z.c+'</b>'}const nw=y>=LAST?[]:D.filter(t=>(y>2026?t.u:!t.u)&&t.y===y);news.innerHTML=y>=LAST?S.uc_more.replace('{n}','<b>'+D.filter(t=>t.u&&!(t.y>=2027)).length+'</b>'):nw.length?'<b>'+(y>2026?S.exp:S.new_)+'</b> '+nw.slice(0,2).map(nm).join(', ')+(nw.length>2?' '+S.more.replace('{n}',nw.length-2):''):''};
 const stop=()=>{clearTimeout(tm);tm=null;pb.textContent='▶ '+S.play};
-const step=()=>{set(Y+1);if(Y>=2027)stop();else tm=setTimeout(step,Y<1997?90:Y<2014?330:480)};
-const start=()=>{if(Y>=2027)set(1962);pb.textContent='❚❚ '+S.pause;tm=setTimeout(step,300)};
+const step=()=>{set(Y+1);if(Y>=LAST)stop();else tm=setTimeout(step,Y<1997?90:Y<2014?330:Y<2026?480:1300)};
+const start=()=>{if(Y>=LAST)set(1962);pb.textContent='❚❚ '+S.pause;tm=setTimeout(step,300)};
 pb.onclick=()=>tm?stop():start();rg.oninput=()=>{stop();set(+rg.value)};
 addEventListener('resize',size);size();paint();set(1962);start();frame();
 }
