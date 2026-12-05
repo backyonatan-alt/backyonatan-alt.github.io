@@ -13,6 +13,18 @@ Status: data collection. Nothing built, nothing published.
 - Skyscraperpage city lists (Ramat Gan cityID=886): floors and year, many years blank, status stale.
 - CTBUH Skyscraper Center: only the top 10 per city is free, the rest needs CVU membership.
 
+## Decisions
+
+- Threshold: 120 m and up (Yonatan, 2026-12-05). One source covers every city the same way.
+- Cities: Tel Aviv, Ramat Gan, Givatayim, Bnei Brak, Petah Tikva, Holon, Bat Yam (Ramat HaSharon's Glilot tower flagged, not decided).
+
+## Cross-checks done
+
+- Shalom Meir Tower: CTBUH 142 m, 36 floors, 1965. SKYDB the same (32.064224, 34.769728).
+- Beyond Office Tower: CTBUH 307.5 m, 70 floors, completed 2026.
+- Heights should come from one source for the record line. CTBUH per-building pages are free, the city lists are not.
+- SKYDB (skydb.net) has per-building pages with years and map links; search pages are blocked to bots, exports need an account.
+
 ## Known conflicts
 
 - Shalom Meir Tower: 120 m, 129 m and 142 m in different Wikipedia tables.
