@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--ink:#16202c;--ink-2:#3a4656;--muted:#677283;--line:#d9dee5;--rain:#1f6fd1;--rain2:#9cc0ec;--dry:#e4e8ee;--gr:#9aa3ae;
+--display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.lang{float:inline-end;margin:14px 20px 0;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+.lang:hover{border-color:var(--ink)}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--rain);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,8vw,66px);line-height:1.05;margin:10px 0 14px}
+.dek{font-size:20px;color:var(--ink-2);margin:0 0 6px;line-height:1.45}
+p{margin:0 0 14px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.2;margin:52px 0 12px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 6px;margin:22px 0}
+figure{margin:22px 0 30px;padding:0}
+.ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.4}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.upd{font-size:13px;color:var(--muted);margin:6px 0 0}
+.chart{direction:ltr;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
+svg .b{fill:var(--ink);font-weight:700}
+svg .r{fill:var(--rain);font-weight:700}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.bc h4{margin:14px 0 4px;font-size:15px}
+.bc .n{color:var(--rain);font-weight:700}
+.months{position:relative;height:16px;direction:ltr;font-size:11px;color:var(--muted);margin-top:2px}.months span{position:absolute;top:0;border-left:1px solid var(--gr);padding-left:3px;line-height:14px}
+.nb{display:grid;gap:16px}
+.nb h4{margin:0 0 4px;font-size:15px}
+.bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin:3px 0}
+.bar .t{position:relative;height:18px}
+.bar .t i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--gr);border-radius:2px;width:0;transition:width 1s ease}
+.bar .t span{position:absolute;top:-1px;font-size:13px;font-weight:700;padding-inline-start:6px;white-space:nowrap;line-height:20px}
+.bar.ta{color:var(--rain);font-weight:700}.bar.ta .t i{background:var(--rain)}
+.method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
+.method ul{padding-inline-start:18px;margin:6px 0}
+footer{height:60px}
+.proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+</style>
+</head>
+<body>
+<span class="proto">{{draft}}</span>
+<a class="back" href="{{home}}">{{back}}</a><a class="lang" href="{{other_href}}" lang="{{other}}" hreflang="{{other}}">{{other_label}}</a>
+<div class="wrap">
+<header>
+<div class="kicker">{{kicker}}</div>
+<h1>{{title}}</h1>
+<p class="dek">{{dek1}}</p>
+<p class="dek">{{dek2}}</p>
+</header>
+
+<figure id="f-week">
+<div class="ftitle">{{h_week}}</div>
+<div class="key"><span><i style="background:var(--rain)"></i>{{key_rain}}</span><span><i style="background:var(--dry)"></i>{{key_dry}}</span><span><i style="background:transparent;border:1px dashed var(--gr)"></i>{{key_none}}</span></div>
+<div class="chart" id="c-week"></div>
+<p class="upd" id="upd"></p>
+</figure>
+
+<div class="brief">
+<p>{{brief1}}</p>
+<p>{{brief2}}</p>
+<p>{{brief3}}</p>
+</div>
+
+<p>{{w1}}</p>
+<p>{{w2}}</p>
+
+<h2>{{h_rec}}</h2>
+<figure>
+<div class="ftitle">{{f_streak}}</div>
+<div class="key"><span>{{key_streak}}</span></div>
+<div class="chart" id="c-streak"></div>
+</figure>
+<p>{{r1}}</p>
+<p>{{r2}}<span id="t-h5"></span>{{r2b}}</p>
+
+<h2>{{h_lon}}</h2>
+<figure class="bc">
+<div class="ftitle">{{f_bar_a}}<span id="t-b-ta"></span>{{f_bar_b}}<span id="t-b-lon"></span>{{f_bar_c}}.</div>
+<div class="key"><span>{{key_bar}}</span></div>
+<h4>{{lon_ta}} <span class="n" id="n-ta"></span></h4>
+<canvas id="bc-ta" width="365" height="48"></canvas>
+<div class="months" id="m-ta"></div>
+<h4>{{lon_lon}} <span class="n" id="n-lon"></span></h4>
+<canvas id="bc-lon" width="365" height="48"></canvas>
+<div class="months" id="m-lon"></div>
+</figure>
+<p>{{l1}}</p>
+<p>{{l2}}</p>
+
+<figure>
+<div class="ftitle">{{f_norm}}</div>
+<div class="key"><span><i style="background:var(--rain)"></i>{{n_ta}}</span><span><i style="background:var(--gr)"></i>{{n_lon}}</span><span>{{key_norm}}</span></div>
+<div class="nb" id="c-norm"></div>
+</figure>
+<p>{{n1}}</p>
+
+<figure>
+<div class="ftitle">{{f_share}}</div>
+<div class="key"><span>{{key_share}}</span></div>
+<div class="chart" id="c-share"></div>
+</figure>
+<p>{{s1}}</p>
+
+<h2>{{h_end}}</h2>
+<p>{{e1}}</p>
+<p>{{e2}}</p>
+
+<div class="method">
+<b>{{meth_h}}</b>
+<ul>
+<li>{{meth1}}</li>
+<li>{{meth2}}</li>
+<li>{{meth3}}</li>
+<li>{{meth4}}<span id="t-asof"></span>.</li>
+</ul>
+</div>
+<footer></footer>
+</div>
+<script>
+const L_=/*STR*/, D=/*DATA*/;
+const LANG=document.documentElement.lang, RTL=document.documentElement.dir==='rtl';
+const NS='http://www.w3.org/2000/svg';
+const pc=x=>{let c=0;while(x){x&=x-1;c++}return c};
+const nf=n=>n.toLocaleString(LANG==='he'?'he-IL':'en-US');
+const $=id=>document.getElementById(id);
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function svg(host,w,h){const s=el(host,'svg',{viewBox:`0 0 ${w} ${h}`});return s}
+const dt=s=>new Date(s+'T12:00:00');
+const fmtDay=s=>dt(s).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtDate=s=>dt(s).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+// text helper for labels inside ltr charts: in Hebrew the text itself is rtl
+const A=a=>!RTL?a:a==='start'?'end':a==='end'?'start':a;
+function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor||'start')},s);if(cls)t.setAttribute('class',cls);if(RTL)t.setAttribute('direction','rtl'),t.setAttribute('unicode-bidi','plaintext');return t}
+
+// 1. the week
+(function(){
+  const W=D.week, host=$('c-week'), narrow=host.clientWidth<520;
+  const lw=narrow?78:110, rw=40, cw=narrow?(host.clientWidth||350)-lw-rw:540, cell=cw/24, rh=narrow?20:24, top=16;
+  const w=lw+cw+rw, h=top+W.length*rh+4; const s=svg(host,w,h);
+  for(let hr=0;hr<24;hr+=narrow?6:3) el(s,'text',{x:lw+hr*cell+cell/2,y:11,'text-anchor':'middle'},String(hr).padStart(2,'0')+':00');
+  W.forEach(([d,wet,obs],i)=>{const y=top+i*rh;const n=pc(wet);
+    txt(s,lw-8,y+rh/2+4,fmtDay(d),'end',n>=10?'b':null);
+    for(let hr=0;hr<24;hr++){const on=wet>>hr&1, seen=obs>>hr&1;
+      const r=el(s,'rect',{x:lw+hr*cell+.5,y:y+1.5,width:cell-1,height:rh-3,rx:1.5,fill:on?'var(--rain)':seen?'var(--dry)':'none'});
+      if(!seen&&!on){r.setAttribute('stroke','var(--gr)');r.setAttribute('stroke-dasharray','2 2');r.setAttribute('stroke-width','.7')}}
+    el(s,'text',{x:lw+cw+6,y:y+rh/2+4,class:n>=10?'r':''},n+' '+L_.hours_suffix);
+  });
+  // last report time
+  const last=W[W.length-1];let lh=-1;for(let hr=23;hr>=0;hr--)if(last[2]>>hr&1){lh=hr;break}
+  $('upd').textContent=L_.updated+fmtDate(last[0])+', '+String(lh+1).padStart(2,'0')+':00';
+  $('t-asof').textContent=fmtDate(last[0])+', '+String(lh+1).padStart(2,'0')+':00';
+})();
+
+// 2. longest streak each winter
+(function(){
+  const R=D.winters, host=$('c-streak'), w=Math.max(320,host.clientWidth||640), h=w<520?200:230, l=22, b=26, t=34, cw=(w-l-4)/R.length, max=5, y=v=>h-b-(h-b-t)*v/max;
+  const s=svg(host,w,h);
+  for(let v=0;v<=max;v++){el(s,'line',{x1:l,x2:w,y1:y(v),y2:y(v),stroke:v?'var(--line)':'var(--ink-2)','stroke-width':v?1:1});el(s,'text',{x:l-8,y:y(v)+4,'text-anchor':'end'},v)}
+  R.forEach((r,i)=>{const x=l+i*cw, last=i===R.length-1;
+    if(r[1]) el(s,'rect',{x:x+cw*.15,y:y(r[1]),width:cw*.7,height:y(0)-y(r[1]),fill:last?'var(--rain)':'var(--gr)'});
+    if(r[0]%10===0) el(s,'text',{x:x+cw/2,y:h-b+16,'text-anchor':'middle'},r[0]);
+    if(last){txt(s,x+cw/2-4,y(r[1])-10,(LANG==='he'?'השבוע: ':'This week: ')+r[1]+(LANG==='he'?' ימים':' days'),'end','r')}
+  });
+  const best=R.slice(0,-1).filter(r=>r[1]===4).pop(); // last four-day run, December 2021
+  const bi=R.indexOf(best);txt(s,l+bi*cw+cw/2-4,y(4)-6,LANG==='he'?'4 ימים, 2021':'4 days, 2021','end');
+})();
+
+// five-day total this week
+(function(){const r=D.winters[D.winters.length-1];$('t-h5').textContent=r[3]})();
+
+// 3. barcode
+(function(){
+  const from=dt(D.barcode_from), months=LANG==='he'?['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  for(const [st,cid,nid,mid] of [['LLBG','bc-ta','n-ta','m-ta'],['EGLL','bc-lon','n-lon','m-lon']]){
+    const A=D.barcode[st], c=$(cid); c.width=A.length; c.height=24; c.style.height=(window.innerWidth<520?64:84)+'px';
+    const g=c.getContext('2d'); g.fillStyle='#e4e8ee'; g.fillRect(0,0,A.length,24); g.fillStyle='#1f6fd1'; let n=0;
+    A.forEach((m,i)=>{for(let hr=0;hr<24;hr++)if(m>>hr&1){g.fillRect(i,hr,1,1);n++}});
+    $(nid).textContent=nf(n)+' '+(LANG==='he'?'שעות':'hours');
+    if(st==='LLBG')$('t-b-ta').textContent=nf(n); else $('t-b-lon').textContent=nf(n);
+    const m=$(mid); for(let k=0;k<12;k++){const d0=new Date(from.getFullYear(),from.getMonth()+k,1,12);const i=Math.round((d0-from)/864e5);const s=document.createElement('span');s.textContent=months[d0.getMonth()];s.style.left=(100*i/A.length)+'%';if(window.innerWidth<520&&k%2)s.style.display='none';m.appendChild(s)}
+  }
+})();
+
+// 4. normals
+(function(){
+  const A=D.amounts, H=D.hours, host=$('c-norm');
+  const rows=[[L_.n_mm,A.TA.mm,A.LON.mm],[L_.n_days,Math.round(A.TA.days1),Math.round(A.LON.days1)],[L_.n_hours,Math.round(H.LLBG.wet/H.LLBG.years),Math.round(H.EGLL.wet/H.EGLL.years)]];
+  for(const [lab,ta,lo] of rows){const d=document.createElement('div');const mx=Math.max(ta,lo)*1.12;
+    d.innerHTML=`<h4>${lab}</h4>`+[[L_.n_ta,ta,'ta'],[L_.n_lon,lo,'']].map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><div class="t"><i data-w="${100*v/mx}"></i><span style="inset-inline-start:${100*v/mx}%">${nf(v)}</span></div></div>`).join('');
+    host.appendChild(d)}
+  const go=()=>host.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting||e[0].boundingClientRect.top<0){go();o.disconnect()}},{threshold:0}).observe(host);
+})();
+
+// 5. share of rain by day size
+(function(){
+  const B=L_.s_buckets.split('|'), host=$('c-share'), w=Math.max(320,host.clientWidth||640), h=136, lab=w<520?62:84, l=RTL?4:lab, r=RTL?lab:4, bw=w-l-r;
+  const shades=['#d7e5f7','#a9c8ee','#6fa2e1','#1f6fd1','#0d3f82'];
+  const s=svg(host,w,h);
+  [[L_.n_ta,D.amounts.TA.share],[L_.n_lon,D.amounts.LON.share]].forEach(([n,sh],k)=>{const y=22+k*62;
+    txt(s,RTL?w-4:l-8,y+17,n,'end','b');
+    // stack runs from the big days at the start of reading, so the 20 mm+ share sits together
+    let acc=0;const order=[4,3,2,1,0];
+    for(const i of order){const v=sh[i], x=RTL?w-r-(acc+v)/100*bw:l+acc/100*bw;
+      el(s,'rect',{x,y,width:v/100*bw,height:26,fill:shades[i]});
+      if(v>=7)el(s,'text',{x:x+v/100*bw/2,y:y+17,'text-anchor':'middle',style:'font-weight:700;fill:'+(i>=3?'#fff':'#16202c')},Math.round(v)+'%');
+      acc+=v}
+    const big=Math.round(sh[3]+sh[4]);
+    const bx=RTL?w-r-big/100*bw:l+big/100*bw;
+    el(s,'line',{x1:bx,x2:bx,y1:y-4,y2:y+30,stroke:'#16202c','stroke-width':1.5});
+    const inside=big>=25;txt(s,bx+((RTL===inside)?2:-2),y-6,(LANG==='he'?`20 מ״מ ומעלה: ${big}%`:`20 mm or more: ${big}%`),(RTL===inside)?'start':'end','b');
+  });
+  // legend under the bars
+  const lg=document.createElement('div');lg.className='key';lg.style.marginTop='0';
+  lg.innerHTML=[4,3,2,1,0].map(i=>`<span><i style="background:${shades[i]}"></i>${B[i]}</span>`).join('');host.after(lg);
+})();
+</script>
+</body>
+</html>
