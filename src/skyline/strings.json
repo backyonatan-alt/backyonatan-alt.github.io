@@ -8,7 +8,7 @@
   "pause": "עצור",
   "n_lbl": "מגדלים מעל 120 מטר",
   "m": "מ׳",
-  "hook": "ב־1999 היו בגוש דן ארבעה בניינים מעל 120 מטר. היום יש 100.",
+  "hook": "השבוע נסעתי באיילון, ופתאום ראיתי את כל המגדלים. מתי תל אביב התחילה להיראות כמו מנהטן?",
   "p1": "מגדל שלום מאיר בתל אביב נפתח ב־1965, והיה הבניין הגבוה בארץ 22 שנה. עד סוף שנות ה־90 כמעט שום דבר לא עבר אותו.",
   "p2": "אז זה התחיל. מגדלי עזריאלי ב־1999, מגדל משה אביב ברמת גן ב־2001. ומאז 2015 קמים בגוש דן בממוצע יותר מחמישה מגדלים כאלה בשנה, ורובם כבר לא בתל אביב.",
   "p3": "בעמוד הזה: קו הרקיע משנה לשנה, איך שיא הגובה זינק, איפה המגדלים קמים, ומה עוד בדרך. נספרו כל הבניינים הגמורים בגובה 120 מטר ומעלה בתל אביב, רמת גן, גבעתיים, בני ברק, פתח תקווה, חולון ובת ים. בחולון אין עדיין אף אחד.",
@@ -91,7 +91,8 @@
    "ביונד",
    "הספירלה"
   ],
-  "rec_a": "34 שנה מתחת ל־140 מטר"
+  "rec_a": "34 שנה מתחת ל־140 מטר",
+  "p0": "בדקתי. ב־1999 היו בגוש דן ארבעה בניינים מעל 120 מטר. היום יש מאה."
  },
  "en": {
   "title": "Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv",
@@ -102,7 +103,7 @@
   "pause": "Pause",
   "n_lbl": "towers over 120 m",
   "m": "m",
-  "hook": "In 1999 Gush Dan had four buildings over 120 meters. Today it has 100.",
+  "hook": "This week I was driving on the Ayalon, and suddenly I saw all the towers. When did Tel Aviv start to look like Manhattan?",
   "p1": "Shalom Meir Tower in Tel Aviv opened in 1965 and was the tallest building in Israel for 22 years. Until the late 1990s almost nothing passed it.",
   "p2": "Then it began. The Azrieli towers in 1999, Moshe Aviv Tower in Ramat Gan in 2001. Since 2015 Gush Dan has added more than five of these towers a year on average, and most are no longer in Tel Aviv.",
   "p3": "On this page: the skyline year by year, how the height record jumped, where the towers go up, and what is still coming. It counts every finished building 120 meters and up in Tel Aviv, Ramat Gan, Givatayim, Bnei Brak, Petah Tikva, Holon and Bat Yam. Holon has none yet.",
@@ -185,6 +186,7 @@
    "Beyond",
    "Spiral"
   ],
-  "rec_a": "34 years under 140 meters"
+  "rec_a": "34 years under 140 meters",
+  "p0": "I checked. In 1999 Gush Dan, the Tel Aviv area, had four buildings over 120 meters. Today it has a hundred."
  }
 }

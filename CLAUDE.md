@@ -172,6 +172,7 @@ In both languages: skyline, settlements, streams, forecast, block, ships, cousin
 - The second chart is one block per tower by year finished. He rejected the stacked five-year bars.
 - The record chart is silhouettes of the height-record towers side by side at true height (`SH` in `page.html`, hand-drawn shapes, widths enlarged), with the Spiral dashed as under construction. It replaced a step line.
 - The player runs past 2026: under-construction towers with an expected year of 2027 or later in the source rise in that year (three at Kikar HaMedina 2027, the Spiral 2028), marked "expected". The last stop (2028+) shows the rest under construction. Never give a year to a tower that has none in the source.
+- The opening is personal, his idea and his exception to "no personal references" (like geddes): driving on the Ayalon, seeing the towers, asking when Tel Aviv started to look like Manhattan. The rest of the text is not personal.
 - Headline is his: 34 שנה כמעט כלום. ואז מאה מגדלים בתל אביב והסביבה. Say "Tel Aviv and around", not Tel Aviv alone: 57 of the 100 are in Tel Aviv itself.
 - Share images: `NODE_PATH=$(npm root -g) node src/skyline/og.js` renders `skyline/preview.png` (Hebrew) and `skyline/card.png` (English) from the built drafts.
 
