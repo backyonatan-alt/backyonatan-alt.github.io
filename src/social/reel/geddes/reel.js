@@ -10,18 +10,18 @@ const ff=(fam,pkg,sub,w)=>'@font-face{font-family:"'+fam+'";font-weight:'+w+';sr
 let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=ff('Heebo','heebo',sub,w);FF+=ff('IBM Plex Sans Hebrew','ibm-plex-sans-hebrew',sub,700)}
 const args=process.argv.slice(2),FEED=args.includes('45'),H=FEED?1350:1920;
 const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
-// Lines: [start, end, subtitle]. DRAFT TIMING from reading speed, not from a recording yet. {G} {N} {P} {K} come from the page.
+// Lines: [start, end, subtitle]. TIMING: from the pauses in Yonatan's recording of 6 Dec 2026 (45.3 s, kept out of the repo). The line-to-pause mapping is a guess until he confirms it: there is no Hebrew transcription tool. {G} {N} {P} {K} come from the page.
 const SC=[
- [0.4,4.2,'כשנהייתי אבא התחלתי לחפש גינה<br>קרובה ללכת אליה עם הילדה'],
- [4.4,9.6,'וגיליתי שב-1925 פטריק גדס תכנן<br>את תל אביב ככה שבלב כל בלוק<br>תהיה <em class="g">גינה קטנה לשכנים</em>'],
- [9.8,15.6,'את המסחר הוא שם ברחובות האורך,<br>כמו <em>דיזנגוף ואבן גבירול</em>. רחובות הרוחב,<br>כמו <em class="e">גורדון וארלוזורוב</em>, מובילים לים'],
- [15.8,19.8,'בדקתי מה נשאר מזה היום:<br>רק ב-{G} מתוך {N} בלוקים יש גינה'],
- [20.0,25.8,'ודירה עד 50 מטר מגינה נמכרת<br>ב-<em>{P}%</em> יותר מדירה דומה.<br>בערך {K} אלף שקל'],
- [26.0,28.6,'50 מטר אחרי, הפער נעלם'],
- [28.8,32.4,'הבלוק הכי קלאסי: <em class="g">גינת רות</em>.<br>גינה בלב הבלוק'],
- [32.6,35.2,'ולכם, יש גינה בלב הבלוק?<br>איך קוראים לה?']];
+ [0.9,4.7,'כשנהייתי אבא התחלתי לחפש גינה<br>קרובה ללכת אליה עם הילדה'],
+ [5.1,13.35,'וגיליתי שב-1925 פטריק גדס תכנן<br>את תל אביב ככה שבלב כל בלוק<br>תהיה <em class="g">גינה קטנה לשכנים</em>'],
+ [13.5,20.2,'את המסחר הוא שם ברחובות האורך,<br>כמו <em>דיזנגוף ואבן גבירול</em>. רחובות הרוחב,<br>כמו <em class="e">גורדון וארלוזורוב</em>, מובילים לים'],
+ [20.8,25.5,'בדקתי מה נשאר מזה היום:<br>רק ב-{G} מתוך {N} בלוקים יש גינה'],
+ [25.9,34.0,'ודירה עד 50 מטר מגינה נמכרת<br>ב-<em>{P}%</em> יותר מדירה דומה.<br>בערך {K} אלף שקל'],
+ [34.25,36.5,'50 מטר אחרי, הפער נעלם'],
+ [36.95,41.2,'הבלוק הכי קלאסי: <em class="g">גינת רות</em>.<br>גינה בלב הבלוק'],
+ [41.8,44.6,'ולכם, יש גינה בלב הבלוק?<br>איך קוראים לה?']];
 if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});
-const T={plan:4.3,ns:9.8,ew:12.7,blocks:15.7,big1:15.9,dist:19.9,big2:20.4,past:26.0,rut:28.7,back:32.5,END:35.5,DUR:38.5};
+const T={plan:4.9,ns:13.5,ew:17.3,blocks:20.7,big1:20.9,dist:25.9,big2:26.4,past:34.2,rut:36.9,back:41.7,END:45.0,DUR:48.8};
 const L=FEED?{capTop:70,capF:46,mapTop:330,mapH:1020,tagTop:30}:{capTop:150,capF:56,mapTop:560,mapH:930,tagTop:90};
 const site=fs.readFileSync(path.join(D,'../../../../geddes/index.html'),'utf8');
 const html=site.replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'')
@@ -88,7 +88,7 @@ G.D.blocks.forEach(function(b){if(b.kind=='x')b.path=new Path2D()});   // C 4 is
 var rf=G.fit(rut.bb,1.6);G.setMode('none');G.cam.x=rf.x;G.cam.y=rf.y;G.cam.s=rf.s;G.draw();
 window.reel=function(t){__t=1000+t*1000;
  if(t<T.plan){var k=t/T.plan;G.cam.s=rf.s*Math.pow(1.12,k);G.draw()}
- if(t>=T.plan&&!st.plan){st.plan=1;G.fly(plan,4600)}
+ if(t>=T.plan&&!st.plan){st.plan=1;G.fly(plan,6500)}
  if(t>=T.ns&&!st.nm){st.nm=1;G.setMode('none')}
  st.ns=t>=T.ns&&t<T.blocks;st.mk=t>=T.rut+1.4&&t<T.back;st.ew=t>=T.ew&&t<T.blocks;
  if(t>=T.blocks&&!st.bl){st.bl=1;G.setMode('blocks')}
