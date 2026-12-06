@@ -1,4 +1,4 @@
-# Rain story (London's Rain in a Third of the Hours / אותו גשם כמו בלונדון, בשליש מהשעות)
+# Rain story (The Week the Rain Didn't Stop / השבוע שבו הגשם לא הפסיק)
 
 Hebrew at /rain/, English at /rain/en/ (not published yet). Started 6 Dec 2026, during the 2-6 Dec storm.
 

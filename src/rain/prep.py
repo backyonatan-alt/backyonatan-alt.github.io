@@ -48,6 +48,17 @@ out['winters'] = [[y, v['streak'], v['streak_at'], v['h5'], v['h5_at'], v['hours
 # top rain days
 out['topdays'] = sorted(([d, W[d]] for d in days if W[d] >= 18), key=lambda x: (-x[1], x[0]))
 
+# 2b. the race: the biggest five-day rain spells (most rain hours in 5 days from midnight), distinct storms
+def rng(a, n):
+    x = date.fromisoformat(a); return [(x + timedelta(i)).isoformat() for i in range(n)]
+cand = sorted(((sum(W.get(x, 0) for x in rng(k, 5)), k) for k in days), reverse=True)
+storms = []
+for s, k in cand:
+    if any(abs((date.fromisoformat(k) - date.fromisoformat(o)).days) < 8 for _, o in storms): continue
+    storms.append((s, k))
+    if len(storms) >= 7: break
+out['race'] = [[k, s, [TA.get(x, [0, 0])[1] for x in rng(k, 5)], [TA.get(x, [0, 0])[0] for x in rng(k, 5)]] for s, k in storms]
+
 # 3. barcode: the last twelve full months, both airports
 B0, B1 = '2025-12-01', '2026-11-30'
 out['barcode'] = {st: [H[st].get(d, [0, 0])[1] for d in dr(B0, B1)] for st in H}
@@ -88,4 +99,5 @@ print('hours', out['hours'], {k: round(v['wet'] / 14) for k, v in out['hours'].i
 print('barcode wet', {st: sum(pc(x) for x in v) for st, v in out['barcode'].items()}, out['barcode_obs'])
 for k, v in out['amounts'].items(): print(k, {a: b for a, b in v.items() if a != 'yearly'})
 print('top', out['topdays'][:15])
+print('race', [(r[0], r[1]) for r in out['race']])
 print('obs coverage low winters', [(r[0], r[6]) for r in out['winters'] if r[6] < 330])

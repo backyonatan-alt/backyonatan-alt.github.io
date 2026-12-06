@@ -27,6 +27,16 @@ figure{margin:22px 0 30px;padding:0}
 .ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.4}
 .key i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.pl{font:700 15px var(--body);border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 20px;cursor:pointer;min-width:84px;min-height:40px}
+.sp{display:flex;gap:4px}.sp button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;min-height:34px}
+.sp button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.clock{font-family:var(--display);font-weight:800;font-size:20px;margin-inline-start:auto;white-space:nowrap}
+#sl{width:100%;accent-color:var(--rain);direction:ltr;margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 12px}
+.tiles div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tiles b{display:block;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;color:var(--rain)}
+.tiles span{font-size:13px;color:var(--ink-2);line-height:1.3;display:block}
 .upd{font-size:13px;color:var(--muted);margin:6px 0 0}
 .chart{direction:ltr;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -58,13 +68,17 @@ footer{height:60px}
 <div class="kicker">{{kicker}}</div>
 <h1>{{title}}</h1>
 <p class="dek">{{dek1}}</p>
-<p class="dek">{{dek2}}</p>
 </header>
 
-<figure id="f-week">
-<div class="ftitle">{{h_week}}</div>
+<figure id="f-play">
+<div class="ctl"><button id="pl" class="pl"></button><div class="sp" id="sp"></div><div class="clock" id="clock"></div></div>
+<input type="range" id="sl" min="0" value="0" aria-label="{{aria_time}}">
+<div class="tiles"><div><b id="n-h">0</b><span>{{t_hours}}</span></div><div><b id="n-s">0</b><span>{{t_streak}}</span></div></div>
 <div class="key"><span><i style="background:var(--rain)"></i>{{key_rain}}</span><span><i style="background:var(--dry)"></i>{{key_dry}}</span><span><i style="background:transparent;border:1px dashed var(--gr)"></i>{{key_none}}</span></div>
 <div class="chart" id="c-week"></div>
+<div class="ftitle" style="margin-top:22px">{{f_race}}</div>
+<div class="key"><span><i style="background:var(--rain);height:3px;vertical-align:4px"></i>{{key_race_now}}</span><span><i style="background:var(--gr);height:3px;vertical-align:4px"></i>{{key_race_old}}</span></div>
+<div class="chart" id="c-race"></div>
 <p class="upd" id="upd"></p>
 </figure>
 
@@ -85,10 +99,12 @@ footer{height:60px}
 </figure>
 <p>{{r1}}</p>
 <p>{{r2}}<span id="t-h5"></span>{{r2b}}</p>
+<p>{{r3}}</p>
 
 <h2>{{h_lon}}</h2>
+<p>{{l0}}</p>
 <figure class="bc">
-<div class="ftitle">{{f_bar_a}}<span id="t-b-ta"></span>{{f_bar_b}}<span id="t-b-lon"></span>{{f_bar_c}}.</div>
+<div class="ftitle">{{f_bar_a}}<span id="t-b-ta"></span>{{f_bar_b}}<span id="t-b-lon"></span>.</div>
 <div class="key"><span>{{key_bar}}</span></div>
 <h4>{{lon_ta}} <span class="n" id="n-ta"></span></h4>
 <canvas id="bc-ta" width="365" height="48"></canvas>
@@ -107,12 +123,6 @@ footer{height:60px}
 </figure>
 <p>{{n1}}</p>
 
-<figure>
-<div class="ftitle">{{f_share}}</div>
-<div class="key"><span>{{key_share}}</span></div>
-<div class="chart" id="c-share"></div>
-</figure>
-<p>{{s1}}</p>
 
 <h2>{{h_end}}</h2>
 <p>{{e1}}</p>
@@ -145,23 +155,59 @@ const fmtDate=s=>dt(s).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{day:'nume
 const A=a=>!RTL?a:a==='start'?'end':a==='end'?'start':a;
 function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor||'start')},s);if(cls)t.setAttribute('class',cls);if(RTL)t.setAttribute('direction','rtl'),t.setAttribute('unicode-bidi','plaintext');return t}
 
-// 1. the week
+// 1. the playable week and the race
 (function(){
-  const W=D.week, host=$('c-week'), narrow=host.clientWidth<520;
-  const lw=narrow?78:110, rw=40, cw=narrow?(host.clientWidth||350)-lw-rw:540, cell=cw/24, rh=narrow?20:24, top=16;
-  const w=lw+cw+rw, h=top+W.length*rh+4; const s=svg(host,w,h);
+  const W=D.week, N=W.length*24, host=$('c-week');
+  const H0=W.findIndex(r=>r[0]==='2026-12-02')*24;           // the five-day window starts here
+  let last=-1;for(let i=N-1;i>=0;i--)if(W[i/24|0][2]>>(i%24)&1){last=i;break}
+  const narrow=(host.clientWidth||600)<520, lw=narrow?78:110, rw=40, cw=(host.clientWidth||600)-lw-rw, cell=cw/24, rh=narrow?20:24, top=16;
+  const s=svg(host,lw+cw+rw,top+W.length*rh+4), cells=[], counts=[], labs=[];
   for(let hr=0;hr<24;hr+=narrow?6:3) el(s,'text',{x:lw+hr*cell+cell/2,y:11,'text-anchor':'middle'},String(hr).padStart(2,'0')+':00');
-  W.forEach(([d,wet,obs],i)=>{const y=top+i*rh;const n=pc(wet);
-    txt(s,lw-8,y+rh/2+4,fmtDay(d),'end',n>=10?'b':null);
-    for(let hr=0;hr<24;hr++){const on=wet>>hr&1, seen=obs>>hr&1;
-      const r=el(s,'rect',{x:lw+hr*cell+.5,y:y+1.5,width:cell-1,height:rh-3,rx:1.5,fill:on?'var(--rain)':seen?'var(--dry)':'none'});
-      if(!seen&&!on){r.setAttribute('stroke','var(--gr)');r.setAttribute('stroke-dasharray','2 2');r.setAttribute('stroke-width','.7')}}
-    el(s,'text',{x:lw+cw+6,y:y+rh/2+4,class:n>=10?'r':''},n+' '+L_.hours_suffix);
-  });
-  // last report time
-  const last=W[W.length-1];let lh=-1;for(let hr=23;hr>=0;hr--)if(last[2]>>hr&1){lh=hr;break}
-  $('upd').textContent=L_.updated+fmtDate(last[0])+', '+String(lh+1).padStart(2,'0')+':00';
-  $('t-asof').textContent=fmtDate(last[0])+', '+String(lh+1).padStart(2,'0')+':00';
+  W.forEach(([d],i)=>{const y=top+i*rh;labs.push(txt(s,lw-8,y+rh/2+4,fmtDay(d),'end'));
+    for(let hr=0;hr<24;hr++)cells.push(el(s,'rect',{x:lw+hr*cell+.5,y:y+1.5,width:cell-1,height:rh-3,rx:1.5}));
+    counts.push(el(s,'text',{x:lw+cw+6,y:y+rh/2+4},''))});
+  // race chart
+  const rh2=$('c-race'), RW=Math.max(320,rh2.clientWidth||640), RH=RW<520?230:270, l=30, r=RW<520?70:92, tp=12, b=26;
+  const X=h=>l+(RW-l-r)*h/120, Y=v=>RH-b-(RH-b-tp)*v/90, rs=svg(rh2,RW,RH);
+  for(let v=0;v<=80;v+=20){el(rs,'line',{x1:l,x2:RW-r,y1:Y(v),y2:Y(v),stroke:v?'var(--line)':'var(--ink-2)'});el(rs,'text',{x:l-6,y:Y(v)+4,'text-anchor':'end'},v)}
+  for(let d=0;d<5;d++)txt(rs,X(d*24+12),RH-8,L_.race_day+' '+(d+1),'middle');
+  const cum=r=>{const o=[0];for(let i=0;i<120;i++)o.push(o[i]+((r[2][i/24|0]>>(i%24))&1));return o};
+  const path=(c,n)=>c.slice(0,n+1).map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+  const now=D.race.find(r=>r[0]==='2026-12-02');
+  D.race.filter(r=>r!==now).forEach((r,k)=>{const c=cum(r);el(rs,'path',{d:path(c,120),fill:'none',stroke:'var(--gr)','stroke-width':1.4,opacity:k?.55:1});
+    if(k<2){const y=Y(c[120]);txt(rs,X(120)+5,y+4+(k?6:-2),dt(r[0]).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{month:'short',year:'numeric'})+' · '+c[120],'start')}});
+  const cn=cum(now), line=el(rs,'path',{fill:'none',stroke:'var(--rain)','stroke-width':3,'stroke-linejoin':'round'}), dot=el(rs,'circle',{r:4.5,fill:'var(--rain)'}), dl=txt(rs,0,0,'','start','r');
+  // draw one moment
+  const sl=$('sl');sl.max=last;
+  function show(t){
+    cells.forEach((c,i)=>{const d=i/24|0,hr=i%24,on=W[d][1]>>hr&1,seen=W[d][2]>>hr&1;
+      if(i>t){c.setAttribute('fill','none');c.setAttribute('stroke',seen||i<=last?'var(--line)':'var(--gr)');c.setAttribute('stroke-dasharray',i>last?'2 2':'');c.setAttribute('stroke-width','.7')}
+      else{c.setAttribute('fill',on?'var(--rain)':'var(--dry)');c.removeAttribute('stroke')}});
+    let run=0,best=0;
+    W.forEach((r,d)=>{let n=0;for(let hr=0;hr<24;hr++)if(d*24+hr<=t&&(r[1]>>hr&1))n++;const started=d*24<=t;
+      counts[d].textContent=started?n+' '+L_.hours_suffix:'';counts[d].setAttribute('class',n>=10?'r':'');labs[d].setAttribute('class',n>=10?'b':'');
+      if(started){if(n>=10){run++;best=run}else if(d*24+23<=t)run=0}});
+    const k=Math.max(0,Math.min(120,t-H0+1));
+    $('n-h').textContent=k?cn[k]:0; $('n-s').textContent=run;
+    line.setAttribute('d',k?path(cn,k):'');dot.setAttribute('cx',X(k));dot.setAttribute('cy',Y(cn[k]));dot.style.display=k?'':'none';
+    dl.setAttribute('x',X(k)+7);dl.setAttribute('y',Y(cn[k])-8);dl.textContent=k?cn[k]:'';
+    const d=W[Math.min(W.length-1,t/24|0)][0];$('clock').textContent=fmtDay(d)+' '+String((t%24)+1).padStart(2,'0')+':00';
+    sl.value=t;
+  }
+  // play with three speeds
+  const SP=[[1,90],[2,40],[4,15]];let ms=40,t=-1,timer=null,auto=true;
+  const pl=$('pl');const setBtn=()=>pl.textContent=timer?L_.pause:(t>=last?L_.replay:L_.play);
+  $('sp').innerHTML=SP.map(([x,m])=>`<button data-m="${m}" class="${m===ms?'on':''}">×${x}</button>`).join('');
+  $('sp').onclick=e=>{const b=e.target.closest('button');if(!b)return;ms=+b.dataset.m;[...$('sp').children].forEach(c=>c.classList.toggle('on',c===b));if(timer){stop();go()}};
+  function stop(){clearInterval(timer);timer=null;setBtn()}
+  function go(){if(t>=last)t=-1;timer=setInterval(()=>{t++;show(t);if(t>=last)stop()},ms);setBtn()}
+  pl.onclick=()=>timer?stop():go();
+  sl.oninput=()=>{stop();t=+sl.value;show(t)};
+  show(last);t=last;setBtn();
+  // play once when the figure is first seen
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){t=-1;go()}}},{threshold:.35}).observe(host);
+  const fmtT=fmtDate(W[last/24|0][0])+', '+String(last%24+1).padStart(2,'0')+':00';
+  $('upd').textContent=L_.updated+fmtT; $('t-asof').textContent=fmtT;
 })();
 
 // 2. longest streak each winter
@@ -205,28 +251,6 @@ function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting||e[0].boundingClientRect.top<0){go();o.disconnect()}},{threshold:0}).observe(host);
 })();
 
-// 5. share of rain by day size
-(function(){
-  const B=L_.s_buckets.split('|'), host=$('c-share'), w=Math.max(320,host.clientWidth||640), h=136, lab=w<520?62:84, l=RTL?4:lab, r=RTL?lab:4, bw=w-l-r;
-  const shades=['#d7e5f7','#a9c8ee','#6fa2e1','#1f6fd1','#0d3f82'];
-  const s=svg(host,w,h);
-  [[L_.n_ta,D.amounts.TA.share],[L_.n_lon,D.amounts.LON.share]].forEach(([n,sh],k)=>{const y=22+k*62;
-    txt(s,RTL?w-4:l-8,y+17,n,'end','b');
-    // stack runs from the big days at the start of reading, so the 20 mm+ share sits together
-    let acc=0;const order=[4,3,2,1,0];
-    for(const i of order){const v=sh[i], x=RTL?w-r-(acc+v)/100*bw:l+acc/100*bw;
-      el(s,'rect',{x,y,width:v/100*bw,height:26,fill:shades[i]});
-      if(v>=7)el(s,'text',{x:x+v/100*bw/2,y:y+17,'text-anchor':'middle',style:'font-weight:700;fill:'+(i>=3?'#fff':'#16202c')},Math.round(v)+'%');
-      acc+=v}
-    const big=Math.round(sh[3]+sh[4]);
-    const bx=RTL?w-r-big/100*bw:l+big/100*bw;
-    el(s,'line',{x1:bx,x2:bx,y1:y-4,y2:y+30,stroke:'#16202c','stroke-width':1.5});
-    const inside=big>=25;txt(s,bx+((RTL===inside)?2:-2),y-6,(LANG==='he'?`20 מ״מ ומעלה: ${big}%`:`20 mm or more: ${big}%`),(RTL===inside)?'start':'end','b');
-  });
-  // legend under the bars
-  const lg=document.createElement('div');lg.className='key';lg.style.marginTop='0';
-  lg.innerHTML=[4,3,2,1,0].map(i=>`<span><i style="background:${shades[i]}"></i>${B[i]}</span>`).join('');host.after(lg);
-})();
 </script>
 </body>
 </html>

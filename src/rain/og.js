@@ -18,7 +18,7 @@ img{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:930p
 </style></head><body><div class="k">${c.k}</div><div class="t">${S[L].title}</div><div class="s">${c.s}</div><img src="${img}"></body></html>`};
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();
 for(const [L,out] of [['he','preview.png'],['en','card.png']]){
-  const p=await b.newPage({viewport:{width:1000,height:1200},deviceScaleFactor:2});await p.route('**fonts.g**',r=>r.abort());
+  const p=await b.newPage({viewport:{width:1000,height:1200},deviceScaleFactor:2});await p.route('**fonts.g**',r=>r.abort());await p.emulateMedia({reducedMotion:'reduce'});
   await p.goto('file://'+path.join(__dirname,T[L].page));await p.waitForTimeout(400);
   const img='data:image/png;base64,'+(await (await p.$('#c-week')).screenshot()).toString('base64');await p.close();
   const q=await b.newPage({viewport:{width:1200,height:630}});await q.setContent(html(L,img));await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(300);
