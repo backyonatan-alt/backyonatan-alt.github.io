@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#ffffff;--ink:#16202c;--ink-2:#3a4656;--muted:#677283;--line:#d9dee5;--rain:#1f6fd1;--rain2:#9cc0ec;--dry:#e4e8ee;--gr:#9aa3ae;
+--display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.lang{float:inline-end;margin:14px 20px 0;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+.lang:hover{border-color:var(--ink)}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--rain);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,8vw,66px);line-height:1.05;margin:10px 0 14px}
+.dek{font-size:20px;color:var(--ink-2);margin:0 0 6px;line-height:1.45}
+p{margin:0 0 14px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.2;margin:52px 0 12px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 6px;margin:22px 0}
+figure{margin:22px 0 30px;padding:0}
+.ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.4}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.pl{font:700 15px var(--body);border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 20px;cursor:pointer;min-width:84px;min-height:40px}
+.sp{display:flex;gap:4px}.sp button{font:500 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;min-height:34px}
+.sp button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.clock{font-family:var(--display);font-weight:800;font-size:20px;margin-inline-start:auto;white-space:nowrap}
+#sl{width:100%;accent-color:var(--rain);direction:ltr;margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 12px}
+.tiles div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tiles b{display:block;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;color:var(--rain)}
+.tiles span{font-size:13px;color:var(--ink-2);line-height:1.3;display:block}
+.upd{font-size:13px;color:var(--muted);margin:6px 0 0}
+.chart{direction:ltr;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
+svg .b{fill:var(--ink);font-weight:700}
+svg .r{fill:var(--rain);font-weight:700}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.bc h4{margin:14px 0 4px;font-size:15px}
+.bc .n{color:var(--rain);font-weight:700}
+.months{position:relative;height:16px;direction:ltr;font-size:11px;color:var(--muted);margin-top:2px}.months span{position:absolute;top:0;border-left:1px solid var(--gr);padding-left:3px;line-height:14px}
+.nb{display:grid;gap:16px}
+.nb h4{margin:0 0 4px;font-size:15px}
+.bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin:3px 0}
+.bar .t{position:relative;height:18px}
+.bar .t i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--gr);border-radius:2px;width:0;transition:width 1s ease}
+.bar .t span{position:absolute;top:-1px;font-size:13px;font-weight:700;padding-inline-start:6px;white-space:nowrap;line-height:20px}
+.bar.ta{color:var(--rain);font-weight:700}.bar.ta .t i{background:var(--rain)}
+.method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
+.method ul{padding-inline-start:18px;margin:6px 0}
+footer{height:60px}
+.proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+</style>
+</head>
+<body>
+<span class="proto">{{draft}}</span>
+<a class="back" href="{{home}}">{{back}}</a><a class="lang" href="{{other_href}}" lang="{{other}}" hreflang="{{other}}">{{other_label}}</a>
+<div class="wrap">
+<header>
+<div class="kicker">{{kicker}}</div>
+<h1>{{title}}</h1>
+<p class="dek">{{dek1}}</p>
+</header>
+
+<figure id="f-play">
+<div class="ctl"><button id="pl" class="pl"></button><div class="sp" id="sp"></div><div class="clock" id="clock"></div></div>
+<input type="range" id="sl" min="0" value="0" aria-label="{{aria_time}}">
+<div class="tiles"><div><b id="n-h">0</b><span>{{t_hours}}</span></div><div><b id="n-s">0</b><span>{{t_streak}}</span></div></div>
+<div class="key"><span><i style="background:var(--rain)"></i>{{key_rain}}</span><span><i style="background:var(--dry)"></i>{{key_dry}}</span><span><i style="background:transparent;border:1px dashed var(--gr)"></i>{{key_none}}</span></div>
+<div class="chart" id="c-week"></div>
+<div class="ftitle" style="margin-top:22px">{{f_race}}</div>
+<div class="key"><span><i style="background:var(--rain);height:3px;vertical-align:4px"></i>{{key_race_now}}</span><span><i style="background:var(--gr);height:3px;vertical-align:4px"></i>{{key_race_old}}</span></div>
+<div class="chart" id="c-race"></div>
+<p class="upd" id="upd"></p>
+</figure>
+
+<div class="brief">
+<p>{{brief1}}</p>
+<p>{{brief2}}</p>
+<p>{{brief3}}</p>
+</div>
+
+<p>{{w1}}</p>
+<p>{{w2}}</p>
+
+<h2>{{h_rec}}</h2>
+<figure>
+<div class="ftitle">{{f_streak}}</div>
+<div class="key"><span>{{key_streak}}</span></div>
+<div class="chart" id="c-streak"></div>
+</figure>
+<p>{{r1}}</p>
+<p>{{r2}}<span id="t-h5"></span>{{r2b}}</p>
+<p>{{r3}}</p>
+
+<h2>{{h_lon}}</h2>
+<p>{{l0}}</p>
+<figure class="bc">
+<div class="ftitle">{{f_bar_a}}<span id="t-b-ta"></span>{{f_bar_b}}<span id="t-b-lon"></span>.</div>
+<div class="key"><span>{{key_bar}}</span></div>
+<h4>{{lon_ta}} <span class="n" id="n-ta"></span></h4>
+<canvas id="bc-ta" width="365" height="48"></canvas>
+<div class="months" id="m-ta"></div>
+<h4>{{lon_lon}} <span class="n" id="n-lon"></span></h4>
+<canvas id="bc-lon" width="365" height="48"></canvas>
+<div class="months" id="m-lon"></div>
+</figure>
+<p>{{l1}}</p>
+<p>{{l2}}</p>
+
+<figure>
+<div class="ftitle">{{f_norm}}</div>
+<div class="key"><span><i style="background:var(--rain)"></i>{{n_ta}}</span><span><i style="background:var(--gr)"></i>{{n_lon}}</span><span>{{key_norm}}</span></div>
+<div class="nb" id="c-norm"></div>
+</figure>
+<p>{{n1}}</p>
+
+
+<h2>{{h_end}}</h2>
+<p>{{e1}}</p>
+<p>{{e2}}</p>
+
+<div class="method">
+<b>{{meth_h}}</b>
+<ul>
+<li>{{meth1}}</li>
+<li>{{meth2}}</li>
+<li>{{meth3}}</li>
+<li>{{meth4}}<span id="t-asof"></span>.</li>
+</ul>
+</div>
+<footer></footer>
+</div>
+<script>
+const L_=/*STR*/, D=/*DATA*/;
+const LANG=document.documentElement.lang, RTL=document.documentElement.dir==='rtl';
+const NS='http://www.w3.org/2000/svg';
+const pc=x=>{let c=0;while(x){x&=x-1;c++}return c};
+const nf=n=>n.toLocaleString(LANG==='he'?'he-IL':'en-US');
+const $=id=>document.getElementById(id);
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function svg(host,w,h){const s=el(host,'svg',{viewBox:`0 0 ${w} ${h}`});return s}
+const dt=s=>new Date(s+'T12:00:00');
+const fmtDay=s=>dt(s).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtDate=s=>dt(s).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+// text helper for labels inside ltr charts: in Hebrew the text itself is rtl
+const A=a=>!RTL?a:a==='start'?'end':a==='end'?'start':a;
+function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor||'start')},s);if(cls)t.setAttribute('class',cls);if(RTL)t.setAttribute('direction','rtl'),t.setAttribute('unicode-bidi','plaintext');return t}
+
+// 1. the playable week and the race
+(function(){
+  const W=D.week, N=W.length*24, host=$('c-week');
+  const H0=W.findIndex(r=>r[0]==='2026-12-02')*24;           // the five-day window starts here
+  let last=-1;for(let i=N-1;i>=0;i--)if(W[i/24|0][2]>>(i%24)&1){last=i;break}
+  const narrow=(host.clientWidth||600)<520, lw=narrow?78:110, rw=40, cw=(host.clientWidth||600)-lw-rw, cell=cw/24, rh=narrow?20:24, top=16;
+  const s=svg(host,lw+cw+rw,top+W.length*rh+4), cells=[], counts=[], labs=[];
+  for(let hr=0;hr<24;hr+=narrow?6:3) el(s,'text',{x:lw+hr*cell+cell/2,y:11,'text-anchor':'middle'},String(hr).padStart(2,'0')+':00');
+  W.forEach(([d],i)=>{const y=top+i*rh;labs.push(txt(s,lw-8,y+rh/2+4,fmtDay(d),'end'));
+    for(let hr=0;hr<24;hr++)cells.push(el(s,'rect',{x:lw+hr*cell+.5,y:y+1.5,width:cell-1,height:rh-3,rx:1.5}));
+    counts.push(el(s,'text',{x:lw+cw+6,y:y+rh/2+4},''))});
+  // race chart
+  const rh2=$('c-race'), RW=Math.max(320,rh2.clientWidth||640), RH=RW<520?230:270, l=30, r=RW<520?70:92, tp=12, b=26;
+  const X=h=>l+(RW-l-r)*h/120, Y=v=>RH-b-(RH-b-tp)*v/90, rs=svg(rh2,RW,RH);
+  for(let v=0;v<=80;v+=20){el(rs,'line',{x1:l,x2:RW-r,y1:Y(v),y2:Y(v),stroke:v?'var(--line)':'var(--ink-2)'});el(rs,'text',{x:l-6,y:Y(v)+4,'text-anchor':'end'},v)}
+  for(let d=0;d<5;d++)txt(rs,X(d*24+12),RH-8,L_.race_day+' '+(d+1),'middle');
+  const cum=r=>{const o=[0];for(let i=0;i<120;i++)o.push(o[i]+((r[2][i/24|0]>>(i%24))&1));return o};
+  const path=(c,n)=>c.slice(0,n+1).map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+  const now=D.race.find(r=>r[0]==='2026-12-02');
+  D.race.filter(r=>r!==now).forEach((r,k)=>{const c=cum(r);el(rs,'path',{d:path(c,120),fill:'none',stroke:'var(--gr)','stroke-width':1.4,opacity:k?.55:1});
+    if(k<2){const y=Y(c[120]);txt(rs,X(120)+5,y+4+(k?6:-2),dt(r[0]).toLocaleDateString(LANG==='he'?'he-IL':'en-GB',{month:'short',year:'numeric'})+' · '+c[120],'start')}});
+  const cn=cum(now), line=el(rs,'path',{fill:'none',stroke:'var(--rain)','stroke-width':3,'stroke-linejoin':'round'}), dot=el(rs,'circle',{r:4.5,fill:'var(--rain)'}), dl=txt(rs,0,0,'','start','r');
+  // draw one moment
+  const sl=$('sl');sl.max=last;
+  function show(t){
+    cells.forEach((c,i)=>{const d=i/24|0,hr=i%24,on=W[d][1]>>hr&1,seen=W[d][2]>>hr&1;
+      if(i>t){c.setAttribute('fill','none');c.setAttribute('stroke',seen||i<=last?'var(--line)':'var(--gr)');c.setAttribute('stroke-dasharray',i>last?'2 2':'');c.setAttribute('stroke-width','.7')}
+      else{c.setAttribute('fill',on?'var(--rain)':'var(--dry)');c.removeAttribute('stroke')}});
+    let run=0,best=0;
+    W.forEach((r,d)=>{let n=0;for(let hr=0;hr<24;hr++)if(d*24+hr<=t&&(r[1]>>hr&1))n++;const started=d*24<=t;
+      counts[d].textContent=started?n+' '+L_.hours_suffix:'';counts[d].setAttribute('class',n>=10?'r':'');labs[d].setAttribute('class',n>=10?'b':'');
+      if(started){if(n>=10){run++;best=run}else if(d*24+23<=t)run=0}});
+    const k=Math.max(0,Math.min(120,t-H0+1));
+    $('n-h').textContent=k?cn[k]:0; $('n-s').textContent=run;
+    line.setAttribute('d',k?path(cn,k):'');dot.setAttribute('cx',X(k));dot.setAttribute('cy',Y(cn[k]));dot.style.display=k?'':'none';
+    const end=k>100;dl.setAttribute('x',X(k)+(end?-8:7));dl.setAttribute('y',Y(cn[k])-(end?10:8));dl.setAttribute('text-anchor',A(end?'end':'start'));dl.textContent=k?cn[k]:'';
+    const d=W[Math.min(W.length-1,t/24|0)][0];$('clock').textContent=fmtDay(d)+' '+String((t%24)+1).padStart(2,'0')+':00';
+    sl.value=t;
+  }
+  // play with three speeds
+  const SP=[[1,90],[2,40],[4,15]];let ms=40,t=-1,timer=null,auto=true;
+  const pl=$('pl');const setBtn=()=>pl.textContent=timer?L_.pause:(t>=last?L_.replay:L_.play);
+  $('sp').innerHTML=SP.map(([x,m])=>`<button data-m="${m}" class="${m===ms?'on':''}">×${x}</button>`).join('');
+  $('sp').onclick=e=>{const b=e.target.closest('button');if(!b)return;ms=+b.dataset.m;[...$('sp').children].forEach(c=>c.classList.toggle('on',c===b));if(timer){stop();go()}};
+  function stop(){clearInterval(timer);timer=null;setBtn()}
+  function go(){if(t>=last)t=-1;timer=setInterval(()=>{t++;show(t);if(t>=last)stop()},ms);setBtn()}
+  pl.onclick=()=>timer?stop():go();
+  sl.oninput=()=>{stop();t=+sl.value;show(t)};
+  show(last);t=last;setBtn();
+  // play once when the figure is first seen
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){t=-1;go()}}},{threshold:.35}).observe(host);
+  const fmtT=fmtDate(W[last/24|0][0])+', '+String(last%24+1).padStart(2,'0')+':00';
+  $('upd').textContent=L_.updated+fmtT; $('t-asof').textContent=fmtT;
+})();
+
+// 2. longest streak each winter
+(function(){
+  const R=D.winters, host=$('c-streak'), w=Math.max(320,host.clientWidth||640), h=w<520?200:230, l=22, b=26, t=34, cw=(w-l-4)/R.length, max=5, y=v=>h-b-(h-b-t)*v/max;
+  const s=svg(host,w,h);
+  for(let v=0;v<=max;v++){el(s,'line',{x1:l,x2:w,y1:y(v),y2:y(v),stroke:v?'var(--line)':'var(--ink-2)','stroke-width':v?1:1});el(s,'text',{x:l-8,y:y(v)+4,'text-anchor':'end'},v)}
+  R.forEach((r,i)=>{const x=l+i*cw, last=i===R.length-1;
+    if(r[1]) el(s,'rect',{x:x+cw*.15,y:y(r[1]),width:cw*.7,height:y(0)-y(r[1]),fill:last?'var(--rain)':'var(--gr)'});
+    if(r[0]%10===0) el(s,'text',{x:x+cw/2,y:h-b+16,'text-anchor':'middle'},r[0]);
+    if(last){txt(s,x+cw/2-4,y(r[1])-10,(LANG==='he'?'השבוע: ':'This week: ')+r[1]+(LANG==='he'?' ימים':' days'),'end','r')}
+  });
+  const best=R.slice(0,-1).filter(r=>r[1]===4).pop(); // last four-day run, December 2021
+  const bi=R.indexOf(best);txt(s,l+bi*cw+cw/2-4,y(4)-6,LANG==='he'?'4 ימים, 2021':'4 days, 2021','end');
+})();
+
+// five-day total this week
+(function(){const r=D.winters[D.winters.length-1];$('t-h5').textContent=r[3]})();
+
+// 3. barcode
+(function(){
+  const from=dt(D.barcode_from), months=LANG==='he'?['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  for(const [st,cid,nid,mid] of [['LLBG','bc-ta','n-ta','m-ta'],['EGLL','bc-lon','n-lon','m-lon']]){
+    const A=D.barcode[st], c=$(cid); c.width=A.length; c.height=24; c.style.height=(window.innerWidth<520?64:84)+'px';
+    const g=c.getContext('2d'); g.fillStyle='#e4e8ee'; g.fillRect(0,0,A.length,24); g.fillStyle='#1f6fd1'; let n=0;
+    A.forEach((m,i)=>{for(let hr=0;hr<24;hr++)if(m>>hr&1){g.fillRect(i,hr,1,1);n++}});
+    $(nid).textContent=nf(n)+' '+(LANG==='he'?'שעות':'hours');
+    if(st==='LLBG')$('t-b-ta').textContent=nf(n); else $('t-b-lon').textContent=nf(n);
+    const m=$(mid); for(let k=0;k<12;k++){const d0=new Date(from.getFullYear(),from.getMonth()+k,1,12);const i=Math.round((d0-from)/864e5);const s=document.createElement('span');s.textContent=months[d0.getMonth()];s.style.left=(100*i/A.length)+'%';if(window.innerWidth<520&&k%2)s.style.display='none';m.appendChild(s)}
+  }
+})();
+
+// 4. normals
+(function(){
+  const A=D.amounts, H=D.hours, host=$('c-norm');
+  const rows=[[L_.n_mm,A.TA.mm,A.LON.mm],[L_.n_days,Math.round(A.TA.days1),Math.round(A.LON.days1)],[L_.n_hours,Math.round(H.LLBG.wet/H.LLBG.years),Math.round(H.EGLL.wet/H.EGLL.years)]];
+  for(const [lab,ta,lo] of rows){const d=document.createElement('div');const mx=Math.max(ta,lo)*1.12;
+    d.innerHTML=`<h4>${lab}</h4>`+[[L_.n_ta,ta,'ta'],[L_.n_lon,lo,'']].map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><div class="t"><i data-w="${100*v/mx}"></i><span style="inset-inline-start:${100*v/mx}%">${nf(v)}</span></div></div>`).join('');
+    host.appendChild(d)}
+  const go=()=>host.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting||e[0].boundingClientRect.top<0){go();o.disconnect()}},{threshold:0}).observe(host);
+})();
+
+</script>
+</body>
+</html>

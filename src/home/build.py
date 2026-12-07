@@ -16,6 +16,12 @@ SITE = 'https://yonatanback.com/'
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='rain', lang='he', langs=['he', 'en'], paths={'en': 'rain/en/'}, img_en='rain/card.png', img_he='rain/preview.png',
+       alt="Title card: The Week the Rain Didn't Stop. A grid of every hour from 28 November to 6 December 2026, blue where it rained, solid blue from 2 December on",
+       t_en="The Week the Rain Didn't Stop",
+       b_en='For five days in a row it rained ten hours or more a day in Tel Aviv, a first since 1973. Play the week hour by hour and race it against the biggest storms: 79 hours of rain in five days, a tie with December 2013.',
+       t_he='השבוע שבו הגשם לא הפסיק',
+       b_he='חמישה ימים ברצף ירד גשם בתל אביב עשר שעות ויותר ביום, לראשונה מאז 1973. נגנו את השבוע שעה אחרי שעה ותראו אותו מול הסערות הגדולות: 79 שעות גשם בחמישה ימים, תיקו עם דצמבר 2013.'),
   dict(slug='skyline', lang='he', langs=['he', 'en'], paths={'en': 'skyline/en/'}, img_en='skyline/card.png', img_he='skyline/preview.png',
        alt='Title card: Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv. A white 3D model of the Tel Aviv area with its towers in grey and orange',
        t_en='Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv',
