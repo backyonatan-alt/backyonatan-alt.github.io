@@ -214,7 +214,11 @@ p{margin:0;max-width:60ch}
 
 GA = """<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>"""
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
+<!-- Site icon (favicon.svg, favicon.ico, apple-touch-icon.png at the site root) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">"""
 
 e = html.escape
 
@@ -295,4 +299,6 @@ if __name__ == '__main__':
             f = os.path.join(ROOT, s.get('paths', {}).get(l, s['slug'] + '/'), 'index.html')
             if os.path.exists(f) and '/more.js' not in open(f, encoding='utf-8').read():
                 print('warning: no More stories block in', os.path.relpath(f, ROOT), '(its build must add <script src="/more.js" defer>, see src/i18n.py head())')
+            if os.path.exists(f) and '/favicon.svg' not in open(f, encoding='utf-8').read():
+                print('warning: no site icon in', os.path.relpath(f, ROOT), '(its build must add the favicon links, see src/i18n.py head())')
     print('ok: index.html, he/index.html, stories.json, more.js,', len(STORIES), 'stories')
