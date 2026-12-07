@@ -434,6 +434,20 @@ var DATA={
    ]
   },
   {
+   "town": "עין גב",
+   "lat": 32.782,
+   "lon": 35.64,
+   "ships": [
+    {
+     "place": "בקיבוץ, ליד הכנרת",
+     "when": "עמדה בשנות ה־90",
+     "fate": "פורקה, ונשארה ממנה סירה פשוטה",
+     "end": "removed",
+     "photos": []
+    }
+   ]
+  },
+  {
    "town": "רכסים",
    "lat": 32.749,
    "lon": 35.099,
@@ -724,7 +738,7 @@ var DATA={
    ]
   }
  ],
- "n": 29,
+ "n": 30,
  "photos": {
   "givatayim": {
    "cap": "גבעתיים, גן רבקה, 2011",
@@ -848,6 +862,7 @@ el('path',{d:MAP.isr,'class':'land'},land);el('path',{d:MAP.pal,'class':'land b'
 var T=DATA.towns,dots=[],chips=[],sel=-1,ul=document.getElementById('towns'),card=document.getElementById('card');
 // label sides are keyed by the Hebrew town name (t.town); t.name is the English name on the English page
 var LAB={'קריית שמונה':'l','נהריה':'l','מעלות':'r','חיפה':'l','נוף הגליל':'r','רעננה':'l','אריאל':'r','גבעתיים':'l','ראשון לציון':'l','ירושלים':'r','קריית מלאכי':'l','דימונה':'r','אילת':'r'};
+var DY={'עין גב':-6,'נוף הגליל':6};// moves labels apart around Ein Gev
 var SIDE={'יבנה':'l','קריית חיים':'l','קריית מוצקין':'l','רמלה':'l','כוכב יאיר':'l','אורנית':'l'};
 function xy(t){return[(t.lon-P.lon0)*P.k*P.S,(P.lat0-t.lat)*P.S]}
 function nm(t){return t.name||t.town}
@@ -865,7 +880,7 @@ T.forEach(function(t,i){var p=xy(t),side=LAB[t.town]||SIDE[t.town]||'r';
  var hasPh=t.ships.some(function(s){return s.photos.length});
  var g=el('g',{'class':'dot'+(LAB[t.town]?' lab':'')+(hasPh?' ph':''),tabindex:0,role:'button','aria-label':nm(t),'aria-pressed':false,transform:'translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')'},land);
  el('circle',{r:13,'class':'r'},g);el('circle',{r:4.6,'class':'x'},g);el('circle',{r:8.2,'class':'p'},g);el('path',{d:'M-8,2h16l-3,5h-10zM0,2v-10M0,-8l6,5h-6z','class':'sh'},g);el('circle',{r:13,'class':'h'},g);
- var tx=el('text',{x:side=='l'?(hasPh?-12:-9):(hasPh?12:9),y:4.5,direction:DIR,'text-anchor':A(side=='l'?'start':'end')},g);tx.style.setProperty('--sx',side=='l'?'-7px':'7px');tx.textContent=nm(t);
+ var tx=el('text',{x:side=='l'?(hasPh?-12:-9):(hasPh?12:9),y:4.5+(DY[t.town]||0),direction:DIR,'text-anchor':A(side=='l'?'start':'end')},g);tx.style.setProperty('--sx',side=='l'?'-7px':'7px');tx.textContent=nm(t);
  g.addEventListener('click',function(){pick(i)});g.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(i)}});dots.push(g);
  var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=nm(t);if(hasPh)b.className='ph';b.setAttribute('aria-pressed',false);b.onclick=function(){pick(i);if(innerWidth<760)document.getElementById('card').scrollIntoView({behavior:'smooth',block:'center'})};li.appendChild(b);ul.appendChild(li);chips.push(b)});
 pick(Math.max(0,T.findIndex(function(t){return t.town=='גבעתיים'})));
