@@ -169,6 +169,28 @@
    }
   },
   {
+   "town": "עין גב",
+   "lat": 32.782,
+   "lon": 35.64,
+   "ships": [
+    {
+     "place": "בקיבוץ, ליד הכנרת",
+     "when": "עמדה בשנות ה־90",
+     "fate": "פורקה, ונשארה ממנה סירה פשוטה",
+     "end": "removed",
+     "photos": [],
+     "en": {
+      "place": "On the kibbutz, by the Sea of Galilee. A kibbutz is a communal village",
+      "when": "Standing in the 1990s",
+      "fate": "Stripped down to a plain boat"
+     }
+    }
+   ],
+   "en": {
+    "name": "Ein Gev"
+   }
+  },
+  {
    "town": "רכסים",
    "lat": 32.749,
    "lon": 35.099,
@@ -618,7 +640,7 @@
    }
   }
  ],
- "n": 29,
+ "n": 30,
  "photos": {
   "givatayim": {
    "cap": "גבעתיים, גן רבקה, 2011",

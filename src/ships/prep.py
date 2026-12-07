@@ -91,6 +91,8 @@ S=[
   ('', '', ''),
  ('יבנה',31.878,34.739,'','נקנתה עד פברואר 1989','','unknown',''),
   ('', 'Bought by February 1989', ''),
+ ('עין גב',32.782,35.640,'בקיבוץ, ליד הכנרת','עמדה בשנות ה־90','פורקה, ונשארה ממנה סירה פשוטה','removed',''),
+  ('On the kibbutz, by the Sea of Galilee. A kibbutz is a communal village', 'Standing in the 1990s', 'Stripped down to a plain boat'),
 ]
 ROWS=S[0::2]; EN=S[1::2]
 assert len(ROWS)==len(EN)

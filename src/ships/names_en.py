@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(D, '..', 'settlements'))
 from names_en import cbs_names, tidy
 CBS = {'נהריה': 'נהרייה'}
 EXTRA = {'מעלות': "Ma'alot", 'רעות': 'Reut', 'עפולה עילית': 'Afula Illit', 'קריית חיים': 'Kiryat Haim',
-         'כוכב יאיר': 'Kokhav Yair', 'עמנואל': 'Emanuel'}
+         'כוכב יאיר': 'Kokhav Yair', 'עמנואל': 'Emanuel', 'עין גב': 'Ein Gev'}
 if __name__ == '__main__':
     import importlib.util
     sp = importlib.util.spec_from_file_location('ships_prep', D + '/prep.py'); prep = importlib.util.module_from_spec(sp); sp.loader.exec_module(prep)
