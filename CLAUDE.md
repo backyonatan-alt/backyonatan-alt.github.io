@@ -27,7 +27,9 @@ Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor 
 
 ## Rules for this site
 
-- Every article has a "← All stories" link back to `/`. Articles do not link to each other.
+- Every article has a "← All stories" link back to `/`.
+- Every article ends with a "More stories" block (three cards, related first, then newest) and, on phones, a "Next story" bar that slides up at about 70% of the page. It comes from `src/more/more.js`, added by a `<script src="/more.js" defer>` next to the GA tag (`src/i18n.py` `head()` and the older builders). `python3 src/home/build.py` copies it to `/more.js`, writes `/stories.json` from `STORIES` and `TOPICS`, and warns about any story page without the block or story without a topic. New pages built with `head()` get it automatically. Yonatan asked for it on every story, now and in the future.
+- The block sends GA events: `more_stories_view`, `next_bar_view`, `more_stories_click` (`placement` end, bar or all) and `next_bar_close`, each with `from_story`, `to_story` and `page_lang`. Keep them when changing the block: they show whether it works.
 - Every article opens with an abstract and a hook: a question or surprising fact, two or three short paragraphs of background for a reader who knows nothing about the subject, and what the page covers. The sports pages use the `.brief` block for this. New pages need one too.
 - Home page: one full-width row per article, all equal, no sections. Newest story first: add a new entry at the top of `STORIES` in `src/home/build.py` with both languages. Never hand-edit `index.html` or `he/index.html`. Rows in the other language get a small tag (In Hebrew / באנגלית). Stacks image over text on phones.
 - Every page carries Google Analytics (`G-ZHETPL7EV5`). The build scripts add it. New pages need it too.
@@ -199,7 +201,8 @@ In both languages: rain, skyline, settlements, streams, forecast, block, ships, 
 
 1. Make a folder at the root (`/name/`) with `index.html` and a `preview.png`, plus the other language at `/name/en/` or `/name/he/` (see Languages).
 2. Add the GA tag, OG tags, and the "← All stories" link.
-3. Add an entry at the top of `STORIES` in `src/home/build.py` (newest first, English and Hebrew, with `langs` and `paths`), run it, and a line to `README.md`. Re-render the home share images.
+3. Add an entry at the top of `STORIES` in `src/home/build.py` (newest first, English and Hebrew, with `langs` and `paths`), put its slug in at least one `TOPICS` group there, run it (it also refreshes `/stories.json` for the More stories block), and a line to `README.md`. Re-render the home share images.
+4. Use `head()` from `src/i18n.py` for the page head, so the page gets GA, share tags and the More stories script. `src/home/build.py` warns if a story page has no block.
 
 ## Launch material
 

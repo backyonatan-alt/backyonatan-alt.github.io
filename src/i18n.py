@@ -34,4 +34,6 @@ def head(title, desc, url, url_he, url_en, img, locale, theme=None):
 ''' + (f'<meta name="theme-color" content="{theme}">\n' if theme else '') + '''<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
+<!-- More stories block (src/more/more.js, copied to /more.js) -->
+<script src="/more.js" defer></script>
 '''

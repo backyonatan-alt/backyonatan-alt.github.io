@@ -52,6 +52,8 @@ def page(lang, site):
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
+<!-- More stories block (src/more/more.js, copied to /more.js) -->
+<script src="/more.js" defer></script>
 '''
     def swap(a, b):
         nonlocal html

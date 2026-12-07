@@ -8,7 +8,7 @@ Each story has its page language ('en' or 'he'). The home page in the other
 language shows a small tag on that row. Hebrew rows use the Hebrew share image
 (preview.png) on the Hebrew home and the English card on the English home.
 """
-import html, os
+import html, json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SITE = 'https://yonatanback.com/'
@@ -113,6 +113,34 @@ STORIES = [
        t_he='עם של בני דודים',
        b_he='3,000 שנה של העם היהודי על מפה מונפשת אחת, ולמה כל שני יהודים אשכנזים הם בערך בני דודים מדרגה רביעית.'),
 ]
+
+# Topics for the "More stories" block at the end of every article (src/more/more.js).
+# Every story should sit in at least one topic: the block shows stories that share a topic first, then the newest.
+TOPICS = {
+  'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['skyline', 'geddes', 'block']),
+  'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['streams', 'settlements', 'forecast', 'ships']),
+  'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
+  'kids':    dict(en='Growing up', he='ילדים', slugs=['winter', 'ships', 'geddes']),
+  'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
+  'past':    dict(en='History', he='היסטוריה', slugs=['cousins', 'settlements', 'ships']),
+  'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),
+}
+
+
+def stories_json():
+    """The story list for the More stories block, written to /stories.json."""
+    out = dict(topics={k: dict(en=v['en'], he=v['he']) for k, v in TOPICS.items()}, stories=[])
+    for s in STORIES:
+        langs = s.get('langs', [s['lang']])
+        out['stories'].append(dict(
+            slug=s['slug'],
+            topics=[k for k, v in TOPICS.items() if s['slug'] in v['slugs']],
+            href={l: '/' + s.get('paths', {}).get(l, s['slug'] + '/') for l in langs},
+            img={'en': '/' + s['img_en'], 'he': '/' + s['img_he']},
+            t={'en': s['t_en'], 'he': s['t_he']},
+        ))
+    return json.dumps(out, ensure_ascii=False, separators=(',', ':'))
+
 
 UI = {
   'en': dict(dir='ltr', base='', title="Yonatan's Data Stories",
@@ -254,4 +282,17 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT, 'he'), exist_ok=True)
     with open(os.path.join(ROOT, 'he', 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page('he'))
-    print('ok: index.html, he/index.html,', len(STORIES), 'stories')
+    with open(os.path.join(ROOT, 'stories.json'), 'w', encoding='utf-8') as f:
+        f.write(stories_json())
+    with open(os.path.join(ROOT, 'src', 'more', 'more.js'), encoding='utf-8') as f, \
+         open(os.path.join(ROOT, 'more.js'), 'w', encoding='utf-8') as g:
+        g.write(f.read())
+    for s in STORIES:
+        if not any(s['slug'] in v['slugs'] for v in TOPICS.values()):
+            print('warning: no topic for', s['slug'], '(add it to TOPICS)')
+    for s in STORIES:
+        for l in s.get('langs', [s['lang']]):
+            f = os.path.join(ROOT, s.get('paths', {}).get(l, s['slug'] + '/'), 'index.html')
+            if os.path.exists(f) and '/more.js' not in open(f, encoding='utf-8').read():
+                print('warning: no More stories block in', os.path.relpath(f, ROOT), '(its build must add <script src="/more.js" defer>, see src/i18n.py head())')
+    print('ok: index.html, he/index.html, stories.json, more.js,', len(STORIES), 'stories')
