@@ -55,6 +55,10 @@ def render(lang):
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 <!-- More stories block (src/more/more.js, copied to /more.js) -->
 <script src="/more.js" defer></script>
+<!-- Site icon (favicon.svg, favicon.ico, apple-touch-icon.png at the site root) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 '''
         anchor = f'<title>{T}</title>\n'; assert anchor in page
         page = page.replace(anchor, anchor + meta, 1)

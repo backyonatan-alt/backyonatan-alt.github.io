@@ -46,7 +46,11 @@ def page(lang, site):
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
 <!-- More stories block (src/more/more.js, copied to /more.js) -->
-<script src="/more.js" defer></script>'''
+<script src="/more.js" defer></script>
+<!-- Site icon (favicon.svg, favicon.ico, apple-touch-icon.png at the site root) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">'''
     a = '<a class="back" href="/">→ All stories</a>'
     assert p.count(a) == 1
     p = p.replace(a, f'<a class="back" href="{L["back"]}">&larr; All stories</a>')
