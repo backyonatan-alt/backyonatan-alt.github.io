@@ -45,7 +45,9 @@ def page(lang, site):
 <meta property="og:locale" content="{L['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>'''
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
+<!-- More stories block (src/more/more.js, copied to /more.js) -->
+<script src="/more.js" defer></script>'''
     a = '<a class="all" href="/">← All stories</a>'
     assert p.count(a) == 1
     p = p.replace(a, f'<a class="all" href="{L["back"]}">← All stories</a>')
