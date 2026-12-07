@@ -190,7 +190,7 @@ function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor
     const k=Math.max(0,Math.min(120,t-H0+1));
     $('n-h').textContent=k?cn[k]:0; $('n-s').textContent=run;
     line.setAttribute('d',k?path(cn,k):'');dot.setAttribute('cx',X(k));dot.setAttribute('cy',Y(cn[k]));dot.style.display=k?'':'none';
-    dl.setAttribute('x',X(k)+7);dl.setAttribute('y',Y(cn[k])-8);dl.textContent=k?cn[k]:'';
+    const end=k>100;dl.setAttribute('x',X(k)+(end?-8:7));dl.setAttribute('y',Y(cn[k])-(end?10:8));dl.setAttribute('text-anchor',A(end?'end':'start'));dl.textContent=k?cn[k]:'';
     const d=W[Math.min(W.length-1,t/24|0)][0];$('clock').textContent=fmtDay(d)+' '+String((t%24)+1).padStart(2,'0')+':00';
     sl.value=t;
   }
