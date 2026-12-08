@@ -100,7 +100,7 @@ function ribbon(lines,width,lift,mat,dash){const P=[],I=[];let base=0;
    const on=inb(p[i][0],p[i][1])&&(!dash||d%(dash[0]+dash[1])<dash[0]);if(on)run.push(p[i]);else flush()}flush()}
  const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));bg.setIndex(I);const me=new THREE.Mesh(bg,mat);me.renderOrder=++RO;sc.add(me);return me}
 let RO=0;
-const M=(color,o={})=>new THREE.MeshBasicMaterial(Object.assign({color,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,fog:STYLE!=='b'},o));
+const M=(color,o={})=>new THREE.MeshBasicMaterial(Object.assign({color,transparent:true,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,fog:STYLE!=='b'},o));
 const rw=v.rw;
 const sel=(k,c)=>ROADS.filter(r=>r[0]===k&&(c==='c'?r[1]==='c':r[1]!=='c')).map(r=>r[3]);
 const riv=(lo,hi)=>STREAMS.filter(s=>s[1]>=lo&&s[1]<hi).map(s=>s[2]);
@@ -123,6 +123,9 @@ if(RD===1){            // atlas red: red line, cream edge, dotted where conjectu
 }else if(RD===4){      // hierarchy: main certain roads in gold, the rest stepped back
  ribbon(Sj,.1*rw,.1,T_(0xffffff,.45),[.6*rw,.7*rw]);ribbon(Mj,.14*rw,.1,T_(0xffffff,.6),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xffffff,.7));
  ribbon(Mc,.6*rw,.12,M(0x3a2410));ribbon(Mc,.36*rw,.13,M(0xffc233));
+}else if(RD===5){      // 2 + 4: main certain roads as a glowing gold trail, the rest stepped back
+ ribbon(Sj,.1*rw,.1,T_(0xfff3cf,.45),[.6*rw,.7*rw]);ribbon(Mj,.15*rw,.1,T_(0xfff3cf,.7),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xfff3cf,.7));
+ ribbon(Mc,1.7*rw,.08,T_(0xffc040,.15));ribbon(Mc,1.0*rw,.09,T_(0xffc040,.32));ribbon(Mc,.5*rw,.11,T_(0xd9820c,.85));ribbon(Mc,.34*rw,.12,M(0xffcf3f));ribbon(Mc,.12*rw,.13,M(0xfff8dc));
 }else{
 if(ST.glow){const G=(w,o)=>M(0xff9a2e,{transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
  ribbon(sel('M','c'),1.7*rw,.07,G(0,.16));ribbon(sel('M','c'),.95*rw,.08,G(0,.3));ribbon(sel('S','c'),.9*rw,.07,G(0,.14));
@@ -144,7 +147,7 @@ for(const o of sites){const x=X(o.lo),z=Zc(o.la),y=elev(o.la,o.lo);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.42*rw,.42*rw,.28*rw,6),new THREE.MeshBasicMaterial({color:0x9c1810}));cap.position.set(x,y+hh,z);sc.add(cap)}}
 r.render(sc,cam);
 // tags
-const L=document.getElementById('lab');document.getElementById('t').innerHTML=(RD?['','Roads 1: atlas red','Roads 2: light trail','Roads 3: dust track','Roads 4: main roads in gold'][RD]:ST.name)+'<small>'+(RD?'':ST.sub)+'</small>';
+const L=document.getElementById('lab');document.getElementById('t').innerHTML=(RD?['','Roads 1: atlas red','Roads 2: light trail','Roads 3: dust track','Roads 4: main roads in gold','Roads 2 + 4: main roads as a gold light trail'][RD]:ST.name)+'<small>'+(RD?'':ST.sub)+'</small>';
 const proj=(la,lo,up)=>{const p=new THREE.Vector3(X(lo),elev(la,lo)+(up||0),Zc(la)).project(cam);return p.z>1?null:[(p.x+1)/2*W,(1-p.y)/2*H]};
 S.places.filter(o=>!v.pl||v.pl.includes(o.n)).forEach(o=>{const p=proj(o.la,o.lo);if(!p||p[0]<60||p[0]>W-60||p[1]<110||p[1]>H-30)return;const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=o.n;d.style.left=p[0]+'px';d.style.top=p[1]+'px';L.appendChild(d)});
 const placed=[];await document.fonts.ready;
