@@ -9,3 +9,9 @@ Story idea: the same passes in Israel were held by forts and cities in every era
 4. `NODE_PATH=$(npm root -g) node shot.js <work> <out>` renders the views.
 
 `sites.json` positions are typed from memory for the look test. Not sourced yet. No roads are drawn: there is no road data yet.
+
+Roads and streams, 8 Dec 2026:
+- `python3 -I streams.py ../streams/data.json <work>` writes `streams.json` (the streams story's computed network, 100 km2 and up drawn).
+- `python3 -I roads.py <work>` writes `roads.json` from `data/roads_part*.txt`: Roman roads from Itiner-e (static version 2024, zenodo.org/records/17122148, CC BY 4.0). The cloud cannot reach Zenodo, so the extract was made in the browser on Yonatan's Mac and carried over as text; every row has a hash checked by `roads_check.py`. Thinned to about 600 m, fine for a country view, re-extract at full detail for the real page.
+- Run these before `dem.py`, which paints both onto the texture. Solid = certain route, dashed = conjectured or hypothetical (the dataset's own labels).
+- Colours: green lowlands, tan and brown heights, teal sea, from a reference image Yonatan sent.

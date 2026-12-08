@@ -41,14 +41,42 @@ n = np.sqrt(gx * gx + gy * gy + 1)
 sh = (-gx * lx + gy * ly + lz) / n          # rows run south, so north-facing slope has gy>0
 sh = np.clip(sh, 0, 1)
 sh = 0.28 + 0.72 * (sh / np.sin(alt)).clip(0, 1.25) / 1.25
-# pale tint by height
-stops = [(-430, (196, 205, 200)), (-200, (214, 219, 208)), (0, (226, 228, 212)), (150, (236, 230, 210)),
-         (400, (228, 212, 182)), (700, (212, 190, 158)), (1000, (196, 172, 142)), (2800, (245, 243, 240))]
+# tint by height: green lowlands, tan and brown heights, teal sea
+stops = [(-430, (86, 128, 104)), (-200, (104, 146, 104)), (0, (124, 164, 104)), (80, (150, 178, 110)), (200, (186, 190, 118)),
+         (400, (206, 178, 108)), (600, (200, 150, 88)), (850, (178, 118, 70)), (1200, (150, 94, 60)), (2000, (200, 180, 165)), (2800, (245, 243, 240))]
 hs = np.array([s[0] for s in stops], np.float32)
 rgb = np.stack([np.interp(T, hs, [s[1][k] for s in stops]) for k in range(3)], -1)
-rgb = rgb * (sh[..., None] * 1.22).clip(0, 1.12)
-rgb[sea] = (176, 200, 216)
-Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).save(f'{out}/tex.png')
+rgb = rgb * (sh[..., None] * 1.3).clip(0, 1.18)
+rgb[sea] = (104, 164, 172)
+im = Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).resize((T.shape[1] * 2, T.shape[0] * 2), Image.BICUBIC)
+# rivers and roads painted on the surface (optional json files in the out dir)
+import os
+from PIL import ImageDraw
+dr = ImageDraw.Draw(im); K = 2400
+px = lambda lo, la: ((lo - LO0) * K, (LA1 - la) * K)
+def line(ll, col, w, dash=None):
+    pts = [px(ll[i], ll[i + 1]) for i in range(0, len(ll), 2)]
+    if not dash: dr.line(pts, fill=col, width=w, joint='curve'); return
+    on, off = dash; d = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        L = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** .5
+        if L == 0: continue
+        t = 0.0
+        while t < L:
+            ph = d % (on + off); step = min((on - ph) if ph < on else (on + off - ph), L - t)
+            if ph < on: dr.line([(x0 + (x1 - x0) * t / L, y0 + (y1 - y0) * t / L), (x0 + (x1 - x0) * (t + step) / L, y0 + (y1 - y0) * (t + step) / L)], fill=col, width=w)
+            t += step; d += step
+if os.path.exists(out + '/streams.json'):
+    for name, area, ll in json.load(open(out + '/streams.json')):
+        if area >= 100: line(ll, (38, 104, 150), 3 if area < 400 else 5)
+if os.path.exists(out + '/roads.json'):
+    R = json.load(open(out + '/roads.json'))
+    for kind, cert, name, ll in R:                      # dark casing first
+        if cert == 'c': line(ll, (70, 40, 30), 9 if kind == 'M' else 7)
+    for kind, cert, name, ll in R:
+        if cert == 'c': line(ll, (255, 250, 235), 5 if kind == 'M' else 3)
+        else: line(ll, (255, 250, 235), 4 if kind == 'M' else 3, (14, 12))
+im.save(f'{out}/tex.png')
 (M + 1000).clip(0, 65535).astype('<u2').tofile(f'{out}/dem.bin')
 json.dump({'w': M.shape[1], 'h': M.shape[0], 'la0': LA0, 'la1': LA1, 'lo0': LO0, 'lo1': LO1}, open(f'{out}/dem.json', 'w'))
 print(M.shape, T.shape, M.min(), M.max())
