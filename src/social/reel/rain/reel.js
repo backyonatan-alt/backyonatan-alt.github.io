@@ -10,18 +10,18 @@ let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,500,700])FF+=
 const args=process.argv.slice(2),FEED=args.includes('45'),H=FEED?675:960;      // CSS px, filmed at 2x: 1080x1350 or 1080x1920
 const src=args.find(a=>/\.html$/.test(a))||path.join(D,'../../../../rain/index.html');
 const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
-// Lines: [start, end, subtitle]. TIMING: a guess for the silent draft, to be replaced by the pauses in Yonatan's recording. Line 1 is a placeholder for his own opening.
+// Lines: [start, end, subtitle]. TIMING: from the pauses in Yonatan's recording of 8 Dec 2026 (35.6 s, first 1.7 s of silence cut, kept out of the repo). The line-to-pause mapping is a guess until he confirms it: there is no Hebrew transcription tool.
 const SC=[
- [0.5,4.3,'בשבוע שעבר הרגשתי<br>שהגשם פשוט לא מפסיק'],
- [4.6,10.0,'אז בדקתי. ספרתי כמה שעות ירד גשם<br>בתל אביב, שעה אחרי שעה, מאז 1973'],
- [10.3,13.8,'ב-3 בדצמבר ירד גשם<br>ב-<em>20 מתוך 24</em> שעות'],
- [14.1,18.2,'וחמישה ימים ברצף ירד גשם<br><em>עשר שעות ויותר</em> ביום'],
- [18.5,23.0,'ב-53 שנה זה לא קרה אף פעם.<br>השיא היה ארבעה ימים'],
- [23.3,29.3,'ביחד זה <em>79 שעות גשם</em> בחמישה ימים.<br>תיקו עם הסערה הגדולה של דצמבר 2013'],
- [29.6,32.2,'ומתי אתם זוכרים גשם כזה?']];
+ [0.5,3.45,'בשבוע שעבר הרגשתי<br>שהגשם פשוט לא מפסיק'],
+ [3.8,9.8,'אז בדקתי. ספרתי כמה שעות ירד גשם<br>בתל אביב, שעה אחרי שעה, מאז 1973'],
+ [10.5,14.7,'ב-3 בדצמבר ירד גשם<br>ב-<em>20 מתוך 24</em> שעות'],
+ [15.1,18.85,'וחמישה ימים ברצף ירד גשם<br><em>עשר שעות ויותר</em> ביום'],
+ [19.3,24.5,'ב-53 שנה זה לא קרה אף פעם.<br>השיא היה ארבעה ימים'],
+ [24.75,31.2,'ביחד זה <em>79 שעות גשם</em> בחמישה ימים.<br>תיקו עם הסערה הגדולה של דצמבר 2013'],
+ [31.7,33.5,'ומתי אתם זוכרים גשם כזה?']];
 if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});
 // play: the week fills from T.play; it reaches the end of 3 Dec at T.d3, waits, and runs on from T.go to the last hour at T.full
-const T={play:4.6,d3:10.4,go:13.9,full:17.6,streak:18.4,race:23.2,END:32.6,DUR:36.2};
+const T={play:3.8,d3:10.5,go:15.1,full:18.6,streak:19.2,race:24.6,END:34.0,DUR:37.6};
 const L=FEED?{capTop:24,capF:24,top:128}:{capTop:92,capF:28,top:214};
 const html=fs.readFileSync(src,'utf8').replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'').replace(/<script src="\/more\.js"[^>]*><\/script>/,'')
  .replace('<head>','<head><script>window.IntersectionObserver=function(){this.observe=function(){};this.disconnect=function(){}};</script>')
