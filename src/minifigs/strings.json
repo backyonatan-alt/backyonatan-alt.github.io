@@ -1,6 +1,6 @@
 {
  "en": {
-  "title": "I Used AI to Turn a Pile of LEGO Into a $181 to $439 Price Tag",
+  "title": "I Used AI to Turn a Pile of LEGO Into a $310 Price Tag",
   "kicker": "A PILE OF LEGO, AN AI AND A PRICE TAG",
   "draft": "draft",
   "back": "← All stories",
@@ -141,10 +141,11 @@
   "h_show": "Show me",
   "h_shown": "There he is: Count Dooku, worth $25 to $45. The other figures with a price are marked too.",
   "h_common": "$1-2.50",
-  "h_loose": "loose part"
+  "h_loose": "loose part",
+  "mid": "The $310 in the title is the middle of that range, for the whole bin sold piece by piece."
  },
  "he": {
-  "title": "בעזרת בינה מלאכותית הפכתי ערימת לגו לתג מחיר של 181 עד 439 דולר",
+  "title": "בעזרת בינה מלאכותית הפכתי ערימת לגו לתג מחיר של 920 שקל",
   "kicker": "ערימת לגו, בינה מלאכותית ותג מחיר",
   "draft": "טיוטה",
   "back": "→ כל הסיפורים",
@@ -285,6 +286,7 @@
   "h_show": "תראו לי",
   "h_shown": "הנה הוא: הרוזן דוקו, שווה 25 עד 45 דולר. גם שאר הדמויות שיש להן מחיר מסומנות.",
   "h_common": "$1-2.50",
-  "h_loose": "חלק בודד"
+  "h_loose": "חלק בודד",
+  "mid": "920 השקלים בכותרת הם אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026."
  }
 }
