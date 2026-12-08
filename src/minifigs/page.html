@@ -126,6 +126,15 @@ h2{font-weight:900}
 .method{border-top:3px solid var(--ink)}
 dialog{border:3px solid var(--ink);border-radius:10px}
 .step+h2{margin-top:18px}
+.bin{display:block!important;position:relative;margin:12px 0 6px;transition:height .6s}
+.bin .tile{position:absolute;top:0;left:0;transition:transform .9s cubic-bezier(.3,.7,.2,1),width .9s,height .9s;box-shadow:0 0 0 2px rgba(0,0,0,.18)}
+.bin.piled{background:#c79a63;border-radius:12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.bin.piled .tile{box-shadow:0 2px 6px rgba(0,0,0,.45);border-radius:6px}
+.glab{position:absolute;top:0;inset-inline-start:0;font-size:14px;font-weight:700;transition:transform .9s,opacity .5s;white-space:nowrap}
+.glab b{font-family:var(--display);font-weight:900;color:var(--hi);font-size:17px}
+.bin .sortb{aspect-ratio:auto;width:auto;height:auto;position:absolute;z-index:200;top:50%;left:50%;transform:translate(-50%,-50%);font:900 20px var(--display);background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:12px 22px;cursor:pointer;transition:opacity .3s}
+.bin:not(.piled) .sortb{opacity:0;pointer-events:none}
+.play{margin-top:0}
 </style>
 </head>
 <body>
@@ -137,27 +146,27 @@ dialog{border:3px solid var(--ink);border-radius:10px}
   <p class="dek" id="dek"></p>
 </header></div></div>
 
+<div class="wide"><figure class="play">
+  <p class="ftitle" id="binTitle"></p>
+  <div class="pills" id="when"></div>
+  <div class="pills" id="filt"></div>
+  <div class="count" id="count"></div>
+  <div class="bin" id="bin"><button class="sortb" id="sortb">{{sort_btn}}</button></div>
+  <p class="note">{{bin_note}}</p>
+</figure></div>
+
 <div class="wrap">
-  <figure class="pile" id="pileFig"><img id="pileImg" alt="{{pile_alt}}"><p class="note">{{pile_note}}</p></figure>
   <div class="brief"><p>{{b1}}</p><p>{{b2}}</p><p id="b3"></p></div>
   <div class="step">{{st0}}</div>
   <h2>{{h_first}}</h2>
   <p>{{fi1}}</p>
+  <figure class="pile" id="pileFig"><img id="pileImg" alt="{{pile_alt}}"><p class="note">{{pile_note}}</p></figure>
   <blockquote class="ai"><span class="who">{{ai_who}}</span><p>{{fi_q}}</p><ul><li>{{fi_t1}}</li><li>{{fi_t2}}</li><li>{{fi_t3}}</li></ul></blockquote>
   <p>{{fi2}}</p>
   <div class="step">{{st1}}</div>
   <h2 id="h_shoot"></h2>
   <p>{{sh1}}</p>
 </div>
-
-<div class="wide"><figure>
-  <p class="ftitle" id="binTitle"></p>
-  <div class="pills" id="when"></div>
-  <div class="pills" id="filt"></div>
-  <div class="count" id="count"></div>
-  <div class="bin" id="bin"></div>
-  <p class="note">{{bin_note}}</p>
-</figure></div>
 
 <div class="wrap">
   <div class="step">{{st2}}</div>
@@ -241,23 +250,48 @@ $('pileImg').src=IMG+'pile.jpg';
 document.querySelectorAll('.step').forEach((e,i)=>e.style.setProperty('--c',['var(--hi)','var(--blue)','var(--green)','#f2a900','var(--hi)','var(--blue)','var(--green)'][i%7]));
 $('c1').textContent=TF(L_.c1,HIGH,F.length);
 
-/* ---- the bin ---- */
-let W=0, FL='all';
+/* ---- the bin: a pile you can sort ---- */
+let W='p', FL='all';
 const tests={all:()=>true,ready:(f,w)=>f['c'+w]==='R',mixed:(f,w)=>f['c'+w]==='M',bald:(f,w)=>'RM'.includes(f['c'+w])&&f['b'+w],loose:(f,w)=>f['c'+w]==='L'};
 function pills(el,items,cur,cb){el.innerHTML='';items.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.className=k===cur?'on':'';b.onclick=()=>cb(k);el.appendChild(b);});}
 const bin=$('bin');
-F.forEach(f=>{const b=document.createElement('button');b.innerHTML=`<img loading="lazy" src="${IMG}t/${f.p}.jpg" alt="">`;b.setAttribute('aria-label',L_.photo+' '+f.p);b.onclick=()=>open(f);f.el=b;bin.appendChild(b);});
-function draw(){
-  pills($('when'),[[0,L_.w0],[1,L_.w1]],W,k=>{W=k;draw();});
-  pills($('filt'),[['all',L_.f_all],['ready',L_.f_ready],['mixed',L_.f_mixed],['bald',L_.f_bald],['loose',L_.f_loose]],FL,k=>{FL=k;draw();});
-  let n=0;F.forEach(f=>{const on=tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
-  const nf=W?N1:N0;
-  $('count').innerHTML=FL==='all'?`${F.length}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const RK={R:0,M:1,L:2,S:2};
+F.forEach((f,i)=>{f.i=i;f.rx=(rnd()+rnd())/2;f.ry=(rnd()+rnd())/2;f.rr=(rnd()-.5)*70;
+  const b=document.createElement('button');b.className='tile';b.innerHTML=`<img loading="lazy" src="${IMG}t/${f.p}.jpg" alt="">`;b.setAttribute('aria-label',L_.photo+' '+f.p);b.onclick=()=>open(f);f.el=b;bin.appendChild(b);});
+const labs=[0,1,2].map(()=>{const d=document.createElement('div');d.className='glab';bin.appendChild(d);return d;});
+function layout(){
+  const cw=bin.clientWidth, s0=cw<700?46:64, g=4, cols=Math.max(4,Math.floor((cw+g)/(s0+g))), s=(cw-(cols-1)*g)/cols, LH=26;
+  const w=W==='p'?0:W, groups=[[],[],[]];
+  F.forEach(f=>groups[RK[f['c'+w]]].push(f));
+  let y=0;const pos=new Map();
+  groups.forEach((gr,k)=>{labs[k].style.transform=`translate(0,${y}px)`;labs[k].innerHTML=`<b>${gr.length}</b> ${k===0?L_.g_ready:k===1?L_.g_mixed:L_.g_loose}`;y+=LH;
+    gr.forEach((f,j)=>{pos.set(f,[ (j%cols)*(s+g), y+Math.floor(j/cols)*(s+g)]);});
+    y+=Math.ceil(gr.length/cols)*(s+g)+14;});
+  const H=W==='p'?(cw<700?440:540):y;bin.style.height=H+'px';
+  const ps=Math.round(s*1.15);
+  F.forEach(f=>{const e=f.el;
+    if(W==='p'){e.style.width=e.style.height=ps+'px';e.style.transform=`translate(${(HE?-1:1)*0+f.rx*(cw-ps)}px,${f.ry*(H-ps)}px) rotate(${f.rr}deg)`;e.style.zIndex=Math.floor(f.ry*100);}
+    else{const [x,yy]=pos.get(f);e.style.width=e.style.height=s+'px';e.style.transform=`translate(${HE?cw-s-x:x}px,${yy}px) rotate(0deg)`;e.style.zIndex=1;}
+  });
+  labs.forEach(l=>{l.style.opacity=W==='p'?0:1;});
 }
-$('binTitle').innerHTML=TF(L_.bin_title,`<span class="n">${R0}</span>`,N0);
+function draw(){
+  bin.classList.toggle('piled',W==='p');
+  pills($('when'),[['p',L_.w_pile],[0,L_.w0],[1,L_.w1]],W,k=>{W=k;if(k==='p')FL='all';draw();});
+  $('filt').style.display=W==='p'?'none':'flex';
+  pills($('filt'),[['all',L_.f_all],['ready',L_.f_ready],['mixed',L_.f_mixed],['bald',L_.f_bald],['loose',L_.f_loose]],FL,k=>{FL=k;draw();});
+  let n=0;F.forEach(f=>{const on=W==='p'||tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
+  const nf=W===1?N1:N0;
+  $('count').innerHTML=(W==='p'||FL==='all')?`${F.length}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
+  $('binTitle').innerHTML=W==='p'?TF(L_.pile_title,F.length):TF(L_.bin_title,`<span class="n">${W===1?R1:R0}</span>`,W===1?N1:N0);
+  layout();
+}
+$('sortb').onclick=()=>{W=0;draw();};
 draw();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120);});
 function open(f){
-  const w=W, c=f['c'+w], ch=[`<span>${L_.th[f.th]||f.th}</span>`,`<span class="${c==='M'?'h':''}">${L_.cond[c]}</span>`];
+  const w=W==='p'?0:W, c=f['c'+w], ch=[`<span>${L_.th[f.th]||f.th}</span>`,`<span class="${c==='M'?'h':''}">${L_.cond[c]}</span>`];
   if('RM'.includes(c)) ch.push(`<span class="${f['b'+w]?'h':''}">${f['b'+w]?L_.f_bald:L_.has_hair}</span>`);
   ch.push(`<span>${L_.conf_l} ${L_.conf[f.cf]}</span>`);
   $('lbImg').src=`${IMG}l/${f.p}.jpg`;
