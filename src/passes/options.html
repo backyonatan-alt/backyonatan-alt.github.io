@@ -106,6 +106,24 @@ const sel=(k,c)=>ROADS.filter(r=>r[0]===k&&(c==='c'?r[1]==='c':r[1]!=='c')).map(
 const riv=(lo,hi)=>STREAMS.filter(s=>s[1]>=lo&&s[1]<hi).map(s=>s[2]);
 ribbon(riv(v.rv||120,500),.16*rw,.05,M(ST.river,{transparent:true,opacity:STYLE==='b'?.75:.95}));
 ribbon(riv(500,1e9),.3*rw,.05,M(ST.river,{transparent:true,opacity:STYLE==='b'?.8:.95}));
+const RD=+(Q.get('road')||0),T_=(c,o)=>M(c,{transparent:true,opacity:o});
+const Mc=sel('M','c'),Mj=sel('M','j'),Sc=sel('S','c'),Sj=sel('S','j');
+if(RD===1){            // atlas red: red line, cream edge, dotted where conjectured
+ ribbon(Mc,.56*rw,.11,M(0xfff1d0));ribbon(Sc,.36*rw,.11,M(0xfff1d0));
+ ribbon(Sj,.13*rw,.1,M(0xb93a22),[.35*rw,.45*rw]);ribbon(Mj,.2*rw,.1,M(0xb93a22),[.45*rw,.5*rw]);
+ ribbon(Sc,.16*rw,.12,M(0xc23a22));ribbon(Mc,.3*rw,.12,M(0xc8321e));
+}else if(RD===2){      // light trail: warm glow, same light as the beams
+ ribbon(Mc,1.5*rw,.08,T_(0xffcf70,.16));ribbon(Mc,.85*rw,.09,T_(0xffd27a,.34));ribbon(Sc,.7*rw,.08,T_(0xffd27a,.2));
+ ribbon(Sj,.13*rw,.1,T_(0xffe6a8,.85),[.7*rw,.7*rw]);ribbon(Mj,.2*rw,.1,T_(0xffe6a8,.95),[1.0*rw,.9*rw]);
+ ribbon(Sc,.15*rw,.12,M(0xfff3cf));ribbon(Mc,.26*rw,.12,M(0xfffbe8));
+}else if(RD===3){      // dust track: thin pale track with a soft shadow, like a real road from the air
+ ribbon(Mc,.4*rw,.1,T_(0x3c2e20,.3));ribbon(Sc,.27*rw,.1,T_(0x3c2e20,.28));
+ ribbon(Sj,.1*rw,.1,T_(0xf3e4bf,.85),[.3*rw,.4*rw]);ribbon(Mj,.14*rw,.1,T_(0xf3e4bf,.9),[.4*rw,.45*rw]);
+ ribbon(Sc,.15*rw,.12,M(0xf3e6c4));ribbon(Mc,.25*rw,.12,M(0xfdf4d8));
+}else if(RD===4){      // hierarchy: main certain roads in gold, the rest stepped back
+ ribbon(Sj,.1*rw,.1,T_(0xffffff,.45),[.6*rw,.7*rw]);ribbon(Mj,.14*rw,.1,T_(0xffffff,.6),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xffffff,.7));
+ ribbon(Mc,.6*rw,.12,M(0x3a2410));ribbon(Mc,.36*rw,.13,M(0xffc233));
+}else{
 if(ST.glow){const G=(w,o)=>M(0xff9a2e,{transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
  ribbon(sel('M','c'),1.7*rw,.07,G(0,.16));ribbon(sel('M','c'),.95*rw,.08,G(0,.3));ribbon(sel('S','c'),.9*rw,.07,G(0,.14));
  ribbon(sel('M','j'),.9*rw,.07,G(0,.14),[1.1*rw,1.0*rw]);}
@@ -114,6 +132,7 @@ ribbon(sel('S','j'),.16*rw,.1,M(ST.road,{transparent:true,opacity:STYLE==='b'?.6
 ribbon(sel('M','j'),.26*rw,.1,M(ST.road,{transparent:true,opacity:STYLE==='b'?.8:.95}),[1.1*rw,1.0*rw]);
 ribbon(sel('S','c'),.2*rw,.11,M(ST.road));
 ribbon(sel('M','c'),.36*rw,.12,M(ST.road));
+}
 // fort markers in 3D
 const sites=S.sites.filter(o=>!v.lab||v.lab.includes(o.n));
 for(const o of sites){const x=X(o.lo),z=Zc(o.la),y=elev(o.la,o.lo);
@@ -125,7 +144,7 @@ for(const o of sites){const x=X(o.lo),z=Zc(o.la),y=elev(o.la,o.lo);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.42*rw,.42*rw,.28*rw,6),new THREE.MeshBasicMaterial({color:0x9c1810}));cap.position.set(x,y+hh,z);sc.add(cap)}}
 r.render(sc,cam);
 // tags
-const L=document.getElementById('lab');document.getElementById('t').innerHTML=ST.name+'<small>'+ST.sub+'</small>';
+const L=document.getElementById('lab');document.getElementById('t').innerHTML=(RD?['','Roads 1: atlas red','Roads 2: light trail','Roads 3: dust track','Roads 4: main roads in gold'][RD]:ST.name)+'<small>'+(RD?'':ST.sub)+'</small>';
 const proj=(la,lo,up)=>{const p=new THREE.Vector3(X(lo),elev(la,lo)+(up||0),Zc(la)).project(cam);return p.z>1?null:[(p.x+1)/2*W,(1-p.y)/2*H]};
 S.places.filter(o=>!v.pl||v.pl.includes(o.n)).forEach(o=>{const p=proj(o.la,o.lo);if(!p||p[0]<60||p[0]>W-60||p[1]<110||p[1]>H-30)return;const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=o.n;d.style.left=p[0]+'px';d.style.top=p[1]+'px';L.appendChild(d)});
 const placed=[];await document.fonts.ready;
