@@ -186,12 +186,12 @@ function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor
     let run=0,best=0;
     W.forEach((r,d)=>{let n=0;for(let hr=0;hr<24;hr++)if(d*24+hr<=t&&(r[1]>>hr&1))n++;const started=d*24<=t;
       counts[d].textContent=started?n+' '+L_.hours_suffix:'';counts[d].setAttribute('class',n>=10?'r':'');labs[d].setAttribute('class',n>=10?'b':'');
-      if(started){if(n>=10){run++;best=run}else if(d*24+23<=t)run=0}});
+      if(started){if(n>=10){run++;best=Math.max(best,run)}else if(d*24+23<=t)run=0}});
     const k=Math.max(0,Math.min(120,t-H0+1));
-    $('n-h').textContent=k?cn[k]:0; $('n-s').textContent=run;
+    $('n-h').textContent=k?cn[k]:0; $('n-s').textContent=best;
     line.setAttribute('d',k?path(cn,k):'');dot.setAttribute('cx',X(k));dot.setAttribute('cy',Y(cn[k]));dot.style.display=k?'':'none';
     const end=k>100;dl.setAttribute('x',X(k)+(end?-8:7));dl.setAttribute('y',Y(cn[k])-(end?10:8));dl.setAttribute('text-anchor',A(end?'end':'start'));dl.textContent=k?cn[k]:'';
-    const d=W[Math.min(W.length-1,t/24|0)][0];$('clock').textContent=fmtDay(d)+' '+String((t%24)+1).padStart(2,'0')+':00';
+    const d=W[Math.min(W.length-1,t/24|0)][0];$('clock').textContent=fmtDay(d)+' '+String(t%24).padStart(2,'0')+':00';
     sl.value=t;
   }
   // play with three speeds
@@ -206,7 +206,7 @@ function txt(p,x,y,s,anchor,cls){const t=el(p,'text',{x,y,'text-anchor':A(anchor
   show(last);t=last;setBtn();
   // play once when the figure is first seen
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){t=-1;go()}}},{threshold:.35}).observe(host);
-  const fmtT=fmtDate(W[last/24|0][0])+', '+String(last%24+1).padStart(2,'0')+':00';
+  const fmtT=fmtDate(W[last/24|0][0])+(last%24===23?'':', '+String(last%24+1).padStart(2,'0')+':00');
   $('upd').textContent=L_.updated+fmtT; $('t-asof').textContent=fmtT;
 })();
 
