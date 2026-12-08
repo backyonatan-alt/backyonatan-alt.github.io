@@ -15,3 +15,8 @@ Roads and streams, 8 Dec 2026:
 - `python3 -I roads.py <work>` writes `roads.json` from `data/roads_part*.txt`: Roman roads from Itiner-e (static version 2024, zenodo.org/records/17122148, CC BY 4.0). The cloud cannot reach Zenodo, so the extract was made in the browser on Yonatan's Mac and carried over as text; every row has a hash checked by `roads_check.py`. Thinned to about 600 m, fine for a country view, re-extract at full detail for the real page.
 - Run these before `dem.py`, which paints both onto the texture. Solid = certain route, dashed = conjectured or hypothetical (the dataset's own labels).
 - Colours: green lowlands, tan and brown heights, teal sea, from a reference image Yonatan sent.
+
+Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
+- `python3 -I relief.py <tiles> <work>` writes a finer grid and three textures (cast shadows, valley shading): `tex_a.png` vivid atlas, `tex_b.png` night, `tex_c.png` white model.
+- `options.html?style=a|b|c&view=carmel|all|yarkon|latrun`: roads and streams are smooth ribbons draped on the terrain (main roads wide, secondary thin, conjectured dashed), tags are placed so they never overlap.
+- `NODE_PATH=$(npm root -g) node shot_options.js <work> <out> a,b,c carmel,all` renders them. Fonts come from Google Fonts.
