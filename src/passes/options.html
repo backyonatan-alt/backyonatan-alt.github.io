@@ -23,6 +23,10 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 .a #t small{display:block;font-family:Inter;font-weight:600;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;opacity:.92;margin-top:6px}
 .a #vg{background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 62%,rgba(0,25,35,.34) 100%)}
 
+.d .s i,.d .s b{display:none}
+.d .s{box-shadow:0 3px 12px rgba(20,20,10,.45)}
+.d .s small{color:#b8561a}
+.d #t{font-size:32px}
 /* B: night */
 .b .s{text-align:center;padding-bottom:2px}
 .b .s u{display:block;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;letter-spacing:1.6px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px #000,0 0 12px rgba(255,170,60,.55)}
@@ -52,10 +56,11 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 // Design options viewer. Serve from a folder holding dem.bin, dem.json, tex_a/b/c.png, sites.json, roads.json, streams.json, three.min.js (r128).
 // ?style=a|b|c  &view=carmel|all|yarkon|latrun
 const Q=new URLSearchParams(location.search),STYLE=Q.get('style')||'a',VIEW=Q.get('view')||'carmel',EX=5;
-document.body.className=STYLE;
+document.body.className=STYLE==='d'?'a d':STYLE;const BEAM=STYLE==='b'||STYLE==='d';
 const ST={
  a:{name:'Option A',sub:'Vivid atlas',bg:['#bfe6ee','#eaf7f6'],fog:[0xd6eef0,0.0030],road:0xffffff,case:0x3a2416,river:0x1f7fd6,glow:0,lift:1},
  b:{name:'Option B',sub:'Night map',bg:['#05080f','#0d1524'],fog:[0x070b14,0.0050],road:0xffc45a,case:0,river:0x2f6ea8,glow:1,lift:1},
+ d:{name:'Same passes, every empire',sub:'Design draft: natural colors, light beams',bg:['#b9d3df','#e9f1f2'],fog:[0xd9e6ea,0.0030],road:0xffffff,case:0x33241a,river:0x2f78b8,glow:0,lift:1},
  c:{name:'Option C',sub:'White model',bg:['#eef0f1','#fbfbfa'],fog:[0xf4f5f5,0.0034],road:0xd3261a,case:0,river:0x7fb2d6,glow:0,lift:1}}[STYLE];
 const VIEWS={
  carmel:{cam:[35.56,32.87,30],look:[35.07,32.585,0],fov:36,rw:1,lab:['Megiddo','Yokneam','Dor','Atlit','Antipatris (Aphek)'],pl:['Mount Carmel','Jezreel Valley','Sharon plain','Mediterranean Sea']},
@@ -112,9 +117,10 @@ ribbon(sel('M','c'),.36*rw,.12,M(ST.road));
 // fort markers in 3D
 const sites=S.sites.filter(o=>!v.lab||v.lab.includes(o.n));
 for(const o of sites){const x=X(o.lo),z=Zc(o.la),y=elev(o.la,o.lo);
- if(STYLE==='b'){const cv=document.createElement('canvas');cv.width=4;cv.height=128;const c2=cv.getContext('2d'),gr=c2.createLinearGradient(0,128,0,0);gr.addColorStop(0,'rgba(255,200,120,1)');gr.addColorStop(.25,'rgba(255,150,50,.55)');gr.addColorStop(1,'rgba(255,140,40,0)');c2.fillStyle=gr;c2.fillRect(0,0,4,128);
-  const hh=6.5*rw,bm=new THREE.Mesh(new THREE.CylinderGeometry(.22*rw,.22*rw,hh,16,1,true),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));bm.position.set(x,y+hh/2,z);sc.add(bm);
-  const d=new THREE.Mesh(new THREE.CircleGeometry(1.1*rw,40),new THREE.MeshBasicMaterial({color:0xff9a2e,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));d.rotation.x=-Math.PI/2;d.position.set(x,y+.15,z);sc.add(d)}
+ if(BEAM){const D=STYLE==='d';const cv=document.createElement('canvas');cv.width=4;cv.height=128;const c2=cv.getContext('2d'),gr=c2.createLinearGradient(0,128,0,0);if(D){gr.addColorStop(0,'rgba(255,246,214,1)');gr.addColorStop(.3,'rgba(255,214,120,.85)');gr.addColorStop(1,'rgba(255,190,90,0)')}else{gr.addColorStop(0,'rgba(255,200,120,1)');gr.addColorStop(.25,'rgba(255,150,50,.55)');gr.addColorStop(1,'rgba(255,140,40,0)')};c2.fillStyle=gr;c2.fillRect(0,0,4,128);
+  const hh=6.5*rw,bm=new THREE.Mesh(new THREE.CylinderGeometry(.22*rw,.22*rw,hh,16,1,true),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,blending:D?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));bm.position.set(x,y+hh/2,z);bm.renderOrder=900;sc.add(bm);
+  if(D){const h2=hh*.9,ha=new THREE.Mesh(new THREE.CylinderGeometry(.5*rw,.5*rw,h2,20,1,true),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide,fog:false}));ha.position.set(x,y+h2/2,z);ha.renderOrder=899;sc.add(ha)}
+  const d=new THREE.Mesh(new THREE.CircleGeometry(1.1*rw,40),new THREE.MeshBasicMaterial({color:D?0xfff0c0:0xff9a2e,transparent:true,opacity:D?.7:.35,blending:D?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));d.rotation.x=-Math.PI/2;d.position.set(x,y+.15,z);sc.add(d)}
  if(STYLE==='c'){const hh=1.5*rw,t=new THREE.Mesh(new THREE.CylinderGeometry(.3*rw,.36*rw,hh,6),new THREE.MeshBasicMaterial({color:0xd3261a}));t.position.set(x,y+hh/2,z);sc.add(t);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.42*rw,.42*rw,.28*rw,6),new THREE.MeshBasicMaterial({color:0x9c1810}));cap.position.set(x,y+hh,z);sc.add(cap)}}
 r.render(sc,cam);
@@ -123,9 +129,9 @@ const L=document.getElementById('lab');document.getElementById('t').innerHTML=ST
 const proj=(la,lo,up)=>{const p=new THREE.Vector3(X(lo),elev(la,lo)+(up||0),Zc(la)).project(cam);return p.z>1?null:[(p.x+1)/2*W,(1-p.y)/2*H]};
 S.places.filter(o=>!v.pl||v.pl.includes(o.n)).forEach(o=>{const p=proj(o.la,o.lo);if(!p||p[0]<60||p[0]>W-60||p[1]<110||p[1]>H-30)return;const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=o.n;d.style.left=p[0]+'px';d.style.top=p[1]+'px';L.appendChild(d)});
 const placed=[];await document.fonts.ready;
-sites.map(o=>({o,p:proj(o.la,o.lo,STYLE==='c'?1.5*rw:STYLE==='b'?5.2*rw:0)})).filter(q=>q.p&&q.p[0]>40&&q.p[0]<W-40&&q.p[1]>120&&q.p[1]<H-10).sort((a,b)=>b.p[1]-a.p[1]).forEach(({o,p})=>{
+sites.map(o=>({o,p:proj(o.la,o.lo,STYLE==='c'?1.5*rw:BEAM?5.2*rw:0)})).filter(q=>q.p&&q.p[0]>40&&q.p[0]<W-40&&q.p[1]>120&&q.p[1]<H-10).sort((a,b)=>b.p[1]-a.p[1]).forEach(({o,p})=>{
  const d=document.createElement('div');d.className='s';d.innerHTML='<u>'+o.n+'</u><small>'+o.p+'</small><i></i><b></b>';L.appendChild(d);const bw=d.offsetWidth,bh=d.offsetHeight;
- let lead=STYLE==='b'?4:STYLE==='c'?30:40,box;
+ let lead=BEAM?4:STYLE==='c'?30:40,box;
  for(let k=0;k<9;k++){box=STYLE==='c'?[p[0],p[1]-lead-bh,p[0]+bw,p[1]-lead]:[p[0]-bw/2,p[1]-lead-bh,p[0]+bw/2,p[1]-lead];
   if(!placed.some(q=>box[0]<q[2]+8&&box[2]>q[0]-8&&box[1]<q[3]+6&&box[3]>q[1]-6))break;lead+=26}
  placed.push(box);d.style.left=p[0]+'px';d.style.top=(p[1]-lead)+'px';const i=d.querySelector('i'),b=d.querySelector('b');i.style.height=lead+'px';b.style.top='calc(100% + '+lead+'px)';b.style.marginTop=-(b.offsetHeight/2)+'px'});

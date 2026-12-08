@@ -81,6 +81,18 @@ w = np.stack([np.interp(coast, [0.5, 0.8, 1], [c0, c1, c2]) for c0, c1, c2 in ((
 rgb[water] = w[water]
 save(rgb, 'tex_c.png')
 
+# D: natural terrain (A made realistic): olive plains, khaki and brown hills, drier toward the south and the Jordan valley
+rgb = ramp([(-430, (176, 164, 124)), (-250, (160, 158, 112)), (-100, (132, 148, 92)), (0, (104, 136, 78)), (60, (112, 142, 80)), (160, (138, 152, 90)),
+            (300, (166, 160, 104)), (480, (178, 154, 106)), (700, (164, 132, 92)), (950, (140, 108, 80)), (1400, (118, 92, 74)), (2000, (170, 160, 150)), (2600, (246, 246, 246))])
+lat = (LA1 - (np.arange(H) + .5) / H * (LA1 - LA0))[:, None] * np.ones((1, W), np.float32)
+dry = ((31.75 - lat) / 0.45).clip(0, 1) * 0.6
+rgb = mix(rgb, (190, 168, 124), dry)
+light = (0.50 + 0.56 * lam) * (1 - 0.40 * shadow) * (1 + 0.20 * ao)
+rgb = rgb * light[..., None]
+w = np.stack([np.interp(coast, [0.5, 0.66, 1], [c0, c1, c2]) for c0, c1, c2 in ((84, 52, 34), (146, 104, 80), (160, 136, 116))], -1)
+rgb[water] = w[water]
+save(rgb, 'tex_d.png')
+
 M = down(T, 2)
 (M + 1000).clip(0, 65535).astype('<u2').tofile(f'{out}/dem.bin')
 json.dump({'w': M.shape[1], 'h': M.shape[0], 'la0': LA0, 'la1': LA1, 'lo0': LO0, 'lo1': LO1}, open(f'{out}/dem.json', 'w'))

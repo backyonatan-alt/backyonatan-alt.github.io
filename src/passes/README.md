@@ -20,3 +20,4 @@ Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
 - `python3 -I relief.py <tiles> <work>` writes a finer grid and three textures (cast shadows, valley shading): `tex_a.png` vivid atlas, `tex_b.png` night, `tex_c.png` white model.
 - `options.html?style=a|b|c&view=carmel|all|yarkon|latrun`: roads and streams are smooth ribbons draped on the terrain (main roads wide, secondary thin, conjectured dashed), tags are placed so they never overlap.
 - `NODE_PATH=$(npm root -g) node shot_options.js <work> <out> a,b,c carmel,all` renders them. Fonts come from Google Fonts.
+- Yonatan's pick (8 Dec): style d = A made realistic (natural terrain colours, less glow) with B's light beams on the forts and A's white tags on top of the beams. `options.html?style=d`, texture `tex_d.png`.
