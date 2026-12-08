@@ -134,12 +134,18 @@
   "wb_alt1": "The workbench page the AI built for the bin",
   "wb_alt2": "The first three jobs on the AI's to-do list",
   "wb2": "Its first job was not a swap. It was to check which parts are real LEGO, then wash everything.",
-  "sort_btn": "Sort the pile",
-  "w_pile": "The pile",
-  "pile_title": "{0} photos from one bin. How many figures are really themselves?",
   "g_ready": "really themselves",
   "g_mixed": "built from mixed parts",
-  "g_loose": "loose parts and others"
+  "g_loose": "loose parts and others",
+  "w_hunt": "Find the treasure",
+  "hunt_title": "One figure in this bin is worth <span class=\"n\">$25 to $45</span>. A typical one, $1 to $2.50. Can you find it?",
+  "h_ask": "Tap a photo to see its price.",
+  "h_taps": "{0} taps. Keep looking.",
+  "h_win": "Found it in {0} taps: Count Dooku, worth $25 to $45 even with no hair and no cape.",
+  "h_show": "Show me",
+  "h_shown": "There he is: Count Dooku, worth $25 to $45. The other figures with a price are marked too.",
+  "h_common": "$1-2.50",
+  "h_loose": "loose part"
  },
  "he": {
   "title": "צילמתי כל דמות לגו בארגז. פחות מחצי היו באמת עצמן.",
@@ -276,11 +282,17 @@
   "wb_alt1": "עמוד שולחן העבודה שהבינה המלאכותית בנתה לארגז",
   "wb_alt2": "שלוש המשימות הראשונות ברשימה של הבינה המלאכותית",
   "wb2": "המשימה הראשונה שלה לא הייתה החלפה. היא הייתה לבדוק אילו חלקים הם לגו אמיתי, ואז לשטוף הכול.",
-  "sort_btn": "למיין את הערימה",
-  "w_pile": "הערימה",
-  "pile_title": "{0} תמונות מארגז אחד. כמה דמויות הן באמת עצמן?",
   "g_ready": "באמת עצמן",
   "g_mixed": "בנויות מחלקים מעורבבים",
-  "g_loose": "חלקים בודדים ואחרים"
+  "g_loose": "חלקים בודדים ואחרים",
+  "w_hunt": "למצוא את האוצר",
+  "hunt_title": "דמות אחת בארגז הזה שווה <span class=\"n\">25 עד 45 דולר</span>. דמות רגילה, 1 עד 2.5 דולר. תמצאו אותה?",
+  "h_ask": "הקישו על תמונה כדי לראות כמה היא שווה.",
+  "h_taps": "{0} ניסיונות. תמשיכו לחפש.",
+  "h_win": "מצאתם אחרי {0} ניסיונות: הרוזן דוקו, שווה 25 עד 45 דולר גם בלי שיער ובלי גלימה.",
+  "h_show": "תראו לי",
+  "h_shown": "הנה הוא: הרוזן דוקו, שווה 25 עד 45 דולר. גם שאר הדמויות שיש להן מחיר מסומנות.",
+  "h_common": "$1-2.50",
+  "h_loose": "חלק בודד"
  }
 }
