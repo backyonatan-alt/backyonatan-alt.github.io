@@ -88,6 +88,9 @@ svg .r{fill:var(--hi);font-weight:700}
 .todo{border:2px dashed var(--hi);border-radius:10px;padding:12px 14px;color:var(--hi)}
 .diy{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:40px 0 0}
 .diy h3{font-family:var(--display);font-weight:800;font-size:19px;margin:4px 0 6px}.diy ol{padding-inline-start:20px;margin:0 0 6px}.diy li{margin:6px 0}
+.ai{margin:18px 0;padding:14px 18px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--hi);border-radius:10px;font-size:15px}
+.ai .who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.ai p{margin:0 0 6px}.ai ul{margin:0;padding-inline-start:18px}
+.shot{margin:18px 0}.shot img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
 .method ul{padding-inline-start:18px;margin:6px 0}
 .method h3{font-size:15px;color:var(--ink-2);margin:16px 0 4px}
@@ -108,6 +111,11 @@ bdi{unicode-bidi:isolate}
 <div class="wrap">
   <figure class="pile" id="pileFig"><img id="pileImg" alt="{{pile_alt}}"><p class="note">{{pile_note}}</p></figure>
   <div class="brief"><p>{{b1}}</p><p>{{b2}}</p><p id="b3"></p></div>
+  <div class="step">{{st0}}</div>
+  <h2>{{h_first}}</h2>
+  <p>{{fi1}}</p>
+  <blockquote class="ai"><span class="who">{{ai_who}}</span><p>{{fi_q}}</p><ul><li>{{fi_t1}}</li><li>{{fi_t2}}</li><li>{{fi_t3}}</li></ul></blockquote>
+  <p>{{fi2}}</p>
   <div class="step">{{st1}}</div>
   <h2 id="h_shoot"></h2>
   <p>{{sh1}}</p>
@@ -136,6 +144,9 @@ bdi{unicode-bidi:isolate}
   <p>{{sw2}}</p>
   <div class="swaps" id="swaps"></div>
   <p id="sw3"></p>
+  <p>{{wb1}}</p>
+  <figure class="shot"><img loading="lazy" src="{{imgp}}bench.jpg" alt="{{wb_alt1}}"><img loading="lazy" src="{{imgp}}todo.jpg" alt="{{wb_alt2}}"></figure>
+  <p>{{wb2}}</p>
 
   <h3 class="sub">{{h_hair}}</h3>
   <p id="hr1"></p>
