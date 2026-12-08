@@ -142,7 +142,8 @@
   "h_shown": "There he is: Count Dooku, worth $25 to $45. The other figures with a price are marked too.",
   "h_common": "$1-2.50",
   "h_loose": "loose part",
-  "mid": "The $310 in the title is the middle of that range, for the whole bin sold piece by piece."
+  "mid": "The $310 in the title is the middle of that range, for the whole bin sold piece by piece.",
+  "b_src": "This bin is not from one childhood. It grew over years, from many places: donations, and friends and families who passed on their kids' old LEGO. Every figure in it was played with, some for many years. The oldest ones I could date, two Slytherin sweaters, come from a 2010 set."
  },
  "he": {
   "title": "בעזרת בינה מלאכותית הפכתי ערימת לגו לתג מחיר של 920 שקל",
@@ -287,6 +288,7 @@
   "h_shown": "הנה הוא: הרוזן דוקו, שווה 25 עד 45 דולר. גם שאר הדמויות שיש להן מחיר מסומנות.",
   "h_common": "$1-2.50",
   "h_loose": "חלק בודד",
-  "mid": "920 השקלים בכותרת הם אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026."
+  "mid": "920 השקלים בכותרת הם אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026.",
+  "b_src": "הארגז הזה לא הגיע מילדות אחת. הוא נאסף במשך שנים, מהרבה מקורות: תרומות, וחברים ומשפחות שהעבירו הלאה את הלגו הישן של הילדים שלהם. בכל דמות בו שיחקו, בחלק מהן במשך שנים. הוותיקות ביותר שהצלחתי לתארך, שני סוודרים של סלית׳רין, הן מסט של 2010."
  }
 }
