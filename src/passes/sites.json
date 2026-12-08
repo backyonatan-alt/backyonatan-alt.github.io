@@ -1,0 +1,19 @@
+{"_note": "DRAFT. Positions typed from memory for the look test, not yet checked against a source. Replace with the sourced table before anything is published.",
+ "sites": [
+  {"n": "Megiddo", "la": 32.585, "lo": 35.184, "p": "Wadi Ara"},
+  {"n": "Yokneam", "la": 32.664, "lo": 35.109, "p": "Wadi Milek"},
+  {"n": "Antipatris (Aphek)", "la": 32.105, "lo": 34.930, "p": "Yarkon gap"},
+  {"n": "Migdal Afek", "la": 32.081, "lo": 34.957, "p": "Yarkon gap"},
+  {"n": "Latrun", "la": 31.838, "lo": 34.981, "p": "Road to Jerusalem"},
+  {"n": "Rosh HaNikra", "la": 33.093, "lo": 35.105, "p": "Ladder of Tyre"},
+  {"n": "Atlit", "la": 32.705, "lo": 34.934, "p": "Carmel coast"},
+  {"n": "Dor", "la": 32.617, "lo": 34.916, "p": "Carmel coast"},
+  {"n": "Beit She'an", "la": 32.504, "lo": 35.503, "p": "Jordan valley"},
+  {"n": "Jacob's Daughters Bridge", "la": 33.003, "lo": 35.628, "p": "Jordan crossing"},
+  {"n": "Gaza", "la": 31.52, "lo": 34.45, "p": "Gate to Egypt"}
+ ],
+ "places": [
+  {"n": "Haifa", "la": 32.81, "lo": 35.0}, {"n": "Tel Aviv", "la": 32.08, "lo": 34.78}, {"n": "Jerusalem", "la": 31.778, "lo": 35.23},
+  {"n": "Mount Carmel", "la": 32.73, "lo": 35.04}, {"n": "Jezreel Valley", "la": 32.62, "lo": 35.3}, {"n": "Samaria hills", "la": 32.2, "lo": 35.25},
+  {"n": "Sea of Galilee", "la": 32.82, "lo": 35.59}, {"n": "Dead Sea", "la": 31.5, "lo": 35.48}, {"n": "Sharon plain", "la": 32.33, "lo": 34.93}
+ ]}
