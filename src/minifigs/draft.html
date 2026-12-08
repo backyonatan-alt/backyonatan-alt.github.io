@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>צילמתי כל דמות לגו בארגז. פחות מחצי היו באמת עצמן.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f5f0;--surface:#fff;--ink:#1c1c1e;--ink-2:#3d3d42;--muted:#6f6e73;--line:#dedad2;--hi:#d33a2c;--off:#cfcac0;
 --display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
@@ -97,16 +97,45 @@ svg .r{fill:var(--hi);font-weight:700}
 footer{height:60px}
 .proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
 bdi{unicode-bidi:isolate}
+/* LEGO style */
+:root{--bg:#f4f1ea;--hi:#d01012;--blue:#006cb7;--green:#00852b;--yel:#ffcd03;--yel-d:#e5b400;--ink:#1b1b1b;--line:#1b1b1b}
+.hero{background:var(--yel);position:relative;padding-bottom:26px;margin-bottom:34px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 16px 0,var(--yel) 11px,transparent 11.5px) repeat-x;background-size:32px 12px}
+.hero .back{color:var(--ink);font-weight:700}
+.hero .lang{border:2px solid var(--ink);border-radius:6px;font-weight:700;background:#fff}
+.hero .kicker{color:var(--ink);font-family:var(--display);font-weight:800}
+.hero h1{font-weight:900;letter-spacing:-.01em}
+.hero .dek{color:var(--ink)}
+.brick,.brief,.sw,.diy,.ai,.tot div,.shot img,.pile img{border:3px solid var(--ink)!important;border-radius:8px!important;box-shadow:4px 4px 0 var(--ink)}
+.brief{background:#fff}
+.diy{background:var(--yel);position:relative;margin-top:52px}
+.diy::before{content:"";position:absolute;top:-13px;left:14px;right:14px;height:10px;background:radial-gradient(circle at 15px 10px,var(--yel) 9px,var(--ink) 9.5px,var(--ink) 11.5px,transparent 12px) repeat-x;background-size:30px 10px}
+.ai{border-inline-start:3px solid var(--ink)!important;background:#fff}
+.ai .who{color:var(--blue)}
+.step{--c:var(--hi);display:inline-block;position:relative;background:var(--c);color:#fff;padding:6px 14px 5px;border:3px solid var(--ink);border-radius:6px;font-size:14px;margin:64px 0 -4px;box-shadow:3px 3px 0 var(--ink)}
+.step::before{content:"";position:absolute;top:-11px;left:8px;width:60px;height:9px;background:radial-gradient(circle at 10px 9px,var(--c) 6px,var(--ink) 6.5px,var(--ink) 8.5px,transparent 9px) repeat-x;background-size:20px 9px}
+[dir=rtl] .step::before{left:auto;right:8px}
+h2{font-weight:900}
+.pills button{border:2px solid var(--ink);border-radius:6px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
+.pills button.on{background:var(--yel);color:var(--ink);border-color:var(--ink)}
+.count{font-weight:900}
+.bin{gap:4px}.bin button{border-radius:5px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.sw .after{outline-color:var(--hi)}
+.tot div{background:#fff}.tot div:first-child{background:var(--yel)}
+.todo{border:3px dashed var(--hi);border-radius:8px}
+.method{border-top:3px solid var(--ink)}
+dialog{border:3px solid var(--ink);border-radius:10px}
+.step+h2{margin-top:18px}
 </style>
 </head>
 <body>
 <span class="proto">טיוטה</span>
-<a class="back" href="/he/">→ כל הסיפורים</a><a class="lang" href="draft-en.html" lang="en" hreflang="en">English</a>
+<div class="hero"><a class="back" href="/he/">→ כל הסיפורים</a><a class="lang" href="draft-en.html" lang="en" hreflang="en">English</a>
 <div class="wrap"><header>
   <div class="kicker">ערימת לגו, בינה מלאכותית ותג מחיר</div>
   <h1>צילמתי כל דמות לגו בארגז. פחות מחצי היו באמת עצמן.</h1>
   <p class="dek" id="dek"></p>
-</header></div>
+</header></div></div>
 
 <div class="wrap">
   <figure class="pile" id="pileFig"><img id="pileImg" alt="ערימת הלגו לפני המיון"><p class="note">הארגז, שפוך על השולחן.</p></figure>
@@ -209,6 +238,7 @@ $('hr1').textContent=TF(L_.hr1,B0,N0);
 $('h_shoot').textContent=TF(L_.h_shoot,F.length);
 $('h_id').textContent=TF(L_.h_id,HIGH);
 $('pileImg').src=IMG+'pile.jpg';
+document.querySelectorAll('.step').forEach((e,i)=>e.style.setProperty('--c',['var(--hi)','var(--blue)','var(--green)','#f2a900','var(--hi)','var(--blue)','var(--green)'][i%7]));
 $('c1').textContent=TF(L_.c1,HIGH,F.length);
 
 /* ---- the bin ---- */
