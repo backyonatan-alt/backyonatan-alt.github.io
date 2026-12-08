@@ -17,11 +17,11 @@ SITE = 'https://yonatanback.com/'
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
   dict(slug='minifigs', lang='he', langs=['he', 'en'], paths={'en': 'minifigs/en/'}, img_en='minifigs/card.png', img_he='minifigs/preview.png',
-       alt='Title card: I Photographed Every Minifigure in the Bin. Fewer Than Half Were Themselves. A grid of photos of LEGO minifigures on a wooden table',
-       t_en='I Photographed Every Minifigure in the Bin. Fewer Than Half Were Themselves.',
-       b_en='146 photos of one LEGO bin, one per figure. Most of the little people wore someone else\'s legs and had lost their hair. Filter the whole bin, see the swaps, and find the one figure worth more than the rest.',
-       t_he='צילמתי כל דמות לגו בארגז. פחות מחצי היו באמת עצמן.',
-       b_he='146 תמונות של ארגז לגו אחד, תמונה לכל דמות. רוב האנשים הקטנים לבשו רגליים של מישהו אחר ואיבדו את השיער. סננו את הארגז כולו, ראו את ההחלפות, ומצאו את הדמות ששווה יותר מכל השאר.'),
+       alt='Title card: I Used AI to Turn a Pile of LEGO Into a $181 to $439 Price Tag. A grid of photos of LEGO minifigures on a wooden table',
+       t_en='I Used AI to Turn a Pile of LEGO Into a $181 to $439 Price Tag',
+       b_en='How an AI helped turn a bin of loose LEGO into a priced list: the first blurry try, 146 photos, the swaps and the mistakes. Then find the one figure worth more than ten of the others.',
+       t_he='בעזרת בינה מלאכותית הפכתי ערימת לגו לתג מחיר של 181 עד 439 דולר',
+       b_he='איך בינה מלאכותית עזרה להפוך ארגז לגו לרשימה עם מחירים: הניסיון הראשון, 146 תמונות, ההחלפות והטעויות. ואז מצאו את הדמות ששווה יותר מעשר אחרות.'),
   dict(slug='rain', lang='he', langs=['he', 'en'], paths={'en': 'rain/en/'}, img_en='rain/card.png', img_he='rain/preview.png',
        alt="Title card: The Week the Rain Didn't Stop. A grid of every hour from 28 November to 6 December 2026, blue where it rained, solid blue from 2 December on",
        t_en="The Week the Rain Didn't Stop",

@@ -15,8 +15,8 @@ data = open('data.json', encoding='utf8').read(); json.loads(data)
 assert tpl.count('/*DATA*/') == 1; tpl = tpl.replace('/*DATA*/', data, 1)
 U = 'https://yonatanback.com/minifigs/'
 DESC = {
- 'en': 'Every LEGO minifigure in one bin, photographed one by one. Fewer than half were built from parts that belong together, most had lost their hair, and one bald Count Dooku is worth as much as ten ordinary figures or more.',
- 'he': 'כל דמויות הלגו בארגז אחד, מצולמות אחת אחת. פחות מחצי היו בנויות מחלקים ששייכים זה לזה, לרובן נעלם השיער, ורוזן דוקו קירח אחד שווה כמו עשר דמויות רגילות ויותר.',
+ 'en': 'A pile of loose LEGO, 146 photos and an AI. Step by step, from the first blurry try to a price for every figure: $181 to $439 for the whole bin, and one bald Count Dooku worth more than ten ordinary figures.',
+ 'he': 'ערימת לגו, 146 תמונות ובינה מלאכותית. שלב אחר שלב, מהניסיון הראשון ועד מחיר לכל דמות: 181 עד 439 דולר לכל הארגז, ורוזן דוקו קירח אחד ששווה יותר מעשר דמויות רגילות.',
 }
 def render(lang):
     s = dict(STR[lang]); other = 'he' if lang == 'en' else 'en'

@@ -1,11 +1,11 @@
 {
  "en": {
-  "title": "I Photographed Every Minifigure in the Bin. Fewer Than Half Were Themselves.",
+  "title": "I Used AI to Turn a Pile of LEGO Into a $181 to $439 Price Tag",
   "kicker": "A PILE OF LEGO, AN AI AND A PRICE TAG",
   "draft": "draft",
   "back": "← All stories",
   "close": "Close",
-  "dek": "{0} photos in nine minutes, one per figure. Most of the little people were wearing someone else's legs, and most had lost their hair.",
+  "dek": "{0} photos, one AI and a lot of swapping. Most of the little people were wearing someone else's legs. One of them is worth more than ten of the others.",
   "bin_note": "Every tile is a real photo, shot from above on the table. Tap one to see it bigger.",
   "bin_title": "Only {0} of {1} figures were built from parts that belong together",
   "w0": "As photographed",
@@ -144,12 +144,12 @@
   "h_loose": "loose part"
  },
  "he": {
-  "title": "צילמתי כל דמות לגו בארגז. פחות מחצי היו באמת עצמן.",
+  "title": "בעזרת בינה מלאכותית הפכתי ערימת לגו לתג מחיר של 181 עד 439 דולר",
   "kicker": "ערימת לגו, בינה מלאכותית ותג מחיר",
   "draft": "טיוטה",
   "back": "→ כל הסיפורים",
   "close": "סגירה",
-  "dek": "{0} תמונות בתשע דקות, תמונה לכל דמות. רוב האנשים הקטנים לבשו רגליים של מישהו אחר, ולרובם נעלם השיער.",
+  "dek": "{0} תמונות, בינה מלאכותית אחת והרבה החלפות. רוב האנשים הקטנים לבשו רגליים של מישהו אחר. אחד מהם שווה יותר מעשרה אחרים.",
   "bin_note": "כל ריבוע הוא תמונה אמיתית, מלמעלה, על השולחן. אפשר להקיש על אחת כדי להגדיל.",
   "bin_title": "רק {0} מתוך {1} דמויות היו בנויות מחלקים ששייכים זה לזה",
   "w0": "כפי שצולמו",
