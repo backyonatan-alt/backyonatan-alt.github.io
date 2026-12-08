@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--ink:#1c1c1e;--ink-2:#3d3d42;--muted:#6f6e73;--line:#dedad2;--hi:#d33a2c;--off:#cfcac0;
+--display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.lang{float:inline-end;margin:14px 20px 0;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.wide{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 6px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--hi);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,58px);line-height:1.06;margin:10px 0 14px}
+.dek{font-size:20px;color:var(--ink-2);margin:0 0 6px;line-height:1.45}
+p{margin:0 0 14px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.2;margin:52px 0 12px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 4px;margin:22px 0}
+figure{margin:22px 0 30px;padding:0}
+.ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
+.ftitle .n{color:var(--hi)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.4}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pills button{font:500 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills .sep{width:1px;background:var(--line);margin:0 4px}
+.count{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--hi)}
+.count small{font-size:16px;color:var(--ink-2);font-family:var(--body);font-weight:500;margin-inline-start:8px}
+/* the bin */
+.bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:3px;margin:12px 0 6px}
+.bin button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#b58a55}
+.bin img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,filter .35s}
+.bin button.out img{opacity:.16;filter:grayscale(1)}
+.bin button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.note{font-size:13px;color:var(--muted);margin:4px 0 0}
+/* lightbox */
+dialog{border:0;border-radius:14px;padding:0;max-width:min(92vw,440px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(20,20,22,.7)}
+dialog img{width:100%;aspect-ratio:1;object-fit:cover}
+dialog .dl{padding:12px 16px 14px;font-size:15px}
+dialog .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+dialog .chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+dialog .chips span.h{border-color:var(--hi);color:var(--hi);font-weight:700}
+dialog form{position:absolute;top:8px;inset-inline-end:8px}
+dialog form button{font:700 18px var(--body);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer}
+/* swaps */
+.swaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media (max-width:620px){.swaps{grid-template-columns:1fr}}
+@media (min-width:700px){.bin{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+.sw{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sw .row{display:grid;grid-template-columns:1fr 1fr 18px 1.25fr;gap:6px;align-items:center;direction:ltr}
+[dir=rtl] .sw .row{direction:rtl}
+.sw img{border-radius:6px;aspect-ratio:1;object-fit:cover;width:100%}
+.sw .ar{text-align:center;color:var(--hi);font-weight:700}
+.sw .after{outline:3px solid var(--hi);outline-offset:-3px;border-radius:6px}
+.sw p{font-size:14px;color:var(--ink-2);margin:8px 2px 0;line-height:1.4}
+.sw p b{color:var(--ink)}
+/* hair */
+.waf{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.waf h4{margin:0 0 6px;font-size:15px}
+.waf h4 b{color:var(--hi)}
+.cells{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;direction:ltr}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--off)}
+.cells i.b{background:var(--hi)}
+/* value */
+.chart{direction:ltr;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink-2);font-size:12px}
+svg .b{fill:var(--ink);font-weight:700}
+svg .r{fill:var(--hi);font-weight:700}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tot div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tot b{display:block;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1}
+.tot span{font-size:13px;color:var(--ink-2);line-height:1.3;display:block}
+.method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
+.method ul{padding-inline-start:18px;margin:6px 0}
+.method h3{font-size:15px;color:var(--ink-2);margin:16px 0 4px}
+footer{height:60px}
+.proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+bdi{unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<span class="proto">{{draft}}</span>
+<a class="back" href="{{home}}">{{back}}</a><a class="lang" href="{{other_href}}" lang="{{other}}" hreflang="{{other}}">{{other_label}}</a>
+<div class="wrap"><header>
+  <div class="kicker">{{kicker}}</div>
+  <h1>{{title}}</h1>
+  <p class="dek" id="dek"></p>
+</header></div>
+
+<div class="wide"><figure>
+  <p class="ftitle" id="binTitle"></p>
+  <div class="pills" id="when"></div>
+  <div class="pills" id="filt"></div>
+  <div class="count" id="count"></div>
+  <div class="bin" id="bin"></div>
+  <p class="note">{{bin_note}}</p>
+</figure></div>
+
+<div class="wrap">
+  <div class="brief"><p>{{b1}}</p><p>{{b2}}</p><p id="b3"></p></div>
+
+  <h2>{{h_swap}}</h2>
+  <p id="sw1"></p>
+  <p>{{sw2}}</p>
+  <div class="swaps" id="swaps"></div>
+  <p id="sw3"></p>
+
+  <h2>{{h_hair}}</h2>
+  <p id="hr1"></p>
+  <figure>
+    <p class="ftitle" id="hairTitle"></p>
+    <div class="key"><span><i style="background:var(--hi)"></i>{{k_bald}}</span><span><i style="background:var(--off)"></i>{{k_hair}}</span></div>
+    <div class="waf" id="waf"></div>
+  </figure>
+  <p>{{hr2}}</p>
+
+  <h2>{{h_value}}</h2>
+  <p>{{v1}}</p>
+  <figure>
+    <p class="ftitle">{{v_title}}</p>
+    <div class="key"><span><i style="background:var(--hi)"></i>{{k_best}}</span><span><i style="background:var(--ink-2)"></i>{{k_range}}</span></div>
+    <div class="chart" id="val"></div>
+  </figure>
+  <div class="tot" id="tot"></div>
+  <p id="v2"></p>
+
+  <div class="method">
+    <h3>{{m_h}}</h3>
+    <p>{{m1}}</p>
+    <h3>{{m_h2}}</h3>
+    <ul><li>{{e1}}</li><li>{{e2}}</li><li>{{e3}}</li><li>{{e4}}</li></ul>
+    <h3>{{m_h3}}</h3>
+    <ul><li id="c1"></li><li>{{c2}}</li><li>{{c3}}</li><li>{{c4}}</li></ul>
+  </div>
+  <footer></footer>
+</div>
+
+<dialog id="lb"><form method="dialog"><button aria-label="{{close}}">×</button></form><img id="lbImg" alt=""><div class="dl" id="lbTx"></div></dialog>
+
+<script>
+const L_=/*STR*/;
+const D=/*DATA*/;
+const IMG='{{imgp}}';
+const HE=document.documentElement.lang==='he';
+const TF=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const $=id=>document.getElementById(id);
+const F=D.figs.map(f=>({p:f[0],th:f[1],c0:f[2],b0:f[3],c1:f[4],b1:f[5],cf:f[6]}));
+const fig=w=>F.filter(f=>'RM'.includes(f['c'+w]));
+const N0=fig(0).length, R0=fig(0).filter(f=>f.c0==='R').length, M0=N0-R0;
+const N1=fig(1).length, R1=fig(1).filter(f=>f.c1==='R').length;
+const B0=fig(0).filter(f=>f.b0).length, B1=fig(1).filter(f=>f.b1).length;
+const HIGH=F.filter(f=>f.cf==='High').length;
+$('dek').textContent=TF(L_.dek,F.length);
+$('b3').textContent=TF(L_.b3,F.length);
+$('sw1').textContent=TF(L_.sw1,N0,M0,R0);
+$('sw3').textContent=TF(L_.sw3,R0,R1);
+$('hr1').textContent=TF(L_.hr1,B0,N0);
+$('c1').textContent=TF(L_.c1,HIGH,F.length);
+
+/* ---- the bin ---- */
+let W=0, FL='all';
+const tests={all:()=>true,ready:(f,w)=>f['c'+w]==='R',mixed:(f,w)=>f['c'+w]==='M',bald:(f,w)=>'RM'.includes(f['c'+w])&&f['b'+w],loose:(f,w)=>f['c'+w]==='L'};
+function pills(el,items,cur,cb){el.innerHTML='';items.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.className=k===cur?'on':'';b.onclick=()=>cb(k);el.appendChild(b);});}
+const bin=$('bin');
+F.forEach(f=>{const b=document.createElement('button');b.innerHTML=`<img loading="lazy" src="${IMG}t/${f.p}.jpg" alt="">`;b.setAttribute('aria-label',L_.photo+' '+f.p);b.onclick=()=>open(f);f.el=b;bin.appendChild(b);});
+function draw(){
+  pills($('when'),[[0,L_.w0],[1,L_.w1]],W,k=>{W=k;draw();});
+  pills($('filt'),[['all',L_.f_all],['ready',L_.f_ready],['mixed',L_.f_mixed],['bald',L_.f_bald],['loose',L_.f_loose]],FL,k=>{FL=k;draw();});
+  let n=0;F.forEach(f=>{const on=tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
+  const nf=W?N1:N0;
+  $('count').innerHTML=FL==='all'?`${F.length}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
+}
+$('binTitle').innerHTML=TF(L_.bin_title,`<span class="n">${R0}</span>`,N0);
+draw();
+function open(f){
+  const w=W, c=f['c'+w], ch=[`<span>${L_.th[f.th]||f.th}</span>`,`<span class="${c==='M'?'h':''}">${L_.cond[c]}</span>`];
+  if('RM'.includes(c)) ch.push(`<span class="${f['b'+w]?'h':''}">${f['b'+w]?L_.f_bald:L_.has_hair}</span>`);
+  ch.push(`<span>${L_.conf_l} ${L_.conf[f.cf]}</span>`);
+  $('lbImg').src=`${IMG}l/${f.p}.jpg`;
+  $('lbTx').innerHTML=`<b>${L_.photo} ${f.p}</b> <span style="color:var(--muted)">${w?L_.w1:L_.w0}</span><div class="chips">${ch.join('')}</div>`;
+  $('lb').showModal();
+}
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close();});
+
+/* ---- swaps ---- */
+$('swaps').innerHTML=D.swaps.map(s=>`<div class="sw"><div class="row">${s.from.map(p=>`<img loading="lazy" src="${IMG}t/${p}.jpg" alt="${L_.photo} ${p}">`).join('')}<div class="ar">${HE?'←':'→'}</div><img class="after" loading="lazy" src="${IMG}sw/${s.to}.jpg" alt="${L_.sw_txt[s.key]}"></div><p>${L_.sw_txt[s.key]}</p></div>`).join('');
+
+/* ---- hair ---- */
+$('hairTitle').innerHTML=TF(L_.hair_title,`<span class="n">${B0}</span>`,N0);
+$('waf').innerHTML=[0,1].map(w=>{const g=fig(w).slice().sort((a,b)=>b['b'+w]-a['b'+w]);const b=g.filter(f=>f['b'+w]).length;
+  return `<div><h4>${w?L_.w1:L_.w0}: <b>${b}</b> ${TF(L_.of,g.length)}</h4><div class="cells">${g.map(f=>`<i class="${f['b'+w]?'b':''}"></i>`).join('')}</div></div>`;}).join('');
+
+/* ---- value ---- */
+(function(){
+  const P=D.prices.filter(p=>!['others','loose'].includes(p.key));
+  const w=$('val').clientWidth||640, lab=Math.min(170,w*.38), x0=lab+8, x1=w-40, rh=30, h=P.length*rh+30, mx=50;
+  const X=v=>x0+(x1-x0)*v/mx;
+  let s=`<svg viewBox="0 0 ${w} ${h}">`;
+  [0,10,20,30,40,50].forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h-22}" stroke="#e7e3db"/><text x="${X(v)}" y="${h-6}" text-anchor="middle">$${v}</text>`;});
+  P.forEach((p,i)=>{const y=i*rh+14, best=i===0, c=best?'var(--hi)':'var(--ink-2)';
+    s+=`<text x="${lab}" y="${y+4}" text-anchor="end" class="${best?'r':'b'}">${L_.items[p.key]}</text>`;
+    s+=`<line x1="${X(p.low)}" x2="${X(p.high)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+    s+=`<text x="${X(p.high)+8}" y="${y+4}" class="${best?'r':''}">$${p.low}-${p.high}</text>`;});
+  $('val').innerHTML=s+'</svg>';
+  const lo=D.prices.reduce((a,p)=>a+p.low,0), hi=D.prices.reduce((a,p)=>a+p.high,0);
+  $('tot').innerHTML=`<div><b>$${lo} - $${hi}</b><span>${L_.t_piece}</span></div><div><b>$${Math.round(lo*.6)} - $${Math.round(hi*.6)}</b><span>${L_.t_lot}</span></div>`;
+  $('v2').textContent=L_.v2;
+})();
+</script>
+</body>
+</html>
