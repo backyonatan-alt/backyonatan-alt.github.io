@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Photographed Every Minifigure in the Bin. Fewer Than Half Were Themselves.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--ink:#1c1c1e;--ink-2:#3d3d42;--muted:#6f6e73;--line:#dedad2;--hi:#d33a2c;--off:#cfcac0;
+--display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.lang{float:inline-end;margin:14px 20px 0;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.wide{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 6px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--hi);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,58px);line-height:1.06;margin:10px 0 14px}
+.dek{font-size:20px;color:var(--ink-2);margin:0 0 6px;line-height:1.45}
+p{margin:0 0 14px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.2;margin:52px 0 12px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 4px;margin:22px 0}
+figure{margin:22px 0 30px;padding:0}
+.ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
+.ftitle .n{color:var(--hi)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.4}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pills button{font:500 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills .sep{width:1px;background:var(--line);margin:0 4px}
+.count{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--hi)}
+.count small{font-size:16px;color:var(--ink-2);font-family:var(--body);font-weight:500;margin-inline-start:8px}
+/* the bin */
+.bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:3px;margin:12px 0 6px}
+.bin button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#b58a55}
+.bin img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,filter .35s}
+.bin button.out img{opacity:.16;filter:grayscale(1)}
+.bin button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.note{font-size:13px;color:var(--muted);margin:4px 0 0}
+/* lightbox */
+dialog{border:0;border-radius:14px;padding:0;max-width:min(92vw,440px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(20,20,22,.7)}
+dialog img{width:100%;aspect-ratio:1;object-fit:cover}
+dialog .dl{padding:12px 16px 14px;font-size:15px}
+dialog .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+dialog .chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+dialog .chips span.h{border-color:var(--hi);color:var(--hi);font-weight:700}
+dialog form{position:absolute;top:8px;inset-inline-end:8px}
+dialog form button{font:700 18px var(--body);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer}
+/* swaps */
+.swaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media (max-width:620px){.swaps{grid-template-columns:1fr}}
+@media (min-width:700px){.bin{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+.sw{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sw .row{display:grid;grid-template-columns:1fr 1fr 18px 1.25fr;gap:6px;align-items:center;direction:ltr}
+[dir=rtl] .sw .row{direction:rtl}
+.sw img{border-radius:6px;aspect-ratio:1;object-fit:cover;width:100%}
+.sw .ar{text-align:center;color:var(--hi);font-weight:700}
+.sw .after{outline:3px solid var(--hi);outline-offset:-3px;border-radius:6px}
+.sw p{font-size:14px;color:var(--ink-2);margin:8px 2px 0;line-height:1.4}
+.sw p b{color:var(--ink)}
+/* hair */
+.waf{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.waf h4{margin:0 0 6px;font-size:15px}
+.waf h4 b{color:var(--hi)}
+.cells{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;direction:ltr}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--off)}
+.cells i.b{background:var(--hi)}
+/* value */
+.chart{direction:ltr;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink-2);font-size:12px}
+svg .b{fill:var(--ink);font-weight:700}
+svg .r{fill:var(--hi);font-weight:700}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tot div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tot b{display:block;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1}
+.tot span{font-size:13px;color:var(--ink-2);line-height:1.3;display:block}
+.step{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hi);margin:56px 0 -8px}
+.sub{font-family:var(--display);font-weight:800;font-size:21px;margin:40px 0 8px}
+.miss{padding-inline-start:20px}.miss li{margin:6px 0}
+.pile{margin:22px 0 0}.pile img{width:100%;border-radius:12px;display:block}
+.todo{border:2px dashed var(--hi);border-radius:10px;padding:12px 14px;color:var(--hi)}
+.diy{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:40px 0 0}
+.diy h3{font-family:var(--display);font-weight:800;font-size:19px;margin:4px 0 6px}.diy ol{padding-inline-start:20px;margin:0 0 6px}.diy li{margin:6px 0}
+.method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
+.method ul{padding-inline-start:18px;margin:6px 0}
+.method h3{font-size:15px;color:var(--ink-2);margin:16px 0 4px}
+footer{height:60px}
+.proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+bdi{unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<span class="proto">draft</span>
+<a class="back" href="/">← All stories</a><a class="lang" href="draft.html" lang="he" hreflang="he">עברית</a>
+<div class="wrap"><header>
+  <div class="kicker">A PILE OF LEGO, AN AI AND A PRICE TAG</div>
+  <h1>I Photographed Every Minifigure in the Bin. Fewer Than Half Were Themselves.</h1>
+  <p class="dek" id="dek"></p>
+</header></div>
+
+<div class="wrap">
+  <figure class="pile" id="pileFig"><img id="pileImg" alt="The pile of LEGO before it was sorted"><p class="note">The bin, tipped onto the table.</p></figure>
+  <div class="brief"><p>Tip a box of LEGO onto the table and you see a crowd of little people. Look closer and a pirate is wearing a police chief's legs, Spider-Man has a stranger's face, and almost nobody has hair.</p><p>A minifigure is the small LEGO person, about four centimetres tall. LEGO has made thousands of different ones since 1978. Each comes as a few parts: a head, a torso with arms and hands, legs, and something on top, hair, a hat or a helmet. The parts are made to come apart, and in a family bin they do.</p><p id="b3"></p></div>
+  <div class="step">Photograph</div>
+  <h2 id="h_shoot"></h2>
+  <p>One figure per photo, shot from above on a plain table. No sorting first. The phone does the work, and the AI reads the photos later.</p>
+</div>
+
+<div class="wide"><figure>
+  <p class="ftitle" id="binTitle"></p>
+  <div class="pills" id="when"></div>
+  <div class="pills" id="filt"></div>
+  <div class="count" id="count"></div>
+  <div class="bin" id="bin"></div>
+  <p class="note">Every tile is a real photo, shot from above on a kitchen table. Tap one to see it bigger.</p>
+</figure></div>
+
+<div class="wrap">
+  <div class="step">Identify</div>
+  <h2 id="h_id"></h2>
+  <p>For each photo the AI wrote down the head, torso, legs and headgear, a likely theme and a likely catalogue number. That turned a pile into a list in minutes.</p>
+  <p>But a photo from above hides a lot. These are the mistakes that close-ups caught:</p>
+  <ul class="miss"><li>A clone trooper looked like a rare version. A close-up showed a common one, and its value dropped from a headline item to $4 to $10.</li><li>A head read as the Riddler turned out to be Green Lantern. The Riddler suit in the bin still has no head.</li><li>Two Slytherin sweaters were dated to 2002. The catalogue puts them in a 2010 set.</li><li>Five of the planned swaps were short of hands. Hands do not show well from above.</li></ul>
+  <p>The lesson: let the AI make the list, then take a close-up of anything that might be worth money.</p>
+
+  <div class="step">Fix</div>
+  <h2>Most of the bin was wearing someone else's parts</h2>
+  <p id="sw1"></p>
+  <p>The fix is to find the missing parts in the same bin. A pirate had Jack Sparrow's hair. A stone monster's head sat on a black top. Here are six of the swaps, before and after.</p>
+  <div class="swaps" id="swaps"></div>
+  <p id="sw3"></p>
+
+  <h3 class="sub">Hair is the first thing to go</h3>
+  <p id="hr1"></p>
+  <figure>
+    <p class="ftitle" id="hairTitle"></p>
+    <div class="key"><span><i style="background:var(--hi)"></i>No hair, hat or helmet</span><span><i style="background:var(--off)"></i>Has one</span></div>
+    <div class="waf" id="waf"></div>
+  </figure>
+  <p>The swaps found hair and hats for some of them. The rest would have to be bought. Hair pieces sell by the bag online, and they are the cheapest way to make a bin look complete.</p>
+
+  <div class="step">Price</div>
+  <h2>One bald Count Dooku</h2>
+  <p>I looked up the named figures in online price guides. Most of the bin is common figures that sell for one to two and a half dollars each. One figure stands out.</p>
+  <figure>
+    <p class="ftitle">The best figure is worth $25 to $45. A typical one, $1 to $2.50</p>
+    <div class="key"><span><i style="background:var(--hi)"></i>The most valuable figure</span><span><i style="background:var(--ink-2)"></i>Estimated range, used</span></div>
+    <div class="chart" id="val"></div>
+  </figure>
+  <div class="tot" id="tot"></div>
+  <p id="v2"></p>
+
+  <div class="step">Sell</div>
+  <h2>What the pile turned into</h2>
+  <p class="todo">Draft: this part waits for real sales. Nothing goes here until something sells.</p>
+
+  <div class="diy">
+    <h3>Do it with your own bin</h3>
+    <ol><li>Shoot every figure from above on a plain table, one per photo. Do not sort first.</li><li>Give the photos to an AI. Ask for head, torso, legs and headgear per photo, a likely catalogue number and how sure it is.</li><li>Ask which parts belong together and which swaps fix the most figures. Check each one at the table.</li><li>Take a close-up of anything that looks rare. From above, the AI is often wrong.</li><li>Look up prices yourself on BrickLink or Brick Owl. Do not trust the AI's number.</li><li>Sell the few good figures one by one. The rest sells as one lot, for less.</li></ol>
+  </div>
+
+  <div class="method">
+    <h3>How this was counted</h3>
+    <p>Every figure was photographed once, from above, in about nine minutes on 6 December 2026. An AI (Claude) read each photo and wrote down the head, torso, legs and headgear, a likely theme and a likely catalogue number. I checked the swaps by hand at the table, and 21 close-up photos corrected the important ones. "Really itself" means the head, torso and legs look like they belong to the same figure. Themes are judged by the torso.</p>
+    <h3>Limits</h3>
+    <ul><li id="c1"></li><li>Prices are asking and guide prices from BrickLink, Brick Owl and BrickRanker, looked up on 6 and 8 December 2026, not sales of these exact parts. Count Dooku and Jack Sparrow were re-checked on 8 December.</li><li>No part was checked for the LEGO logo. A few may be from other brands.</li><li>Counts after the swaps are from what was reported at the table. Some figures still show their photo from before.</li></ul>
+  </div>
+  <footer></footer>
+</div>
+
+<dialog id="lb"><form method="dialog"><button aria-label="Close">×</button></form><img id="lbImg" alt=""><div class="dl" id="lbTx"></div></dialog>
+
+<script>
+const L_={"title": "I Photographed Every Minifigure in the Bin. Fewer Than Half Were Themselves.", "kicker": "A PILE OF LEGO, AN AI AND A PRICE TAG", "draft": "draft", "back": "← All stories", "close": "Close", "dek": "{0} photos in nine minutes, one per figure. Most of the little people were wearing someone else's legs, and most had lost their hair.", "bin_note": "Every tile is a real photo, shot from above on a kitchen table. Tap one to see it bigger.", "bin_title": "Only {0} of {1} figures were built from parts that belong together", "w0": "As photographed", "w1": "After the swaps", "f_all": "All photos", "f_ready": "Really themselves", "f_mixed": "Mixed parts", "f_bald": "No hair or hat", "f_loose": "Loose parts", "cnt_all": "photos", "cnt_of": "of {0} figures", "cnt_loose": "photos of loose parts", "photo": "Photo", "has_hair": "Has hair or a hat", "conf_l": "Identified with", "conf": {"High": "high confidence", "Medium": "medium confidence", "Low": "low confidence", "None": "no match"}, "cond": {"R": "Really itself", "M": "Built from mixed parts", "L": "Loose parts", "S": "Not a minifigure"}, "th": {"City": "City", "Classic and other": "Classic and other", "Ninjago": "Ninjago", "Star Wars": "Star Wars", "Super Heroes": "Super Heroes", "Pirates": "Pirates", "Nexo Knights": "Nexo Knights", "Harry Potter": "Harry Potter", "Castle": "Castle", "Friends": "Friends"}, "b1": "Tip a box of LEGO onto the table and you see a crowd of little people. Look closer and a pirate is wearing a police chief's legs, Spider-Man has a stranger's face, and almost nobody has hair.", "b2": "A minifigure is the small LEGO person, about four centimetres tall. LEGO has made thousands of different ones since 1978. Each comes as a few parts: a head, a torso with arms and hands, legs, and something on top, hair, a hat or a helmet. The parts are made to come apart, and in a family bin they do.", "b3": "I wanted to know what this pile is worth, and I let an AI do the boring parts. I photographed every figure and every loose part, {0} photos, and the AI logged what each one is made of. Then it found the swaps, and I priced the figures. These are the steps, what worked and what the AI got wrong.", "h_swap": "Most of the bin was wearing someone else's parts", "sw1": "Of {0} assembled figures, {1} were built from parts of different figures. Only {2} had a head, torso and legs that came out of the same box.", "sw2": "The fix is to find the missing parts in the same bin. A pirate had Jack Sparrow's hair. A stone monster's head sat on a black top. Here are six of the swaps, before and after.", "sw3": "Every swap fixed one figure and left another body without a head or legs. After two sessions of swaps, the figures that were really themselves went from {0} to {1}.", "sw_txt": {"jack": "<b>Jack Sparrow</b> got his hair back from another pirate.", "lantern": "<b>Green Lantern</b>: his head was on a tech armor body.", "monster": "<b>A stone monster</b>: its head was on a black top.", "soldier": "<b>A royal soldier</b> got his armored legs from a woman in goggles.", "octan": "<b>An Octan worker</b>: a loose torso, green legs and a spare head.", "pilot": "<b>A rebel pilot</b> got his orange legs from a mechanic."}, "h_hair": "Hair is the first thing to go", "hr1": "Hair, hats and helmets are the smallest parts of a figure and the easiest to lose. {0} of {1} figures had nothing on their heads.", "hair_title": "{0} of {1} figures had no hair, hat or helmet", "k_bald": "No hair, hat or helmet", "k_hair": "Has one", "of": "of {0}", "hr2": "The swaps found hair and hats for some of them. The rest would have to be bought. Hair pieces sell by the bag online, and they are the cheapest way to make a bin look complete.", "h_value": "One bald Count Dooku", "v1": "I looked up the named figures in online price guides. Most of the bin is common figures that sell for one to two and a half dollars each. One figure stands out.", "v_title": "The best figure is worth $25 to $45. A typical one, $1 to $2.50", "k_best": "The most valuable figure", "k_range": "Estimated range, used", "items": {"dooku": "Count Dooku", "boba": "Boba Fett torso", "yoda": "Yoda", "clone": "Clone trooper", "pilots": "Two rebel pilots", "jack": "Jack Sparrow", "storm": "Stormtrooper", "lantern": "Green Lantern", "r2": "R2-D2", "c3po": "C-3PO body", "slyth": "Two Slytherin torsos"}, "t_piece": "the whole bin, sold piece by piece", "t_lot": "sold as one lot, about 40% less", "v2": "Count Dooku is the 2013 version. A complete used one averaged about $59 to $72 a month from July to September 2026. This one has no hair and no cape, so it is worth much less.", "m_h": "How this was counted", "m1": "Every figure was photographed once, from above, in about nine minutes on 6 December 2026. An AI (Claude) read each photo and wrote down the head, torso, legs and headgear, a likely theme and a likely catalogue number. I checked the swaps by hand at the table, and 21 close-up photos corrected the important ones. \"Really itself\" means the head, torso and legs look like they belong to the same figure. Themes are judged by the torso.", "e1": "A clone trooper looked like a rare version. A close-up showed a common one, and its value dropped from a headline item to $4 to $10.", "e2": "A head read as the Riddler turned out to be Green Lantern. The Riddler suit in the bin still has no head.", "e3": "Two Slytherin sweaters were dated to 2002. The catalogue puts them in a 2010 set.", "e4": "Five of the planned swaps were short of hands. Hands do not show well from above.", "m_h3": "Limits", "c1": "Only {0} of {1} photos were identified with high confidence. Catalogue numbers are not printed on the parts, and a torso alone rarely tells you the full figure.", "c2": "Prices are asking and guide prices from BrickLink, Brick Owl and BrickRanker, looked up on 6 and 8 December 2026, not sales of these exact parts. Count Dooku and Jack Sparrow were re-checked on 8 December.", "c3": "No part was checked for the LEGO logo. A few may be from other brands.", "c4": "Counts after the swaps are from what was reported at the table. Some figures still show their photo from before.", "pile_alt": "The pile of LEGO before it was sorted", "pile_note": "The bin, tipped onto the table.", "st1": "Photograph", "h_shoot": "{0} photos in nine minutes", "sh1": "One figure per photo, shot from above on a plain table. No sorting first. The phone does the work, and the AI reads the photos later.", "st2": "Identify", "h_id": "The AI named almost every part. It was sure about {0}.", "id1": "For each photo the AI wrote down the head, torso, legs and headgear, a likely theme and a likely catalogue number. That turned a pile into a list in minutes.", "id2": "But a photo from above hides a lot. These are the mistakes that close-ups caught:", "id3": "The lesson: let the AI make the list, then take a close-up of anything that might be worth money.", "st3": "Fix", "st4": "Price", "st5": "Sell", "h_money": "What the pile turned into", "money_todo": "Draft: this part waits for real sales. Nothing goes here until something sells.", "diy_h": "Do it with your own bin", "d1": "Shoot every figure from above on a plain table, one per photo. Do not sort first.", "d2": "Give the photos to an AI. Ask for head, torso, legs and headgear per photo, a likely catalogue number and how sure it is.", "d3": "Ask which parts belong together and which swaps fix the most figures. Check each one at the table.", "d4": "Take a close-up of anything that looks rare. From above, the AI is often wrong.", "d5": "Look up prices yourself on BrickLink or Brick Owl. Do not trust the AI's number.", "d6": "Sell the few good figures one by one. The rest sells as one lot, for less."};
+const D={"figs":[[6676,"Ninjago","M",false,"M",true,"Low"],[6677,"Star Wars","M",true,"R",false,"High"],[6678,"City","M",true,"M",true,"Medium"],[6679,"City","R",true,"R",true,"Low"],[6680,"Ninjago","M",true,"M",true,"Low"],[6681,"City","M",true,"M",true,"Low"],[6682,"City","R",false,"R",false,"Low"],[6683,"City","R",true,"R",false,"Low"],[6684,"Star Wars","M",true,"M",true,"Medium"],[6685,"Star Wars","M",true,"M",true,"Low"],[6686,"City","R",false,"R",false,"Low"],[6687,"Super Heroes","M",true,"R",true,"Low"],[6688,"Ninjago","R",true,"R",true,"Medium"],[6689,"Pirates","R",true,"R",false,"Medium"],[6690,"Classic and other","M",true,"M",true,"None"],[6691,"Classic and other","M",true,"M",true,"Low"],[6692,"Friends","S",true,"S",true,"Low"],[6693,"Ninjago","M",true,"M",true,"Low"],[6694,"City","R",true,"R",true,"Low"],[6695,"Nexo Knights","R",true,"R",true,"High"],[6696,"Classic and other","M",true,"M",true,"None"],[6697,"Pirates","M",true,"M",true,"Medium"],[6698,"Star Wars","M",true,"M",true,"Medium"],[6699,"Harry Potter","M",true,"M",true,"High"],[6700,"Super Heroes","M",true,"M",true,"Low"],[6701,"Castle","R",true,"R",true,"Medium"],[6702,"Star Wars","R",true,"R",true,"High"],[6703,"Nexo Knights","M",true,"R",false,"Medium"],[6704,"Classic and other","M",true,"M",true,"Low"],[6705,"Star Wars","M",false,"M",false,"Low"],[6706,"Harry Potter","M",true,"M",true,"High"],[6707,"Ninjago","M",true,"M",true,"Medium"],[6708,"Nexo Knights","M",true,"R",true,"High"],[6709,"Super Heroes","M",true,"R",false,"Low"],[6710,"City","R",false,"R",false,"Low"],[6711,"City","R",true,"R",false,"Low"],[6712,"City","R",true,"R",false,"High"],[6713,"Ninjago","M",true,"M",true,"None"],[6714,"Ninjago","S",false,"S",false,"Medium"],[6715,"City","R",true,"R",false,"Low"],[6716,"City","R",true,"R",true,"Medium"],[6717,"Nexo Knights","M",true,"M",true,"None"],[6718,"Classic and other","R",true,"R",true,"None"],[6719,"Star Wars","R",true,"R",false,"Medium"],[6720,"Ninjago","M",true,"M",true,"Low"],[6721,"Pirates","M",false,"M",false,"Medium"],[6722,"City","R",false,"R",false,"Low"],[6723,"Classic and other","R",true,"R",false,"High"],[6724,"Star Wars","M",true,"R",true,"Medium"],[6725,"Ninjago","M",true,"M",true,"Low"],[6726,"Ninjago","R",true,"R",true,"High"],[6727,"Classic and other","M",true,"M",true,"Low"],[6728,"Super Heroes","M",false,"M",true,"None"],[6729,"Ninjago","M",true,"M",true,"Low"],[6730,"City","R",false,"R",false,"Low"],[6731,"Star Wars","M",true,"M",true,"Medium"],[6732,"Ninjago","R",true,"R",true,"Medium"],[6733,"City","R",false,"R",false,"Low"],[6734,"Star Wars","M",true,"M",true,"Medium"],[6735,"City","R",false,"R",false,"Low"],[6736,"Ninjago","R",true,"R",false,"Low"],[6737,"Nexo Knights","M",true,"R",false,"Medium"],[6738,"Ninjago","M",true,"M",true,"Low"],[6739,"Pirates","M",true,"M",true,"Medium"],[6740,"Super Heroes","M",true,"L",false,"Medium"],[6741,"Classic and other","M",true,"M",true,"None"],[6742,"City","R",true,"R",true,"Medium"],[6743,"Star Wars","R",false,"R",false,"Medium"],[6744,"City","M",true,"M",true,"None"],[6745,"Classic and other","R",true,"R",false,"None"],[6746,"City","R",false,"R",false,"Low"],[6747,"Super Heroes","M",true,"M",true,"Low"],[6748,"City","R",false,"R",false,"Low"],[6749,"Super Heroes","M",true,"L",false,"None"],[6750,"Nexo Knights","R",true,"R",true,"Medium"],[6751,"Pirates","M",false,"M",true,"Low"],[6752,"Classic and other","M",false,"M",false,"Low"],[6753,"City","R",true,"R",true,"Low"],[6754,"City","R",false,"R",false,"Low"],[6755,"Ninjago","M",true,"M",true,"Low"],[6756,"Classic and other","M",true,"M",true,"None"],[6757,"Super Heroes","M",true,"M",true,"Medium"],[6758,"City","R",true,"R",false,"Low"],[6759,"Classic and other","M",true,"M",true,"Low"],[6760,"Classic and other","M",true,"M",true,"Medium"],[6761,"Star Wars","M",true,"M",true,"Low"],[6762,"Star Wars","R",true,"R",true,"Medium"],[6763,"City","R",false,"R",false,"Low"],[6764,"Friends","S",true,"S",true,"Low"],[6765,"Pirates","M",true,"M",true,"Low"],[6766,"Pirates","R",true,"R",false,"Medium"],[6767,"Classic and other","M",true,"M",true,"None"],[6768,"Star Wars","R",false,"R",false,"Medium"],[6769,"City","R",true,"R",false,"Medium"],[6770,"Classic and other","M",true,"M",true,"None"],[6771,"Classic and other","M",true,"M",true,"Low"],[6772,"Classic and other","M",false,"M",false,"Low"],[6773,"Nexo Knights","R",false,"R",false,"High"],[6774,"City","R",false,"R",false,"Low"],[6775,"Classic and other","R",false,"R",false,"Low"],[6776,"Star Wars","R",true,"R",true,"Low"],[6777,"Pirates","M",true,"M",true,"None"],[6778,"Super Heroes","M",true,"M",true,"Low"],[6779,"City","R",false,"R",false,"Low"],[6780,"Classic and other","M",true,"M",true,"Medium"],[6781,"City","R",true,"R",true,"Medium"],[6782,"City","R",false,"R",false,"Low"],[6783,"Star Wars","S",false,"S",false,"Medium"],[6784,"City","R",false,"R",false,"Low"],[6785,"Classic and other","M",true,"M",true,"Medium"],[6786,"Ninjago","R",true,"R",true,"Low"],[6788,"Classic and other","M",true,"M",true,"None"],[6789,"City","R",true,"R",false,"Low"],[6790,"City","R",true,"R",false,"Low"],[6791,"Pirates","M",true,"M",true,"Medium"],[6792,"City","R",true,"R",false,"Low"],[6793,"Star Wars","M",true,"L",false,"Medium"],[6794,"Classic and other","M",true,"L",false,"None"],[6795,"Classic and other","R",true,"R",true,"None"],[6796,"City","M",true,"M",true,"Medium"],[6797,"City","M",true,"L",false,"None"],[6798,"City","M",true,"M",true,"Low"],[6799,"City","M",false,"M",false,"Low"],[6800,"Ninjago","M",true,"M",true,"Low"],[6801,"Ninjago","R",true,"R",true,"Low"],[6802,"Ninjago","R",true,"R",true,"Low"],[6803,"Super Heroes","M",true,"R",true,"High"],[6804,"Classic and other","M",true,"M",true,"None"],[6805,"Nexo Knights","L",false,"L",false,"Low"],[6806,"Friends","L",false,"L",false,"Low"],[6807,"Pirates","L",false,"L",false,"None"],[6808,"Pirates","L",false,"L",false,"Medium"],[6809,"Super Heroes","L",false,"L",false,"Medium"],[6810,"Classic and other","L",false,"R",false,"Low"],[6811,"City","M",true,"M",true,"None"],[6812,"Classic and other","L",false,"L",false,"Medium"],[6813,"Classic and other","L",false,"L",false,"Medium"],[6814,"Star Wars","L",false,"L",false,"Medium"],[6815,"Pirates","L",false,"L",false,"Low"],[6816,"Star Wars","L",false,"R",true,"Medium"],[6817,"City","M",true,"R",false,"Low"],[6818,"Classic and other","M",true,"M",true,"None"],[6819,"Classic and other","L",false,"L",false,"Low"],[6820,"Pirates","L",false,"L",false,"Low"],[6821,"Classic and other","L",false,"L",false,"None"],[6822,"Classic and other","S",true,"S",true,"None"]],"prices":[{"key":"dooku","photos":[6702],"low":25,"high":45,"checked":"2026-12-08"},{"key":"boba","photos":[6684],"low":5,"high":12,"checked":"2026-12-06"},{"key":"yoda","photos":[6743],"low":5,"high":10,"checked":"2026-12-06"},{"key":"clone","photos":[6768],"low":4,"high":10,"checked":"2026-12-06"},{"key":"pilots","photos":[6719,6762],"low":4,"high":8,"checked":"2026-12-06"},{"key":"jack","photos":[6766],"low":5,"high":8,"checked":"2026-12-08"},{"key":"storm","photos":[6677],"low":3,"high":7,"checked":"2026-12-06"},{"key":"lantern","photos":[6803],"low":2,"high":4,"checked":"2026-12-06"},{"key":"r2","photos":[6783],"low":1,"high":3,"checked":"2026-12-06"},{"key":"c3po","photos":[6734],"low":1,"high":2,"checked":"2026-12-06"},{"key":"slyth","photos":[6699,6706],"low":1,"high":2,"checked":"2026-12-06"},{"key":"others","photos":[],"low":112,"high":280,"checked":"2026-12-06"},{"key":"loose","photos":[],"low":13,"high":48,"checked":"2026-12-06"}],"swaps":[{"key":"jack","to":"sw4","from":[6766,6751]},{"key":"lantern","to":"sw7","from":[6803,6740]},{"key":"monster","to":"sw5","from":[6737,6794]},{"key":"soldier","to":"sw3","from":[6708,6727]},{"key":"octan","to":"sw2","from":[6810,6755]},{"key":"pilot","to":"sw0","from":[6724,6811]}]};
+const IMG='../../minifigs/img/';
+const HE=document.documentElement.lang==='he';
+const TF=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const $=id=>document.getElementById(id);
+const F=D.figs.map(f=>({p:f[0],th:f[1],c0:f[2],b0:f[3],c1:f[4],b1:f[5],cf:f[6]}));
+const fig=w=>F.filter(f=>'RM'.includes(f['c'+w]));
+const N0=fig(0).length, R0=fig(0).filter(f=>f.c0==='R').length, M0=N0-R0;
+const N1=fig(1).length, R1=fig(1).filter(f=>f.c1==='R').length;
+const B0=fig(0).filter(f=>f.b0).length, B1=fig(1).filter(f=>f.b1).length;
+const HIGH=F.filter(f=>f.cf==='High').length;
+$('dek').textContent=TF(L_.dek,F.length);
+$('b3').textContent=TF(L_.b3,F.length);
+$('sw1').textContent=TF(L_.sw1,N0,M0,R0);
+$('sw3').textContent=TF(L_.sw3,R0,R1);
+$('hr1').textContent=TF(L_.hr1,B0,N0);
+$('h_shoot').textContent=TF(L_.h_shoot,F.length);
+$('h_id').textContent=TF(L_.h_id,HIGH);
+$('pileImg').src=IMG+'pile.jpg';
+$('c1').textContent=TF(L_.c1,HIGH,F.length);
+
+/* ---- the bin ---- */
+let W=0, FL='all';
+const tests={all:()=>true,ready:(f,w)=>f['c'+w]==='R',mixed:(f,w)=>f['c'+w]==='M',bald:(f,w)=>'RM'.includes(f['c'+w])&&f['b'+w],loose:(f,w)=>f['c'+w]==='L'};
+function pills(el,items,cur,cb){el.innerHTML='';items.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.className=k===cur?'on':'';b.onclick=()=>cb(k);el.appendChild(b);});}
+const bin=$('bin');
+F.forEach(f=>{const b=document.createElement('button');b.innerHTML=`<img loading="lazy" src="${IMG}t/${f.p}.jpg" alt="">`;b.setAttribute('aria-label',L_.photo+' '+f.p);b.onclick=()=>open(f);f.el=b;bin.appendChild(b);});
+function draw(){
+  pills($('when'),[[0,L_.w0],[1,L_.w1]],W,k=>{W=k;draw();});
+  pills($('filt'),[['all',L_.f_all],['ready',L_.f_ready],['mixed',L_.f_mixed],['bald',L_.f_bald],['loose',L_.f_loose]],FL,k=>{FL=k;draw();});
+  let n=0;F.forEach(f=>{const on=tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
+  const nf=W?N1:N0;
+  $('count').innerHTML=FL==='all'?`${F.length}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
+}
+$('binTitle').innerHTML=TF(L_.bin_title,`<span class="n">${R0}</span>`,N0);
+draw();
+function open(f){
+  const w=W, c=f['c'+w], ch=[`<span>${L_.th[f.th]||f.th}</span>`,`<span class="${c==='M'?'h':''}">${L_.cond[c]}</span>`];
+  if('RM'.includes(c)) ch.push(`<span class="${f['b'+w]?'h':''}">${f['b'+w]?L_.f_bald:L_.has_hair}</span>`);
+  ch.push(`<span>${L_.conf_l} ${L_.conf[f.cf]}</span>`);
+  $('lbImg').src=`${IMG}l/${f.p}.jpg`;
+  $('lbTx').innerHTML=`<b>${L_.photo} ${f.p}</b> <span style="color:var(--muted)">${w?L_.w1:L_.w0}</span><div class="chips">${ch.join('')}</div>`;
+  $('lb').showModal();
+}
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close();});
+
+/* ---- swaps ---- */
+$('swaps').innerHTML=D.swaps.map(s=>`<div class="sw"><div class="row">${s.from.map(p=>`<img loading="lazy" src="${IMG}t/${p}.jpg" alt="${L_.photo} ${p}">`).join('')}<div class="ar">${HE?'←':'→'}</div><img class="after" loading="lazy" src="${IMG}sw/${s.to}.jpg" alt="${L_.sw_txt[s.key]}"></div><p>${L_.sw_txt[s.key]}</p></div>`).join('');
+
+/* ---- hair ---- */
+$('hairTitle').innerHTML=TF(L_.hair_title,`<span class="n">${B0}</span>`,N0);
+$('waf').innerHTML=[0,1].map(w=>{const g=fig(w).slice().sort((a,b)=>b['b'+w]-a['b'+w]);const b=g.filter(f=>f['b'+w]).length;
+  return `<div><h4>${w?L_.w1:L_.w0}: <b>${b}</b> ${TF(L_.of,g.length)}</h4><div class="cells">${g.map(f=>`<i class="${f['b'+w]?'b':''}"></i>`).join('')}</div></div>`;}).join('');
+
+/* ---- value ---- */
+(function(){
+  const P=D.prices.filter(p=>!['others','loose'].includes(p.key));
+  const w=$('val').clientWidth||640, lab=Math.min(170,w*.38), x0=lab+8, x1=w-40, rh=30, h=P.length*rh+30, mx=50;
+  const X=v=>x0+(x1-x0)*v/mx;
+  let s=`<svg viewBox="0 0 ${w} ${h}">`;
+  [0,10,20,30,40,50].forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h-22}" stroke="#e7e3db"/><text x="${X(v)}" y="${h-6}" text-anchor="middle">$${v}</text>`;});
+  P.forEach((p,i)=>{const y=i*rh+14, best=i===0, c=best?'var(--hi)':'var(--ink-2)';
+    s+=`<text x="${lab}" y="${y+4}" text-anchor="end" class="${best?'r':'b'}">${L_.items[p.key]}</text>`;
+    s+=`<line x1="${X(p.low)}" x2="${X(p.high)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+    s+=`<text x="${X(p.high)+8}" y="${y+4}" class="${best?'r':''}">$${p.low}-${p.high}</text>`;});
+  $('val').innerHTML=s+'</svg>';
+  const lo=D.prices.reduce((a,p)=>a+p.low,0), hi=D.prices.reduce((a,p)=>a+p.high,0);
+  $('tot').innerHTML=`<div><b>$${lo} - $${hi}</b><span>${L_.t_piece}</span></div><div><b>$${Math.round(lo*.6)} - $${Math.round(hi*.6)}</b><span>${L_.t_lot}</span></div>`;
+  $('v2').textContent=L_.v2;
+})();
+</script>
+</body>
+</html>
