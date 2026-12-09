@@ -79,7 +79,9 @@
    "2": "לים המלח",
    "3": "לים סוף",
    "4": "לים התיכון, דרך סיני"
-  }
+  },
+  "share_wa": "שלחו לחברים בוואטסאפ",
+  "share_q": "ולאן הולך הגשם אצלכם?"
  },
  "en": {
   "title": "Where Does Your Rain Go?</title>",
@@ -161,6 +163,8 @@
    "2": "Dead Sea",
    "3": "Red Sea",
    "4": "Mediterranean, via Sinai"
-  }
+  },
+  "share_wa": "Send to friends on WhatsApp",
+  "share_q": "Where does your rain go?"
  }
 }
