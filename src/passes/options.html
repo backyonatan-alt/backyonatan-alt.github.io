@@ -231,7 +231,7 @@ if(Q.get('step')){
  const DUR=+(Q.get('dur')||2.6),FLY=3,HOLD=.9,L=document.getElementById('lab'),E=document.getElementById('st'),B=document.getElementById('bar'),TG=document.getElementById('tg');
  document.getElementById('t').style.display='none';E.style.display='block';
  const near=(o,c,km)=>Math.hypot((o.lo-c[0])*KX,(o.la-c[1])*KY)<km;
- let t=0;TOUR.forEach((p,i)=>{p.t0=t;p.fly=i?FLY:0;p.len=p.fly+p.steps.length*DUR+HOLD;t+=p.len;
+ let t=0;TOUR.forEach((p,i)=>{if(!Q.get('all'))p.steps=p.steps.filter(s=>s[7]);{const la=p.steps.reduce((q,s)=>q+s[5],0)/p.steps.length,lo=p.steps.reduce((q,s)=>q+s[6],0)/p.steps.length;p.cam=[p.cam[0]+lo-p.look[0],p.cam[1]+la-p.look[1],p.cam[2]];p.look=[lo,la]}p.t0=t;p.fly=i?FLY:0;p.len=p.fly+p.steps.length*DUR+HOLD;t+=p.len;
   p.view={fov:36,rw:1,rv:120,lab:[],pl:S.places.filter(o=>near(o,p.look,70)).map(o=>o.n),ct:CITIES.filter(o=>near(o,p.look,45)).map(o=>o.n)}});
  const TOTAL=t;window.TOTAL=TOTAL;
  // one movable beam
@@ -252,7 +252,14 @@ if(Q.get('step')){
    L.style.opacity=0;TG.style.opacity=0;grp.visible=false;labelled=-1;
    if(curStep!==-1){curStep=-1;E.className='fly';E.querySelector('.k').textContent='PASS '+(pi+1)+' OF '+TOUR.length;E.querySelector('.y').textContent='';const x=E.querySelector('.x');x.className='x';x.querySelector('b').textContent=P.name;x.querySelector('span').textContent=P.why;[...B.children].forEach(d=>d.className=d.className.replace(/ ?(cur|done)/g,''))}
   }else{setCam(P.cam,P.look);
-   if(labelled!==pi){labelled=pi;await LABELS(P.view);L.style.opacity=1;TG.style.opacity=1;grp.visible=true}
+   if(labelled!==pi){labelled=pi;L.innerHTML='';P.lb=[];L.style.opacity=1;TG.style.opacity=1;grp.visible=true;
+    // light labels that follow the camera: nearby cities and region names (no river names while the view turns)
+    CITIES.filter(o=>near(o,P.look,32)).sort((a,b)=>b.big-a.big).slice(0,7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span style="left:11px;top:-11px">'+o.n+'</span>';L.appendChild(d);P.lb.push([d,o.la,o.lo])});
+    S.places.filter(o=>near(o,P.look,45)).forEach(o=>{const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=o.n;L.appendChild(d);P.lb.push([d,o.la,o.lo])})}
+   // circle the pass once while its steps play
+   {const us=u0-P.fly,dx=X(P.cam[0])-X(P.look[0]),dz=Zc(P.cam[1])-Zc(P.look[1]),rad=Math.hypot(dx,dz),an=Math.atan2(dz,dx)+2*Math.PI*us/(P.len-P.fly);
+    cam.position.set(X(P.look[0])+rad*Math.cos(an),P.cam[2],Zc(P.look[1])+rad*Math.sin(an));cam.lookAt(X(P.look[0]),0,Zc(P.look[1]));cam.updateMatrixWorld()}
+   for(const [d,la,lo] of P.lb){const q=new THREE.Vector3(X(lo),elev(la,lo),Zc(la)).project(cam),x=(q.x+1)/2*W,y=(1-q.y)/2*H,ok=q.z<1&&x>40&&x<W-120&&y>40&&y<H-300;d.style.display=ok?'':'none';d.style.left=x+'px';d.style.top=y+'px'}
    const us=u0-P.fly,i=Math.min(P.steps.length-1,Math.floor(us/DUR)),u=us-i*DUR,s=P.steps[i],prev=i?P.steps[i-1][4]:0,a=prev+(s[4]-prev)*ease(u/.7);
    const y=elev(s[5],s[6]);grp.position.set(X(s[6]),y,Zc(s[5]));
    for(const me of[b1,b2,disc])me.material.opacity=me.userData.o*a;b1.scale.y=b2.scale.y=.25+.75*a;
