@@ -78,6 +78,7 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #tg{position:absolute;inset:0;pointer-events:none}
 #st .x b{display:block;font:600 26px Inter}#st .x span{display:block;font:400 16px/1.4 Inter;color:#cfcac0;margin-top:5px;max-width:820px}
 #st .x.off b{color:#ff8a6e}
+#st .lg{position:absolute;right:60px;bottom:232px;font:500 12.5px Inter;color:#cfcac0}#st .lg i{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:3px;margin:0 7px 0 18px}#st .lg .g{background:#ffcf3f}#st .lg .gd{background:repeating-linear-gradient(90deg,#ffe08a 0 7px,transparent 7px 12px)}#st .lg .w{background:#fff}
 #bar{position:absolute;left:60px;right:60px;bottom:52px;height:40px;display:flex;gap:6px}
 #bar div{flex:1;position:relative;cursor:pointer}
 #bar div i{position:absolute;left:0;right:0;top:0;height:14px;border-radius:3px;background:#3b4047}
@@ -85,7 +86,7 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #bar div.done i{background:#8d7a4c}#bar div.off.done i{background:none}#bar div.cur i{background:#ffcf6b}#bar div.off.cur i{background:none;border-top:3px dotted #ff8a6e}
 #bar div em{position:absolute;left:0;top:24px;font:400 11.5px Inter;color:#8b9098;font-style:normal;white-space:nowrap}#bar div.cur em{color:#fff;font-weight:700}
 </style>
-<div id="st"><div class="k"></div><div class="r"><div class="y"></div><div class="x"><b></b><span></span></div></div><div id="bar"></div></div>
+<div id="st"><div class="lg"><i class="g"></i>Roman road<i class="gd"></i>likely course<i class="w"></i>the road today</div><div class="k"></div><div class="r"><div class="y"></div><div class="x"><b></b><span></span></div></div><div id="bar"></div></div>
 <div id="lab"></div><div id="tg"></div><div id="vg"></div><div id="t"></div>
 <script src="three.min.js"></script>
 <script>
@@ -108,7 +109,7 @@ const VIEWS={
  latrun:{cam:[34.62,31.72,26],look:[35.08,31.84,0],fov:36,rw:.8,lab:['Latrun','Antipatris (Aphek)','Migdal Afek'],pl:[],ct:['Jerusalem','Modiin','Lod','Ramla','Beit Shemesh','Rehovot','Rishon LeZion','Tel Aviv','Petah Tikva']}};
 (async()=>{
 const J=u=>fetch(u).then(r=>r.json());
-const m=await J('dem.json'),buf=new Uint16Array(await (await fetch('dem.bin')).arrayBuffer()),S=await J('sites.json'),ROADS=await J('roads.json'),STREAMS=await J(STYLE==='e'?'streams_all.json':'streams.json'),CITIES=await J('cities.json').catch(()=>[]);
+const m=await J('dem.json'),buf=new Uint16Array(await (await fetch('dem.bin')).arrayBuffer()),S=await J('sites.json'),ROADS=await J('roads.json'),STREAMS=await J(STYLE==='e'?'streams_all.json':'streams.json'),CITIES=await J('cities.json').catch(()=>[]),TODAY=await J('roads_today.json').catch(()=>[]);
 const KX=111.32*Math.cos(32.3*Math.PI/180),KY=110.9,LOC=(m.lo0+m.lo1)/2,LAC=(m.la0+m.la1)/2;
 const X=lo=>(lo-LOC)*KX,Zc=la=>-(la-LAC)*KY,inb=(lo,la)=>lo>m.lo0+.002&&lo<m.lo1-.002&&la>m.la0+.002&&la<m.la1-.002;
 function elev(la,lo){const fx=(lo-m.lo0)/(m.lo1-m.lo0)*(m.w-1),fy=(m.la1-la)/(m.la1-m.la0)*(m.h-1),j=Math.max(0,Math.min(m.w-2,Math.floor(fx))),i=Math.max(0,Math.min(m.h-2,Math.floor(fy))),u=fx-j,v=fy-i,k=i*m.w+j;
@@ -171,7 +172,7 @@ if(RD===1){            // atlas red: red line, cream edge, dotted where conjectu
  ribbon(Mc,.5*rw,.11,T_(0x060a13,.9));ribbon(Mc,.3*rw,.12,M(0xffd24a,{fog:false}));
 }else if(RD===5){      // 2 + 4: main certain roads as a glowing gold trail, the rest stepped back
  ribbon(Sj,.1*rw,.1,T_(0xfff3cf,.45),[.6*rw,.7*rw]);ribbon(Mj,.15*rw,.1,T_(0xfff3cf,.7),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xfff3cf,.7));
- if(Q.get('step')){ribbon(Mj,.55*rw,.085,T_(0xffc040,.3));ribbon(Mj,.2*rw,.115,M(0xffe08a),[.5*rw,.35*rw]);ribbon(Sc,.8*rw,.085,T_(0xffc040,.2));ribbon(Sc,.2*rw,.115,M(0xffcf3f))}
+ if(Q.get('step')){const td=TODAY.map(q=>q.ll);ribbon(td,.42*rw,.1,T_(0x2a2622,.75));ribbon(td,.24*rw,.115,M(0xffffff));ribbon(Mj,.55*rw,.085,T_(0xffc040,.3));ribbon(Mj,.2*rw,.115,M(0xffe08a),[.5*rw,.35*rw]);ribbon(Sc,.8*rw,.085,T_(0xffc040,.2));ribbon(Sc,.2*rw,.115,M(0xffcf3f))}
  ribbon(Mc,1.7*rw,.08,T_(0xffc040,.15));ribbon(Mc,1.0*rw,.09,T_(0xffc040,.32));ribbon(Mc,.5*rw,.11,T_(0xd9820c,.85));ribbon(Mc,.34*rw,.12,M(0xffcf3f));ribbon(Mc,.12*rw,.13,M(0xfff8dc));
 }else{
 if(ST.glow){const G=(w,o)=>M(0xff9a2e,{transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
@@ -266,7 +267,7 @@ if(Q.get('step')){
    const y=elev(s[5],s[6]);grp.position.set(X(s[6]),y,Zc(s[5]));
    for(const me of[b1,b2,disc])me.material.opacity=me.userData.o*a;b1.scale.y=b2.scale.y=.25+.75*a;
    const pu=s[4]?u/1.1:2;ring.scale.setScalar(1+pu*5.5);ring.material.opacity=pu<1?.8*(1-pu):0;
-   const q=new THREE.Vector3(X(s[6]),y+5.2,Zc(s[5])).project(cam);tag.style.left=(q.x+1)/2*W+'px';tag.style.top=((1-q.y)/2*H-4)+'px';tag.style.opacity=.35+.65*a;
+   const q=new THREE.Vector3(X(s[6]),y+5.2*(.25+.75*a),Zc(s[5])).project(cam);tag.style.left=(q.x+1)/2*W+'px';tag.style.top=((1-q.y)/2*H-4)+'px';tag.style.opacity=.35+.65*a;
    if(i!==curStep){curStep=i;E.className='';E.querySelector('.k').textContent=P.name.toUpperCase()+' · '+(i+1)+' OF '+P.steps.length;E.querySelector('.y').textContent=s[0];const x=E.querySelector('.x');x.className='x'+(s[4]?'':' off');x.querySelector('b').textContent=s[2];x.querySelector('span').textContent=s[3];
     tag.querySelector('u').textContent=s[1];tag.querySelector('small').textContent=P.name;[...B.children].forEach((d,k)=>{d.classList.toggle('cur',k===i);d.classList.toggle('done',k<i)})}}
   r.render(sc,cam)};
