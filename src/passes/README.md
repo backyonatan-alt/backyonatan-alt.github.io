@@ -27,3 +27,8 @@ Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
 - `data/forts.py` holds the table (one row per pass per era, what the source says, a source per row) and writes `data/forts.csv`. Kinds: F fort, walls or garrison / B battle or camp only / S station or capital only / X found, not counted.
 - First pass is from English Wikipedia site pages only. Open: better sources, Castel on the Jerusalem road, Rosh Pinna police fort near the bridge, positions for Atlit, Beit She'an, Beth Horon (`POS` in forts.py has the sourced ones; `sites.json` still has the typed ones).
 - `python3 grid.py out.html` draws the draft pass by era grid.
+
+## Step-through (9 Dec 2026, Yonatan's pick: option C)
+- No pass by era table on the page (he found it boring). Spine: the terrain picks the spot, and people rebuild on it after every ruin.
+- `options.html?style=d&view=ara&road=5&step=1`: one era at a time for Wadi Ara, big year and one line at the bottom, a strip of 13 steps, the beam goes dark at a ruin and comes back. Text is in `STEPS` in the page for now (draft, English only).
+- `rec.js <work> <outdir>` saves frames (`window.frame(t)` is deterministic); join with ffmpeg.
