@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Passes design options</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #lab{position:absolute;inset:0;pointer-events:none}
@@ -47,6 +47,17 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 .b #t small{display:block;font-weight:500;font-size:15px;letter-spacing:2.5px;color:#ffc35c;margin-top:2px}
 .b #vg{background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
 
+.e .s{text-align:center}
+.e .s u{display:block;text-decoration:none;font:700 17px 'IBM Plex Sans',sans-serif;color:#fff;text-shadow:0 0 3px #060a13,0 0 3px #060a13,0 0 6px #060a13}
+.e .s small{display:block;font:600 11.5px 'IBM Plex Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#ffd24a;text-shadow:0 0 3px #060a13,0 0 3px #060a13}
+.e .s i{width:1px;margin-left:-.5px;background:#fff}
+.e .s b{width:11px;height:11px;margin-left:-5.5px;background:#fff;border:2.5px solid #060a13;box-shadow:0 0 0 1.5px #fff}
+.e .p{font:500 13px 'IBM Plex Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#6f7a8f}
+.e .ct em{background:#060a13;border-color:#c9d1df;border-width:2px}.e .ct span{font:500 14px 'IBM Plex Sans',sans-serif;color:#c9d1df;text-shadow:0 0 3px #060a13,0 0 3px #060a13,0 0 5px #060a13}
+.e .ct.big span{font-weight:700;font-size:16px;color:#fff}
+.e .rv{font:italic 500 13px 'IBM Plex Sans',sans-serif;color:#7cc4ff;text-shadow:0 0 3px #060a13,0 0 3px #060a13}
+.e #t{font:700 34px 'IBM Plex Sans',sans-serif;color:#fff}
+.e #t small{display:block;font:500 13px 'IBM Plex Sans',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9aa3b2;margin-top:6px}
 /* C: white model */
 .c .s{text-align:left;transform:translate(0,-100%);padding:0 0 3px 8px;border-left:1.5px solid #1b1b1b}
 .c .s u{display:block;text-decoration:none;font-family:Fraunces,serif;font-weight:800;font-size:19px;color:#141414;line-height:1.05;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}
@@ -69,15 +80,17 @@ const ST={
  a:{name:'Option A',sub:'Vivid atlas',bg:['#bfe6ee','#eaf7f6'],fog:[0xd6eef0,0.0030],road:0xffffff,case:0x3a2416,river:0x1f7fd6,glow:0,lift:1},
  b:{name:'Option B',sub:'Night map',bg:['#05080f','#0d1524'],fog:[0x070b14,0.0050],road:0xffc45a,case:0,river:0x2f6ea8,glow:1,lift:1},
  d:{name:'Same passes, every empire',sub:'Design draft: natural colors, light beams',bg:['#b9d3df','#e9f1f2'],fog:[0xd9e6ea,0.0030],road:0xffffff,case:0x33241a,river:0x2f78b8,glow:0,lift:1},
+ e:{name:'Same passes, every empire',sub:'Draft in the streams-story style',bg:['#060a13','#060a13'],fog:[0x060a13,0],road:0xffd24a,case:0,river:0x35b6ff,glow:0,lift:1},
  c:{name:'Option C',sub:'White model',bg:['#eef0f1','#fbfbfa'],fog:[0xf4f5f5,0.0034],road:0xd3261a,case:0,river:0x7fb2d6,glow:0,lift:1}}[STYLE];
 const VIEWS={
  carmel:{cam:[35.56,32.87,30],look:[35.07,32.585,0],fov:36,rw:1,lab:['Megiddo','Yokneam','Dor','Atlit','Antipatris (Aphek)'],pl:['Mount Carmel','Jezreel Valley','Sharon plain','Mediterranean Sea'],ct:['Haifa','Hadera','Netanya','Afula','Umm al-Fahm','Yokneam Illit','Zikhron Yaakov','Jenin','Kfar Saba']},
+  top:{cam:[35.1,32.325,452],look:[35.1,32.325,0],fov:30,rw:2.3,up:1,lab:null,pl:['Mediterranean Sea','Sea of Galilee','Dead Sea'],ct:['Haifa','Tel Aviv','Jerusalem','Netanya','Hadera','Afula','Nazareth','Tiberias','Nablus','Jenin','Ashdod','Akko','Safed']},
  all:{cam:[34.02,32.25,90],look:[35.22,32.3,0],fov:36,rw:1.45,rv:300,lab:null,pl:['Samaria hills','Sea of Galilee','Mediterranean Sea','Dead Sea'],ct:['Haifa','Tel Aviv','Jerusalem','Netanya','Hadera','Afula','Nazareth','Tiberias','Petah Tikva','Umm al-Fahm','Nablus','Jenin','Modiin','Kfar Saba','Akko','Safed','Ashdod','Rehovot']},
  yarkon:{cam:[34.58,32.0,21],look:[34.97,32.1,0],fov:34,rw:.75,lab:['Antipatris (Aphek)','Migdal Afek'],pl:['Samaria hills'],ct:['Tel Aviv','Petah Tikva','Rosh HaAyin','Kfar Saba','Herzliya','Lod','Ramla','Netanya','Nablus']},
  latrun:{cam:[34.62,31.72,26],look:[35.08,31.84,0],fov:36,rw:.8,lab:['Latrun','Antipatris (Aphek)','Migdal Afek'],pl:[],ct:['Jerusalem','Modiin','Lod','Ramla','Beit Shemesh','Rehovot','Rishon LeZion','Tel Aviv','Petah Tikva']}};
 (async()=>{
 const J=u=>fetch(u).then(r=>r.json());
-const m=await J('dem.json'),buf=new Uint16Array(await (await fetch('dem.bin')).arrayBuffer()),S=await J('sites.json'),ROADS=await J('roads.json'),STREAMS=await J('streams.json'),CITIES=await J('cities.json').catch(()=>[]);
+const m=await J('dem.json'),buf=new Uint16Array(await (await fetch('dem.bin')).arrayBuffer()),S=await J('sites.json'),ROADS=await J('roads.json'),STREAMS=await J(STYLE==='e'?'streams_all.json':'streams.json'),CITIES=await J('cities.json').catch(()=>[]);
 const KX=111.32*Math.cos(32.3*Math.PI/180),KY=110.9,LOC=(m.lo0+m.lo1)/2,LAC=(m.la0+m.la1)/2;
 const X=lo=>(lo-LOC)*KX,Zc=la=>-(la-LAC)*KY,inb=(lo,la)=>lo>m.lo0+.002&&lo<m.lo1-.002&&la>m.la0+.002&&la<m.la1-.002;
 function elev(la,lo){const fx=(lo-m.lo0)/(m.lo1-m.lo0)*(m.w-1),fy=(m.la1-la)/(m.la1-m.la0)*(m.h-1),j=Math.max(0,Math.min(m.w-2,Math.floor(fx))),i=Math.max(0,Math.min(m.h-2,Math.floor(fy))),u=fx-j,v=fy-i,k=i*m.w+j;
@@ -94,7 +107,7 @@ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',
 const tex=await new Promise(res=>new THREE.TextureLoader().load('tex_'+STYLE+'.png',res));tex.anisotropy=16;tex.minFilter=THREE.LinearMipmapLinearFilter;
 sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex})));
 const v=VIEWS[VIEW],cam=new THREE.PerspectiveCamera(v.fov,W/H,.5,2000);
-cam.position.set(X(v.cam[0]),v.cam[2],Zc(v.cam[1]));cam.lookAt(X(v.look[0]),v.look[2],Zc(v.look[1]));
+cam.position.set(X(v.cam[0]),v.cam[2],Zc(v.cam[1]));if(v.up)cam.up.set(0,0,-1);cam.lookAt(X(v.look[0]),v.look[2],Zc(v.look[1]));
 // smooth draped ribbons
 function smooth(ll){let p=[];for(let i=0;i<ll.length;i+=2)p.push([ll[i],ll[i+1]]);
  for(let it=0;it<2&&p.length>2;it++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}
@@ -112,8 +125,12 @@ const M=(color,o={})=>new THREE.MeshBasicMaterial(Object.assign({color,transpare
 const rw=v.rw;
 const sel=(k,c)=>ROADS.filter(r=>r[0]===k&&(c==='c'?r[1]==='c':r[1]!=='c')).map(r=>r[3]);
 const riv=(lo,hi)=>STREAMS.filter(s=>s[1]>=lo&&s[1]<hi).map(s=>s[2]);
+if(STYLE==='e'){const DC={1:0x35b6ff,2:0xff4fd2,3:0x3fe08c,4:0x8f98a8};
+ for(const k in DC)for(const [lo,hi,w,o] of [[12,60,.07,.55],[60,300,.11,.75],[300,1500,.17,.9],[1500,1e9,.26,1]])ribbon(STREAMS.filter(q=>q[4]==k&&q[1]>=lo&&q[1]<hi).map(q=>q[2]),w*rw,.04,M(DC[k],{opacity:o,fog:false}));
+}else{
 ribbon(riv(v.rv||120,500),.16*rw,.05,M(ST.river,{transparent:true,opacity:STYLE==='b'?.75:.95}));
 ribbon(riv(500,1e9),.3*rw,.05,M(ST.river,{transparent:true,opacity:STYLE==='b'?.8:.95}));
+}
 const RD=+(Q.get('road')||0),T_=(c,o)=>M(c,{transparent:true,opacity:o});
 const Mc=sel('M','c'),Mj=sel('M','j'),Sc=sel('S','c'),Sj=sel('S','j');
 if(RD===1){            // atlas red: red line, cream edge, dotted where conjectured
@@ -131,6 +148,9 @@ if(RD===1){            // atlas red: red line, cream edge, dotted where conjectu
 }else if(RD===4){      // hierarchy: main certain roads in gold, the rest stepped back
  ribbon(Sj,.1*rw,.1,T_(0xffffff,.45),[.6*rw,.7*rw]);ribbon(Mj,.14*rw,.1,T_(0xffffff,.6),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xffffff,.7));
  ribbon(Mc,.6*rw,.12,M(0x3a2410));ribbon(Mc,.36*rw,.13,M(0xffc233));
+}else if(STYLE==='e'){   // flat gold, no glow
+ ribbon(Sj,.08*rw,.1,T_(0xffffff,.3),[.6*rw,.7*rw]);ribbon(Mj,.12*rw,.1,T_(0xffd24a,.6),[.9*rw,.8*rw]);ribbon(Sc,.1*rw,.11,T_(0xffffff,.45));
+ ribbon(Mc,.5*rw,.11,T_(0x060a13,.9));ribbon(Mc,.3*rw,.12,M(0xffd24a,{fog:false}));
 }else if(RD===5){      // 2 + 4: main certain roads as a glowing gold trail, the rest stepped back
  ribbon(Sj,.1*rw,.1,T_(0xfff3cf,.45),[.6*rw,.7*rw]);ribbon(Mj,.15*rw,.1,T_(0xfff3cf,.7),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xfff3cf,.7));
  ribbon(Mc,1.7*rw,.08,T_(0xffc040,.15));ribbon(Mc,1.0*rw,.09,T_(0xffc040,.32));ribbon(Mc,.5*rw,.11,T_(0xd9820c,.85));ribbon(Mc,.34*rw,.12,M(0xffcf3f));ribbon(Mc,.12*rw,.13,M(0xfff8dc));
@@ -155,13 +175,13 @@ for(const o of sites){const x=X(o.lo),z=Zc(o.la),y=elev(o.la,o.lo);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.42*rw,.42*rw,.28*rw,6),new THREE.MeshBasicMaterial({color:0x9c1810}));cap.position.set(x,y+hh,z);sc.add(cap)}}
 r.render(sc,cam);
 // tags
-const L=document.getElementById('lab');document.getElementById('t').innerHTML=(RD?['','Roads 1: atlas red','Roads 2: light trail','Roads 3: dust track','Roads 4: main roads in gold','Same passes, every empire'][RD]:ST.name)+'<small>'+(RD===5?'Design draft. Gold: main Roman roads. Beams: forts. Dots: cities today':RD?'':ST.sub)+'</small>';
+const L=document.getElementById('lab');document.getElementById('t').innerHTML=(RD&&STYLE!=='e'?['','Roads 1: atlas red','Roads 2: light trail','Roads 3: dust track','Roads 4: main roads in gold','Same passes, every empire'][RD]:ST.name)+'<small>'+(STYLE==='e'?'Draft. Streams colored by the sea they reach. Gold: main Roman roads. White: forts':RD===5?'Design draft. Gold: main Roman roads. Beams: forts. Dots: cities today':RD?'':ST.sub)+'</small>';
 const proj=(la,lo,up)=>{const p=new THREE.Vector3(X(lo),elev(la,lo)+(up||0),Zc(la)).project(cam);return p.z>1?null:[(p.x+1)/2*W,(1-p.y)/2*H]};
 const PREG=[];await document.fonts.ready;S.places.filter(o=>!v.pl||v.pl.includes(o.n)).forEach(o=>{const p=proj(o.la,o.lo);if(!p||p[0]<60||p[0]>W-60||p[1]<110||p[1]>H-30)return;const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=o.n;d.style.left=p[0]+'px';d.style.top=p[1]+'px';L.appendChild(d);PREG.push([p[0]-d.offsetWidth/2,p[1]-d.offsetHeight/2,p[0]+d.offsetWidth/2,p[1]+d.offsetHeight/2])});
 const placed=[];await document.fonts.ready;
 sites.map(o=>({o,p:proj(o.la,o.lo,STYLE==='c'?1.5*rw:BEAM?5.2*rw:0)})).filter(q=>q.p&&q.p[0]>40&&q.p[0]<W-40&&q.p[1]>120&&q.p[1]<H-10).sort((a,b)=>b.p[1]-a.p[1]).forEach(({o,p})=>{
  const d=document.createElement('div');d.className='s';d.innerHTML='<u>'+o.n+'</u><small>'+o.p+'</small><i></i><b></b>';L.appendChild(d);const bw=d.offsetWidth,bh=d.offsetHeight;
- let lead=BEAM?4:STYLE==='c'?30:40,box;
+ let lead=BEAM?4:STYLE==='c'?30:STYLE==='e'?22:40,box;
  for(let k=0;k<9;k++){box=STYLE==='c'?[p[0],p[1]-lead-bh,p[0]+bw,p[1]-lead]:[p[0]-bw/2,p[1]-lead-bh,p[0]+bw/2,p[1]-lead];
   if(!placed.some(q=>box[0]<q[2]+8&&box[2]>q[0]-8&&box[1]<q[3]+6&&box[3]>q[1]-6))break;lead+=26}
  placed.push(box);d.style.left=p[0]+'px';d.style.top=(p[1]-lead)+'px';const i=d.querySelector('i'),b=d.querySelector('b');i.style.height=lead+'px';b.style.top='calc(100% + '+lead+'px)';b.style.marginTop=-(b.offsetHeight/2)+'px'});

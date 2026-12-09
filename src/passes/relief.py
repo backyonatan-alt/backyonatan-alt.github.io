@@ -93,6 +93,13 @@ w = np.stack([np.interp(coast, [0.5, 0.66, 1], [c0, c1, c2]) for c0, c1, c2 in (
 rgb[water] = w[water]
 save(rgb, 'tex_d.png')
 
+# E: streams-story look: near-black stage, land a shade lighter with a faint relief
+rgb = np.full(T.shape + (3,), (13, 19, 33), np.float32)
+light = (0.62 + 0.55 * lam) * (1 - 0.30 * shadow) * (1 + 0.25 * ao)
+rgb = rgb * light[..., None] + ((T.clip(0, 1200) / 1200) * 10)[..., None]
+rgb[water] = (6, 10, 19)
+save(rgb, 'tex_e.png')
+
 M = down(T, 2)
 (M + 1000).clip(0, 65535).astype('<u2').tofile(f'{out}/dem.bin')
 json.dump({'w': M.shape[1], 'h': M.shape[0], 'la0': LA0, 'la1': LA1, 'lo0': LO0, 'lo1': LO1}, open(f'{out}/dem.json', 'w'))
