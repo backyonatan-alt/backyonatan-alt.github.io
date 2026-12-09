@@ -1,7 +1,7 @@
 // Records the step-through tour as frames. NODE_PATH=$(npm root -g) node rec.js <work> <outdir> [fps] [dur] [only=ids]
 // env FROM / TO (seconds) record a part; env SHOTS="t1,t2" saves single frames instead.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const [work,out,fps='10',dur='1.6',only='']=process.argv.slice(2);
+const [work,out,fps="10",dur="1.6",only=""]=process.argv.slice(2);
 (async()=>{fs.mkdirSync(out,{recursive:true});const s=http.createServer((q,r)=>{fs.readFile(path.join(work,q.url.split('?')[0]),(e,d)=>{if(e){r.writeHead(404);r.end()}else r.end(d)})}).listen(0);
 const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1});
 p.on('pageerror',e=>console.log('ERR',e.message));

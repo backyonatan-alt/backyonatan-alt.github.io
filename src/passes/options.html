@@ -171,6 +171,7 @@ if(RD===1){            // atlas red: red line, cream edge, dotted where conjectu
  ribbon(Mc,.5*rw,.11,T_(0x060a13,.9));ribbon(Mc,.3*rw,.12,M(0xffd24a,{fog:false}));
 }else if(RD===5){      // 2 + 4: main certain roads as a glowing gold trail, the rest stepped back
  ribbon(Sj,.1*rw,.1,T_(0xfff3cf,.45),[.6*rw,.7*rw]);ribbon(Mj,.15*rw,.1,T_(0xfff3cf,.7),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xfff3cf,.7));
+ if(Q.get('step')){ribbon(Mj,.55*rw,.085,T_(0xffc040,.3));ribbon(Mj,.2*rw,.115,M(0xffe08a),[.5*rw,.35*rw]);ribbon(Sc,.8*rw,.085,T_(0xffc040,.2));ribbon(Sc,.2*rw,.115,M(0xffcf3f))}
  ribbon(Mc,1.7*rw,.08,T_(0xffc040,.15));ribbon(Mc,1.0*rw,.09,T_(0xffc040,.32));ribbon(Mc,.5*rw,.11,T_(0xd9820c,.85));ribbon(Mc,.34*rw,.12,M(0xffcf3f));ribbon(Mc,.12*rw,.13,M(0xfff8dc));
 }else{
 if(ST.glow){const G=(w,o)=>M(0xff9a2e,{transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
@@ -243,22 +244,23 @@ if(Q.get('step')){
  const ring=new THREE.Mesh(new THREE.RingGeometry(.92,1,64),new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,depthWrite:false,fog:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-9}));ring.rotation.x=-Math.PI/2;ring.position.y=.18;grp.add(ring);
  const tag=document.createElement('div');tag.className='s';tag.innerHTML='<u></u><small></small>';TG.appendChild(tag);
  const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),lerp=(a,b,e)=>a+(b-a)*e;
- const setCam=(c,l,up)=>{cam.position.set(X(c[0]),c[2]+(up||0),Zc(c[1]));cam.lookAt(X(l[0]),0,Zc(l[1]));cam.updateMatrixWorld()};
+ const TURN=+(Q.get('turn')||200)*Math.PI/180;   // how far the camera circles a pass while its steps play
+ const camAt=(P,us)=>{const dx=X(P.cam[0])-X(P.look[0]),dz=Zc(P.cam[1])-Zc(P.look[1]),rad=Math.hypot(dx,dz),an=Math.atan2(dz,dx)+TURN*us/(P.len-P.fly);return[X(P.look[0])+rad*Math.cos(an),P.cam[2],Zc(P.look[1])+rad*Math.sin(an)]};
+ const aim=(c,lx,lz)=>{cam.position.set(c[0],c[1],c[2]);cam.lookAt(lx,0,lz);cam.updateMatrixWorld()};
  let cur=-1,curStep=-2,labelled=-1;
  // frame(t): t in seconds from the start. Deterministic, so a recorder can call it frame by frame.
  window.frame=async tt=>{tt=Math.max(0,Math.min(TOTAL-.001,tt));let pi=TOUR.findIndex(p=>tt<p.t0+p.len);const P=TOUR[pi],u0=tt-P.t0,flying=u0<P.fly;
   if(pi!==cur){cur=pi;curStep=-2;B.innerHTML='';P.steps.forEach((s,i)=>{const d=document.createElement('div');d.className=s[4]?'':'off';d.innerHTML='<i></i><em>'+s[0]+'</em>';d.onclick=()=>{playing=false;T0=performance.now()/1000-(P.t0+P.fly+i*DUR+DUR*.7)};B.appendChild(d)})}
-  if(flying){const Pp=TOUR[pi-1],e=ease(u0/P.fly),c=[0,1,2].map(k=>lerp(Pp.cam[k],P.cam[k],e)),l=[0,1].map(k=>lerp(Pp.look[k],P.look[k],e));setCam(c,l,Math.sin(Math.PI*e)*22);
+  if(flying){const Pp=TOUR[pi-1],e=ease(u0/P.fly),a=camAt(Pp,Pp.len-Pp.fly),b=camAt(P,0);aim([lerp(a[0],b[0],e),lerp(a[1],b[1],e)+Math.sin(Math.PI*e)*22,lerp(a[2],b[2],e)],lerp(X(Pp.look[0]),X(P.look[0]),e),lerp(Zc(Pp.look[1]),Zc(P.look[1]),e));
    L.style.opacity=0;TG.style.opacity=0;grp.visible=false;labelled=-1;
    if(curStep!==-1){curStep=-1;E.className='fly';E.querySelector('.k').textContent='PASS '+(pi+1)+' OF '+TOUR.length;E.querySelector('.y').textContent='';const x=E.querySelector('.x');x.className='x';x.querySelector('b').textContent=P.name;x.querySelector('span').textContent=P.why;[...B.children].forEach(d=>d.className=d.className.replace(/ ?(cur|done)/g,''))}
-  }else{setCam(P.cam,P.look);
+  }else{
    if(labelled!==pi){labelled=pi;L.innerHTML='';P.lb=[];L.style.opacity=1;TG.style.opacity=1;grp.visible=true;
     // light labels that follow the camera: nearby cities and region names (no river names while the view turns)
     CITIES.filter(o=>near(o,P.look,32)).sort((a,b)=>b.big-a.big).slice(0,7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span style="left:11px;top:-11px">'+o.n+'</span>';L.appendChild(d);P.lb.push([d,o.la,o.lo])});
     S.places.filter(o=>near(o,P.look,45)).forEach(o=>{const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=o.n;L.appendChild(d);P.lb.push([d,o.la,o.lo])})}
    // circle the pass once while its steps play
-   {const us=u0-P.fly,dx=X(P.cam[0])-X(P.look[0]),dz=Zc(P.cam[1])-Zc(P.look[1]),rad=Math.hypot(dx,dz),an=Math.atan2(dz,dx)+2*Math.PI*us/(P.len-P.fly);
-    cam.position.set(X(P.look[0])+rad*Math.cos(an),P.cam[2],Zc(P.look[1])+rad*Math.sin(an));cam.lookAt(X(P.look[0]),0,Zc(P.look[1]));cam.updateMatrixWorld()}
+   aim(camAt(P,u0-P.fly),X(P.look[0]),Zc(P.look[1]));
    for(const [d,la,lo] of P.lb){const q=new THREE.Vector3(X(lo),elev(la,lo),Zc(la)).project(cam),x=(q.x+1)/2*W,y=(1-q.y)/2*H,ok=q.z<1&&x>40&&x<W-120&&y>40&&y<H-300;d.style.display=ok?'':'none';d.style.left=x+'px';d.style.top=y+'px'}
    const us=u0-P.fly,i=Math.min(P.steps.length-1,Math.floor(us/DUR)),u=us-i*DUR,s=P.steps[i],prev=i?P.steps[i-1][4]:0,a=prev+(s[4]-prev)*ease(u/.7);
    const y=elev(s[5],s[6]);grp.position.set(X(s[6]),y,Zc(s[5]));
