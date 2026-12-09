@@ -39,6 +39,7 @@ Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor 
 - Light mode only. No dark-mode rules (`prefers-color-scheme`) in any article, so every reader sees the same colors. The dark map stage and dark home page are fixed designs, not a dark mode.
 - Phones matter. Check every change at about 390px wide for sideways overflow before pushing.
 - Copy style: short plain sentences, no em dashes.
+- Every article has a green "Share on WhatsApp" / "שתפו בוואטסאפ" button above the More stories block (added by `/more.js`, link tagged `utm_source=whatsapp&utm_medium=share`, GA event `share`). Stories with a personal result (streams town) also get one under the result that sends the reader's own answer. Yonatan picked green and that label (9 Dec 2026).
 
 ## Languages
 
