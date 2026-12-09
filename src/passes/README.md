@@ -21,3 +21,9 @@ Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
 - `options.html?style=a|b|c&view=carmel|all|yarkon|latrun`: roads and streams are smooth ribbons draped on the terrain (main roads wide, secondary thin, conjectured dashed), tags are placed so they never overlap.
 - `NODE_PATH=$(npm root -g) node shot_options.js <work> <out> a,b,c carmel,all` renders them. Fonts come from Google Fonts.
 - Yonatan's pick (8 Dec): style d = A made realistic (natural terrain colours, less glow) with B's light beams on the forts and A's white tags on top of the beams. `options.html?style=d`, texture `tex_d.png`.
+
+## Fort table (9 Dec 2026)
+- Yonatan's list: 8 passes (Gaza and Ma'ale Akrabim dropped). Timeline runs to the British forts and 1948.
+- `data/forts.py` holds the table (one row per pass per era, what the source says, a source per row) and writes `data/forts.csv`. Kinds: F fort, walls or garrison / B battle or camp only / S station or capital only / X found, not counted.
+- First pass is from English Wikipedia site pages only. Open: better sources, Castel on the Jerusalem road, Rosh Pinna police fort near the bridge, positions for Atlit, Beit She'an, Beth Horon (`POS` in forts.py has the sourced ones; `sites.json` still has the typed ones).
+- `python3 grid.py out.html` draws the draft pass by era grid.
