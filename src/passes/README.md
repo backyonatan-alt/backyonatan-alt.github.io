@@ -32,3 +32,8 @@ Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
 - No pass by era table on the page (he found it boring). Spine: the terrain picks the spot, and people rebuild on it after every ruin.
 - `options.html?style=d&view=ara&road=5&step=1`: one era at a time for Wadi Ara, big year and one line at the bottom, a strip of 13 steps, the beam goes dark at a ruin and comes back. Text is in `STEPS` in the page for now (draft, English only).
 - `rec.js <work> <outdir>` saves frames (`window.frame(t)` is deterministic); join with ffmpeg.
+
+## Tour of all eight passes (9 Dec 2026)
+- `tour.json` holds the tour: per pass a name, one line on why the terrain forces the road there, a camera, the sources, and the steps (`[label, site name, title, text, f, lat, lon]`, f 1 = built or held, 0 = ruined or empty). Draft English text from the Wikipedia pass. Positions are the page coordinates, except Atlit and Beit She'an (typed, to check).
+- `options.html?style=d&view=ara&road=5&step=1` plays it: steps per pass, then a 3 second flight to the next pass. `&only=ara,milek` limits the passes, `&dur=` sets seconds per step. One beam moves to each step's site; labels are rebuilt per pass (`LABELS(view)`).
+- `rec.js <work> <outdir> [fps] [dur]` saves frames (env `FROM`/`TO` seconds to split the job, `SHOTS=t1,t2` for stills).

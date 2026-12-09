@@ -1,0 +1,881 @@
+{
+ "_note": "DRAFT tour text, English only, first pass from the English Wikipedia pages in 'src'. Positions are the page coordinates, except Atlit and Beit She'an (typed, to check). Labels like 'Bronze Age' or 'about 1940' mean the page gives no exact year.",
+ "passes": [
+  {
+   "id": "ara",
+   "name": "Wadi Ara",
+   "why": "The pass through the hills between the coast and the Jezreel Valley. Megiddo guards its northern mouth.",
+   "cam": [
+    35.47,
+    32.8,
+    22
+   ],
+   "look": [
+    35.12,
+    32.585
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Tel_Megiddo",
+    "https://en.wikipedia.org/wiki/Lajjun",
+    "https://en.wikipedia.org/wiki/Wadi_Ara"
+   ],
+   "steps": [
+    [
+     "1900 BC",
+     "Megiddo",
+     "Canaanite walled city",
+     "A fortified city rises on the mound at the mouth of the pass.",
+     1,
+     32.58528,
+     35.18444
+    ],
+    [
+     "1400s BC",
+     "Megiddo",
+     "Egyptian stronghold",
+     "Thutmose III marches through the pass, beats a Canaanite coalition and takes the city.",
+     1,
+     32.58528,
+     35.18444
+    ],
+    [
+     "1000 BC",
+     "Megiddo",
+     "Burned",
+     "The city goes up in flames. The mound stands in ruins.",
+     0,
+     32.58528,
+     35.18444
+    ],
+    [
+     "800s BC",
+     "Megiddo",
+     "Fortress of the kingdom of Israel",
+     "New gates, palaces and a tunnel to the spring, so it can hold out in a siege.",
+     1,
+     32.58528,
+     35.18444
+    ],
+    [
+     "732 BC",
+     "Megiddo",
+     "Assyrian province capital",
+     "Assyria conquers the city and rebuilds it as the capital of a province.",
+     1,
+     32.58528,
+     35.18444
+    ],
+    [
+     "350 BC",
+     "Megiddo",
+     "Left empty",
+     "The mound is abandoned. Nobody lives on it again.",
+     0,
+     32.58528,
+     35.18444
+    ],
+    [
+     "100s AD",
+     "Legio",
+     "Roman legion camp",
+     "After about 500 empty years the Sixth Legion camps a mile from the mound, to guard the same road.",
+     1,
+     32.57472,
+     35.17778
+    ],
+    [
+     "940",
+     "Lajjun",
+     "Battles for Lajjun",
+     "The town by the old camp is now called Lajjun. Armies fight over it in 940 and again in 945.",
+     1,
+     32.57472,
+     35.17778
+    ],
+    [
+     "1100s",
+     "Legio",
+     "Crusader estate",
+     "It belongs to the lords of Caesarea and owes the kingdom 100 sergeants.",
+     1,
+     32.57472,
+     35.17778
+    ],
+    [
+     "1400s",
+     "Lajjun",
+     "Mamluk fort and post station",
+     "The Mamluks fortify Lajjun, a stop on the post road from Cairo to Damascus.",
+     1,
+     32.57472,
+     35.17778
+    ],
+    [
+     "1500s",
+     "Lajjun",
+     "Ottoman district capital",
+     "Lajjun is the capital of a district, with a khan for the caravans.",
+     1,
+     32.57472,
+     35.17778
+    ],
+    [
+     "1940",
+     "Lajjun junction",
+     "British police fort",
+     "The British build a police fort at the junction. Today it is Megiddo prison.",
+     1,
+     32.57472,
+     35.17778
+    ],
+    [
+     "1948",
+     "Lajjun",
+     "Army base, then a battle",
+     "The supply base of the Iraqi army. The Golani Brigade takes it on 30 May.",
+     1,
+     32.57472,
+     35.17778
+    ]
+   ]
+  },
+  {
+   "id": "milek",
+   "name": "Wadi Milek",
+   "why": "The western pass into the Jezreel Valley, on the way to Phoenicia. It ends at Yokneam.",
+   "cam": [
+    35.4,
+    32.88,
+    20
+   ],
+   "look": [
+    35.09,
+    32.665
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Tel_Yokneam"
+   ],
+   "steps": [
+    [
+     "1900 BC",
+     "Yokneam",
+     "Canaanite walled city",
+     "Massive mudbrick walls on stone. Three wall systems, one after the other.",
+     1,
+     32.66417,
+     35.10175
+    ],
+    [
+     "Late Bronze",
+     "Yokneam",
+     "Burned",
+     "The city is destroyed by fire, perhaps in the collapse at the end of the Bronze Age.",
+     0,
+     32.66417,
+     35.10175
+    ],
+    [
+     "900s BC",
+     "Yokneam",
+     "A wall five meters wide",
+     "The city is walled again.",
+     1,
+     32.66417,
+     35.10175
+    ],
+    [
+     "800s BC",
+     "Yokneam",
+     "Razed",
+     "The city is flattened, probably by Hazael of Damascus.",
+     0,
+     32.66417,
+     35.10175
+    ],
+    [
+     "700s BC",
+     "Yokneam",
+     "Double wall",
+     "Rebuilt on the border with a double wall, stronger than the one at Megiddo.",
+     1,
+     32.66417,
+     35.10175
+    ],
+    [
+     "732 BC",
+     "Yokneam",
+     "Walls go out of use",
+     "Assyria invades. The fortifications are never used again.",
+     0,
+     32.66417,
+     35.10175
+    ],
+    [
+     "Hellenistic",
+     "Yokneam",
+     "Watchtower",
+     "A square tower looks down on the junction under the mound.",
+     1,
+     32.66417,
+     35.10175
+    ],
+    [
+     "1100s",
+     "Caymont",
+     "Crusader walled town",
+     "A rampart, a gate and a fort with corner towers. The biggest town here since the Iron Age.",
+     1,
+     32.66417,
+     35.10175
+    ],
+    [
+     "1191",
+     "Caymont",
+     "In ruins",
+     "Saladin camps here. The Frankish castle is already a ruin.",
+     0,
+     32.66417,
+     35.10175
+    ],
+    [
+     "1700s",
+     "Yokneam",
+     "Ottoman fortress, maybe",
+     "Records say Daher al-Umar built a fortress here. The excavator doubts it. A French map of 1799 shows a castle.",
+     1,
+     32.66417,
+     35.10175
+    ]
+   ]
+  },
+  {
+   "id": "yarkon",
+   "name": "The Yarkon gap",
+   "why": "The Yarkon springs block the plain. Travellers and armies have to squeeze between the springs and the hills.",
+   "cam": [
+    34.58,
+    32.0,
+    21
+   ],
+   "look": [
+    34.97,
+    32.1
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Antipatris",
+    "https://en.wikipedia.org/wiki/Majdal_Yaba",
+    "https://en.wikipedia.org/wiki/Migdal_Afek"
+   ],
+   "steps": [
+    [
+     "Bronze Age",
+     "Aphek",
+     "Walled city",
+     "Walls up to 3.5 meters thick by the springs. An Egyptian governor lives here.",
+     1,
+     32.105,
+     34.930417
+    ],
+    [
+     "1st c. BC",
+     "Antipatris",
+     "Herod builds a city",
+     "King Herod builds Antipatris on the old mound.",
+     1,
+     32.105,
+     34.930417
+    ],
+    [
+     "67 AD",
+     "Migdal Aphek",
+     "Destroyed",
+     "Rome destroys the walled Jewish town on the hill across the gap.",
+     0,
+     32.0808,
+     34.9569
+    ],
+    [
+     "1152",
+     "Mirabel",
+     "Crusader castle",
+     "The castle of Mirabel goes up on the ruins of Migdal Aphek.",
+     1,
+     32.0808,
+     34.9569
+    ],
+    [
+     "1191",
+     "Mirabel",
+     "Walls pulled down",
+     "Saladin raids from the castle, loses at Arsuf and orders the walls dismantled.",
+     0,
+     32.0808,
+     34.9569
+    ],
+    [
+     "1266",
+     "Majdal Yaba",
+     "Guarded again",
+     "Sultan Baybars sends men to protect the castle.",
+     1,
+     32.0808,
+     34.9569
+    ],
+    [
+     "Late 1200s",
+     "Majdal Yaba",
+     "Abandoned",
+     "The castle is left empty.",
+     0,
+     32.0808,
+     34.9569
+    ],
+    [
+     "1573",
+     "Binar Bashi",
+     "Ottoman fort at the springs",
+     "Built to guard the Cairo to Damascus road, with 100 horsemen and 30 foot soldiers.",
+     1,
+     32.105,
+     34.930417
+    ],
+    [
+     "1850s",
+     "Majdal Yaba",
+     "Fortress of the sheikhs",
+     "The Rayyan family rebuild the hilltop fortress as their palace.",
+     1,
+     32.0808,
+     34.9569
+    ],
+    [
+     "1948",
+     "Majdal Yaba",
+     "The Iraqi army digs in",
+     "The Alexandroni Brigade takes the hill on 12 July.",
+     1,
+     32.0808,
+     34.9569
+    ]
+   ]
+  },
+  {
+   "id": "jerusalem",
+   "name": "The road to Jerusalem",
+   "why": "The hill above the road from the coast up to Jerusalem. Whoever holds it can shut the road.",
+   "cam": [
+    34.62,
+    31.72,
+    26
+   ],
+   "look": [
+    35.08,
+    31.84
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Latrun",
+    "https://en.wikipedia.org/wiki/Emmaus_Nicopolis"
+   ],
+   "steps": [
+    [
+     "166 BC",
+     "Emmaus",
+     "A Greek army camp",
+     "The Seleucid army camps at Emmaus. Judas Maccabeus beats it. Their general later walls the town.",
+     1,
+     31.83917,
+     34.98944
+    ],
+    [
+     "4 BC",
+     "Emmaus",
+     "Burned",
+     "The Roman governor Varus orders the town burnt.",
+     0,
+     31.83917,
+     34.98944
+    ],
+    [
+     "68 AD",
+     "Emmaus",
+     "Roman legion camp",
+     "The Fifth Legion sits at Emmaus before the siege of Jerusalem.",
+     1,
+     31.83917,
+     34.98944
+    ],
+    [
+     "132",
+     "Emmaus",
+     "Rebel fortress",
+     "Bar Kokhba rebels rebuild the fortress for a short time.",
+     1,
+     31.83917,
+     34.98944
+    ],
+    [
+     "639",
+     "Emmaus",
+     "Camp of the Arab army",
+     "The main camp of the conquest. A plague breaks out and the town fades.",
+     1,
+     31.83917,
+     34.98944
+    ],
+    [
+     "1130s",
+     "Latrun",
+     "Crusader castle",
+     "A castle on the hill next door, handed to the Templars.",
+     1,
+     31.83194,
+     34.98139
+    ],
+    [
+     "about 1940",
+     "Latrun",
+     "British police fort",
+     "Built for its position above the Tel Aviv to Jerusalem road.",
+     1,
+     31.83194,
+     34.98139
+    ],
+    [
+     "1948",
+     "Latrun",
+     "The road is shut",
+     "The Arab Legion holds the fort and shells the road. Two Israeli attacks fail, and a bypass is cut through the hills.",
+     1,
+     31.83194,
+     34.98139
+    ]
+   ]
+  },
+  {
+   "id": "tyre",
+   "name": "The Ladder of Tyre",
+   "why": "The cape where the coast road north has to climb the rock. Caravans and armies between Lebanon and Egypt came this way.",
+   "cam": [
+    34.84,
+    32.9,
+    17
+   ],
+   "look": [
+    35.1,
+    33.06
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Achziv",
+    "https://en.wikipedia.org/wiki/Rosh_HaNikra_grottoes",
+    "https://en.wikipedia.org/wiki/Ladder_of_Tyre"
+   ],
+   "steps": [
+    [
+     "Bronze Age",
+     "Achziv",
+     "Port city with ramparts",
+     "Ramparts 4.5 meters high. A ditch joins two streams and turns the town into an island.",
+     1,
+     33.04778,
+     35.10222
+    ],
+    [
+     "Late Bronze",
+     "Achziv",
+     "Destroyed",
+     "The ramparts are not enough. The town is destroyed.",
+     0,
+     33.04778,
+     35.10222
+    ],
+    [
+     "900s BC",
+     "Achziv",
+     "Walled again",
+     "A walled Phoenician town.",
+     1,
+     33.04778,
+     35.10222
+    ],
+    [
+     "701 BC",
+     "Achziv",
+     "Assyria takes it",
+     "Sennacherib conquers the town.",
+     1,
+     33.04778,
+     35.10222
+    ],
+    [
+     "1100s",
+     "Casal Imbert",
+     "Crusader castle",
+     "A castle guards the new Frankish village on the old mound.",
+     1,
+     33.04778,
+     35.10222
+    ],
+    [
+     "Mamluk era",
+     "az-Zeeb",
+     "Castle taken apart",
+     "The castle is destroyed and its stones go into the houses of the village.",
+     0,
+     33.04778,
+     35.10222
+    ],
+    [
+     "1942",
+     "Rosh HaNikra",
+     "Army railway through the cape",
+     "The British army blasts rail tunnels through the rock to reach Beirut.",
+     1,
+     33.0931,
+     35.1048
+    ],
+    [
+     "1948",
+     "Rosh HaNikra",
+     "Bridge blown",
+     "The Palmach blows the rail bridge. The tunnels are sealed for good.",
+     0,
+     33.0931,
+     35.1048
+    ]
+   ]
+  },
+  {
+   "id": "carmel",
+   "name": "The Carmel coast",
+   "why": "Near Atlit the coast road squeezes through a narrow passage cut in the rock.",
+   "cam": [
+    34.6,
+    32.56,
+    17
+   ],
+   "look": [
+    34.96,
+    32.67
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Tel_Dor",
+    "https://en.wikipedia.org/wiki/Atlit_fortress",
+    "https://en.wikipedia.org/wiki/Le_Destroit",
+    "https://en.wikipedia.org/wiki/Tantura"
+   ],
+   "steps": [
+    [
+     "400s BC",
+     "Dor",
+     "Fortified port",
+     "Walls from the Persian period. Athens grabs the town for a naval base.",
+     1,
+     32.6175,
+     34.9175
+    ],
+    [
+     "219 BC",
+     "Dor",
+     "Holds out",
+     "Dor withstands the army of Antiochus III. It is besieged again in 138 BC.",
+     1,
+     32.6175,
+     34.9175
+    ],
+    [
+     "1100s",
+     "Le Destroit",
+     "Templar tower",
+     "A tower on the ridge above the rock-cut pass, to protect travellers from robbers.",
+     1,
+     32.705,
+     34.934
+    ],
+    [
+     "1218",
+     "Chateau Pelerin",
+     "Templar sea castle",
+     "A huge castle on the headland, never taken by siege. The old tower is dismantled.",
+     1,
+     32.705,
+     34.934
+    ],
+    [
+     "1291",
+     "Atlit",
+     "Emptied",
+     "The castle is evacuated. The Mamluks leave it standing.",
+     0,
+     32.705,
+     34.934
+    ],
+    [
+     "1799",
+     "Tantura",
+     "Napoleon's depot",
+     "The French keep a garrison and a supply depot at the anchorage.",
+     1,
+     32.60944,
+     34.91778
+    ],
+    [
+     "1837",
+     "Atlit",
+     "Earthquake",
+     "The Galilee earthquake wrecks the castle.",
+     0,
+     32.705,
+     34.934
+    ],
+    [
+     "about 1940",
+     "Atlit",
+     "British police fort",
+     "One of the police forts the British built across the country.",
+     1,
+     32.705,
+     34.934
+    ],
+    [
+     "1948",
+     "Tantura",
+     "Taken",
+     "The Alexandroni Brigade takes Tantura on the night of 22 May.",
+     1,
+     32.60944,
+     34.91778
+    ],
+    [
+     "Today",
+     "Atlit",
+     "Navy base",
+     "The castle sits inside a navy commando base, closed to visitors.",
+     1,
+     32.705,
+     34.934
+    ]
+   ]
+  },
+  {
+   "id": "beitshean",
+   "name": "Beit She'an",
+   "why": "Where the Jezreel Valley meets the Jordan Valley. It controls the way from across the Jordan to the coast.",
+   "cam": [
+    35.22,
+    32.4,
+    19
+   ],
+   "look": [
+    35.5,
+    32.51
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Beit_She%27an",
+    "https://en.wikipedia.org/wiki/Tegart_fort"
+   ],
+   "steps": [
+    [
+     "1400s BC",
+     "Beth Shean",
+     "Egyptian garrison town",
+     "Egypt rules from here for about 300 years.",
+     1,
+     32.504,
+     35.503
+    ],
+    [
+     "1150 BC",
+     "Beth Shean",
+     "Burned",
+     "The Egyptian town is destroyed by fire.",
+     0,
+     32.504,
+     35.503
+    ],
+    [
+     "Iron Age",
+     "Beth Shean",
+     "Fortified city",
+     "A walled city of the kingdom of Israel.",
+     1,
+     32.504,
+     35.503
+    ],
+    [
+     "732 BC",
+     "Beth Shean",
+     "Burned again",
+     "Assyria conquers and burns it.",
+     0,
+     32.504,
+     35.503
+    ],
+    [
+     "400s",
+     "Scythopolis",
+     "A wall around the city",
+     "A provincial capital, with a wall around the whole city.",
+     1,
+     32.504,
+     35.503
+    ],
+    [
+     "749",
+     "Baysan",
+     "Earthquake",
+     "An earthquake flattens the city.",
+     0,
+     32.504,
+     35.503
+    ],
+    [
+     "1100s",
+     "Bessan",
+     "Crusader fortress",
+     "A small moated fortress.",
+     1,
+     32.504,
+     35.503
+    ],
+    [
+     "1183",
+     "Baysan",
+     "Destroyed",
+     "Saladin destroys the fortress.",
+     0,
+     32.504,
+     35.503
+    ],
+    [
+     "Mamluk era",
+     "Baysan",
+     "Post station",
+     "A relay station on the post road between Damascus and Cairo.",
+     1,
+     32.504,
+     35.503
+    ],
+    [
+     "about 1940",
+     "Beisan",
+     "British police fort",
+     "One of the police forts the British built across the country.",
+     1,
+     32.504,
+     35.503
+    ],
+    [
+     "1948",
+     "Beisan",
+     "Taken",
+     "Jewish forces take the town three days before the British leave.",
+     1,
+     32.504,
+     35.503
+    ]
+   ]
+  },
+  {
+   "id": "bridge",
+   "name": "Jacob's Daughters Bridge",
+   "why": "The ford of the upper Jordan, on the road from Safed to Damascus.",
+   "cam": [
+    35.34,
+    32.83,
+    23
+   ],
+   "look": [
+    35.63,
+    33.01
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Daughters_of_Jacob_Bridge",
+    "https://en.wikipedia.org/wiki/Chastellet",
+    "https://en.wikipedia.org/wiki/Mishmar_HaYarden_(moshava)"
+   ],
+   "steps": [
+    [
+     "1178",
+     "Chastellet",
+     "Templar castle at the ford",
+     "King Baldwin IV and the Templars start a castle right on the crossing.",
+     1,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1179",
+     "Chastellet",
+     "Stormed and razed",
+     "Saladin takes the unfinished castle in five days and tears it down.",
+     0,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1200s",
+     "The bridge",
+     "Mamluk stone bridge",
+     "The Mamluks build a stone bridge over the ford.",
+     1,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1400s",
+     "The bridge",
+     "A khan",
+     "A merchant builds a caravan inn by the bridge.",
+     1,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1555",
+     "The bridge",
+     "Ottoman toll post",
+     "A toll post, and later post horses kept ready.",
+     1,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1799",
+     "The bridge",
+     "Held for Napoleon",
+     "General Murat is sent to hold the bridge.",
+     1,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1918",
+     "The bridge",
+     "Blown up",
+     "The retreating Ottoman army destroys the middle arch.",
+     0,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1934",
+     "The bridge",
+     "A new bridge",
+     "The old bridge is pulled down. A new one goes up 400 meters south.",
+     1,
+     33.01421,
+     35.62856
+    ],
+    [
+     "1948",
+     "Mishmar HaYarden",
+     "The Syrian army attacks",
+     "The Syrian army takes the village just west of the bridge on 10 June.",
+     1,
+     33.01421,
+     35.62856
+    ]
+   ]
+  }
+ ]
+}
