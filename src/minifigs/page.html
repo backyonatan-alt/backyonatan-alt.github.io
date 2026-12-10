@@ -197,6 +197,7 @@ dialog{border:3px solid var(--ink);border-radius:10px}
   <p>{{sw2}}</p>
   <div class="swaps" id="swaps"></div>
   <p id="sw3"></p>
+  <p id="sw4"></p>
   <p>{{wb1}}</p>
   <figure class="shot"><img loading="lazy" src="{{imgp}}bench.jpg" alt="{{wb_alt1}}"><img loading="lazy" src="{{imgp}}todo.jpg" alt="{{wb_alt2}}"></figure>
   <p>{{wb2}}</p>
@@ -244,18 +245,23 @@ const IMG='{{imgp}}';
 const HE=document.documentElement.lang==='he';
 const TF=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const $=id=>document.getElementById(id);
-const F=D.figs.map(f=>({p:f[0],th:f[1],c0:f[2],b0:f[3],c1:f[4],b1:f[5],cf:f[6]}));
-const fig=w=>F.filter(f=>'RM'.includes(f['c'+w]));
+const F=D.figs.map(f=>({p:f[0],th:f[1],c0:f[2],b0:f[3],c1:f[4],b1:f[5],cf:f[6],bt:f[7]}));
+const fig=w=>F.filter(f=>'RM'.includes(f['c'+w])&&(w===1||f.bt===1));
+const IN=f=>f.bt===1||(W===1&&D.b2img);
+const NEW=F.filter(f=>f.bt===2), NEWF=NEW.filter(f=>'RM'.includes(f.c1));
 const N0=fig(0).length, R0=fig(0).filter(f=>f.c0==='R').length, M0=N0-R0;
 const N1=fig(1).length, R1=fig(1).filter(f=>f.c1==='R').length;
 const B0=fig(0).filter(f=>f.b0).length, B1=fig(1).filter(f=>f.b1).length;
+const RS=fig(1).filter(f=>f.bt===1&&f.c1==='R').length;
 const HIGH=F.filter(f=>f.cf==='High').length;
-$('dek').textContent=TF(L_.dek,F.length);
-$('b3').textContent=TF(L_.b3,F.length);
+const F1=F.filter(f=>f.bt===1).length;
+$('dek').textContent=TF(L_.dek,F1);
+$('b3').textContent=TF(L_.b3,F1);
 $('sw1').textContent=TF(L_.sw1,N0,M0,R0);
-$('sw3').textContent=TF(L_.sw3,R0,R1);
+$('sw3').textContent=TF(L_.sw3,R0,RS);
+$('sw4').textContent=TF(L_.sw4,NEW.length,NEWF.length,NEWF.filter(f=>f.c1==='R').length,NEWF.filter(f=>f.b1).length,N1,R1);
 $('hr1').textContent=TF(L_.hr1,B0,N0);
-$('h_shoot').textContent=TF(L_.h_shoot,F.length);
+$('h_shoot').textContent=TF(L_.h_shoot,F1);
 $('pileImg').src=IMG+'pile.jpg';
 document.querySelectorAll('.step').forEach((e,i)=>e.style.setProperty('--c',['var(--hi)','var(--blue)','var(--green)','#f2a900','var(--hi)','var(--blue)','var(--green)'][i%7]));
 $('c1').textContent=TF(L_.c1,HIGH,F.length);
@@ -273,15 +279,15 @@ F.forEach((f,i)=>{f.i=i;f.rx=(rnd()+rnd())/2;f.ry=(rnd()+rnd())/2;f.rr=(rnd()-.5
 const labs=[0,1,2].map(()=>{const d=document.createElement('div');d.className='glab';bin.appendChild(d);return d;});
 function layout(){
   const cw=bin.clientWidth, s0=cw<700?46:64, g=4, cols=Math.max(4,Math.floor((cw+g)/(s0+g))), s=(cw-(cols-1)*g)/cols, LH=26;
-  const w=W==='h'?0:W, groups=W==='h'?[F.slice(),[],[]]:[[],[],[]];
-  if(W!=='h')F.forEach(f=>groups[RK[f['c'+w]]].push(f));
+  const w=W==='h'?0:W, groups=W==='h'?[F.filter(IN),[],[]]:[[],[],[]];
+  if(W!=='h')F.filter(IN).forEach(f=>groups[RK[f['c'+w]]].push(f));
   let y=0;const pos=new Map();
   groups.forEach((gr,k)=>{if(!gr.length)return;labs[k].style.transform=`translate(0,${y}px)`;labs[k].innerHTML=`<b>${gr.length}</b> ${k===0?L_.g_ready:k===1?L_.g_mixed:L_.g_loose}`;if(W!=='h')y+=LH;
     gr.forEach((f,j)=>{pos.set(f,[ (j%cols)*(s+g), y+Math.floor(j/cols)*(s+g)]);});
     y+=Math.ceil(gr.length/cols)*(s+g)+14;});
   const H=y;bin.style.height=H+'px';
   const ps=Math.round(s*1.15);
-  F.forEach(f=>{const e=f.el;
+  F.forEach(f=>{const e=f.el;e.style.display=IN(f)?'':'none';if(!IN(f))return;
     if(W==='p'){e.style.width=e.style.height=ps+'px';e.style.transform=`translate(${(HE?-1:1)*0+f.rx*(cw-ps)}px,${f.ry*(H-ps)}px) rotate(${f.rr}deg)`;e.style.zIndex=Math.floor(f.ry*100);}
     else{const [x,yy]=pos.get(f);e.style.width=e.style.height=s+'px';e.style.transform=`translate(${HE?cw-s-x:x}px,${yy}px) rotate(0deg)`;e.style.zIndex=1;}
   });
@@ -292,10 +298,10 @@ function draw(){
   pills($('when'),[['h',L_.w_hunt],[0,L_.w0],[1,L_.w1]],W,k=>{W=k;if(k==='h')FL='all';draw();});
   $('filt').style.display=W==='h'?'none':'flex';
   pills($('filt'),[['all',L_.f_all],['ready',L_.f_ready],['mixed',L_.f_mixed],['bald',L_.f_bald],['loose',L_.f_loose]],FL,k=>{FL=k;draw();});
-  let n=0;F.forEach(f=>{const on=W==='h'||tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
-  const nf=W===1?N1:N0;
-  if(W==='h')huntStatus();else $('count').innerHTML=(FL==='all')?`${F.length}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
-  $('binTitle').innerHTML=W==='h'?L_.hunt_title:TF(L_.bin_title,`<span class="n">${W===1?R1:R0}</span>`,W===1?N1:N0);
+  let n=0;F.filter(IN).forEach(f=>{const on=W==='h'||tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
+  const G=F.filter(IN).filter(f=>'RM'.includes(f['c'+(W==='h'?0:W)])), nf=G.length, nr=G.filter(f=>f['c'+(W==='h'?0:W)]==='R').length, na=F.filter(IN).length;
+  if(W==='h')huntStatus();else $('count').innerHTML=(FL==='all')?`${na}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
+  $('binTitle').innerHTML=W==='h'?L_.hunt_title:TF(L_.bin_title,`<span class="n">${nr}</span>`,nf);
   layout();
 }
 function price(f){const q=PR[f.p];return q?`$${q.low}-${q.high}`:('LS'.includes(f.c0)?L_.h_loose:L_.h_common);}

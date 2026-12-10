@@ -1,6 +1,6 @@
 {
  "en": {
-  "title": "I Used Claude to Turn a Pile of LEGO Into a $310 Price Tag",
+  "title": "I Used Claude to Turn a Pile of LEGO Into a $325 Price Tag",
   "kicker": "A PILE OF LEGO, CLAUDE AND A PRICE TAG",
   "draft": "draft",
   "back": "← All stories",
@@ -9,7 +9,7 @@
   "bin_note": "Every tile is a real photo, shot from above on the table. Tap one to see it bigger.",
   "bin_title": "Only {0} of {1} figures were built from parts that belong together",
   "w0": "As photographed",
-  "w1": "After the swaps",
+  "w1": "Now",
   "f_all": "All photos",
   "f_ready": "Really themselves",
   "f_mixed": "Mixed parts",
@@ -131,12 +131,13 @@
   "h_shown": "There he is: Count Dooku, worth $25 to $45. The other figures with a price are marked too.",
   "h_common": "$1-2.50",
   "h_loose": "loose part",
-  "mid": "The $310 in the title is the middle of that range, for the whole bin sold piece by piece.",
+  "mid": "The $325 in the title is about the middle of that range, for the whole bin sold piece by piece.",
   "b_src": "This bin is not from one childhood. It grew over years, from many places: donations, and friends and families who passed on their kids' old LEGO. Every figure in it was played with, some for many years. The oldest ones I could date, two Slytherin sweaters, come from a 2010 set.",
-  "m_h2": "What the photos got wrong"
+  "m_h2": "What the photos got wrong",
+  "sw4": "Two days later I dug through the bin again and found {0} more things: {1} figures, a mini-doll and a loose torso. {2} of the figures were whole, with their own parts, and {3} had nothing on their heads. The bin is now {4} figures, and {5} of them are really themselves."
  },
  "he": {
-  "title": "בעזרת Claude הפכתי ערימת לגו לתג מחיר של 920 שקל",
+  "title": "בעזרת Claude הפכתי ערימת לגו לתג מחיר של 960 שקל",
   "kicker": "ערימת לגו, Claude ותג מחיר",
   "draft": "טיוטה",
   "back": "→ כל הסיפורים",
@@ -145,7 +146,7 @@
   "bin_note": "כל ריבוע הוא תמונה אמיתית, מלמעלה, על השולחן. אפשר להקיש על אחת כדי להגדיל.",
   "bin_title": "רק {0} מתוך {1} דמויות היו בנויות מחלקים ששייכים זה לזה",
   "w0": "כפי שצולמו",
-  "w1": "אחרי ההחלפות",
+  "w1": "עכשיו",
   "f_all": "כל התמונות",
   "f_ready": "באמת עצמן",
   "f_mixed": "חלקים מעורבבים",
@@ -267,8 +268,9 @@
   "h_shown": "הנה הוא: הרוזן דוקו, שווה 25 עד 45 דולר. גם שאר הדמויות שיש להן מחיר מסומנות.",
   "h_common": "$1-2.50",
   "h_loose": "חלק בודד",
-  "mid": "920 השקלים בכותרת הם אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026.",
+  "mid": "960 השקלים בכותרת הם בערך אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026.",
   "b_src": "הארגז הזה לא הגיע מילדות אחת. הוא נאסף במשך שנים, מהרבה מקורות: תרומות, וחברים ומשפחות שהעבירו הלאה את הלגו הישן של הילדים שלהם. בכל דמות בו שיחקו, בחלק מהן במשך שנים. הוותיקות ביותר שהצלחתי לתארך, שני סוודרים של סלית׳רין, הן מסט של 2010.",
-  "m_h2": "במה התמונות טעו"
+  "m_h2": "במה התמונות טעו",
+  "sw4": "יומיים אחר כך חפרתי שוב בארגז ומצאתי עוד {0} דברים: {1} דמויות, בובת מיני וגוף בודד. {2} מהדמויות היו שלמות, עם החלקים שלהן, ול־{3} לא היה כלום על הראש. עכשיו יש בארגז {4} דמויות, ו־{5} מהן הן באמת עצמן."
  }
 }
