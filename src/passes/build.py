@@ -20,7 +20,7 @@ for lang in ('he', 'en'):
             for s, t in zip(p['steps'], h['steps']): s[:4] = t[:4]
     for p in tour: assert sum(s[7] for s in p['steps']) == 5, p['id']
     html = rd('page.html')
-    for tag, v in (('/*TOUR*/null', json.dumps(tour, ensure_ascii=False, separators=(',', ':'))), ('/*DATA*/null', rd('data.json'))):
+    for tag, v in (('/*TOUR*/null', json.dumps(tour, ensure_ascii=False, separators=(',', ':'))), ('/*DATA*/null', rd('data.json')), ('/*LOC*/null', rd('locator.json'))):
         assert html.count(tag) == 1, tag; html = html.replace(tag, v)
     html = html.replace('{{home}}', '/he/' if lang == 'he' else '/')
     if SITE:
