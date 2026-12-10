@@ -16,7 +16,7 @@ im.save(os.path.join(D, 'assets', 'tex.jpg'), quality=84, optimize=True, progres
 r5 = lambda l: [round(x, 4) for x in l]
 out = dict(dem=dict(w=w // 2, h=h // 2, la0=m['la0'], la1=m['la1'], lo0=m['lo0'], lo1=m['lo1']),
            roads=[[r[0], r[1], r[2], r5(r[3])] for r in J('roads.json')],
-           today=[dict(name=q['name'], ll=r5(q['ll'])) for q in J('roads_today.json')],
+           today=[dict(name=q['name'], ll=r5(q['ll']), **{'pass': q['pass']}) for q in J('roads_today.json')],
            streams=[[s[1], r5(s[2])] for s in J('streams.json') if s[1] >= 120],
            cities=[dict(c, he=c['he'].replace("'", '׳')) for c in J('cities.json')], places=J('sites.json')['places'])
 json.dump(out, open(os.path.join(D, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
