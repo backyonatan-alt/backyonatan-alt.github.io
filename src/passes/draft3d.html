@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Passes 3D draft</title>
+<style>html,body{margin:0;background:#e9eeee;overflow:hidden;font-family:Heebo,Arial,sans-serif}
+#lab{position:absolute;inset:0;pointer-events:none}
+.s{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:15px;font-weight:800;color:#1c1410;padding-bottom:26px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+.s i{bottom:0;position:absolute;left:50%;bottom:0;width:2px;height:24px;margin-left:-1px;background:#fff}
+.s b{position:absolute;left:50%;bottom:-5px;width:13px;height:13px;margin-left:-6.5px;bottom:-6px;border-radius:50%;background:#e0261b;border:2px solid #fff;box-sizing:border-box}
+.s small{display:block;font-weight:600;font-size:11.5px;color:#3a2d25;text-align:center}
+.p{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:#fff;font-style:italic;text-shadow:0 0 3px #1c2a2a,0 0 3px #1c2a2a,0 0 5px #1c2a2a;white-space:nowrap}
+#t{position:absolute;left:28px;top:18px;background:rgba(255,255,255,.82);padding:10px 16px;border-radius:6px;font-size:26px;font-weight:800;color:#222}#t small{display:block;font-size:14px;font-weight:400;color:#666;margin-top:4px}
+</style>
+<div id="t"></div><div id="lab"></div>
+<script src="three.min.js"></script>
+<script>
+// Draft viewer. Open through a local server from a folder holding dem.bin, dem.json, tex.png, sites.json, three.min.js (r128).
+// ?view=all|carmel|yarkon|east
+const Q=new URLSearchParams(location.search),VIEW=Q.get('view')||'all',EX=+(Q.get('ex')||5);
+const VIEWS={
+ all:{t:'The passes, seen from the sea',cam:[34.05,32.25,95],look:[35.25,32.3,0],fov:36},
+ carmel:{t:'Carmel: two ways through',cam:[34.55,32.36,34],look:[35.14,32.62,0],fov:36},
+ jez:{t:'Carmel from the Jezreel Valley side',cam:[35.52,32.86,30],look:[35.08,32.6,0],fov:36},
+ yarkon:{t:'The Yarkon gap',cam:[34.56,32.0,22],look:[34.97,32.1,0],fov:34},
+ latrun:{t:'The road up to Jerusalem',cam:[34.62,31.72,26],look:[35.08,31.84,0],fov:36},
+ top:{t:'',cam:[35.1,31.5,150],look:[35.1,32.35,0],fov:40}};
+(async()=>{
+const m=await (await fetch('dem.json')).json(),buf=new Uint16Array(await (await fetch('dem.bin')).arrayBuffer()),S=await (await fetch('sites.json')).json();
+const KX=111.32*Math.cos(32.3*Math.PI/180),KY=110.9,LOC=(m.lo0+m.lo1)/2,LAC=(m.la0+m.la1)/2;
+const X=lo=>(lo-LOC)*KX,Zc=la=>-(la-LAC)*KY;            // km, north = -z
+const elev=(la,lo)=>{const j=Math.round((lo-m.lo0)/(m.lo1-m.lo0)*(m.w-1)),i=Math.round((m.la1-la)/(m.la1-m.la0)*(m.h-1));return (buf[i*m.w+j]-1000)/1000*EX};
+const W=innerWidth,H=innerHeight,r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(+(Q.get('dpr')||1));r.setClearColor(0xe9eeee);document.body.appendChild(r.domElement);
+const sc=new THREE.Scene(),g=new THREE.PlaneGeometry((m.lo1-m.lo0)*KX,(m.la1-m.la0)*KY,m.w-1,m.h-1);g.rotateX(-Math.PI/2);
+const pos=g.attributes.position;for(let i=0;i<pos.count;i++)pos.setY(i,(buf[i]-1000)/1000*EX);
+const tex=await new Promise(res=>new THREE.TextureLoader().load('tex.png',res));tex.anisotropy=16;
+sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex})));
+const v=VIEWS[VIEW],cam=new THREE.PerspectiveCamera(v.fov,W/H,1,2000);
+cam.position.set(X(v.cam[0]),v.cam[2],Zc(v.cam[1]));cam.lookAt(X(v.look[0]),v.look[2],Zc(v.look[1]));
+r.render(sc,cam);
+const L=document.getElementById('lab');document.getElementById('t').innerHTML=v.t+'<small>Draft. Heights stretched x'+EX+'. White lines: Roman roads (Itiner-e), dashed where the route is conjectured. Blue: streams.</small>';
+const put=(o,cls,html)=>{const p=new THREE.Vector3(X(o.lo),elev(o.la,o.lo),Zc(o.la)).project(cam);if(p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1)return;
+ const d=document.createElement('div');d.className=cls;d.innerHTML=html;d.style.left=(p.x+1)/2*W+'px';d.style.top=(1-p.y)/2*H+'px';L.appendChild(d)};
+if(Q.get('labels')!=='0'){S.places.forEach(o=>put(o,'p',o.n));S.sites.forEach(o=>put(o,'s',o.n+'<small>'+o.p+'</small><i></i><b></b>'))}
+document.title='ready';
+})();
+</script>
