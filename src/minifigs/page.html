@@ -221,6 +221,7 @@ dialog{border:3px solid var(--ink);border-radius:10px}
   <div class="tot" id="tot"></div>
   <p class="note">{{mid}}</p>
   <p id="v2"></p>
+  <p id="v3"></p>
 
 
 
@@ -340,7 +341,7 @@ $('waf').innerHTML=[0,1].map(w=>{const g=fig(w).slice().sort((a,b)=>b['b'+w]-a['
     return `<div class="vr${best?' best':''}"><span class="rk">${i+1}</span><span class="vp">${imgs}</span><span class="vt"><b>${L_.items[q.key]}</b><span class="vb"><i style="inset-inline-start:${q.low/mx*100}%;width:${(q.high-q.low)/mx*100}%"></i></span></span><span class="vn">$${q.low}-${q.high}</span></div>`;}).join('');
   const lo=D.prices.reduce((a,p)=>a+p.low,0), hi=D.prices.reduce((a,p)=>a+p.high,0);
   $('tot').innerHTML=`<div><b>$${lo} - $${hi}</b><span>${L_.t_piece}</span></div><div><b>$${Math.round(lo*.6)} - $${Math.round(hi*.6)}</b><span>${L_.t_lot}</span></div>`;
-  $('v2').textContent=L_.v2;
+  $('v2').textContent=L_.v2;$('v3').textContent=L_.v3;
 })();
 </script>
 </body>
