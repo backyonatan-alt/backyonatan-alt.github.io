@@ -8,8 +8,8 @@ for(const [name,file,w,h,mobile] of [['he-desktop','draft.html',1440,900,0],['en
  const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:!!mobile,hasTouch:!!mobile});
  p.on('pageerror',e=>console.log(name,'ERR',e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts|favicon|more\.js/.test(m.text()))console.log(name,'console',m.text())});
  await p.route('**/three.min.js',r=>r.fulfill({path:THREE_,contentType:'application/javascript'}));
- await p.goto(`http://localhost:${s.address().port}/${file}?still`);await p.waitForSelector('html[data-ready]',{timeout:120000});
- for(const [i,u] of (process.env.SHOTS||'0:4,3:7,7:1').split(',').map(x=>x.split(':').map(Number))){await p.evaluate(([i,u])=>window.passesGo(i,u),[i,u]);await p.waitForTimeout(300);await p.screenshot({path:`${out}/${name}-${i}.png`})}
+ await p.goto(`http://localhost:${s.address().port}/${file}?still${process.env.LOOK?'#'+process.env.LOOK:''}`);await p.waitForSelector('html[data-ready]',{timeout:120000});
+ for(const [i,u] of (process.env.SHOTS||'0:4,3:7,7:1').split(',').map(x=>x.split(':').map(Number))){await p.evaluate(([i,u])=>window.passesGo(i,u),[i,u]);await p.waitForTimeout(300);await p.screenshot({path:`${out}/${process.env.LOOK||'base'}-${name}-${i}.png`})}
  const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);console.log(name,'sideways overflow px:',ov);
- await p.screenshot({path:`${out}/${name}-full.png`,fullPage:true});await p.close()}
+ await p.screenshot({path:`${out}/${process.env.LOOK||'base'}-${name}-full.png`,fullPage:true});await p.close()}
 await b.close();s.close()})()
