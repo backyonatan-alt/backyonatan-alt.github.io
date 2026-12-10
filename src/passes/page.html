@@ -106,6 +106,19 @@ main h3{font:700 21px/1.25 var(--hd);margin:0 0 4px}
 .key i{flex:none;width:34px;height:5px;border-radius:3px;transform:translateY(-4px)}
 .key .k1{background:var(--red)}.key .k2{background:#e0a81a}.key .k3{background:repeating-linear-gradient(90deg,#e0a81a 0 8px,transparent 8px 13px)}.key .k4{background:#fff;box-shadow:0 0 0 1.5px #55504a}
 .key .k5{width:10px;height:22px;margin-inline:12px;border-radius:2px;background:linear-gradient(#ffe9b0,#ffbe5a);transform:translateY(5px)}
+#flat{position:relative;width:100%;margin:18px 0 6px;border-radius:6px;overflow:hidden;background:#1d2a3a;direction:ltr}
+#flat img,#flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#flat path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#flat .rm{stroke:#ffcf3f;stroke-width:2.4;opacity:.85}#flat .rm.j{stroke-dasharray:6 5;stroke-width:2}
+#flat .tdc{stroke:#2a2622;stroke-width:5}#flat .td{stroke:#fff;stroke-width:2.6}
+#flat .psc{stroke:#fff;stroke-width:9}#flat .ps{stroke:#e8472b;stroke-width:5.5}
+#flat .site{fill:#fff;stroke:#1d2126;stroke-width:2}#flat .city{fill:#1d2126;stroke:#fff;stroke-width:1.5}#flat .pt{fill:#e8472b;stroke:#fff;stroke-width:3}
+.fl{position:absolute;white-space:nowrap;line-height:1.1}
+.fl.e{transform:translate(9px,-50%)}.fl.w{transform:translate(calc(-100% - 9px),-50%)}.fl.s{transform:translate(-50%,9px)}.fl.n{transform:translate(-50%,calc(-100% - 9px))}
+.fc{font-size:12.5px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.8)}
+.fp{font:inherit;font-size:13px;font-weight:800;color:#fff;background:#e8472b;border:1.5px solid #fff;border-radius:999px;padding:3px 9px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.key .kd{width:11px;height:11px;margin-inline:11.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #1d2126;transform:none}
+@media(max-width:560px){.fc{font-size:10.5px}.fp{font-size:10.5px;padding:2px 6px;border-width:1px}}
 .pass{border-top:1px solid #dcd8cf;padding:22px 0 6px}
 .pass p{margin:4px 0 10px}
 .pass button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:999px;padding:7px 15px;cursor:pointer}
@@ -133,9 +146,13 @@ footer{max-width:720px;margin:0 auto;padding:10px 22px 60px;font-size:14px;color
  </div>
 </section>
 <main>
- <div class="brief"><p>{{hook}}</p><p>{{p1}}</p><p>{{p2}}</p><p>{{p3}}</p></div>
+ <div class="brief"><p>{{hook}}</p><p>{{p1}}</p><p>{{p2}}</p><p>{{p3}}</p><p>{{p4}}</p></div>
  <h2>{{h_key}}</h2>
  <ul class="key"><li><i class="k1"></i><span>{{key1}}</span></li><li><i class="k5"></i><span>{{key5}}</span></li><li><i class="k2"></i><span>{{key2}}</span></li><li><i class="k3"></i><span>{{key3}}</span></li><li><i class="k4"></i><span>{{key4}}</span></li></ul>
+ <h2>{{h_flat}}</h2>
+ <p>{{flat_intro}}</p>
+ <div id="flat"></div>
+ <ul class="key fk"><li><i class="k1"></i><span>{{fk1}}</span></li><li><i class="k4"></i><span>{{fk2}}</span></li><li><i class="k2"></i><span>{{fk3}}</span></li><li><i class="kd"></i><span>{{fk4}}</span></li></ul>
  <h2>{{h_passes}}</h2>
  <p>{{passes_intro}}</p>
  <div id="passes"></div>
@@ -148,6 +165,27 @@ footer{max-width:720px;margin:0 auto;padding:10px 22px 60px;font-size:14px;color
 const L_=/*STR*/null, TOUR=/*TOUR*/null, D=/*DATA*/null, ASSETS='{{assets}}', HE=document.documentElement.lang==='he';
 const TX=(t,...a)=>t.replace(/\{(\d)\}/g,(m,i)=>a[i]), $=s=>document.querySelector(s);
 const KEY=TOUR.map(p=>p.steps.filter(s=>s[7]));      // the five key moments per pass; the full list is in the article
+
+const KX=111.32*Math.cos(32.3*Math.PI/180),KY=110.9;
+// the pass itself: the stretch of road (tour.json mark: road names plus a hand-marked corridor) that runs through the narrow spot
+const dseg=(p,a,b)=>{const px=(p[0]-a[0])*KX,py=(p[1]-a[1])*KY,bx=(b[0]-a[0])*KX,by=(b[1]-a[1])*KY,k=Math.max(0,Math.min(1,(px*bx+py*by)/(bx*bx+by*by)));return Math.hypot(px-k*bx,py-k*by)};
+TOUR.forEach(p=>{const mk=p.mark,src=mk.kind==='T'?D.today.map(q=>q.ll):D.roads.filter(q=>q[0]===mk.kind&&mk.roads.includes(q[2])).map(q=>q[3]),runs=[];
+ for(const ll of src){let c=[];for(let i=0;i<ll.length;i+=2){let d=1e9;for(let k=0;k<mk.way.length-1;k++)d=Math.min(d,dseg([ll[i],ll[i+1]],mk.way[k],mk.way[k+1]));if(d<mk.w)c.push(ll[i],ll[i+1]);else{if(c.length>=4)runs.push(c);c=[]}}if(c.length>=4)runs.push(c)}
+ p.runs=runs;if(mk.point)p.mid=mk.point;else{const c=runs.slice().sort((a,b)=>b.length-a.length)[0];if(c){const i=(c.length>>2)*2;p.mid=[c[i],c[i+1]]}else p.mid=p.look}});
+
+// ---------- flat map of all eight passes ----------
+{const m=D.dem,box=$('#flat'),NS='http://www.w3.org/2000/svg',VW=1000,VH=Math.round(1000*(m.la1-m.la0)*KY/((m.lo1-m.lo0)*KX)),px=lo=>(lo-m.lo0)/(m.lo1-m.lo0)*VW,py=la=>(m.la1-la)/(m.la1-m.la0)*VH;
+ box.style.aspectRatio=VW+'/'+VH;const im=new Image();im.alt='';im.src=ASSETS+'tex.jpg';box.appendChild(im);
+ const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 '+VW+' '+VH);box.appendChild(sv);
+ const path=(ll,cls)=>{const e=document.createElementNS(NS,'path');let d='';for(let i=0;i<ll.length;i+=2)d+=(i?'L':'M')+px(ll[i]).toFixed(1)+' '+py(ll[i+1]).toFixed(1);e.setAttribute('d',d);e.setAttribute('class',cls);sv.appendChild(e)};
+ D.roads.filter(q=>q[0]==='M').forEach(q=>path(q[3],q[1]==='c'?'rm':'rm j'));D.today.forEach(q=>{path(q.ll,'tdc');path(q.ll,'td')});
+ TOUR.forEach(p=>p.runs.forEach(c=>{path(c,'psc');path(c,'ps')}));
+ const dot=(lo,la,cls,r)=>{const e=document.createElementNS(NS,'circle');e.setAttribute('cx',px(lo));e.setAttribute('cy',py(la));e.setAttribute('r',r);e.setAttribute('class',cls);sv.appendChild(e)};
+ const seen={};TOUR.forEach(p=>p.steps.forEach(s=>{const k=s[5].toFixed(3)+','+s[6].toFixed(3);if(!seen[k]){seen[k]=1;dot(s[6],s[5],'site',6)}}));
+ const lab=(lo,la,txt,cls,side)=>{const d=document.createElement(cls==='fp'?'button':'span');d.className='fl '+cls+' '+side;d.textContent=txt;d.style.left=px(lo)/VW*100+'%';d.style.top=py(la)/VH*100+'%';box.appendChild(d);return d};
+ D.cities.filter(c=>['Haifa','Tel Aviv','Jerusalem','Netanya','Nazareth','Tiberias','Ashdod','Nablus'].includes(c.n)).forEach(c=>{dot(c.lo,c.la,'city',4);lab(c.lo,c.la,HE?c.he:c.n,'fc','e')});
+ const SIDE={ara:'s',milek:'n',yarkon:'e',jerusalem:'s',tyre:'w',carmel:'w',beitshean:'e',bridge:'w'};
+ TOUR.forEach((p,i)=>{if(!p.runs.length)dot(p.mid[0],p.mid[1],'pt',9);lab(p.mid[0],p.mid[1],p.name,'fp',SIDE[p.id]).onclick=()=>{$('#stage').scrollIntoView({behavior:'smooth'});window.pickPass&&window.pickPass(i)}})}
 
 // ---------- article: one block per pass, with every step ----------
 {const box=$('#passes');TOUR.forEach((p,i)=>{const d=document.createElement('div');d.className='pass';d.id='pass-'+p.id;
@@ -164,7 +202,7 @@ if(!window.THREE||!document.createElement('canvas').getContext('webgl')){$('#loa
 // elevation grid: a PNG with metres + 1000 as 16 bits in red (high) and green (low)
 const buf=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=m.w;c.height=m.h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,m.w,m.h).data,o=new Uint16Array(m.w*m.h);for(let i=0;i<o.length;i++)o[i]=d[i*4]<<8|d[i*4+1];res(o)};im.onerror=rej;im.src=ASSETS+'dem.png'});
 const tex=await new Promise((res,rej)=>new THREE.TextureLoader().load(ASSETS+'tex.jpg',res,undefined,rej));
-const KX=111.32*Math.cos(32.3*Math.PI/180),KY=110.9,LOC=(m.lo0+m.lo1)/2,LAC=(m.la0+m.la1)/2;
+const LOC=(m.lo0+m.lo1)/2,LAC=(m.la0+m.la1)/2;
 const X=lo=>(lo-LOC)*KX,Zc=la=>-(la-LAC)*KY,inb=(lo,la)=>lo>m.lo0+.004&&lo<m.lo1-.004&&la>m.la0+.004&&la<m.la1-.004;
 function elev(la,lo){const fx=(lo-m.lo0)/(m.lo1-m.lo0)*(m.w-1),fy=(m.la1-la)/(m.la1-m.la0)*(m.h-1),j=Math.max(0,Math.min(m.w-2,Math.floor(fx))),i=Math.max(0,Math.min(m.h-2,Math.floor(fy))),u=fx-j,v=fy-i,k=i*m.w+j;
  return ((buf[k]*(1-u)+buf[k+1]*u)*(1-v)+(buf[k+m.w]*(1-u)+buf[k+m.w+1]*u)*v-1000)/1000*EX}
@@ -202,12 +240,9 @@ const sel=(k,c)=>D.roads.filter(q=>q[0]===k&&(c==='c'?q[1]==='c':q[1]!=='c')).ma
 const ROADM=[ribbon(Sj,.1,.1,M(0xfff3cf,.45),[.6,.7]),ribbon(td,.3,.1,M(0x2a2622,.7)),ribbon(td,.16,.115,M(0xffffff)),ribbon(Mj,.2,.115,M(0xffe08a),[.5,.35]),ribbon(Sc,.2,.115,M(0xffcf3f)),
  ribbon(Mc,1.0,.09,M(0xffc040,.22)),ribbon(Mc,.5,.11,M(0xd9820c,.85)),ribbon(Mc,.34,.12,M(0xffcf3f))];
 ROADM.forEach(me=>me.material.opacity=me.userData.o*.5);
-// the pass itself: the stretch of road inside a hand-marked corridor, as a flat red line with a white edge
-const dseg=(p,a,b)=>{const px=(p[0]-a[0])*KX,py=(p[1]-a[1])*KY,bx=(b[0]-a[0])*KX,by=(b[1]-a[1])*KY,k=Math.max(0,Math.min(1,(px*bx+py*by)/(bx*bx+by*by)));return Math.hypot(px-k*bx,py-k*by)};
-TOUR.forEach((p,pi)=>{const mk=p.mark,src=mk.kind==='T'?td:D.roads.filter(q=>q[0]===mk.kind&&mk.roads.includes(q[2])).map(q=>q[3]),runs=[];
- for(const ll of src){let c=[];for(let i=0;i<ll.length;i+=2){let d=1e9;for(let k=0;k<mk.way.length-1;k++)d=Math.min(d,dseg([ll[i],ll[i+1]],mk.way[k],mk.way[k+1]));if(d<mk.w)c.push(ll[i],ll[i+1]);else{if(c.length>=4)runs.push(c);c=[]}}if(c.length>=4)runs.push(c)}
+// the pass itself as a flat red line with a white edge
+TOUR.forEach((p,pi)=>{const runs=p.runs;
  p.hl=runs.length?[ribbon(runs,.42,.12,M(0xffffff)),ribbon(runs,.28,.125,M(0xe8472b))]:[];p.hl.forEach(me=>{me.visible=false;me.material.fog=false});
- if(mk.point)p.mid=mk.point;else{const c=runs.slice().sort((a,b)=>b.length-a.length)[0];if(c){const i=(c.length>>2)*2;p.mid=[c[i],c[i+1]]}else p.mid=p.look}
  // the view turns around the middle of the pass's sites
  const S=KEY[pi],la=S.reduce((q,s)=>q+s[5],0)/S.length,lo=S.reduce((q,s)=>q+s[6],0)/S.length;p.cam=[p.cam[0]+lo-p.look[0],p.cam[1]+la-p.look[1],p.cam[2]];p.look=[lo,la]});
 // one movable beam of light for the fort of the current step

@@ -20,7 +20,7 @@
   "hook": "מגידו נחרבה שוב ושוב. ובכל פעם מישהו בנה אותה מחדש, בדיוק באותו מקום. למה?",
   "p1": "ארץ ישראל היא גשר יבשתי צר בין מצרים לסוריה ולמסופוטמיה. במשך אלפי שנים עברו בה צבאות ושיירות, אבל ההרים, הביצות והים השאירו להם רק כמה דרכים. בכמה נקודות הדרך נדחסת לרצועה צרה: ואדי בין הרים, רצועת חוף, מעבר של נהר.",
   "p2": "מי שהחזיק בנקודה כזאת החזיק בדרך כולה. לכן בכל תקופה מישהו בנה שם עיר מבוצרת או מבצר: כנענים, מצרים, רומאים, צלבנים, ממלוכים, עות׳מאנים, בריטים, ובסוף גם הצבאות של 1948. לפעמים המקום נחרב ונשאר ריק מאות שנים. ואז הגיע שליט חדש, הסתכל על אותו נוף, ובנה שוב באותה נקודה. השליטים התחלפו. התבליט לא.",
-  "p3": "העמוד הזה עובר על שמונה מעברים כאלה. במפה למעלה בוחרים מעבר ורואים חמישה רגעים בתולדותיו, מתי קם בו מבצר ומתי נחרב. בהמשך יש לכל מעבר רשימה מלאה של התחנות ושל המקורות.",
+  "p3": "זה נכון גם היום. הכבישים שאנחנו נוסעים בהם עוברים באותם מעברים בדיוק: כביש 65 בוואדי עארה, כביש 1 בעלייה לירושלים. והתלים, המבצרים והיישובים שרואים מהחלון בדרך עומדים שם כבר מאות ואלפי שנים.",
   "h_key": "איך לקרוא את המפה",
   "key1": "הקו האדום הוא המעבר עצמו: קטע הדרך שעובר בנקודה הצרה.",
   "key5": "עמוד האור מסמן עיר או מבצר שעומדים באותו רגע. כשהמקום נחרב או ננטש, האור דועך.",
@@ -47,7 +47,14 @@
    "Sharon plain": "השרון",
    "Mediterranean Sea": "הים התיכון",
    "Yarkon": "הירקון"
-  }
+  },
+  "h_flat": "כל המעברים על מפה אחת",
+  "flat_intro": "שמונת המעברים במבט מלמעלה. לחצו על שם של מעבר כדי לראות אותו בתלת ממד.",
+  "fk1": "המעבר",
+  "fk2": "הכביש של היום",
+  "fk3": "דרך רומית ראשית (מקווקו: תוואי משוער)",
+  "fk4": "עיר או מבצר שמופיעים בכתבה",
+  "p4": "העמוד הזה עובר על שמונה מעברים כאלה. במפה למעלה בוחרים מעבר ורואים חמישה רגעים בתולדותיו, מתי קם בו מבצר ומתי נחרב. בהמשך יש מפה שטוחה של כולם, ולכל מעבר רשימה מלאה של התחנות ושל המקורות."
  },
  "en": {
   "title": "Same Passes, Every Empire",
@@ -70,7 +77,7 @@
   "hook": "Megiddo was destroyed again and again. Each time, someone rebuilt it on the very same spot. Why?",
   "p1": "The land of Israel is a narrow land bridge between Egypt and Syria and Mesopotamia. Armies and caravans crossed it for thousands of years, but the hills, the swamps and the sea left them only a few ways through. In a few places the road is squeezed into a narrow strip: a valley between hills, a strip of coast, a river crossing.",
   "p2": "Whoever held such a spot held the whole road. So in every era someone built a walled city or a fort there: Canaanites, Egyptians, Romans, Crusaders, Mamluks, Ottomans, the British, and in the end the armies of 1948. Sometimes the place was destroyed and stood empty for centuries. Then a new ruler came, looked at the same landscape, and built again on the same spot. The rulers changed. The terrain did not.",
-  "p3": "This page goes through eight of these passes. On the map above you pick a pass and see five moments in its history, when a fort rose there and when it fell. Further down, every pass has its full list of steps and sources.",
+  "p3": "It is still true today. The roads we drive run through exactly the same passes: Route 65 in Wadi Ara, Highway 1 on the climb to Jerusalem. And the mounds, forts and towns you see from the car window on the way have stood there for hundreds and thousands of years.",
   "h_key": "How to read the map",
   "key1": "The red line is the pass itself: the stretch of road that runs through the narrow spot.",
   "key5": "The beam of light marks a city or fort standing at that moment. When the place is destroyed or abandoned, the light fades.",
@@ -88,6 +95,13 @@
   "n6": "Site positions are the coordinates in the Wikipedia articles. They mark the site, not the line of its walls.",
   "n7": "The streams were computed with the flow model of the streams story. Most of them are dry most of the year.",
   "credit": "Relief: NASA SRTM. Roman roads: Itiner-e. Today's road: © OpenStreetMap contributors. Text: after Wikipedia.",
-  "places": {}
+  "places": {},
+  "h_flat": "All the passes on one map",
+  "flat_intro": "The eight passes seen from above. Tap a pass name to see it in 3D.",
+  "fk1": "The pass",
+  "fk2": "Today's road",
+  "fk3": "Main Roman road (dashed: conjectured course)",
+  "fk4": "A city or fort that appears in the story",
+  "p4": "This page goes through eight of these passes. On the map above you pick a pass and see five moments in its history, when a fort rose there and when it fell. Further down there is a flat map of all of them, and every pass has its full list of steps and sources."
  }
 }
