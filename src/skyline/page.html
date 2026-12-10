@@ -58,6 +58,9 @@ button{font-family:inherit;cursor:pointer}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--mut);margin:0 0 10px}
 .key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
 .key i.c{border-radius:50%}
+.map2{max-width:760px;margin:0 auto}.opts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;max-width:760px;margin-inline:auto}.opts button{border:1px solid #c5ccd4;background:#fff;color:#1b232c;border-radius:16px;padding:6px 12px;font-size:13.5px;min-height:38px}.opts button.on{background:#16202a;color:#fff;border-color:#16202a}
+.map2 svg{background:#dfe3e8;border-radius:6px;overflow:hidden;touch-action:pan-y;cursor:grab}.map2 svg.zm{touch-action:none}
+.mz{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px}.mz button{width:42px;height:42px;border-radius:8px;border:1px solid #c5ccd4;background:#fff;color:#111;font-size:21px;line-height:1}
 .key i.d{background:none;border:1.5px dashed var(--hi)}
 .mapbox{position:relative;max-width:820px}
 .small{font-size:14px;color:var(--mut);line-height:1.6}
@@ -85,6 +88,13 @@ button{font-family:inherit;cursor:pointer}
  <p>{{p1}}</p>
  <p>{{p2}}</p>
  <p>{{p3}}</p>
+</div>
+
+<div class="sect">
+ <h2 class="vt" id="map2t"></h2>
+ <p class="vs" id="map2s"></p>
+ <div class="key" id="map2k"></div>
+ <div class="chart map2" style="position:relative"><svg id="map2"></svg><div class="tip" id="tip3"></div><div class="mz"><button data-z="1.6" aria-label="+">+</button><button data-z="0.625" aria-label="-">−</button></div></div>
 </div>
 
 <div class="sect">
@@ -170,9 +180,52 @@ const done=D.filter(t=>!t.u&&t.y), uc=D.filter(t=>t.u);
  {const e=note(1965,S.bar_a1,'start');if(RTL){e.setAttribute('text-anchor','start');e.setAttribute('x',X(1965)+e.getComputedTextLength())}}note(2017,S.bar_a2,NARROW?'end':'middle');
 })();
 
+/* ---------- flat map of every tower ---------- */
+function map2d(BASE,ST){const s=document.getElementById('map2'),KX=.094,KY=.111,X0=330,X1=1700,Y0=0,Y1=1230,k=W/((X1-X0)*KX),H=Math.round((Y1-Y0)*KY*k);
+ const PX=x=>(x-X0)*KX*k,PY=y=>(Y1-y)*KY*k,pts=l=>l.map(q=>PX(q[0]).toFixed(1)+','+PY(q[1]).toFixed(1)).join(' ');
+ // looks to pick from (draft only shows the picker); the first is the default
+ const THS={phone:{n:S.map_o[0],bg:'#e8e4da',sea:'#aad3ef',land:'#f7f4ec',bd:'#cfc8b8',park:'#cfe8c6',water:'#aad3ef',t:'#ffffff',s:'#ffffff',p:'#fde293',m:'#f3c65a',ay:'#d9822b',blvd:'#8fc486',old:'#6b7480',nw:'#e8590c',uc:'#ffc9a6',ring:'#ffffff',lab:'#3a3f45',sub:'#7a7468',halo:'#f7f4ec'},
+  grey:{n:S.map_o[1],bg:'#dfe3e8',sea:'#b9d4e4',land:'#fbfcfd',bd:'#aeb7c1',park:'#cfe5c8',water:'#9fc3da',t:'#e6e9ed',s:'#d3d8de',p:'#bfc6ce',m:'#aab3bd',ay:'#3d4853',blvd:'#8fc486',old:'#8d97a3',nw:'#e8590c',uc:'#ffc9a6',ring:'#ffffff',lab:'#1b232c',sub:'#6b7480',halo:'#fbfcfd'},
+  dark:{n:S.map_o[2],bg:'#141a21',sea:'#0d2233',land:'#1c242d',bd:'#33404d',park:'#1f3329',water:'#12344d',t:'#2a343f',s:'#34414e',p:'#445463',m:'#566879',ay:'#c9d4df',blvd:'#2f6b3c',old:'#9aa7b5',nw:'#ff7a1a',uc:'#7a4a2a',ring:'#141a21',lab:'#e8edf2',sub:'#8c99a6',halo:'#1c242d'},
+  blue:{n:S.map_o[3],bg:'#dbe6f0',sea:'#9cc4e4',land:'#f2f6fa',bd:'#b4c4d4',park:'#c8e3cf',water:'#9cc4e4',t:'#ffffff',s:'#ffffff',p:'#ffffff',m:'#c2d0de',ay:'#1f3a5f',blvd:'#7fbf8e',old:'#1f3a5f',nw:'#e8590c',uc:'#ffc9a6',ring:'#ffffff',lab:'#1f3a5f',sub:'#6f8196',halo:'#f2f6fa'}};
+ const coast=[[183,-242],[287,48],[391,338],[408,480],[481,577],[540,606],[591,717],[662,951],[712,1036],[754,1142],[876,1470],[1120,2126]];
+ const ay=BASE.M[0],dseg=(t,a,b)=>{const px=t.x*KX,py=t.yy*KY,ax=a[0]*KX,ay_=a[1]*KY,dx=b[0]*KX-ax,dy=b[1]*KY-ay_,u=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay_)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-ax-u*dx,py-ay_-u*dy)};
+ const T=D.filter(t=>t.x!=null),fin=T.filter(t=>!t.u),near=fin.filter(t=>{let m=1e9;for(let j=0;j<ay.length-1;j++)m=Math.min(m,dseg(t,ay[j],ay[j+1]));return m<=7.5}).length;
+ document.getElementById('map2t').textContent=S.map_t.replace('{n}',near).replace('{m}',fin.length);
+ document.getElementById('map2s').textContent=S.map_s.replace('{a}',fin.length).replace('{u}',T.length-fin.length);
+ const R0=NARROW?6.5:5.5;let th,dots=[],LB=[],LN=[],z=1,cx=W/2,cy=H/2;
+ const vb=()=>{const w=W/z,h=H/z;cx=Math.max(w/2,Math.min(W-w/2,cx));cy=Math.max(h/2,Math.min(H-h/2,cy));s.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`);dots.forEach(d=>d.c.setAttribute('r',R0/Math.pow(z,.72)));LN.forEach(l=>l.e.setAttribute('stroke-width',l.w*Math.pow(z,.55)));LB.forEach(l=>{l.e.setAttribute('font-size',l.f/Math.pow(z,.8));l.e.setAttribute('stroke-width',3/z);l.e.style.display=z>=l.z?'':'none'});s.classList.toggle('zm',z>1)};
+ const draw=key=>{th=THS[key];s.textContent='';dots=[];LB=[];LN=[];s.style.background=th.bg;const g=el('g',{},s);
+  el('polygon',{points:pts([[-6000,-242],...coast,[-6000,2126]]),fill:th.sea},g);
+  for(const c of MAP.cities){if(c[0]==='Ramat HaSharon')continue;for(const r of c[2])el('polygon',{points:pts(r),fill:th.land,stroke:th.bd,'stroke-width':1,'vector-effect':'non-scaling-stroke'},g)}
+  for(const r of BASE.P)el('polygon',{points:pts(r),fill:th.park},g);
+  const line=(L,c,w)=>L.forEach(l=>LN.push({w,e:el('polyline',{points:pts(l),fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'},g)}));
+  line(BASE.W,th.water,3);line(ST.t,th.t,1.1);line(ST.s,th.s,1.8);line(ST.p,th.p,2.6);line(BASE.R,th.p,2.6);line(BASE.M.slice(1),th.m,3.2);line(BASE.B,th.blvd,3);line([ay],th.ay,3.6);
+  dots=T.slice().sort((a,b)=>(b.u-a.u)||((a.y||0)-(b.y||0))).map(t=>({t,c:el('circle',{cx:PX(t.x),cy:PY(t.yy),r:R0,fill:t.u?th.uc:t.y>=2015?th.nw:th.old,stroke:t.u?th.nw:th.ring,'stroke-width':1,'vector-effect':'non-scaling-stroke','fill-opacity':.94},g)}));
+  const lab=(str,x,y,big,zmin)=>{const e=tx(g,PX(x),PY(y),str,{'text-anchor':'middle','font-size':big?15:11.5,'font-weight':big?700:400,fill:big?th.lab:th.sub,stroke:th.halo,'stroke-width':3,'paint-order':'stroke','stroke-linejoin':'round'});e.style.pointerEvents='none';LB.push({e,f:(big?15:11.5)*FS,z:zmin})};
+  [[0,650,735],[1,470,170],[2,1320,560],[3,1110,640],[4,1280,1025],[5,1520,825]].forEach(l=>lab(S.lp[l[0]],l[1],l[2],1,1));
+  [[819,880],[762,775],[935,1075],[1290,925],[945,640],[1062,880],[1040,672],[1449,1012],[1190,760],[965,1012],[700,890],[705,610]].forEach((q,i)=>lab(S.map_st[i],q[0],q[1],0,i===11?1:1.6));
+  document.getElementById('map2k').innerHTML=`<span><i class="c" style="background:${th.old}"></i>${S.k_old}</span><span><i class="c" style="background:${th.nw}"></i>${S.k_new}</span><span><i class="c" style="background:${th.uc};outline:1.5px solid ${th.nw}"></i>${S.k_uc}</span><span><i style="background:${th.ay};height:4px;width:18px;vertical-align:3px"></i>${S.map_ay}</span>`;
+  vb()};
+ draw('phone');
+ const ob=document.getElementById('map2o');if(ob)Object.keys(THS).forEach((key,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+THS[key].n;b.className=i?'':'on';b.dataset.k=key;b.onclick=()=>{ob.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw(key)};ob.appendChild(b)});
+ window.__map2=draw;
+ const tip=document.getElementById('tip3'),box=s.parentNode;
+ box.querySelectorAll('.mz button').forEach(b=>b.onclick=()=>{z=Math.max(1,Math.min(9,z*+b.dataset.z));tip.style.display='none';vb()});
+ const toV=e=>{const b=s.getBoundingClientRect();return[cx-W/z/2+(e.clientX-b.left)/b.width*W/z,cy-H/z/2+(e.clientY-b.top)/b.height*H/z,b]};
+ let dr=null;const hov=e=>{const[vx,vy,b]=toV(e);let best=null,bd=1e9;for(const d of dots){const q=Math.hypot(+d.c.getAttribute('cx')-vx,+d.c.getAttribute('cy')-vy);if(q<bd){bd=q;best=d}}
+  const lim=(e.pointerType==='mouse'?10:20)*W/z/b.width;dots.forEach(d=>d.c.setAttribute('stroke',d===best&&bd<lim?(th===THS.dark?'#fff':'#111'):d.t.u?th.nw:th.ring));
+  if(!best||bd>=lim){tip.style.display='none';return}const t=best.t;tip.style.display='block';tip.style.left=Math.max(100,Math.min(b.width-100,e.clientX-b.left))+'px';tip.style.top=Math.max(54,e.clientY-b.top)+'px';
+  tip.innerHTML=`<b>${nm(t)}</b><br>${S.city[t.c]}${t.h?' · '+Math.round(t.h)+' '+S.m:''}${t.u?' · '+S.k_uc:t.y?' · '+t.y:''}`};
+ s.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY};hov(e)});addEventListener('pointerup',()=>dr=null);addEventListener('pointercancel',()=>dr=null);
+ s.addEventListener('pointermove',e=>{if(dr&&z>1){const b=s.getBoundingClientRect();cx-=(e.clientX-dr.x)/b.width*W/z;cy-=(e.clientY-dr.y)/b.height*H/z;dr={x:e.clientX,y:e.clientY};tip.style.display='none';vb()}else hov(e)});
+ s.addEventListener('pointerleave',()=>{tip.style.display='none'});
+}
+
 /* ---------- 3D hero ---------- */
 {
 const BASE=/*BASE*/null, FPS=/*FP*/null;
+try{map2d(BASE,/*ST*/null)}catch(e){console.error(e)}
 const CITY=S.city;
 const RAMP=[];
 const BASEC={page:'#eef1f4',ink:'#1b232c',mut:'#55606c',halo:'#ffffff',ground:'#dfe3e8',land:'#fbfcfd',sea:'#9fc3da',border:'#aeb7c1',M:'#aab3bd',R:'#c3cad2',S:'#d9dee4',W:'#9fc3da',P:'#cfe5c8',B:'#8fc486'};
