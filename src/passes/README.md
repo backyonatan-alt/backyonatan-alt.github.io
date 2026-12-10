@@ -55,3 +55,12 @@ Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
 - His point to carry in the text (10 Dec): the roads we drive today are the same ones all along, and the towns and forts on the way have been there a long time. It is paragraph `p3` in `strings.json`.
 - Today's road (10 Dec): six more passes came through the OSM API in the browser on his Mac and are in `data/roads_today_raw.txt` (hash per line), read by `data/roads_today.py`: Route 65 Wadi Ara, 444 at the Yarkon gap, 4 on the Carmel coast and the Ladder of Tyre, 71 to Beit She'an, 91 at the bridge. Method: every way with that ref inside a corridor, averaged in 300 m steps along a hand-typed guide line. Highway 1 came on a later try (a few tiles answered 429, so short stretches are bridged straight); on any retry copy the result out at once. On the page today's roads stay white while the Roman roads step back; the bridge's red stretch now follows Route 91.
 - Look (10 Dec): out of three ultra modern options (glass, mono, topo) Yonatan picked topo: dark map with contour lines every 50 m and a 0.1 degree grid drawn in the terrain shader, JetBrains Mono for meta and numbers with Heebo and Inter for text, cyan UI accent, red pass, a coordinate and SRTM height readout for each site.
+
+## Map labels (10 Dec, Yonatan's notes)
+
+- Each place has one fixed name on the map tag (`site` in tour.json and tour_he.json, keyed by "lat,lon"), with the name of the time small under it when it differs (Tel Yokneam / Caymont). `same` lists spellings that count as the same name.
+- The Yarkon is a river only from its springs at Tel Afek. `dry.py` follows the flow-model segments that reach Nahal Yarkon and marks the parts east of the springs (and north of 32.0, so the Ayalon branch is left alone) as dry; the page draws them thin and dashed. "מקורות הירקון" is a pinned water label with a dot.
+- Pinned labels (`pin`): Haifa, Jerusalem, Zikhron Yaakov, Afula, the Yarkon springs. They are looked for up to 50 km away, go first, and may sit in the sky area if they don't touch the headline.
+- Water labels: Kishon, Jordan River (twice), snapped to points on the named streams in streams.json.
+- The Ladder of Tyre pass is called Rosh HaNikra; the why line says the old name.
+- Flight between passes: 3.2 s, low arc, smootherstep (the 1.8 s high arc made him dizzy).

@@ -172,11 +172,15 @@ html[lang=he][data-look=topo] .y{font:300 50px/1.05 Heebo,sans-serif;letter-spac
 [data-look=topo] #nxt{border-radius:4px}
 [data-look=topo] .tag{border-radius:3px;background:rgba(5,6,7,.8);color:#fff;border:1px solid var(--cy);font:500 14px 'JetBrains Mono',Heebo,monospace;padding:5px 10px;box-shadow:none}
 html[lang=he][data-look=topo] .tag{font:700 16px Heebo,sans-serif}
+.tag small{display:block;font-size:.72em;font-weight:500;opacity:.75;margin-top:1px;text-align:center}
 [data-look=topo] .pn{border-radius:3px;border:0;box-shadow:none;font-family:'JetBrains Mono',Heebo,monospace;letter-spacing:.06em}
 [data-look=topo] .ct em{width:8px;height:8px;left:-4px;top:-4px;border-radius:0;background:none;border:1.5px solid #fff;transform:rotate(45deg)}
 [data-look=topo] .ct span{font-family:'JetBrains Mono',Heebo,monospace;font-weight:500;font-size:12.5px}
 html[lang=he][data-look=topo] .ct span{font:600 14px Heebo,sans-serif}
 [data-look=topo] .pl{font-family:'JetBrains Mono',Heebo,monospace;text-transform:uppercase;letter-spacing:.25em;font-size:11px;color:#8fb3bb}
+[data-look=topo] .pl.w{color:#6cc6e6;opacity:1}
+.pl.sp{transform:translate(-50%,calc(-100% - 12px));font-weight:700!important;color:#7fdcff!important;opacity:1!important;text-transform:none!important;letter-spacing:.04em!important;font-size:13px!important}html[lang=he] .pl.sp{font:700 15px Heebo,sans-serif!important}
+.pl.sp::before{content:'';position:absolute;left:50%;top:calc(100% + 12px);width:8px;height:8px;margin:-6px 0 0 -6px;border-radius:50%;background:#2f8fb4;border:2px solid #7fdcff}
 [data-look=topo] #flat{background:#050607}[data-look=topo] #flat img{filter:saturate(.35) brightness(.55)}[data-look=topo] #flat .rm{stroke:#e9c25a}[data-look=topo] .fc{font-family:'JetBrains Mono',Heebo,monospace}html[lang=he][data-look=topo] .fc{font-family:Heebo,sans-serif}
 [data-look=topo] main h2{font:600 32px/1.1 Inter,sans-serif;letter-spacing:-.035em}html[lang=he][data-look=topo] main h2{font:700 32px/1.15 Heebo,sans-serif}
 @media(max-width:899px){[data-look=topo] .y{font-size:30px}html[lang=he][data-look=topo] .y{font-size:27px}}
@@ -318,8 +322,9 @@ function ribbon(lines,width,lift,mat,dash){const P=[],I=[];let base=0;
 // streams (none on the Kinneret, -216 m, or the Dead Sea, -415 m: the lakes are flat at those levels in the grid)
 const inLake=(la,lo)=>{const e=elev(la,lo)/EX*1000;return Math.abs(e+216)<.6||e<-414.4};
 const cut=l=>{const o=[];let c=[];for(let i=0;i<l.length;i+=2){if(inLake(l[i+1],l[i])){if(c.length>=4)o.push(c);c=[]}else{if(c.length&&inLake((l[i+1]+c[c.length-1])/2,(l[i]+c[c.length-2])/2)){if(c.length>=4)o.push(c);c=[]}c.push(l[i],l[i+1])}}if(c.length>=4)o.push(c);return o};
-ribbon(D.streams.filter(s=>s[0]<500).flatMap(s=>cut(s[1])),.16,.05,M(0x3f7fae,.95));
-ribbon(D.streams.filter(s=>s[0]>=500).flatMap(s=>cut(s[1])),.3,.05,M(0x3f7fae,.95));
+ribbon(D.streams.filter(s=>s[0]<500&&!s[2]).flatMap(s=>cut(s[1])),.16,.05,M(0x3f7fae,.95));
+ribbon(D.streams.filter(s=>s[2]).map(s=>s[1]),.13,.05,M(0x3f7fae,.9),[.3,.35]);   // dry wadis above the Yarkon springs (dry.py)
+ribbon(D.streams.filter(s=>s[0]>=500&&!s[2]).flatMap(s=>cut(s[1])),.3,.05,M(0x3f7fae,.95));
 // roads: Roman main roads in gold, dashes where the course is conjectured, secondary roads thin, the road today white
 const sel=(k,c)=>D.roads.filter(q=>q[0]===k&&(c==='c'?q[1]==='c':q[1]!=='c')).map(q=>q[3]),Mc=sel('M','c'),Mj=sel('M','j'),Sc=sel('S','c'),Sj=sel('S','j'),td=D.today.map(q=>q.ll);
 const ROADM=[ribbon(Sj,.1,.1,M(0xfff3cf,.45),[.6,.7]),ribbon(td,.3,.1,M(0x2a2622,.7)),ribbon(td,.16,.115,M(0xffffff)),ribbon(Mj,.2,.115,M(0xffe08a),[.5,.35]),ribbon(Sc,.2,.115,M(0xffcf3f)),
@@ -339,7 +344,7 @@ const disc=new THREE.Mesh(new THREE.CircleGeometry(1.1,40),new THREE.MeshBasicMa
 const tag=document.createElement('div');tag.className='tag';TG.appendChild(tag);const PN=document.createElement('div');PN.className='pn';TG.appendChild(PN);
 
 // ---------- state: which pass, and u = seconds into it (below 0 the camera is still flying in) ----------
-const DUR=3,FLY=1.8,TURN=200*Math.PI/180,ease=x=>x<0?0:x>1?1:x*x*(3-2*x),lerp=(a,b,e)=>a+(b-a)*e,near=(o,c,km)=>Math.hypot((o.lo-c[0])*KX,(o.la-c[1])*KY)<km;
+const DUR=3,FLY=3.2,TURN=200*Math.PI/180,ease=x=>x<0?0:x>1?1:x*x*(3-2*x),lerp=(a,b,e)=>a+(b-a)*e,near=(o,c,km)=>Math.hypot((o.lo-c[0])*KX,(o.la-c[1])*KY)<km;
 let pi=0,u=0,playing=false,spin=0,from=null,dirty=true,shown=-9,lbl=[];
 const P=()=>TOUR[pi],N=()=>KEY[pi].length,END=()=>N()*DUR-.01;
 const pose=(p,uu)=>{const ph=PHONE(),far=ph?1.55:1,dx=(X(p.cam[0])-X(p.look[0]))*far,dz=(Zc(p.cam[1])-Zc(p.look[1]))*far,rad=Math.hypot(dx,dz),an=Math.atan2(dz,dx)+TURN*Math.max(0,uu)/(KEY[TOUR.indexOf(p)].length*DUR)+spin,
@@ -351,22 +356,25 @@ function setPass(){const p=P();B.innerHTML='';KEY[pi].forEach((s,i)=>{const d=do
  [...chips.children].forEach((b,i)=>b.classList.toggle('on',i===pi));$('.nav .nm').innerHTML='';$('.nav .nm').append(p.name);const sm=document.createElement('small');sm.textContent=TX(L_.of,pi+1,TOUR.length);$('.nav .nm').appendChild(sm);
  $('#pv').disabled=pi===0;$('#nx').disabled=pi===TOUR.length-1;$('#nxt').textContent=pi===TOUR.length-1?L_.restart:TX(L_.nextpass,TOUR[(pi+1)%TOUR.length].name);
  TOUR.forEach((q,k)=>q.hl.forEach(me=>me.visible=k===pi));PN.textContent=p.name;
- LB.innerHTML='';lbl=[];D.cities.filter(o=>near(o,p.look,32)).sort((a,b)=>(b.big-a.big)||(!!b.pin-!!a.pin)).slice(0,PHONE()?4:7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span></span>';d.querySelector('span').textContent=HE?o.he:o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo,o.pin])});
- D.places.filter(o=>near(o,p.look,45)&&!['Haifa','Tel Aviv','Jerusalem'].includes(o.n)).forEach(o=>{const d=document.createElement('div');d.className='pl'+(o.w?' w':'');d.textContent=L_.places[o.n]||o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo])})}
+ LB.innerHTML='';lbl=[];D.cities.filter(o=>near(o,p.look,o.pin?50:32)).sort((a,b)=>(!!b.pin-!!a.pin)||(b.big-a.big)).slice(0,PHONE()?4:7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span></span>';d.querySelector('span').textContent=HE?o.he:o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo,o.pin])});
+ D.places.filter(o=>near(o,p.look,45)&&!['Haifa','Tel Aviv','Jerusalem'].includes(o.n)).forEach(o=>{const d=document.createElement('div');d.className='pl'+(o.w?' w':'')+(o.pin?' sp':'');d.textContent=L_.places[o.n]||o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo,o.pin])})}
 function pick(i,quiet){if(i<0||i>=TOUR.length)return;const c=cam.position;from=[c.x,c.y,c.z,tgt[0],tgt[1]];pi=i;spin=0;u=-FLY;playing=true;shown=-9;setPass();dirty=true;if(!quiet&&window.gtag)gtag('event','pass_pick',{pass:P().id,page_lang:HE?'he':'en'})}
 window.pickPass=pick;
 let tgt=[0,0];
 function ui(){const p=P(),fly=u<0,i=fly?-1:Math.min(N()-1,Math.floor(u/DUR));if(i===shown)return;shown=i;const x=E.querySelector('.x');
  E.classList.toggle('fly',fly);E.classList.toggle('end',!fly&&i===N()-1);
  if(fly){E.querySelector('.y').textContent='';x.className='x';x.querySelector('b').textContent=p.name;x.querySelector('span').textContent=p.why}
- else{const s=KEY[pi][i];E.querySelector('.y').textContent=s[0];x.className='x'+(s[4]?'':' off');x.querySelector('b').textContent=s[2];x.querySelector('span').textContent=s[3];tag.textContent=s[1];$('.co').textContent=s[5].toFixed(3)+'°N  '+s[6].toFixed(3)+'°E  ▲ '+Math.round(elev(s[5],s[6])/EX*1000)+' m'}
+ else{const s=KEY[pi][i];E.querySelector('.y').textContent=s[0];x.className='x'+(s[4]?'':' off');x.querySelector('b').textContent=s[2];x.querySelector('span').textContent=s[3];{const nm=P().site[s[5]+','+s[6]]||s[1];tag.textContent=nm;if(!nm.includes(s[1])&&!(P().same||[]).includes(s[1])){const sm=document.createElement('small');sm.textContent=s[1];tag.appendChild(sm)}}$('.co').textContent=s[5].toFixed(3)+'°N  '+s[6].toFixed(3)+'°E  ▲ '+Math.round(elev(s[5],s[6])/EX*1000)+' m'}
  [...B.children].forEach((d,k)=>{d.classList.toggle('cur',k===i);d.classList.toggle('done',k<i)})}
 function draw(){const p=P(),fly=u<0;let c=pose(p,u);
- if(fly&&from){const e=ease(1+u/FLY);c=[lerp(from[0],c[0],e),lerp(from[1],c[1],e)+Math.sin(Math.PI*e)*Math.min(22,Math.hypot(from[0]-c[0],from[2]-c[2])*.12),lerp(from[2],c[2],e),lerp(from[3],c[3],e),lerp(from[4],c[4],e)]}
+ if(fly&&from){const t=Math.max(0,Math.min(1,1+u/FLY)),e=t*t*t*(t*(t*6-15)+10);c=[lerp(from[0],c[0],e),lerp(from[1],c[1],e)+Math.sin(Math.PI*e)*Math.min(8,Math.hypot(from[0]-c[0],from[2]-c[2])*.04),lerp(from[2],c[2],e),lerp(from[3],c[3],e),lerp(from[4],c[4],e)]}
  cam.position.set(c[0],c[1],c[2]);cam.lookAt(c[3],0,c[4]);cam.updateMatrixWorld();tgt=[c[3],c[4]];
  const top=$('.hd').offsetHeight-(PHONE()?40:50),bot=E.offsetTop+(PHONE()?50:60),vis=fly?(1+u/FLY>.75?1:0):1;LB.style.opacity=TG.style.opacity=vis;grp.visible=!fly;
  const pr=(la,lo,dy=0)=>{const q=new THREE.Vector3(X(lo),elev(la,lo)+dy,Zc(la)).project(cam);return[(q.x+1)/2*W,(1-q.y)/2*H,q.z<1]};
- for(const [d,la,lo,pin] of lbl){const q=pr(la,lo),ok=q[2]&&q[0]>30&&q[0]<W-30&&q[1]>top&&q[1]<bot+(pin?40:0);d.style.display=ok?'':'none';d.style.left=q[0]+'px';d.style.top=q[1]+'px'}
+ // a pinned label (Jerusalem, Haifa...) may also sit up in the sky area, as long as it does not touch a line of the headline
+ const so=stage.getBoundingClientRect(),HR=[...$('.hd').children].flatMap(el=>{const g=document.createRange();g.selectNodeContents(el);return[...g.getClientRects()].map(c=>[c.left-so.left-10,c.top-so.top-8,c.right-so.left+10,c.bottom-so.top+8])}),
+  clear=(x,y)=>!HR.some(c=>x+70>c[0]&&x-70<c[2]&&y+12>c[1]&&y-12<c[3]);
+ for(const [d,la,lo,pin] of lbl){const q=pr(la,lo),ok=q[2]&&q[0]>30&&q[0]<W-30&&(q[1]>top||pin&&q[1]>60&&clear(q[0],q[1]))&&q[1]<bot+(pin?40:0);d.style.display=ok?'':'none';d.style.left=q[0]+'px';d.style.top=q[1]+'px'}
  {const q=pr(p.mid[1],p.mid[0]);PN.style.display=q[2]&&q[1]<bot-20?'':'none';PN.style.left=Math.max(60,Math.min(W-60,q[0]))+'px';PN.style.top=(q[1]+20)+'px'}
  if(!fly){const i=Math.min(N()-1,Math.floor(u/DUR)),w=u-i*DUR,s=KEY[pi][i],prev=i?KEY[pi][i-1][4]:0,a=prev+(s[4]-prev)*ease(w/.7),y=elev(s[5],s[6]);
   grp.position.set(X(s[6]),y,Zc(s[5]));for(const me of[b1,b2,disc])me.material.opacity=me.userData.o*a;b1.scale.y=b2.scale.y=.25+.75*a;

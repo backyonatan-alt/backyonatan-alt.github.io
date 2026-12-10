@@ -171,6 +171,10 @@
      ]
     ],
     "w": 2.5
+   },
+   "site": {
+    "32.58528,35.18444": "Megiddo",
+    "32.57472,35.17778": "Megiddo Junction"
    }
   },
   {
@@ -309,6 +313,9 @@
      ]
     ],
     "w": 4
+   },
+   "site": {
+    "32.66417,35.10175": "Tel Yokneam"
    }
   },
   {
@@ -452,7 +459,14 @@
      ]
     ],
     "w": 2.5
-   }
+   },
+   "site": {
+    "32.105,34.930417": "Tel Afek",
+    "32.0808,34.9569": "Migdal Tsedek"
+   },
+   "same": [
+    "Aphek"
+   ]
   },
   {
    "id": "jerusalem",
@@ -573,12 +587,16 @@
      ]
     ],
     "w": 5
+   },
+   "site": {
+    "31.83917,34.98944": "Emmaus",
+    "31.83194,34.98139": "Latrun"
    }
   },
   {
    "id": "tyre",
-   "name": "The Ladder of Tyre",
-   "why": "The cape where the coast road north has to climb the rock. Caravans and armies between Lebanon and Egypt came this way.",
+   "name": "Rosh HaNikra",
+   "why": "The old Ladder of Tyre is today's Rosh HaNikra: the cape where the coast road north has to climb the rock. Caravans and armies between Lebanon and Egypt came this way.",
    "cam": [
     34.84,
     32.9,
@@ -695,6 +713,10 @@
      ]
     ],
     "w": 2.5
+   },
+   "site": {
+    "33.04778,35.10222": "Achziv",
+    "33.0931,35.1048": "Rosh HaNikra"
    }
   },
   {
@@ -838,6 +860,10 @@
      ]
     ],
     "w": 2.5
+   },
+   "site": {
+    "32.6175,34.9175": "Tel Dor",
+    "32.705,34.934": "Atlit"
    }
   },
   {
@@ -989,7 +1015,13 @@
      ]
     ],
     "w": 3.5
-   }
+   },
+   "site": {
+    "32.504,35.503": "Beit She'an"
+   },
+   "same": [
+    "Beth Shean"
+   ]
   },
   {
    "id": "bridge",
@@ -1119,6 +1151,9 @@
      ]
     ],
     "w": 1.5
+   },
+   "site": {
+    "33.01421,35.62856": "Jacob's Daughters Bridge"
    }
   }
  ]

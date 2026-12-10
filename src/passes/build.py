@@ -16,7 +16,7 @@ for lang in ('he', 'en'):
     if lang == 'he':
         for p in tour:
             h = HE[p['id']]; assert len(h['steps']) == len(p['steps']), p['id']
-            p['name'], p['why'] = h['name'], h['why']
+            p['name'], p['why'], p['site'] = h['name'], h['why'], h['site']
             for s, t in zip(p['steps'], h['steps']): s[:4] = t[:4]
     for p in tour: assert sum(s[7] for s in p['steps']) == 5, p['id']
     html = rd('page.html')
