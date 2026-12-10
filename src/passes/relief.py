@@ -2,7 +2,7 @@
 python3 -I relief.py <srtm tiles dir> <out dir>
 Writes dem.bin (uint16, metres + 1000, 4 arc-second grid), dem.json, tex_a.png, tex_b.png, tex_c.png (2 arc-second)."""
 import sys, gzip, json, numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 src, out = sys.argv[1], sys.argv[2]
 LA0, LA1, LO0, LO1 = 31.30, 33.35, 34.25, 35.95
 rows = []
@@ -32,7 +32,15 @@ for i in range(H):
 T[sea] = 0
 DY = 61.7; DX = 61.7 * np.cos(np.radians(32.3)); EX = 5.0
 gy, gx = np.gradient(T, DY, DX)
-lake = blur(((np.abs(gx) + np.abs(gy) < 1e-4) & (T < -150)).astype(np.float32), 4) > 0.7     # Kinneret, Dead Sea: flat and below sea level
+lake = blur(((np.abs(gx) + np.abs(gy) < 1e-4) & (T < -150)).astype(np.float32), 4) > 0.7     # flat and below sea level
+# Kinneret and Dead Sea: the survey (Feb 2000) is noisy over water, so take everything up to 5 m above the most common level in a box around each lake
+for a0, a1, o0, o1 in ((32.69, 32.90, 35.50, 35.66), (31.30, 31.78, 35.33, 35.60)):
+    r0, r1, c0, c1 = int((LA1 - a1) * 1800), int((LA1 - a0) * 1800), int((o0 - LO0) * 1800), int((o1 - LO0) * 1800)
+    v = T[r0:r1, c0:c1]; u, n_ = np.unique(np.round(v), return_counts=True); lev = u[n_.argmax()]
+    m = blur((v <= lev + 5).astype(np.float32), 6) > 0.5
+    im_ = Image.fromarray((np.pad(m, 1) * 255).astype(np.uint8)).copy(); ImageDraw.floodfill(im_, (0, 0), 128); m = np.array(im_)[1:-1, 1:-1] != 128      # fill the holes
+    v[m] = lev; lake[r0:r1, c0:c1] |= m; print('lake level', lev, 'px', int(m.sum()))
+gy, gx = np.gradient(T, DY, DX)
 water = sea | lake
 # light from the north-west
 az, alt = np.radians(318), np.radians(38)
