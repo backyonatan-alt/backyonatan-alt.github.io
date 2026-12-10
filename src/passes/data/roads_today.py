@@ -12,8 +12,8 @@ def dec(s,h,n):
 out=[{"pass":"milek","name":"Route 67 (Wadi Milek)","src":"OpenStreetMap","ll":dec(R67,954508,31)},{"pass":"milek","name":"Highway 6 to Yokneam","src":"OpenStreetMap","ll":dec(M6,25478,32)}]
 # The other passes (read 10 Dec 2026, same API, same browser): every way with the route's ref inside a corridor, averaged in 300 m steps
 # along a hand-typed guide line, so the two carriageways become one line. roads_today_raw.txt: pass|points|hash|lon*1e5-3490000,lat*1e5-3150000 ...
-# Highway 1 (the road to Jerusalem) is still missing: the browser dropped twice on those map tiles.
-NAME={"ara":"Route 65 (Wadi Ara)","bridge":"Route 91 (Bnot Ya'akov Bridge)","tyre":"Route 4 to Rosh HaNikra","carmel":"Route 4 (old coastal road)","beitshean":"Route 71 to the Jordan","yarkon":"Route 444"}
+# Highway 1: a few map tiles answered 429 (rate limit), so short stretches are bridged in a straight line.
+NAME={"ara":"Route 65 (Wadi Ara)","bridge":"Route 91 (Bnot Ya'akov Bridge)","tyre":"Route 4 to Rosh HaNikra","carmel":"Route 4 (old coastal road)","beitshean":"Route 71 to the Jordan","yarkon":"Route 444","jerusalem":"Highway 1 to Jerusalem"}
 for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'roads_today_raw.txt')):
     k,n,h,s=l.strip().split('|');p=[[int(a)+3490000,int(b)+3150000] for a,b in (q.split(',') for q in s.split())];x=7
     for q in p:
