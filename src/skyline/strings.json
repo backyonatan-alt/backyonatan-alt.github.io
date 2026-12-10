@@ -92,7 +92,10 @@
    "הספירלה"
   ],
   "rec_a": "34 שנה מתחת ל־140 מטר",
-  "p0": "בדקתי. ב־1999 היו בגוש דן ארבעה בניינים מעל 120 מטר. היום יש מאה."
+  "p0": "בדקתי. ב־1999 היו בגוש דן ארבעה בניינים מעל 120 מטר. היום יש מאה.",
+  "map_t": "{n} מתוך {m} המגדלים עומדים עד 750 מטר מנתיבי איילון",
+  "map_s": "{a} מגדלים גמורים מעל 120 מטר ו־{u} שבבנייה, כל אחד במקום שלו. אפשר להגדיל, לגרור ולגעת במגדל.",
+  "map_ay": "נתיבי איילון"
  },
  "en": {
   "title": "Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv",
@@ -187,6 +190,9 @@
    "Spiral"
   ],
   "rec_a": "34 years under 140 meters",
-  "p0": "I checked. In 1999 Gush Dan, the Tel Aviv area, had four buildings over 120 meters. Today it has a hundred."
+  "p0": "I checked. In 1999 Gush Dan, the Tel Aviv area, had four buildings over 120 meters. Today it has a hundred.",
+  "map_t": "{n} of the {m} towers stand within 750 meters of the Ayalon Highway",
+  "map_s": "{a} finished towers over 120 meters and {u} under construction, each in its place. Zoom, drag and tap a tower.",
+  "map_ay": "Ayalon Highway"
  }
 }
