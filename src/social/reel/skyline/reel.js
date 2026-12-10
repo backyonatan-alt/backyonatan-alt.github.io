@@ -8,17 +8,17 @@ const ff=(fam,pkg,sub,w)=>'@font-face{font-family:"'+fam+'";font-weight:'+w+';sr
 let FF='';for(const sub of ['hebrew','latin']){for(const w of [400,700])FF+=ff('Heebo','heebo',sub,w);for(const w of [300,700])FF+=ff('IBM Plex Sans Hebrew','ibm-plex-sans-hebrew',sub,w)}
 const args=process.argv.slice(2),SRC=args.find(a=>/\.html$/.test(a)),THREE=args.find(a=>/three\.min\.js$/.test(a)),FEED=args.includes('45'),H=FEED?675:960;
 const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
-// [start, end, subtitle]. TIMING: a guess for the silent draft, to be replaced by the pauses in Yonatan's recording.
+// [start, end, subtitle]. Timed to Yonatan's voice memo (10 Dec, 22.6 s) by its pauses.
 const SC=[
- [0.5,4.0,'נסעתי השבוע באיילון,<br>ופתאום ראיתי את כל המגדלים'],
- [4.3,7.6,'מתי תל אביב התחילה<br>להיראות כמו <em>מנהטן</em>?'],
- [7.9,12.0,'אז בדקתי. ספרתי כל מגדל<br>מעל 120 מטר בתל אביב והסביבה'],
- [12.3,15.0,'ב-1999 היו <em>ארבעה</em>'],
- [15.3,18.3,'היום יש <em>מאה</em>'],
- [18.6,22.0,'34 שנה כמעט כלום,<br>ואז פיצוץ'],
- [22.3,25.0,'ומה המגדל שאתם רואים מהחלון?']];
+ [0.6,4.2,'נסעתי השבוע באיילון,<br>ופתאום ראיתי את כל המגדלים'],
+ [4.4,6.7,'מתי תל אביב התחילה<br>להיראות כמו <em>מנהטן</em>?'],
+ [7.0,11.5,'אז בדקתי. ספרתי כל מגדל<br>מעל 120 מטר בתל אביב והסביבה'],
+ [11.9,14.4,'ב-1999 היו <em>ארבעה</em>'],
+ [14.7,15.9,'היום יש <em>מאה</em>'],
+ [16.1,19.9,'34 שנה כמעט כלום,<br>ואז פיצוץ'],
+ [20.2,22.9,'ומה המגדל שאתם רואים מהחלון?']];
 if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});
-const T={y65:7.9,y99a:11.4,y99:12.8,now:15.3,y26:17.6,END:25.4,DUR:29.0};
+const T={y65:7.0,y99a:10.5,y99:11.9,now:14.7,y26:16.9,END:23.4,DUR:27.0};
 const L=FEED?{capTop:24,capF:25,top:112,h:563}:{capTop:84,capF:30,top:228,h:732};
 const html=fs.readFileSync(SRC,'utf8').replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'').replace(/<script src="\/more\.js"[^>]*><\/script>/,'')
  .replace('<head>','<head><script>window.__raf=[];window.requestAnimationFrame=function(f){window.__raf.push(f);return 1};</script>')
