@@ -18,7 +18,8 @@ const SC=[
  [16.1,19.9,'34 שנה כמעט כלום,<br>ואז פיצוץ'],
  [20.2,22.9,'ומה המגדל שאתם רואים מהחלון?']];
 if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});
-const T={y65:7.0,y99a:10.5,y99:11.9,now:14.7,y26:16.9,END:23.4,DUR:27.0};
+// Yonatan (10 Dec): more towers rising, less empty map. 2026 opens, rewinds to 1965 on the question, rises to 1999, then the boom runs to "פיצוץ".
+const T={back:4.4,y65:7.0,y99:11.9,now:13.6,y26:19.6,END:23.4,DUR:27.0};
 const L=FEED?{capTop:24,capF:25,top:112,h:563}:{capTop:84,capF:30,top:228,h:732};
 const html=fs.readFileSync(SRC,'utf8').replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'').replace(/<script src="\/more\.js"[^>]*><\/script>/,'')
  .replace('<head>','<head><script>window.__raf=[];window.requestAnimationFrame=function(f){window.__raf.push(f);return 1};</script>')
@@ -48,7 +49,7 @@ const REEL=`(function(){var SC=${JSON.stringify(SC)},T=${JSON.stringify(T)},$=fu
  function year(y){y=Math.round(y);if(y!==Y0){Y0=y;rg.value=y;rg.oninput()}}
  var A=[-1.35,.2,44,950,775],B=[-0.2,.3,62,905,720],C=[0.35,.34,74,890,735],Dv=[1.1,.3,60,910,720];
  window.reel=function(t){
-  if(t<T.y65)year(2026);else if(t<T.y99a)year(1965+Math.min(1,(t-T.y65)/2.5)*0);else if(t<T.now)year(1965+(1999-1965)*sm((t-T.y99a)/(T.y99-T.y99a)));else year(1999+(2026-1999)*sm((t-T.now)/(T.y26-T.now)));
+  if(t<T.back)year(2026);else if(t<T.y65)year(2026-(2026-1965)*sm((t-T.back)/(T.y65-0.2-T.back)));else if(t<T.y99)year(1965+(1999-1965)*ease((t-T.y65)/(T.y99-T.y65)));else if(t<T.now)year(1999);else year(1999+(2026-1999)*sm((t-T.now)/(T.y26-T.now)));
   var v;if(t<4.2)v=lerp(A,[-1.1,.22,46,950,775],t/4.2);else if(t<7.8)v=lerp([-1.1,.22,46,950,775],B,sm((t-4.2)/3.4));else if(t<T.now)v=lerp(B,C,(t-7.8)/(T.now-7.8));else v=lerp(C,Dv,ease((t-T.now)/(T.DUR-T.now)));
   window.__fly(v);
   for(var k=0;k<2;k++){var q=__raf;__raf=[];q.forEach(function(f){f(performance.now())})}
