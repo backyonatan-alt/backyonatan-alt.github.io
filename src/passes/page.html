@@ -134,14 +134,16 @@ footer{max-width:720px;margin:0 auto;padding:10px 22px 60px;font-size:14px;color
 #loc{position:relative;width:100%;margin:18px 0 4px;border-radius:6px;overflow:hidden;background:#0b1016;direction:ltr}
 #loc svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #loc .gr{stroke:rgba(70,227,255,.12);stroke-width:1;fill:none}#loc .ld{fill:#2b3031;stroke:#55605f;stroke-width:1}
+#loc .bd{fill:none;stroke:#7d8a89;stroke-width:1;stroke-dasharray:4 3;opacity:.8}
 #loc .bx{fill:rgba(70,227,255,.08);stroke:#46e3ff;stroke-width:1.5}#loc .rt{fill:none;stroke:#ff4d2e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .ll{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 13px 'JetBrains Mono',Heebo,monospace;color:#c7d3d6;letter-spacing:.04em;text-shadow:0 1px 3px #000}
 html[lang=he] .ll{font:600 15px Heebo,sans-serif;letter-spacing:0}
 .ll.big{font-size:19px;font-weight:600;letter-spacing:.3em;color:#fff;text-transform:uppercase}html[lang=he] .ll.big{font:700 22px Heebo,sans-serif;letter-spacing:.06em}
 .ll.sea{color:#6fa9c2;font-style:italic;letter-spacing:.2em}html[lang=he] .ll.sea{font-style:normal;letter-spacing:.05em}
-.ll.dz{color:#a08f6a;letter-spacing:.25em}.ll.hr{color:#46e3ff;font-weight:700;transform:translate(-100%,-50%) translateX(-14px)}
+.ll.dz{color:#a08f6a;letter-spacing:.25em}.ll.hr{color:#46e3ff;font-weight:700;transform:translate(-100%,-50%)}
+.ll.cn{color:#9aa6a5;font-size:12px}html[lang=he] .ll.cn{font-size:14px;font-weight:500}.ll.cn.sm{font-size:10px}html[lang=he] .ll.cn.sm{font-size:12px}
 .key .kr{background:#ff4d2e}.key .kb{height:12px;border:1.5px solid #46e3ff;background:rgba(70,227,255,.12);transform:translateY(0)}
-@media(max-width:560px){.ll{font-size:10px}html[lang=he] .ll{font-size:11.5px}.ll.big{font-size:13px}html[lang=he] .ll.big{font-size:15px}}
+@media(max-width:560px){.ll.cn{font-size:9px}html[lang=he] .ll.cn{font-size:10.5px}.ll.cn.sm,html[lang=he] .ll.cn.sm{font-size:8px}.ll{font-size:10px}html[lang=he] .ll{font-size:11.5px}.ll.big{font-size:13px}html[lang=he] .ll.big{font-size:15px}}
 /* ===== topo look (Yonatan picked it 10 Dec over glass and mono): contour lines, mono type, coordinate readout ===== */
 [data-look=topo]{--red:#ff4d2e;--cy:#46e3ff}
 [data-look=topo] #stage{background:#050607}
@@ -245,13 +247,15 @@ TOUR.forEach(p=>{const mk=p.mark,src=mk.kind==='T'?D.today.filter(q=>q.pass===p.
  const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 '+LOC.w+' '+LOC.h);box.appendChild(sv);
  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e};
  for(let lo=25;lo<lo1;lo+=5)el('path',{d:'M'+px(lo)+' 0V'+LOC.h,class:'gr'});for(let la=25;la<la1;la+=5)el('path',{d:'M0 '+py(la)+'H'+LOC.w,class:'gr'});
- LOC.land.forEach(d=>el('path',{d,class:'ld'}));
+ LOC.land.forEach(d=>el('path',{d,class:'ld'}));LOC.borders.forEach(d=>el('path',{d,class:'bd'}));
  const m=D.dem;el('rect',{x:px(m.lo0),y:py(m.la1),width:px(m.lo1)-px(m.lo0),height:py(m.la0)-py(m.la1),class:'bx'});
  // the land route: hand-typed points to show the direction (Nile delta, north Sinai coast, the Levant, then north and east), not a traced road
  const R=[[[31.2,30.9],[32.6,31.1],[34.3,31.35],[34.9,32.4],[35.1,32.9],[35.5,33.6],[36.4,34.3],[36.8,35.3],[37.15,36.2],[36.6,37.6],[35.5,38.7],[33.5,39.3],[31.0,40.0],[29.0,41.0]],[[37.15,36.2],[38.5,36.0],[40.2,35.0],[42.2,34.0],[44.4,33.3]]];
  R.forEach(r=>el('path',{d:r.map((q,i)=>(i?'L':'M')+px(q[0]).toFixed(1)+' '+py(q[1]).toFixed(1)).join(''),class:'rt'}));
  const lab=(lo,la,t,c)=>{const d=document.createElement('span');d.className='ll '+(c||'');d.textContent=t;d.style.left=px(lo)/LOC.w*100+'%';d.style.top=py(la)/LOC.h*100+'%';box.appendChild(d)};
- const T=L_.loc;lab(28.5,26.5,T.africa,'big');lab(42.5,38.6,T.asia,'big');lab(26.0,41.9,T.europe,'big');lab(27.5,34.2,T.med,'sea');lab(30.6,28.2,T.egypt);lab(33.2,39.4,T.anatolia);lab(43.2,32.4,T.meso);lab(39.6,30.2,T.desert,'dz');lab(34.8,42.4,T.black,'sea');lab(35.3,29.1,T.here,'hr')}
+ const T=L_.loc;lab(28.5,26.5,T.africa,'big');lab(42.5,38.6,T.asia,'big');lab(26.0,41.9,T.europe,'big');lab(27.5,34.2,T.med,'sea');lab(34.8,42.4,T.black,'sea');
+ // today's countries, small; Israel in the highlight colour beside the box of the 3D map
+ const C=T.c;lab(30.3,28.4,C.egypt,'cn');lab(32.6,37.9,C.turkey,'cn');lab(38.6,35.4,C.syria,'cn');lab(43.6,33.0,C.iraq,'cn');lab(37.0,31.0,C.jordan,'cn');lab(40.5,28.6,C.saudi,'cn');lab(24.3,39.4,C.greece,'cn');lab(33.3,35.12,C.cyprus,'cn sm');lab(35.9,34.05,C.lebanon,'cn sm');lab(33.65,31.95,C.israel,'hr')}
 
 // ---------- flat map of all eight passes ----------
 {const m=D.dem,box=$('#flat'),NS='http://www.w3.org/2000/svg',VW=1000,VH=Math.round(1000*(m.la1-m.la0)*KY/((m.lo1-m.lo0)*KX)),px=lo=>(lo-m.lo0)/(m.lo1-m.lo0)*VW,py=la=>(m.la1-la)/(m.la1-m.la0)*VH;
