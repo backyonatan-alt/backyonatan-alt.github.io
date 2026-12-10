@@ -79,7 +79,8 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #tg{position:absolute;inset:0;pointer-events:none}
 #st .x b{display:block;font:600 26px Inter}#st .x span{display:block;font:400 16px/1.4 Inter;color:#cfcac0;margin-top:5px;max-width:820px}
 #st .x.off b{color:#ff8a6e}
-#st .lg{position:absolute;right:60px;bottom:232px;font:500 12.5px Inter;color:#cfcac0}#st .lg i{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:3px;margin:0 7px 0 18px}#st .lg .g{background:#ffcf3f}#st .lg .gd{background:repeating-linear-gradient(90deg,#ffe08a 0 7px,transparent 7px 12px)}#st .lg .w{background:#fff}
+#st .lg{position:absolute;right:60px;bottom:232px;font:500 12.5px Inter;color:#cfcac0}#st .lg i{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:3px;margin:0 7px 0 18px}#st .lg .g{background:#ffcf3f}#st .lg .gd{background:repeating-linear-gradient(90deg,#ffe08a 0 7px,transparent 7px 12px)}#st .lg .w{background:#fff}#st .lg .pc{background:#ff5a36;height:6px;box-shadow:0 0 0 1.5px #fff}
+.pn{position:absolute;transform:translate(-50%,0);font:800 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#ff5a36;border:2px solid #fff;border-radius:999px;padding:5px 14px 5px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.5)}.pn:before{content:'';position:absolute;left:50%;top:-16px;width:2px;height:14px;background:#fff;margin-left:-1px}.he .pn{font:800 17px Heebo;letter-spacing:0;direction:rtl}
 /* Hebrew: text right to left, the strip of steps keeps time running left to right */
 .he #st .r{direction:rtl}.he #st .k{left:auto;right:60px;direction:rtl;font:700 14px Heebo;letter-spacing:.04em}.he #st .lg{right:auto;left:60px;direction:rtl;font:500 13.5px Heebo}.he #st .lg i{margin:0 18px 0 7px}
 .he #st .y{font:700 48px/1.05 'IBM Plex Sans Hebrew',sans-serif}.he #st .x b{font:700 26px Heebo}.he #st .x span{font:400 17px/1.45 Heebo}
@@ -154,8 +155,8 @@ function ribbon(lines,width,lift,mat,dash){const P=[],I=[];let base=0;
      if(i){const k=base+i*2;I.push(k-2,k-1,k,k,k-1,k+1)}}base+=run.length*2}run=[]};
   for(let i=0;i<p.length;i++){if(i)d+=Math.hypot((p[i][0]-p[i-1][0])*KX,(p[i][1]-p[i-1][1])*KY);
    const on=inb(p[i][0],p[i][1])&&(!dash||d%(dash[0]+dash[1])<dash[0]);if(on)run.push(p[i]);else flush()}flush()}
- const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));bg.setIndex(I);const me=new THREE.Mesh(bg,mat);me.renderOrder=++RO;sc.add(me);return me}
-let RO=0;
+ const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));bg.setIndex(I);const me=new THREE.Mesh(bg,mat);me.renderOrder=++RO;me.userData.o=mat.opacity;sc.add(me);ALLR.push(me);return me}
+let RO=0;const ALLR=[];
 const M=(color,o={})=>new THREE.MeshBasicMaterial(Object.assign({color,transparent:true,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,fog:STYLE!=='b'},o));
 const rw=v.rw;
 const sel=(k,c)=>ROADS.filter(r=>r[0]===k&&(c==='c'?r[1]==='c':r[1]!=='c')).map(r=>r[3]);
@@ -169,6 +170,7 @@ if(STYLE==='e'){const DC={1:0x35b6ff,2:0xff4fd2,3:0x3fe08c,4:0x8f98a8};
 ribbon(riv(v.rv||120,500),.16*rw,.05,M(ST.river,{transparent:true,opacity:STYLE==='b'?.75:.95}));
 ribbon(riv(500,1e9),.3*rw,.05,M(ST.river,{transparent:true,opacity:STYLE==='b'?.8:.95}));
 }
+const RO_ROADS=RO;
 const RD=+(Q.get('road')||0),T_=(c,o)=>M(c,{transparent:true,opacity:o});
 const Mc=sel('M','c'),Mj=sel('M','j'),Sc=sel('S','c'),Sj=sel('S','j');
 if(RD===1){            // atlas red: red line, cream edge, dotted where conjectured
@@ -250,15 +252,23 @@ await LABELS(v);
 if(Q.get('step')){
  const TOUR=(await J('tour.json')).passes.filter(p=>!Q.get('only')||Q.get('only').split(',').includes(p.id));
  const HE=Q.get('lang')==='he'?await J('tour_he.json'):null,TX=(t,...a)=>t.replace(/\{(\d)\}/g,(m,i)=>a[i]);
- const UI=HE?HE._ui:{pass:'PASS {0} OF {1}',of:'{0} OF {1}',roman:'Roman road',likely:'likely course',today:'the road today',places:{}};
+ const UI=HE?HE._ui:{pass:'PASS {0} OF {1}',of:'{0} OF {1}',roman:'Roman road',likely:'likely course',today:'the road today',thepass:'the pass',places:{}};
  if(HE){document.body.classList.add('he');TOUR.forEach(p=>{const h=HE[p.id];p.name=h.name;p.why=h.why;p.steps.forEach((s,i)=>{for(let k=0;k<4;k++)s[k]=h.steps[i][k]})})}
- document.querySelector('#st .lg').innerHTML='<i class="g"></i>'+UI.roman+'<i class="gd"></i>'+UI.likely+'<i class="w"></i>'+UI.today;
+ document.querySelector('#st .lg').innerHTML='<i class="pc"></i>'+UI.thepass+'<i class="g"></i>'+UI.roman+'<i class="gd"></i>'+UI.likely+'<i class="w"></i>'+UI.today;
  const DUR=+(Q.get('dur')||2.6),FLY=3,HOLD=.9,L=document.getElementById('lab'),E=document.getElementById('st'),B=document.getElementById('bar'),TG=document.getElementById('tg');
  document.getElementById('t').style.display='none';E.style.display='block';
  const near=(o,c,km)=>Math.hypot((o.lo-c[0])*KX,(o.la-c[1])*KY)<km;
  let t=0;TOUR.forEach((p,i)=>{if(!Q.get('all'))p.steps=p.steps.filter(s=>s[7]);{const la=p.steps.reduce((q,s)=>q+s[5],0)/p.steps.length,lo=p.steps.reduce((q,s)=>q+s[6],0)/p.steps.length;p.cam=[p.cam[0]+lo-p.look[0],p.cam[1]+la-p.look[1],p.cam[2]];p.look=[lo,la]}p.t0=t;p.fly=i?FLY:0;p.len=p.fly+p.steps.length*DUR+HOLD;t+=p.len;
   p.view={fov:36,rw:1,rv:120,lab:[],pl:S.places.filter(o=>near(o,p.look,70)).map(o=>o.n),ct:CITIES.filter(o=>near(o,p.look,45)).map(o=>o.n)}});
  const TOTAL=t;window.TOTAL=TOTAL;
+ // the pass itself: the stretch of road inside the pass (tour.json mark: road names, a hand-typed corridor), drawn hot over dimmed roads, with the pass name
+ const ROADM=ALLR.filter(me=>me.renderOrder>RO_ROADS),PN=document.createElement('div');PN.className='pn';TG.appendChild(PN);
+ const dseg=(p,a,b)=>{const px=(p[0]-a[0])*KX,py=(p[1]-a[1])*KY,bx=(b[0]-a[0])*KX,by=(b[1]-a[1])*KY,k=Math.max(0,Math.min(1,(px*bx+py*by)/(bx*bx+by*by)));return Math.hypot(px-k*bx,py-k*by)};
+ TOUR.forEach(p=>{const mk=p.mark||{},src=mk.kind==='T'?TODAY.map(q=>q.ll):ROADS.filter(r=>r[0]===mk.kind&&mk.roads.includes(r[2])).map(r=>r[3]),runs=[];
+  for(const ll of src){let c=[];for(let i=0;i<ll.length;i+=2){let d=1e9;for(let k=0;k<mk.way.length-1;k++)d=Math.min(d,dseg([ll[i],ll[i+1]],mk.way[k],mk.way[k+1]));if(d<mk.w)c.push(ll[i],ll[i+1]);else{if(c.length>=4)runs.push(c);c=[]}}if(c.length>=4)runs.push(c)}
+  p.hl=runs.length?[ribbon(runs,1.15*rw,.12,M(0xff5a36,{opacity:.5,fog:false})),ribbon(runs,.5*rw,.125,M(0xff5a36,{fog:false})),ribbon(runs,.2*rw,.13,M(0xffffff,{fog:false}))]:[];p.hl.forEach(me=>me.visible=false);
+  if(mk.point)p.mid=mk.point;else{const c=runs.slice().sort((a,b)=>b.length-a.length)[0];if(c){const i=(c.length>>2)*2;p.mid=[c[i],c[i+1]]}else p.mid=p.look}});
+ let hlOn=-1;const showPass=pi=>{if(pi===hlOn)return;hlOn=pi;TOUR.forEach((p,k)=>p.hl.forEach(me=>me.visible=k===pi));ROADM.forEach(me=>{if(!TOUR.some(p=>p.hl.includes(me)))me.material.opacity=me.userData.o*.45});PN.textContent=TOUR[pi].name};
  // one movable beam
  const cv=document.createElement('canvas');cv.width=4;cv.height=128;const c2=cv.getContext('2d'),gr=c2.createLinearGradient(0,128,0,0);gr.addColorStop(0,'rgba(255,246,214,1)');gr.addColorStop(.3,'rgba(255,214,120,.85)');gr.addColorStop(1,'rgba(255,190,90,0)');c2.fillStyle=gr;c2.fillRect(0,0,4,128);
  const bt=new THREE.CanvasTexture(cv),HH=6.5,grp=new THREE.Group();sc.add(grp);
@@ -275,6 +285,7 @@ if(Q.get('step')){
  // frame(t): t in seconds from the start. Deterministic, so a recorder can call it frame by frame.
  window.frame=async tt=>{tt=Math.max(0,Math.min(TOTAL-.001,tt));let pi=TOUR.findIndex(p=>tt<p.t0+p.len);const P=TOUR[pi],u0=tt-P.t0,flying=u0<P.fly;
   if(pi!==cur){cur=pi;curStep=-2;B.innerHTML='';P.steps.forEach((s,i)=>{const d=document.createElement('div');d.className=s[4]?'':'off';d.innerHTML='<i></i><em>'+s[0]+'</em>';d.onclick=()=>{playing=false;T0=performance.now()/1000-(P.t0+P.fly+i*DUR+DUR*.7)};B.appendChild(d)})}
+  showPass(pi);PN.style.display=flying?'none':'';
   if(flying){const Pp=TOUR[pi-1],e=ease(u0/P.fly),a=camAt(Pp,Pp.len-Pp.fly),b=camAt(P,0);aim([lerp(a[0],b[0],e),lerp(a[1],b[1],e)+Math.sin(Math.PI*e)*22,lerp(a[2],b[2],e)],lerp(X(Pp.look[0]),X(P.look[0]),e),lerp(Zc(Pp.look[1]),Zc(P.look[1]),e));
    L.style.opacity=0;TG.style.opacity=0;grp.visible=false;labelled=-1;
    if(curStep!==-1){curStep=-1;E.className='fly';E.querySelector('.k').textContent=TX(UI.pass,pi+1,TOUR.length);E.querySelector('.y').textContent='';const x=E.querySelector('.x');x.className='x';x.querySelector('b').textContent=P.name;x.querySelector('span').textContent=P.why;[...B.children].forEach(d=>d.className=d.className.replace(/ ?(cur|done)/g,''))}
@@ -285,6 +296,7 @@ if(Q.get('step')){
     S.places.filter(o=>near(o,P.look,45)&&!['Haifa','Tel Aviv','Jerusalem'].includes(o.n)).forEach(o=>{const d=document.createElement('div');d.className='p'+(o.w?' w':'');d.textContent=UI.places[o.n]||o.n;L.appendChild(d);P.lb.push([d,o.la,o.lo])})}
    // circle the pass once while its steps play
    aim(camAt(P,u0-P.fly),X(P.look[0]),Zc(P.look[1]));
+   {const q=new THREE.Vector3(X(P.mid[0]),elev(P.mid[1],P.mid[0]),Zc(P.mid[1])).project(cam);PN.style.left=(q.x+1)/2*W+'px';PN.style.top=((1-q.y)/2*H+22)+'px'}
    for(const [d,la,lo] of P.lb){const q=new THREE.Vector3(X(lo),elev(la,lo),Zc(la)).project(cam),x=(q.x+1)/2*W,y=(1-q.y)/2*H,ok=q.z<1&&x>40&&x<W-120&&y>40&&y<H-300;d.style.display=ok?'':'none';d.style.left=x+'px';d.style.top=y+'px'}
    const us=u0-P.fly,i=Math.min(P.steps.length-1,Math.floor(us/DUR)),u=us-i*DUR,s=P.steps[i],prev=i?P.steps[i-1][4]:0,a=prev+(s[4]-prev)*ease(u/.7);
    const y=elev(s[5],s[6]);grp.position.set(X(s[6]),y,Zc(s[5]));
