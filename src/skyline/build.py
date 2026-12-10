@@ -12,7 +12,7 @@ U = 'https://yonatanback.com/skyline/'
 for lang in ('he', 'en'):
     S = STR[lang]
     html = rd('page.html')
-    for tag, f in (('/*DATA*/null', 'data.json'), ('/*MAP*/null', 'map.json'), ('/*BASE*/null', 'basemap.json'), ('/*FP*/null', 'footprints.json')):
+    for tag, f in (('/*DATA*/null', 'data.json'), ('/*MAP*/null', 'map.json'), ('/*BASE*/null', 'basemap.json'), ('/*FP*/null', 'footprints.json'), ('/*ST*/null', 'streets.json')):
         assert html.count(tag) == 1, tag; html = html.replace(tag, rd(f))
     if SITE:
         html = html.replace('{{home}}', '/he/' if lang == 'he' else '/')
