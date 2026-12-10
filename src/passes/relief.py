@@ -100,6 +100,21 @@ rgb = rgb * light[..., None] + ((T.clip(0, 1200) / 1200) * 10)[..., None]
 rgb[water] = (6, 10, 19)
 save(rgb, 'tex_e.png')
 
+# F: "model on a dark table" look (Yonatan's reference, 10 Dec): dry grass plains, moss hills, red rock on steep slopes, slate water
+rgb = ramp([(-430, (150, 140, 104)), (-200, (158, 152, 108)), (0, (172, 168, 112)), (60, (166, 164, 106)), (150, (140, 146, 88)), (280, (112, 124, 70)),
+            (450, (98, 110, 62)), (650, (112, 106, 64)), (850, (126, 96, 66)), (1200, (120, 84, 64)), (2000, (150, 138, 128)), (2600, (230, 228, 224))])
+rs = np.random.RandomState(7)
+def cloud(r): return blur(rs.rand(*T.shape).astype(np.float32), r) - 0.5
+rgb = rgb * (1 + 1.6 * cloud(40) + 1.0 * cloud(10))[..., None]          # soft mottling, like grass in patches
+slope = np.hypot(gx, gy)
+rgb = mix(rgb, (142, 86, 64), ((slope - 0.22) / 0.35).clip(0, 1) * 0.75)   # bare red rock where it is steep
+rgb = mix(rgb, (176, 160, 118), dry * 0.8)
+light = (0.56 + 0.50 * lam) * (1 - 0.34 * shadow) * (1 + 0.22 * ao)
+rgb = rgb * light[..., None]
+w = np.stack([np.interp(coast, [0.5, 0.64, 1], [c0, c1, c2]) for c0, c1, c2 in ((96, 58, 34), (128, 88, 56), (146, 112, 82))], -1)
+rgb[water] = w[water]
+save(rgb, 'tex_f.png')
+
 M = down(T, 2)
 (M + 1000).clip(0, 65535).astype('<u2').tofile(f'{out}/dem.bin')
 json.dump({'w': M.shape[1], 'h': M.shape[0], 'la0': LA0, 'la1': LA1, 'lo0': LO0, 'lo1': LO1}, open(f'{out}/dem.json', 'w'))

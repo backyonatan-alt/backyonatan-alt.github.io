@@ -101,11 +101,12 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 // Design options viewer. Serve from a folder holding dem.bin, dem.json, tex_a/b/c.png, sites.json, roads.json, streams.json, three.min.js (r128).
 // ?style=a|b|c  &view=carmel|all|yarkon|latrun
 const Q=new URLSearchParams(location.search),STYLE=Q.get('style')||'a',VIEW=Q.get('view')||'carmel',EX=5;
-document.body.className=STYLE==='d'?'a d':STYLE;const BEAM=STYLE==='b'||STYLE==='d';
+document.body.className=STYLE==='d'?'a d':STYLE==='f'?'a d f':STYLE;const BEAM=STYLE==='b'||STYLE==='d'||STYLE==='f';
 const ST={
  a:{name:'Option A',sub:'Vivid atlas',bg:['#bfe6ee','#eaf7f6'],fog:[0xd6eef0,0.0030],road:0xffffff,case:0x3a2416,river:0x1f7fd6,glow:0,lift:1},
  b:{name:'Option B',sub:'Night map',bg:['#05080f','#0d1524'],fog:[0x070b14,0.0050],road:0xffc45a,case:0,river:0x2f6ea8,glow:1,lift:1},
  d:{name:'Same passes, every empire',sub:'Design draft: natural colors, light beams',bg:['#b9d3df','#e9f1f2'],fog:[0xd9e6ea,0.0030],road:0xffffff,case:0x33241a,river:0x2f78b8,glow:0,lift:1},
+ f:{name:'Same passes, every empire',sub:'Draft: model on a dark table',bg:['#090b10','#12151c'],fog:[0x0b0d12,0.0016],road:0xffffff,case:0x33241a,river:0x3f7fae,glow:0,lift:1},
  e:{name:'Same passes, every empire',sub:'Draft in the streams-story style',bg:['#060a13','#060a13'],fog:[0x060a13,0],road:0xffd24a,case:0,river:0x35b6ff,glow:0,lift:1},
  c:{name:'Option C',sub:'White model',bg:['#eef0f1','#fbfbfa'],fog:[0xf4f5f5,0.0034],road:0xd3261a,case:0,river:0x7fb2d6,glow:0,lift:1}}[STYLE];
 const VIEWS={
@@ -133,6 +134,13 @@ for(let i=0,q=0;i<m.h-1;i++)for(let j=0;j<m.w-1;j++){const a=i*m.w+j,b=a+1,c=a+m
 g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(idx,1));
 const tex=await new Promise(res=>new THREE.TextureLoader().load('tex_'+STYLE+'.png',res));tex.anisotropy=16;tex.minFilter=THREE.LinearMipmapLinearFilter;
 sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex})));
+if(STYLE==='f'){   // the map as a block: side walls with rock layers
+ const cv=document.createElement('canvas');cv.width=8;cv.height=512;const c=cv.getContext('2d'),cols=['#8a3f33','#a2573f','#6e3a34','#b98a6a','#8f9092','#74463a','#c9a27c','#5a3530','#9a5a44','#7f8388'];let y=0,k=3;while(y<512){const h=6+((k*37)%29);c.fillStyle=cols[k%cols.length];c.fillRect(0,y,8,h);y+=h;k+=3}
+ const st=new THREE.CanvasTexture(cv),DEEP=14,P=[],U=[],I=[];let b=0;
+ const wall=(n,at)=>{for(let q=0;q<n;q++){const k=at(q),x=pos[k*3],yy=pos[k*3+1],z=pos[k*3+2];P.push(x,yy,z,x,-DEEP,z);U.push(0,(yy+DEEP)/(DEEP+7),0,0);if(q){const a=b+q*2;I.push(a-2,a-1,a,a,a-1,a+1)}}b+=n*2};
+ wall(m.w,j=>j);wall(m.w,j=>(m.h-1)*m.w+j);wall(m.h,i=>i*m.w);wall(m.h,i=>i*m.w+m.w-1);
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));wg.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));wg.setIndex(I);
+ sc.add(new THREE.Mesh(wg,new THREE.MeshBasicMaterial({map:st,side:THREE.DoubleSide,fog:false})))}
 const v=VIEWS[VIEW];if(Q.get('step'))v.lab=[];const cam=new THREE.PerspectiveCamera(v.fov,W/H,.5,2000);
 cam.position.set(X(v.cam[0]),v.cam[2],Zc(v.cam[1]));if(v.up)cam.up.set(0,0,-1);cam.lookAt(X(v.look[0]),v.look[2],Zc(v.look[1]));
 // smooth draped ribbons
@@ -180,7 +188,7 @@ if(RD===1){            // atlas red: red line, cream edge, dotted where conjectu
  ribbon(Mc,.5*rw,.11,T_(0x060a13,.9));ribbon(Mc,.3*rw,.12,M(0xffd24a,{fog:false}));
 }else if(RD===5){      // 2 + 4: main certain roads as a glowing gold trail, the rest stepped back
  ribbon(Sj,.1*rw,.1,T_(0xfff3cf,.45),[.6*rw,.7*rw]);ribbon(Mj,.15*rw,.1,T_(0xfff3cf,.7),[.9*rw,.8*rw]);ribbon(Sc,.13*rw,.11,T_(0xfff3cf,.7));
- if(Q.get('step')){const td=TODAY.map(q=>q.ll);ribbon(td,.42*rw,.1,T_(0x2a2622,.75));ribbon(td,.24*rw,.115,M(0xffffff));ribbon(Mj,.55*rw,.085,T_(0xffc040,.3));ribbon(Mj,.2*rw,.115,M(0xffe08a),[.5*rw,.35*rw]);ribbon(Sc,.8*rw,.085,T_(0xffc040,.2));ribbon(Sc,.2*rw,.115,M(0xffcf3f))}
+ if(Q.get('step')){const td=TODAY.map(q=>q.ll);ribbon(td,.3*rw,.1,T_(0x2a2622,.7));ribbon(td,.16*rw,.115,M(0xffffff));ribbon(Mj,.55*rw,.085,T_(0xffc040,.3));ribbon(Mj,.2*rw,.115,M(0xffe08a),[.5*rw,.35*rw]);ribbon(Sc,.8*rw,.085,T_(0xffc040,.2));ribbon(Sc,.2*rw,.115,M(0xffcf3f))}
  ribbon(Mc,1.7*rw,.08,T_(0xffc040,.15));ribbon(Mc,1.0*rw,.09,T_(0xffc040,.32));ribbon(Mc,.5*rw,.11,T_(0xd9820c,.85));ribbon(Mc,.34*rw,.12,M(0xffcf3f));ribbon(Mc,.12*rw,.13,M(0xfff8dc));
 }else{
 if(ST.glow){const G=(w,o)=>M(0xff9a2e,{transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
