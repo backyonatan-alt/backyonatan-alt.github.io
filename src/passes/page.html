@@ -259,7 +259,7 @@ TOUR.forEach(p=>{const mk=p.mark,src=mk.kind==='T'?D.today.filter(q=>q.pass===p.
  const dot=(lo,la,cls,r)=>{const e=document.createElementNS(NS,'circle');e.setAttribute('cx',px(lo));e.setAttribute('cy',py(la));e.setAttribute('r',r);e.setAttribute('class',cls);sv.appendChild(e)};
  const seen={};TOUR.forEach(p=>p.steps.forEach(s=>{const k=s[5].toFixed(3)+','+s[6].toFixed(3);if(!seen[k]){seen[k]=1;dot(s[6],s[5],'site',6)}}));
  const lab=(lo,la,txt,cls,side)=>{const d=document.createElement(cls==='fp'?'button':'span');d.className='fl '+cls+' '+side;d.textContent=txt;d.style.left=px(lo)/VW*100+'%';d.style.top=py(la)/VH*100+'%';box.appendChild(d);return d};
- D.cities.filter(c=>['Haifa','Tel Aviv','Jerusalem','Netanya','Nazareth','Tiberias','Ashdod','Nablus'].includes(c.n)).forEach(c=>{dot(c.lo,c.la,'city',4);lab(c.lo,c.la,HE?c.he:c.n,'fc','e')});
+ D.cities.filter(c=>['Haifa','Tel Aviv','Jerusalem','Netanya','Nazareth','Tiberias','Ashdod','Nablus','Afula'].includes(c.n)).forEach(c=>{dot(c.lo,c.la,'city',4);lab(c.lo,c.la,HE?c.he:c.n,'fc','e')});
  const SIDE={ara:'s',milek:'n',yarkon:'e',jerusalem:'s',tyre:'w',carmel:'w',beitshean:'e',bridge:'w'};
  TOUR.forEach((p,i)=>{if(!p.runs.length)dot(p.mid[0],p.mid[1],'pt',9);lab(p.mid[0],p.mid[1],p.name,'fp',SIDE[p.id]).onclick=()=>{$('#stage').scrollIntoView({behavior:'smooth'});window.pickPass&&window.pickPass(i)}})}
 
@@ -351,7 +351,7 @@ function setPass(){const p=P();B.innerHTML='';KEY[pi].forEach((s,i)=>{const d=do
  [...chips.children].forEach((b,i)=>b.classList.toggle('on',i===pi));$('.nav .nm').innerHTML='';$('.nav .nm').append(p.name);const sm=document.createElement('small');sm.textContent=TX(L_.of,pi+1,TOUR.length);$('.nav .nm').appendChild(sm);
  $('#pv').disabled=pi===0;$('#nx').disabled=pi===TOUR.length-1;$('#nxt').textContent=pi===TOUR.length-1?L_.restart:TX(L_.nextpass,TOUR[(pi+1)%TOUR.length].name);
  TOUR.forEach((q,k)=>q.hl.forEach(me=>me.visible=k===pi));PN.textContent=p.name;
- LB.innerHTML='';lbl=[];D.cities.filter(o=>near(o,p.look,32)).sort((a,b)=>b.big-a.big).slice(0,PHONE()?4:7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span></span>';d.querySelector('span').textContent=HE?o.he:o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo])});
+ LB.innerHTML='';lbl=[];D.cities.filter(o=>near(o,p.look,32)).sort((a,b)=>(b.big-a.big)||(!!b.pin-!!a.pin)).slice(0,PHONE()?4:7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span></span>';d.querySelector('span').textContent=HE?o.he:o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo,o.pin])});
  D.places.filter(o=>near(o,p.look,45)&&!['Haifa','Tel Aviv','Jerusalem'].includes(o.n)).forEach(o=>{const d=document.createElement('div');d.className='pl'+(o.w?' w':'');d.textContent=L_.places[o.n]||o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo])})}
 function pick(i,quiet){if(i<0||i>=TOUR.length)return;const c=cam.position;from=[c.x,c.y,c.z,tgt[0],tgt[1]];pi=i;spin=0;u=-FLY;playing=true;shown=-9;setPass();dirty=true;if(!quiet&&window.gtag)gtag('event','pass_pick',{pass:P().id,page_lang:HE?'he':'en'})}
 window.pickPass=pick;
@@ -366,7 +366,7 @@ function draw(){const p=P(),fly=u<0;let c=pose(p,u);
  cam.position.set(c[0],c[1],c[2]);cam.lookAt(c[3],0,c[4]);cam.updateMatrixWorld();tgt=[c[3],c[4]];
  const top=$('.hd').offsetHeight-(PHONE()?40:50),bot=E.offsetTop+(PHONE()?50:60),vis=fly?(1+u/FLY>.75?1:0):1;LB.style.opacity=TG.style.opacity=vis;grp.visible=!fly;
  const pr=(la,lo,dy=0)=>{const q=new THREE.Vector3(X(lo),elev(la,lo)+dy,Zc(la)).project(cam);return[(q.x+1)/2*W,(1-q.y)/2*H,q.z<1]};
- for(const [d,la,lo] of lbl){const q=pr(la,lo),ok=q[2]&&q[0]>30&&q[0]<W-30&&q[1]>top&&q[1]<bot;d.style.display=ok?'':'none';d.style.left=q[0]+'px';d.style.top=q[1]+'px'}
+ for(const [d,la,lo,pin] of lbl){const q=pr(la,lo),ok=q[2]&&q[0]>30&&q[0]<W-30&&q[1]>top&&q[1]<bot+(pin?40:0);d.style.display=ok?'':'none';d.style.left=q[0]+'px';d.style.top=q[1]+'px'}
  {const q=pr(p.mid[1],p.mid[0]);PN.style.display=q[2]&&q[1]<bot-20?'':'none';PN.style.left=Math.max(60,Math.min(W-60,q[0]))+'px';PN.style.top=(q[1]+20)+'px'}
  if(!fly){const i=Math.min(N()-1,Math.floor(u/DUR)),w=u-i*DUR,s=KEY[pi][i],prev=i?KEY[pi][i-1][4]:0,a=prev+(s[4]-prev)*ease(w/.7),y=elev(s[5],s[6]);
   grp.position.set(X(s[6]),y,Zc(s[5]));for(const me of[b1,b2,disc])me.material.opacity=me.userData.o*a;b1.scale.y=b2.scale.y=.25+.75*a;
