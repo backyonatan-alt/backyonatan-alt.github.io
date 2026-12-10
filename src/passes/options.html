@@ -79,8 +79,8 @@ html,body{margin:0;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #tg{position:absolute;inset:0;pointer-events:none}
 #st .x b{display:block;font:600 26px Inter}#st .x span{display:block;font:400 16px/1.4 Inter;color:#cfcac0;margin-top:5px;max-width:820px}
 #st .x.off b{color:#ff8a6e}
-#st .lg{position:absolute;right:60px;bottom:232px;font:500 12.5px Inter;color:#cfcac0}#st .lg i{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:3px;margin:0 7px 0 18px}#st .lg .g{background:#ffcf3f}#st .lg .gd{background:repeating-linear-gradient(90deg,#ffe08a 0 7px,transparent 7px 12px)}#st .lg .w{background:#fff}#st .lg .pc{background:#ff5a36;height:6px;box-shadow:0 0 0 1.5px #fff}
-.pn{position:absolute;transform:translate(-50%,0);font:800 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#ff5a36;border:2px solid #fff;border-radius:999px;padding:5px 14px 5px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.5)}.pn:before{content:'';position:absolute;left:50%;top:-16px;width:2px;height:14px;background:#fff;margin-left:-1px}.he .pn{font:800 17px Heebo;letter-spacing:0;direction:rtl}
+#st .lg{position:absolute;right:60px;bottom:232px;font:500 12.5px Inter;color:#cfcac0}#st .lg i{display:inline-block;width:26px;height:4px;border-radius:2px;vertical-align:3px;margin:0 7px 0 18px}#st .lg .g{background:#ffcf3f}#st .lg .gd{background:repeating-linear-gradient(90deg,#ffe08a 0 7px,transparent 7px 12px)}#st .lg .w{background:#fff}#st .lg .pc{background:#e8472b;height:6px;box-shadow:0 0 0 1.5px #fff}
+.pn{position:absolute;transform:translate(-50%,0);font:800 15px Inter;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#e8472b;border:1.5px solid #fff;border-radius:999px;padding:5px 14px 5px;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.5)}.pn:before{content:'';position:absolute;left:50%;top:-16px;width:2px;height:14px;background:#fff;margin-left:-1px}.he .pn{font:800 17px Heebo;letter-spacing:0;direction:rtl}
 /* Hebrew: text right to left, the strip of steps keeps time running left to right */
 .he #st .r{direction:rtl}.he #st .k{left:auto;right:60px;direction:rtl;font:700 14px Heebo;letter-spacing:.04em}.he #st .lg{right:auto;left:60px;direction:rtl;font:500 13.5px Heebo}.he #st .lg i{margin:0 18px 0 7px}
 .he #st .y{font:700 48px/1.05 'IBM Plex Sans Hebrew',sans-serif}.he #st .x b{font:700 26px Heebo}.he #st .x span{font:400 17px/1.45 Heebo}
@@ -266,7 +266,7 @@ if(Q.get('step')){
  const dseg=(p,a,b)=>{const px=(p[0]-a[0])*KX,py=(p[1]-a[1])*KY,bx=(b[0]-a[0])*KX,by=(b[1]-a[1])*KY,k=Math.max(0,Math.min(1,(px*bx+py*by)/(bx*bx+by*by)));return Math.hypot(px-k*bx,py-k*by)};
  TOUR.forEach(p=>{const mk=p.mark||{},src=mk.kind==='T'?TODAY.map(q=>q.ll):ROADS.filter(r=>r[0]===mk.kind&&mk.roads.includes(r[2])).map(r=>r[3]),runs=[];
   for(const ll of src){let c=[];for(let i=0;i<ll.length;i+=2){let d=1e9;for(let k=0;k<mk.way.length-1;k++)d=Math.min(d,dseg([ll[i],ll[i+1]],mk.way[k],mk.way[k+1]));if(d<mk.w)c.push(ll[i],ll[i+1]);else{if(c.length>=4)runs.push(c);c=[]}}if(c.length>=4)runs.push(c)}
-  p.hl=runs.length?[ribbon(runs,1.15*rw,.12,M(0xff5a36,{opacity:.5,fog:false})),ribbon(runs,.5*rw,.125,M(0xff5a36,{fog:false})),ribbon(runs,.2*rw,.13,M(0xffffff,{fog:false}))]:[];p.hl.forEach(me=>me.visible=false);
+  p.hl=runs.length?[ribbon(runs,.42*rw,.12,M(0xffffff,{fog:false})),ribbon(runs,.28*rw,.125,M(0xe8472b,{fog:false}))]:[];p.hl.forEach(me=>me.visible=false);
   if(mk.point)p.mid=mk.point;else{const c=runs.slice().sort((a,b)=>b.length-a.length)[0];if(c){const i=(c.length>>2)*2;p.mid=[c[i],c[i+1]]}else p.mid=p.look}});
  let hlOn=-1;const showPass=pi=>{if(pi===hlOn)return;hlOn=pi;TOUR.forEach((p,k)=>p.hl.forEach(me=>me.visible=k===pi));ROADM.forEach(me=>{if(!TOUR.some(p=>p.hl.includes(me)))me.material.opacity=me.userData.o*.45});PN.textContent=TOUR[pi].name};
  // one movable beam
