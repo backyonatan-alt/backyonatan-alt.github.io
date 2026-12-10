@@ -116,10 +116,11 @@ main h3{font:700 21px/1.25 var(--hd);margin:0 0 4px}
 #flat .site{fill:#fff;stroke:#1d2126;stroke-width:2}#flat .city{fill:#1d2126;stroke:#fff;stroke-width:1.5}#flat .pt{fill:#e8472b;stroke:#fff;stroke-width:3}
 .fl{position:absolute;white-space:nowrap;line-height:1.1}
 .fl.e{transform:translate(9px,-50%)}.fl.w{transform:translate(calc(-100% - 9px),-50%)}.fl.s{transform:translate(-50%,9px)}.fl.n{transform:translate(-50%,calc(-100% - 9px))}
-.fc{font-size:12.5px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.8)}
-.fp{font:inherit;font-size:13px;font-weight:800;color:#fff;background:#e8472b;border:1.5px solid #fff;border-radius:999px;padding:3px 9px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.fc{font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.8)}
+.pass h3 .wh{display:block;font-size:14px;font-weight:500;color:#6b7378;margin-top:3px}
+.fp{font:inherit;font-size:11px;font-weight:700;color:#fff;background:#e8472b;border:1.5px solid #fff;border-radius:999px;padding:3px 9px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .key .kd{width:11px;height:11px;margin-inline:11.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #1d2126;transform:none}
-@media(max-width:560px){.fc{font-size:10.5px}.fp{font-size:10.5px;padding:2px 6px;border-width:1px}}
+@media(max-width:560px){.fc{font-size:9.5px}.fp{font-size:9.5px;padding:1px 5px;border-width:1px}}
 .pass{border-top:1px solid #dcd8cf;padding:22px 0 6px}
 .pass p{margin:4px 0 10px}
 .pass button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:999px;padding:7px 15px;cursor:pointer}
@@ -135,6 +136,7 @@ footer{max-width:720px;margin:0 auto;padding:10px 22px 60px;font-size:14px;color
 #loc svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #loc .gr{stroke:rgba(70,227,255,.12);stroke-width:1;fill:none}#loc .ld{fill:#2b3031;stroke:#55605f;stroke-width:1}
 #loc .bd{fill:none;stroke:#7d8a89;stroke-width:1;stroke-dasharray:4 3;opacity:.8}
+#loc .bl{stroke:#46e3ff;stroke-width:1;fill:none}.ll.bxl{color:#46e3ff;font-size:11.5px}html[lang=he] .ll.bxl{font-size:13px}
 #loc .bx{fill:rgba(70,227,255,.08);stroke:#46e3ff;stroke-width:1.5}#loc .rt{fill:none;stroke:#ff4d2e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .ll{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 13px 'JetBrains Mono',Heebo,monospace;color:#c7d3d6;letter-spacing:.04em;text-shadow:0 1px 3px #000}
 html[lang=he] .ll{font:600 15px Heebo,sans-serif;letter-spacing:0}
@@ -181,6 +183,7 @@ html[lang=he][data-look=topo] .tag{font:700 16px Heebo,sans-serif}
 html[lang=he][data-look=topo] .ct span{font:600 14px Heebo,sans-serif}
 [data-look=topo] .pl{font-family:'JetBrains Mono',Heebo,monospace;text-transform:uppercase;letter-spacing:.25em;font-size:11px;color:#8fb3bb}
 [data-look=topo] .pl.w{color:#6cc6e6;opacity:1}
+.rd{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#111;border-radius:3px;padding:1px 6px;font:700 11px Inter,Heebo,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.6)}html[lang=he] .rd{font:700 12px Heebo,sans-serif}
 .pl.sp{transform:translate(-50%,calc(-100% - 12px));font-weight:700!important;color:#7fdcff!important;opacity:1!important;text-transform:none!important;letter-spacing:.04em!important;font-size:13px!important}html[lang=he] .pl.sp{font:700 15px Heebo,sans-serif!important}
 .pl.sp::before{content:'';position:absolute;left:50%;top:calc(100% + 12px);width:8px;height:8px;margin:-6px 0 0 -6px;border-radius:50%;background:#2f8fb4;border:2px solid #7fdcff}
 [data-look=topo] #flat{background:#050607}[data-look=topo] #flat img{filter:saturate(.35) brightness(.55)}[data-look=topo] #flat .rm{stroke:#e9c25a}[data-look=topo] .fc{font-family:'JetBrains Mono',Heebo,monospace}html[lang=he][data-look=topo] .fc{font-family:Heebo,sans-serif}
@@ -255,7 +258,8 @@ TOUR.forEach(p=>{const mk=p.mark,src=mk.kind==='T'?D.today.filter(q=>q.pass===p.
  const lab=(lo,la,t,c)=>{const d=document.createElement('span');d.className='ll '+(c||'');d.textContent=t;d.style.left=px(lo)/LOC.w*100+'%';d.style.top=py(la)/LOC.h*100+'%';box.appendChild(d)};
  const T=L_.loc;lab(28.5,26.5,T.africa,'big');lab(42.5,38.6,T.asia,'big');lab(26.0,41.9,T.europe,'big');lab(27.5,34.2,T.med,'sea');lab(34.8,42.4,T.black,'sea');
  // today's countries, small; Israel in the highlight colour beside the box of the 3D map
- const C=T.c;lab(30.3,28.4,C.egypt,'cn');lab(32.6,37.9,C.turkey,'cn');lab(38.6,35.4,C.syria,'cn');lab(43.6,33.0,C.iraq,'cn');lab(37.0,31.0,C.jordan,'cn');lab(40.5,28.6,C.saudi,'cn');lab(24.3,39.4,C.greece,'cn');lab(33.3,35.12,C.cyprus,'cn sm');lab(35.9,34.05,C.lebanon,'cn sm');lab(33.65,31.95,C.israel,'hr')}
+ const C=T.c;lab(30.3,28.4,C.egypt,'cn');lab(32.6,37.9,C.turkey,'cn');lab(38.6,35.4,C.syria,'cn');lab(43.6,33.0,C.iraq,'cn');lab(37.0,31.0,C.jordan,'cn');lab(40.5,28.6,C.saudi,'cn');lab(24.3,39.4,C.greece,'cn');lab(33.3,35.12,C.cyprus,'cn sm');lab(35.9,34.05,C.lebanon,'cn sm');lab(33.65,31.95,C.israel,'hr');
+ el('path',{d:'M'+px(m.lo0)+' '+py(m.la0)+'L'+px(33.3)+' '+py(30.25),class:'bl'});lab(33.3,29.95,T.box,'bxl')}
 
 // ---------- flat map of all eight passes ----------
 {const m=D.dem,box=$('#flat'),NS='http://www.w3.org/2000/svg',VW=1000,VH=Math.round(1000*(m.la1-m.la0)*KY/((m.lo1-m.lo0)*KX)),px=lo=>(lo-m.lo0)/(m.lo1-m.lo0)*VW,py=la=>(m.la1-la)/(m.la1-m.la0)*VH;
@@ -274,7 +278,7 @@ TOUR.forEach(p=>{const mk=p.mark,src=mk.kind==='T'?D.today.filter(q=>q.pass===p.
 // ---------- article: one block per pass, with every step ----------
 {const box=$('#passes');TOUR.forEach((p,i)=>{const d=document.createElement('div');d.className='pass';d.id='pass-'+p.id;
  d.innerHTML='<h3></h3><p></p><button></button><details><summary></summary><ul class="tl"></ul><p class="src"></p></details>';
- d.querySelector('h3').textContent=p.name;d.querySelector('p').textContent=p.why;const b=d.querySelector('button');b.textContent=L_.show;b.onclick=()=>{$('#stage').scrollIntoView({behavior:'smooth'});window.pickPass&&window.pickPass(i)};
+ d.querySelector('h3').textContent=p.name;{const w=document.createElement('small');w.className='wh';w.textContent=L_.where[p.id];d.querySelector('h3').appendChild(w)}d.querySelector('p').textContent=p.why;const b=d.querySelector('button');b.textContent=L_.show;b.onclick=()=>{$('#stage').scrollIntoView({behavior:'smooth'});window.pickPass&&window.pickPass(i)};
  d.querySelector('summary').textContent=TX(L_.allsteps,p.steps.length);const ul=d.querySelector('ul');
  p.steps.forEach(s=>{const li=document.createElement('li');if(!s[4])li.className='off';li.innerHTML='<time></time><span><b></b> <span></span></span>';li.querySelector('time').textContent=s[0];li.querySelector('b').textContent=s[1]+': '+s[2]+'.';li.querySelector('span span').textContent=s[3];ul.appendChild(li)});
  const sr=d.querySelector('.src');sr.textContent=L_.sources+' ';p.src.forEach((u,k)=>{const a=document.createElement('a');a.href=u;a.rel='noopener';a.textContent=decodeURIComponent(u.split('/wiki/')[1]||u).replace(/_/g,' ');if(k)sr.append(', ');sr.append(a)});box.appendChild(d)})}
@@ -361,6 +365,7 @@ function setPass(){const p=P();B.innerHTML='';KEY[pi].forEach((s,i)=>{const d=do
  $('#pv').disabled=pi===0;$('#nx').disabled=pi===TOUR.length-1;$('#nxt').textContent=pi===TOUR.length-1?L_.restart:TX(L_.nextpass,TOUR[(pi+1)%TOUR.length].name);
  TOUR.forEach((q,k)=>q.hl.forEach(me=>me.visible=k===pi));PN.textContent=p.name;
  LB.innerHTML='';lbl=[];D.cities.filter(o=>near(o,p.look,o.pin?50:32)).sort((a,b)=>(!!b.pin-!!a.pin)||(b.big-a.big)).slice(0,PHONE()?4:7).forEach(o=>{const d=document.createElement('div');d.className='ct'+(o.big?' big':'');d.innerHTML='<em></em><span></span>';d.querySelector('span').textContent=HE?o.he:o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo,o.pin])});
+ D.today.filter(q=>q.pass===p.id).forEach(q=>{const n=(q.name.match(/\d+/)||[])[0];if(!n)return;const k=Math.floor(q.ll.length*.25/2)*2,d=document.createElement('div');d.className='rd';d.textContent=TX(L_.road,n);LB.appendChild(d);lbl.push([d,q.ll[k+1],q.ll[k]])});
  D.places.filter(o=>near(o,p.look,45)&&!['Haifa','Tel Aviv','Jerusalem'].includes(o.n)).forEach(o=>{const d=document.createElement('div');d.className='pl'+(o.w?' w':'')+(o.pin?' sp':'');d.textContent=L_.places[o.n]||o.n;LB.appendChild(d);lbl.push([d,o.la,o.lo,o.pin])})}
 function pick(i,quiet){if(i<0||i>=TOUR.length)return;const c=cam.position;from=[c.x,c.y,c.z,tgt[0],tgt[1]];pi=i;spin=0;u=-FLY;playing=true;shown=-9;setPass();dirty=true;if(!quiet&&window.gtag)gtag('event','pass_pick',{pass:P().id,page_lang:HE?'he':'en'})}
 window.pickPass=pick;

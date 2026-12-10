@@ -56,7 +56,7 @@
   "fk2": "הכביש של היום",
   "fk3": "דרך רומית ראשית (מקווקו: תוואי משוער)",
   "fk4": "עיר או מבצר שמופיעים בכתבה",
-  "p4": "העמוד הזה עובר על שמונה מעברים בארץ. במפה למעלה בוחרים מעבר ורואים חמישה רגעים בתולדותיו, מתי קם בו מבצר ומתי נחרב. כאן למטה: מה זה מעבר, למה דווקא כאן, מפה שטוחה של כולם, ולכל מעבר רשימה מלאה של התחנות ושל המקורות.",
+  "p4": "בעמוד הזה נעבור על שמונה מעברים כאלה. במפה למעלה בוחרים מעבר, ורואים חמישה רגעים בתולדותיו: מתי קם בו מבצר, ומתי נחרב. בהמשך: מה זה בעצם מעבר, למה דווקא כאן, כל המעברים על מפה אחת, והסיפור המלא של כל מעבר עם המקורות.",
   "h_what": "מה זה מעבר?",
   "what1": "מעבר הוא מקום שבו השטח משאיר רק דרך נוחה אחת. ואדי בין שני רכסים, רצועה צרה בין הר לים, או נקודה שבה אפשר לחצות נהר.",
   "what2": "צבא עם עגלות, סוסים וציוד לא מטפס על מדרונות תלולים ולא חוצה ביצות. גם שיירת סוחרים לא. לכן כולם נדחקים לאותו נתיב. מי שיושב בנקודה הצרה רואה כל מי שעובר, יכול לגבות ממנו מכס, ויכול לחסום אותו. מעט חיילים במקום הנכון שווים צבא שלם בשטח פתוח.",
@@ -65,7 +65,7 @@
   "why2": "ממערב יש ים, וממזרח מדבר. ביניהם נשארת רצועה צרה של אדמה עם מים ומרעה, ורק בה אפשר להעביר צבא או שיירה גדולה. כל מי שרצה ללכת בין מצרים לצפון עבר כאן.",
   "lk1": "כיוון הדרך היבשתית בין אפריקה לאסיה. הקו מצויר ביד כדי להראות כיוון, הוא לא תוואי מדויק.",
   "lk2": "האזור של המפה התלת ממדית למעלה. הגבולות המקווקווים הם הגבולות של היום.",
-  "why3": "וכך עשו כמעט כולם: פרעוני מצרים בדרך צפונה, אשור, בבל ופרס בדרך דרומה, אלכסנדר מוקדון, הרומאים, הצבאות המוסלמים, הצלבנים שבאו מאירופה, המונגולים והממלוכים, נפוליאון בדרכו לעכו, והבריטים ב־1917. הדרך הראשית לאורך החוף מכונה היום ויה מאריס, דרך הים.",
+  "why3": "ואכן, כמעט כל צבא גדול באזור עבר כאן. פרעוני מצרים יצאו צפונה, ואשור, בבל ופרס ירדו דרומה. אחריהם באו אלכסנדר מוקדון, הרומאים, הצבאות המוסלמים, הצלבנים מאירופה, המונגולים והממלוכים, נפוליאון בדרך לעכו, והבריטים ב־1917. הדרך הראשית לאורך החוף מכונה היום ויה מאריס, דרך הים.",
   "why4": "ובתוך הרצועה הזאת הגבעות, הביצות והנחלים מצמצמים את הדרך עוד יותר, לכמה נקודות שאין להן תחליף. אלה המעברים. שמונה מהם נמצאים בעמוד הזה.",
   "h_again": "אותם מקומות, שוב ושוב",
   "n8": "המפה הקטנה של האזור: קווי החוף והגבולות של היום מ־Natural Earth. הקו האדום עליה מצויר ביד ומראה רק את כיוון התנועה בין היבשות.",
@@ -87,7 +87,19 @@
     "cyprus": "קפריסין",
     "lebanon": "לבנון",
     "israel": "ישראל"
-   }
+   },
+   "box": "התחום של המפה התלת ממדית"
+  },
+  "road": "כביש {0}",
+  "where": {
+   "ara": "ליד אום אל-פחם ומגידו, כביש 65",
+   "milek": "ליד יקנעם, כביש 6 וכביש 67",
+   "yarkon": "ראש העין, כביש 444",
+   "jerusalem": "לטרון ושער הגיא, כביש 1",
+   "tyre": "מצפון לנהריה, כביש 4",
+   "carmel": "עתלית ודור, כביש 4",
+   "beitshean": "בית שאן, כביש 71",
+   "bridge": "בין ראש פינה לרמת הגולן, כביש 91"
   }
  },
  "en": {
@@ -140,7 +152,7 @@
   "fk2": "Today's road",
   "fk3": "Main Roman road (dashed: conjectured course)",
   "fk4": "A city or fort that appears in the story",
-  "p4": "This page goes through eight passes in Israel. On the map above you pick a pass and see five moments in its history, when a fort rose there and when it fell. Down here: what a pass is, why here, a flat map of all of them, and for each pass the full list of steps and sources.",
+  "p4": "This page goes through eight such passes. On the map above you pick a pass and see five moments in its history: when a fort rose there, and when it fell. Further down: what a pass actually is, why here, all the passes on one map, and the full story of each pass with its sources.",
   "h_what": "What is a pass?",
   "what1": "A pass is a place where the terrain leaves only one easy way through. A valley between two ridges, a narrow strip between a mountain and the sea, or a spot where you can cross a river.",
   "what2": "An army with carts, horses and gear does not climb steep slopes or cross swamps. Neither does a merchant caravan. So everyone is squeezed into the same track. Whoever sits at the narrow spot sees everyone who passes, can make them pay a toll, and can block them. A few soldiers in the right place are worth a whole army in open country.",
@@ -149,7 +161,7 @@
   "why2": "To the west is the sea, to the east the desert. Between them is a narrow strip of land with water and pasture, and only there can you move an army or a big caravan. Anyone who wanted to go between Egypt and the north came through here.",
   "lk1": "The direction of the land route between Africa and Asia. Drawn by hand to show direction, not an exact course.",
   "lk2": "The area of the 3D map above. Dashed lines are today's borders.",
-  "why3": "And almost everyone did: the pharaohs of Egypt on their way north, Assyria, Babylon and Persia on their way south, Alexander the Great, the Romans, the Muslim armies, the Crusaders who came from Europe, the Mongols and the Mamluks, Napoleon on his way to Acre, and the British in 1917. The main road along the coast is known today as the Via Maris, the Way of the Sea.",
+  "why3": "And almost every big army in the region did come through here. The pharaohs of Egypt marched north, and Assyria, Babylon and Persia marched south. After them came Alexander the Great, the Romans, the Muslim armies, the Crusaders from Europe, the Mongols and the Mamluks, Napoleon on his way to Acre, and the British in 1917. The main road along the coast is known today as the Via Maris, the Way of the Sea.",
   "why4": "And inside that strip, hills, swamps and streams squeeze the road even more, into a few spots with no way around them. Those are the passes. Eight of them are on this page.",
   "h_again": "Same spots, again and again",
   "n8": "The small regional map: coastlines and today's borders from Natural Earth. The red line on it is drawn by hand and only shows the direction of travel between the continents.",
@@ -171,7 +183,19 @@
     "cyprus": "Cyprus",
     "lebanon": "Lebanon",
     "israel": "Israel"
-   }
+   },
+   "box": "Area of the 3D map"
+  },
+  "road": "Route {0}",
+  "where": {
+   "ara": "Near Umm al-Fahm and Megiddo, Route 65",
+   "milek": "Near Yokneam, Highway 6 and Route 67",
+   "yarkon": "Rosh HaAyin, Route 444",
+   "jerusalem": "Latrun and Sha'ar HaGai, Highway 1",
+   "tyre": "North of Nahariya, Route 4",
+   "carmel": "Atlit and Dor, Route 4",
+   "beitshean": "Beit She'an, Route 71",
+   "bridge": "Between Rosh Pinna and the Golan Heights, Route 91"
   }
  }
 }
