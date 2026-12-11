@@ -45,9 +45,9 @@
    "Castle": "Castle",
    "Friends": "Friends"
   },
-  "b1": "Tip a box of LEGO onto the table and you see a crowd of little people. Look closer and a pirate is wearing a police chief's legs, Spider-Man has a stranger's face, and almost nobody has hair.",
-  "b2": "A minifigure is the small LEGO person, about four centimetres tall. LEGO has made thousands of different ones since 1978. Each comes as a few parts: a head, a torso with arms and hands, legs, and something on top, hair, a hat or a helmet. The parts are made to come apart, and in a family bin they do.",
-  "b3": "I wanted to know what this pile is worth, and I let Claude, an AI, do the boring parts. I photographed every figure and every loose part, {0} photos, and Claude logged what each one is made of. Then it found the swaps, and I priced the figures. These are the steps, what worked and what Claude got wrong.",
+  "b1": "Tip a box of LEGO onto the table. Up close, a pirate wears a police chief's legs, Spider-Man has a stranger's face, and almost nobody has hair.",
+  "b2": "A minifigure is a LEGO person about four centimetres tall: a head, a torso, legs and something on top. The parts are made to come apart, and in a family bin they do.",
+  "b3": "I wanted to know what the pile is worth. I took {0} photos, Claude logged what each figure is made of and found swaps, and I priced them. These are the steps, and where Claude got it wrong.",
   "h_swap": "Most of the bin was wearing someone else's parts",
   "sw1": "Of {0} assembled figures, {1} were built from parts of different figures. Only {2} had a head, torso and legs that came out of the same box.",
   "sw2": "The fix is to find the missing parts in the same bin. A pirate had Jack Sparrow's hair. A stone monster's head sat on a black top. Here are four of the swaps, before and after.",
@@ -132,7 +132,7 @@
   "h_common": "$1-2.50",
   "h_loose": "loose part",
   "mid": "The $330 in the title is about the middle of that range, for the whole bin sold piece by piece.",
-  "b_src": "This bin is not from one childhood. It grew over years, from many places: donations, and friends and families who passed on their kids' old LEGO. Every figure in it was played with, some for many years. The oldest ones I could date, two Slytherin sweaters, come from a 2010 set.",
+  "b_src": "The bin grew over years, from donations and friends who passed on their kids' old LEGO. The oldest figures I could date are from 2010.",
   "m_h2": "What the photos got wrong",
   "sw4": "Two days later I dug through the bin again and found {0} more things: {1} figures, two mini-dolls and a loose torso. {2} of the figures were whole, with their own parts, and {3} had nothing on their heads. The bin is now {4} figures, and {5} of them are really themselves.",
   "v3": "Why is a bald figure worth so much? This version of Dooku came in only one set, Duel on Geonosis, sold in 2013. LEGO never put it in another box, so every one out there came from that set. A complete new one is listed at about $137 (BrickPicker)."
@@ -183,9 +183,9 @@
    "Castle": "טירה",
    "Friends": "פרנדס"
   },
-  "b1": "שופכים ארגז לגו על השולחן ורואים המון אנשים קטנים. מסתכלים מקרוב ופיראט לובש רגליים של מפקד משטרה, לספיידרמן יש פנים של מישהו אחר, וכמעט לאף אחד אין שיער.",
-  "b2": "מיניפיגר היא דמות הלגו הקטנה, בגובה של כארבעה סנטימטרים. לגו מייצרת אלפי דמויות שונות מאז 1978. כל אחת בנויה מכמה חלקים: ראש, גוף עם ידיים וכפות, רגליים, ומשהו מעל: שיער, כובע או קסדה. החלקים עשויים להתפרק, ובארגז של בית הם מתפרקים.",
-  "b3": "רציתי לדעת כמה הערימה הזאת שווה, ונתתי ל־Claude לעשות את החלקים המשעממים. צילמתי כל דמות וכל חלק בודד, {0} תמונות, ו־Claude רשם ממה כל אחת בנויה. אחר כך הוא מצא את ההחלפות, ואני תמחרתי את הדמויות. אלה השלבים, מה עבד ובמה Claude טעה.",
+  "b1": "שופכים ארגז לגו על השולחן. מקרוב, לפיראט יש רגליים של מפקד משטרה, לספיידרמן פנים של מישהו אחר, וכמעט לאף אחד אין שיער.",
+  "b2": "מיניפיגר היא דמות לגו בגובה ארבעה סנטימטרים: ראש, גוף, רגליים ומשהו על הראש. החלקים נועדו להתפרק, ובארגז של בית הם מתפרקים.",
+  "b3": "רציתי לדעת כמה הערימה שווה. צילמתי {0} תמונות, Claude רשם ממה כל דמות בנויה ומצא החלפות, ואני תמחרתי. אלה השלבים, ובמה Claude טעה.",
   "h_swap": "רוב הארגז לבש חלקים של מישהו אחר",
   "sw1": "מתוך {0} דמויות מורכבות, {1} היו בנויות מחלקים של דמויות שונות. רק ל־{2} היו ראש, גוף ורגליים שיצאו מאותה קופסה.",
   "sw2": "הפתרון הוא למצוא את החלקים החסרים באותו ארגז. אצל פיראט אחד היה השיער של ג׳ק ספארו. ראש של מפלצת אבן ישב על גופייה שחורה. הנה ארבע מההחלפות, לפני ואחרי.",
@@ -270,7 +270,7 @@
   "h_common": "$1-2.50",
   "h_loose": "חלק בודד",
   "mid": "970 השקלים בכותרת הם בערך אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026.",
-  "b_src": "הארגז הזה לא הגיע מילדות אחת. הוא נאסף במשך שנים, מהרבה מקורות: תרומות, וחברים ומשפחות שהעבירו הלאה את הלגו הישן של הילדים שלהם. בכל דמות בו שיחקו, בחלק מהן במשך שנים. הוותיקות ביותר שהצלחתי לתארך, שני סוודרים של סלית׳רין, הן מסט של 2010.",
+  "b_src": "הארגז נאסף במשך שנים, מתרומות ומחברים שהעבירו הלאה את הלגו של הילדים שלהם. הדמויות הוותיקות ביותר שתיארכתי הן מ־2010.",
   "m_h2": "במה התמונות טעו",
   "sw4": "יומיים אחר כך חפרתי שוב בארגז ומצאתי עוד {0} דברים: {1} דמויות, שתי בובות מיני וגוף בודד. {2} מהדמויות היו שלמות, עם החלקים שלהן, ול־{3} לא היה כלום על הראש. עכשיו יש בארגז {4} דמויות, ו־{5} מהן הן באמת עצמן.",
   "v3": "למה דמות קירחת שווה כל כך הרבה? הגרסה הזו של רוזן דוקו יצאה רק בערכה אחת, Duel on Geonosis, שנמכרה ב־2013. לגו לא הכניסה אותה לאף קופסה אחרת, אז כל דוקו כזה שיש בעולם הגיע מהערכה הזו. דמות שלמה וחדשה מוצעת בכ־137 דולר (BrickPicker)."
