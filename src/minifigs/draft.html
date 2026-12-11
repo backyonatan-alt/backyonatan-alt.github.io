@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בעזרת Claude הפכתי ערימת לגו לתג מחיר של 970 שקל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--ink:#1c1c1e;--ink-2:#3d3d42;--muted:#6f6e73;--line:#dedad2;--hi:#d33a2c;--off:#cfcac0;
+--display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--muted);text-decoration:none}
+.lang{float:inline-end;margin:14px 20px 0;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.wide{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 6px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--hi);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,58px);line-height:1.06;margin:10px 0 14px}
+.dek{font-size:20px;color:var(--ink-2);margin:0 0 6px;line-height:1.45}
+p{margin:0 0 14px}
+h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.2;margin:52px 0 12px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 4px;margin:22px 0}
+figure{margin:22px 0 30px;padding:0}
+.ftitle{font-weight:700;font-size:18px;line-height:1.35;margin:0 0 6px}
+.ftitle .n{color:var(--hi)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:4px 0 10px;line-height:1.4}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-inline-end:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pills button{font:500 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills .sep{width:1px;background:var(--line);margin:0 4px}
+.count{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--hi)}
+.count small{font-size:16px;color:var(--ink-2);font-family:var(--body);font-weight:500;margin-inline-start:8px}
+/* the bin */
+.bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:3px;margin:12px 0 6px}
+.bin button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#b58a55}
+.bin img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,filter .35s}
+.bin button.out img{opacity:.16;filter:grayscale(1)}
+.bin button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.note{font-size:13px;color:var(--muted);margin:4px 0 0}
+/* lightbox */
+dialog{border:0;border-radius:14px;padding:0;max-width:min(92vw,440px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(20,20,22,.7)}
+dialog img{width:100%;aspect-ratio:1;object-fit:cover}
+dialog .dl{padding:12px 16px 14px;font-size:15px}
+dialog .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+dialog .chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+dialog .chips span.h{border-color:var(--hi);color:var(--hi);font-weight:700}
+dialog form{position:absolute;top:8px;inset-inline-end:8px}
+dialog form button{font:700 18px var(--body);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer}
+/* swaps */
+.swaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media (max-width:620px){.swaps{grid-template-columns:1fr}}
+@media (min-width:700px){.bin{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+.sw{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sw .row{display:grid;grid-template-columns:1fr 1fr 18px 1.25fr;gap:6px;align-items:center;direction:ltr}
+[dir=rtl] .sw .row{direction:rtl}
+.sw img{border-radius:6px;aspect-ratio:1;object-fit:cover;width:100%}
+.sw .ar{text-align:center;color:var(--hi);font-weight:700}
+.sw .after{outline:3px solid var(--hi);outline-offset:-3px;border-radius:6px}
+.sw p{font-size:14px;color:var(--ink-2);margin:8px 2px 0;line-height:1.4}
+.sw p b{color:var(--ink)}
+/* hair */
+.waf{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.waf h4{margin:0 0 6px;font-size:15px}
+.waf h4 b{color:var(--hi)}
+.cells{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;direction:ltr}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--off)}
+.cells i.b{background:var(--hi)}
+/* value */
+.chart{direction:ltr;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink-2);font-size:12px}
+svg .b{fill:var(--ink);font-weight:700}
+svg .r{fill:var(--hi);font-weight:700}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tot div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tot b{display:block;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1}
+.tot span{font-size:13px;color:var(--ink-2);line-height:1.3;display:block}
+.step{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hi);margin:56px 0 -8px}
+.sub{font-family:var(--display);font-weight:800;font-size:21px;margin:40px 0 8px}
+.miss{padding-inline-start:20px}.miss li{margin:6px 0}
+.pile{margin:22px 0 0}.pile img{width:100%;border-radius:12px;display:block}
+.todo{border:2px dashed var(--hi);border-radius:10px;padding:12px 14px;color:var(--hi)}
+.diy{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:40px 0 0}
+.diy h3{font-family:var(--display);font-weight:800;font-size:19px;margin:4px 0 6px}.diy ol{padding-inline-start:20px;margin:0 0 6px}.diy li{margin:6px 0}
+.ai{margin:18px 0;padding:14px 18px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--hi);border-radius:10px;font-size:15px}
+.ai .who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.ai p{margin:0 0 6px}.ai ul{margin:0;padding-inline-start:18px}
+.shot{margin:18px 0}.shot img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+.method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
+.method ul{padding-inline-start:18px;margin:6px 0}
+.method h3{font-size:15px;color:var(--ink-2);margin:16px 0 4px}
+footer{height:60px}
+.proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+bdi{unicode-bidi:isolate}
+/* LEGO style */
+:root{--bg:#f4f1ea;--hi:#d01012;--blue:#006cb7;--green:#00852b;--yel:#ffcd03;--yel-d:#e5b400;--ink:#1b1b1b;--line:#1b1b1b}
+.hero{background:var(--yel);position:relative;padding-bottom:26px;margin-bottom:34px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 16px 0,var(--yel) 11px,transparent 11.5px) repeat-x;background-size:32px 12px}
+.hero .back{color:var(--ink);font-weight:700}
+.hero .lang{border:2px solid var(--ink);border-radius:6px;font-weight:700;background:#fff}
+.hero .kicker{color:var(--ink);font-family:var(--display);font-weight:800}
+.hero h1{font-weight:900;letter-spacing:-.01em}
+.hero .dek{color:var(--ink)}
+.brick,.brief,.sw,.diy,.ai,.tot div,.shot img,.pile img{border:3px solid var(--ink)!important;border-radius:8px!important;box-shadow:4px 4px 0 var(--ink)}
+.brief{background:#fff}
+.diy{background:var(--yel);position:relative;margin-top:52px}
+.diy::before{content:"";position:absolute;top:-13px;left:14px;right:14px;height:10px;background:radial-gradient(circle at 15px 10px,var(--yel) 9px,var(--ink) 9.5px,var(--ink) 11.5px,transparent 12px) repeat-x;background-size:30px 10px}
+.ai{border-inline-start:3px solid var(--ink)!important;background:#fff}
+.ai .who{color:var(--blue)}
+.step{--c:var(--hi);display:inline-block;position:relative;background:var(--c);color:#fff;padding:6px 14px 5px;border:3px solid var(--ink);border-radius:6px;font-size:14px;margin:64px 0 -4px;box-shadow:3px 3px 0 var(--ink)}
+.step::before{content:"";position:absolute;top:-11px;left:8px;width:60px;height:9px;background:radial-gradient(circle at 10px 9px,var(--c) 6px,var(--ink) 6.5px,var(--ink) 8.5px,transparent 9px) repeat-x;background-size:20px 9px}
+[dir=rtl] .step::before{left:auto;right:8px}
+h2{font-weight:900}
+.pills button{border:2px solid var(--ink);border-radius:6px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
+.pills button.on{background:var(--yel);color:var(--ink);border-color:var(--ink)}
+.count{font-weight:900}
+.bin{gap:4px}.bin button{border-radius:5px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.sw .after{outline-color:var(--hi)}
+.tot div{background:#fff}.tot div:first-child{background:var(--yel)}
+.todo{border:3px dashed var(--hi);border-radius:8px}
+.method{border-top:3px solid var(--ink)}
+dialog{border:3px solid var(--ink);border-radius:10px}
+.step+h2{margin-top:18px}
+.bin{display:block!important;position:relative;margin:12px 0 6px;transition:height .6s}
+.bin .tile{position:absolute;top:0;left:0;transition:transform .9s cubic-bezier(.3,.7,.2,1),width .9s,height .9s;box-shadow:0 0 0 2px rgba(0,0,0,.18)}
+.bin.piled{background:#c79a63;border-radius:12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.bin.piled .tile{box-shadow:0 2px 6px rgba(0,0,0,.45);border-radius:6px}
+.glab{position:absolute;top:0;inset-inline-start:0;font-size:14px;font-weight:700;transition:transform .9s,opacity .5s;white-space:nowrap}
+.glab b{font-family:var(--display);font-weight:900;color:var(--hi);font-size:17px}
+.bin .sortb{aspect-ratio:auto;width:auto;height:auto;position:absolute;z-index:200;top:50%;left:50%;transform:translate(-50%,-50%);font:900 20px var(--display);background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:12px 22px;cursor:pointer;transition:opacity .3s}
+.bin:not(.piled) .sortb{opacity:0;pointer-events:none}
+.play{margin-top:0}
+.bin .tile .pr{position:absolute;left:0;right:0;bottom:0;background:rgba(27,27,27,.86);color:#fff;font:800 11px var(--display);text-align:center;padding:2px 0;opacity:0;transition:opacity .25s;direction:ltr}
+@media (min-width:700px){.bin .tile .pr{font-size:13px}}
+.bin .tile.seen .pr{opacity:1}
+.bin.hunt .tile:not(.seen):hover{outline:3px solid var(--yel);outline-offset:-3px}
+.bin .tile.win{outline:4px solid var(--hi)!important;outline-offset:-4px;z-index:5!important}
+.bin .tile.win .pr{background:var(--hi)}
+.hs{font:800 20px var(--display);color:var(--ink);line-height:1.3;display:inline-block;vertical-align:middle;margin-inline-end:10px}
+.reveal{font:700 14px var(--body);background:#fff;border:2px solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink);padding:5px 12px;cursor:pointer;vertical-align:middle}
+.vlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.vr{display:grid;grid-template-columns:22px auto 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
+.vr .rk{font:900 16px var(--display);color:var(--muted);text-align:center}
+.vr .vp{display:flex;gap:3px}.vr .vp img{width:46px;height:46px;object-fit:cover;border-radius:5px}
+.vr .vt b{display:block;font-size:15px;line-height:1.2}
+.vr .vb{position:relative;display:block;height:8px;background:#ece7dc;border-radius:4px;margin-top:6px;direction:ltr}
+[dir=rtl] .vr .vb{direction:rtl}
+.vr .vb i{position:absolute;top:0;bottom:0;background:var(--ink-2);border-radius:4px;min-width:6px}
+.vr .vn{font:800 15px var(--display);white-space:nowrap;direction:ltr}
+.vr.best{background:var(--yel);border-width:3px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px}
+.vr.best .rk{color:var(--hi);font-size:22px}
+.vr.best .vp img{width:96px;height:96px;outline:3px solid var(--hi);outline-offset:-3px}
+.vr.best .vt b{font-size:20px}.vr.best .vb i{background:var(--hi)}.vr.best .vn{font-size:20px;color:var(--hi)}
+@media (max-width:480px){.vr.best .vp img{width:72px;height:72px}.vr .vp img{width:40px;height:40px}.vr .vp img+img{display:none}}
+</style>
+</head>
+<body>
+<span class="proto">טיוטה</span>
+<div class="hero"><a class="back" href="/he/">→ כל הסיפורים</a><a class="lang" href="draft-en.html" lang="en" hreflang="en">English</a>
+<div class="wrap"><header>
+  <div class="kicker">ערימת לגו, Claude ותג מחיר</div>
+  <h1>בעזרת Claude הפכתי ערימת לגו לתג מחיר של 970 שקל</h1>
+  <p class="dek" id="dek"></p>
+</header></div></div>
+
+<div class="wide"><figure class="play">
+  <p class="ftitle" id="binTitle"></p>
+  <div class="pills" id="when"></div>
+  <div class="pills" id="filt"></div>
+  <div class="count" id="count"></div>
+  <div class="bin" id="bin"></div>
+  <p class="note">כל ריבוע הוא תמונה אמיתית, מלמעלה, על השולחן. אפשר להקיש על אחת כדי להגדיל.</p>
+</figure></div>
+
+<div class="wrap">
+  <div class="brief"><p>שופכים ארגז לגו על השולחן. מקרוב, לפיראט יש רגליים של מפקד משטרה, לספיידרמן פנים של מישהו אחר, וכמעט לאף אחד אין שיער.</p><p>הארגז נאסף במשך שנים, מתרומות ומחברים שהעבירו הלאה את הלגו של הילדים שלהם. הדמויות הוותיקות ביותר שתיארכתי הן מ־2010.</p><p>מיניפיגר היא דמות לגו בגובה ארבעה סנטימטרים: ראש, גוף, רגליים ומשהו על הראש. החלקים נועדו להתפרק, ובארגז של בית הם מתפרקים.</p><p id="b3"></p></div>
+  <div class="step">ניסיון ראשון</div>
+  <h2>התשובה הראשונה של Claude: תצלם יותר טוב</h2>
+  <p>התחלתי בדרך העצלה: בערך 30 תמונות רחבות של כל השולחן. Claude הצליח לזהות סדרות, כמה קסדות של סטורמטרופרים, שני שלדים, כמה נינג׳ות. לא דמויות בודדות. התשובה שלו הייתה מנומסת וברורה:</p>
+  <figure class="pile" id="pileFig"><img id="pileImg" alt="ערימת הלגו לפני המיון"><p class="note">הארגז, שפוך על השולחן.</p></figure>
+  <blockquote class="ai"><span class="who">Claude</span><p>מהמרחק והזווית האלה אני יכול לזהות סדרות, לא דמויות מדויקות. [...] טיפים לצילום החוזר:</p><ul><li>6 עד 8 דמויות בכל תמונה, פנים למעלה, ההדפס על הגוף גלוי</li><li>לצלם ישר מלמעלה, עם אור מהצד כדי שהצל שלך לא ייפול עליהן</li><li>להניח ראשים, שיער ואביזרים בודדים ליד הגוף שאליו הם שייכים</li></ul></blockquote>
+  <p>אז צילמתי שוב. הלכתי רחוק יותר ממה שהיא ביקשה: דמות אחת בכל תמונה.</p>
+  <div class="step">צילום</div>
+  <h2 id="h_shoot"></h2>
+  <p>מלמעלה, על אותו שולחן, בלי למיין קודם. זו הערימה בראש העמוד. הטלפון עושה את העבודה, ו־Claude קורא את התמונות אחר כך.</p>
+</div>
+
+<div class="wrap">
+  <div class="step">תיקון</div>
+  <h2>רוב הארגז לבש חלקים של מישהו אחר</h2>
+  <p id="sw1"></p>
+  <p>הפתרון הוא למצוא את החלקים החסרים באותו ארגז. אצל פיראט אחד היה השיער של ג׳ק ספארו. ראש של מפלצת אבן ישב על גופייה שחורה. הנה ארבע מההחלפות, לפני ואחרי.</p>
+  <div class="swaps" id="swaps"></div>
+  <p id="sw3"></p>
+  <p id="sw4"></p>
+  <p>אחר כך Claude הפך את הרשימה לשולחן עבודה: עמוד עם כל דמות, אלה שמוכנות לתצוגה, אלה ששווה לשמור, ההחלפות שנשארו ורשימת משימות בסדר הגיוני.</p>
+  <figure class="shot"><img loading="lazy" src="../../minifigs/img/bench.jpg" alt="עמוד שולחן העבודה ש־Claude בנה לארגז"><img loading="lazy" src="../../minifigs/img/todo.jpg" alt="שלוש המשימות הראשונות ברשימה של Claude"></figure>
+  <p>המשימה הראשונה שלו לא הייתה החלפה. היא הייתה לבדוק אילו חלקים הם לגו אמיתי, ואז לשטוף הכול.</p>
+
+  <h3 class="sub">מה מאבדים הכי הרבה</h3>
+  <p id="hr1"></p>
+  <figure>
+    <p class="ftitle" id="hairTitle"></p>
+    <div class="key"><span><i style="background:var(--hi)"></i>בלי שיער, כובע או קסדה</span><span><i style="background:var(--off)"></i>עם אחד מהם</span></div>
+    <div class="waf" id="waf"></div>
+  </figure>
+  <p>ההחלפות מצאו שיער וכובעים לחלק מהן. את השאר צריך לקנות. חלקי שיער נמכרים בשקיות ברשת, והם הדרך הזולה ביותר לגרום לארגז להיראות שלם.</p>
+
+  <div class="step">תמחור</div>
+  <h2>רוזן דוקו אחד, קירח</h2>
+  <p>חיפשתי את הדמויות המזוהות במדריכי מחירים ברשת. רוב הארגז הוא דמויות נפוצות שנמכרות בדולר עד שניים וחצי כל אחת. דמות אחת בולטת.</p>
+  <figure>
+    <p class="ftitle">הממצאים הכי שווים, מהיקר ביותר. רוזן דוקו שווה 25 עד 45 דולר. דמות רגילה, דולר עד שניים וחצי.</p>
+    <div class="vlist" id="val"></div>
+  </figure>
+  <div class="tot" id="tot"></div>
+  <p class="note">970 השקלים בכותרת הם בערך אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026.</p>
+  <p id="v2"></p>
+  <p id="v3"></p>
+
+
+
+
+  <div class="method">
+    <h3>איך זה נספר</h3>
+    <p>כל דמות צולמה פעם אחת, מלמעלה, בתוך כתשע דקות ב־6 בדצמבר 2026. Claude קרא כל תמונה ורשם את הראש, הגוף, הרגליים ומה שעל הראש, סדרה משוערת ומספר קטלוגי משוער. את ההחלפות בדקתי ביד ליד השולחן, ו־21 תמונות תקריב תיקנו את החשובות. ״באמת עצמה״ פירושו שהראש, הגוף והרגליים נראים שייכים לאותה דמות. הסדרה נקבעת לפי הגוף.</p>
+    <h3>במה התמונות טעו</h3>
+    <ul><li>חייל שיבוט נראה כמו גרסה נדירה. תמונת תקריב הראתה גרסה נפוצה, והערך שלו ירד מהדמות הבולטת בארגז ל־4 עד 10 דולר.</li><li>ראש שזוהה כרידלר התברר כגרין לנטרן. לחליפה של הרידלר בארגז עדיין אין ראש.</li><li>שני סוודרים של סלית׳רין תוארכו ל־2002. לפי הקטלוג הם מסט של 2010.</li><li>לחמש מההחלפות המתוכננות חסרו ידיים. ידיים לא נראות טוב מלמעלה.</li></ul>
+    <h3>מגבלות</h3>
+    <ul><li id="c1"></li><li>המחירים הם מחירי מבוקש ומדריכי מחירים מ־BrickLink, Brick Owl ו־BrickRanker, שנבדקו ב־6 וב־8 בדצמבר 2026, לא מכירות של החלקים האלה בדיוק. רוזן דוקו וג׳ק ספארו נבדקו שוב ב־8 בדצמבר.</li><li>אף חלק לא נבדק ללוגו של לגו. ייתכן שכמה מהם של מותגים אחרים.</li><li>הספירות אחרי ההחלפות מבוססות על מה שדווח ליד השולחן. חלק מהדמויות עדיין מוצגות בתמונה מלפני.</li></ul>
+  </div>
+  <footer></footer>
+</div>
+
+<dialog id="lb"><form method="dialog"><button aria-label="סגירה">×</button></form><img id="lbImg" alt=""><div class="dl" id="lbTx"></div></dialog>
+
+<script>
+const L_={"title": "בעזרת Claude הפכתי ערימת לגו לתג מחיר של 970 שקל", "kicker": "ערימת לגו, Claude ותג מחיר", "draft": "טיוטה", "back": "→ כל הסיפורים", "close": "סגירה", "dek": "{0} תמונות, Claude אחד והרבה החלפות. רוב האנשים הקטנים לבשו רגליים של מישהו אחר. אחד מהם שווה יותר מעשרה אחרים.", "bin_note": "כל ריבוע הוא תמונה אמיתית, מלמעלה, על השולחן. אפשר להקיש על אחת כדי להגדיל.", "bin_title": "רק {0} מתוך {1} דמויות היו בנויות מחלקים ששייכים זה לזה", "w0": "כפי שצולמו", "w1": "עכשיו", "f_all": "כל התמונות", "f_ready": "באמת עצמן", "f_mixed": "חלקים מעורבבים", "f_bald": "בלי שיער או כובע", "f_loose": "חלקים בודדים", "cnt_all": "תמונות", "cnt_of": "מתוך {0} דמויות", "cnt_loose": "תמונות של חלקים בודדים", "photo": "תמונה", "has_hair": "יש שיער או כובע", "conf_l": "זיהוי:", "conf": {"High": "ודאות גבוהה", "Medium": "ודאות בינונית", "Low": "ודאות נמוכה", "None": "לא זוהתה"}, "cond": {"R": "באמת עצמה", "M": "בנויה מחלקים מעורבבים", "L": "חלקים בודדים", "S": "לא דמות רגילה"}, "th": {"City": "סיטי", "Classic and other": "קלאסי ואחר", "Ninjago": "נינג׳גו", "Star Wars": "מלחמת הכוכבים", "Super Heroes": "גיבורי על", "Pirates": "פיראטים", "Nexo Knights": "נקסו נייטס", "Harry Potter": "הארי פוטר", "Castle": "טירה", "Friends": "פרנדס"}, "b1": "שופכים ארגז לגו על השולחן. מקרוב, לפיראט יש רגליים של מפקד משטרה, לספיידרמן פנים של מישהו אחר, וכמעט לאף אחד אין שיער.", "b2": "מיניפיגר היא דמות לגו בגובה ארבעה סנטימטרים: ראש, גוף, רגליים ומשהו על הראש. החלקים נועדו להתפרק, ובארגז של בית הם מתפרקים.", "b3": "רציתי לדעת כמה הערימה שווה. צילמתי {0} תמונות, Claude רשם ממה כל דמות בנויה ומצא החלפות, ואני תמחרתי. אלה השלבים, ובמה Claude טעה.", "h_swap": "רוב הארגז לבש חלקים של מישהו אחר", "sw1": "מתוך {0} דמויות מורכבות, {1} היו בנויות מחלקים של דמויות שונות. רק ל־{2} היו ראש, גוף ורגליים שיצאו מאותה קופסה.", "sw2": "הפתרון הוא למצוא את החלקים החסרים באותו ארגז. אצל פיראט אחד היה השיער של ג׳ק ספארו. ראש של מפלצת אבן ישב על גופייה שחורה. הנה ארבע מההחלפות, לפני ואחרי.", "sw3": "כל החלפה תיקנה דמות אחת והשאירה גוף אחר בלי ראש או בלי רגליים. אחרי שני סבבים של החלפות, הדמויות שהיו באמת עצמן עלו מ־{0} ל־{1}.", "sw_txt": {"jack": "<b>ג׳ק ספארו</b> קיבל בחזרה את השיער שלו מפיראט אחר.", "lantern": "<b>גרין לנטרן</b>: הראש שלו ישב על גוף עם שריון טכנולוגי.", "monster": "<b>מפלצת אבן</b>: הראש שלה ישב על גופייה שחורה.", "soldier": "<b>חייל מלכותי</b> קיבל את רגלי השריון שלו מאישה עם משקפי מגן.", "octan": "<b>פועל אוקטן</b>: גוף בודד, רגליים ירוקות וראש רזרבי.", "pilot": "<b>טייס מורדים</b> קיבל את הרגליים הכתומות שלו ממכונאי."}, "h_hair": "מה מאבדים הכי הרבה", "hr1": "שיער, כובעים וקסדות הם החלקים הכי קטנים בדמות והכי קלים לאבד. ל־{0} מתוך {1} דמויות לא היה כלום על הראש.", "hair_title": "ל־{0} מתוך {1} דמויות לא היה שיער, כובע או קסדה", "k_bald": "בלי שיער, כובע או קסדה", "k_hair": "עם אחד מהם", "of": "מתוך {0}", "hr2": "ההחלפות מצאו שיער וכובעים לחלק מהן. את השאר צריך לקנות. חלקי שיער נמכרים בשקיות ברשת, והם הדרך הזולה ביותר לגרום לארגז להיראות שלם.", "h_value": "רוזן דוקו אחד, קירח", "v1": "חיפשתי את הדמויות המזוהות במדריכי מחירים ברשת. רוב הארגז הוא דמויות נפוצות שנמכרות בדולר עד שניים וחצי כל אחת. דמות אחת בולטת.", "v_title": "הממצאים הכי שווים, מהיקר ביותר. רוזן דוקו שווה 25 עד 45 דולר. דמות רגילה, דולר עד שניים וחצי.", "k_best": "הדמות הכי יקרה", "k_range": "טווח משוער, משומש", "items": {"dooku": "רוזן דוקו", "boba": "גוף של בובה פט", "yoda": "יודה", "clone": "חייל שיבוט", "pilots": "שני טייסי מורדים", "jack": "ג׳ק ספארו", "storm": "סטורמטרופר", "lantern": "גרין לנטרן", "r2": "R2-D2", "c3po": "גוף של C-3PO", "slyth": "שני גופי סלית׳רין"}, "t_piece": "הארגז כולו, במכירה חלק אחרי חלק", "t_lot": "במכירה כחבילה אחת, בערך 40% פחות", "v2": "רוזן דוקו הוא הגרסה של 2013. דמות שלמה ומשומשת נמכרה בממוצע בכ־59 עד 72 דולר בחודש ביולי עד ספטמבר 2026. לזאת אין שיער ואין גלימה, ולכן היא שווה הרבה פחות.", "m_h": "איך זה נספר", "m1": "כל דמות צולמה פעם אחת, מלמעלה, בתוך כתשע דקות ב־6 בדצמבר 2026. Claude קרא כל תמונה ורשם את הראש, הגוף, הרגליים ומה שעל הראש, סדרה משוערת ומספר קטלוגי משוער. את ההחלפות בדקתי ביד ליד השולחן, ו־21 תמונות תקריב תיקנו את החשובות. ״באמת עצמה״ פירושו שהראש, הגוף והרגליים נראים שייכים לאותה דמות. הסדרה נקבעת לפי הגוף.", "e1": "חייל שיבוט נראה כמו גרסה נדירה. תמונת תקריב הראתה גרסה נפוצה, והערך שלו ירד מהדמות הבולטת בארגז ל־4 עד 10 דולר.", "e2": "ראש שזוהה כרידלר התברר כגרין לנטרן. לחליפה של הרידלר בארגז עדיין אין ראש.", "e3": "שני סוודרים של סלית׳רין תוארכו ל־2002. לפי הקטלוג הם מסט של 2010.", "e4": "לחמש מההחלפות המתוכננות חסרו ידיים. ידיים לא נראות טוב מלמעלה.", "m_h3": "מגבלות", "c1": "רק {0} מתוך {1} תמונות זוהו בוודאות גבוהה. מספרי קטלוג לא מודפסים על החלקים, וגוף לבד כמעט אף פעם לא מגלה את הדמות המלאה.", "c2": "המחירים הם מחירי מבוקש ומדריכי מחירים מ־BrickLink, Brick Owl ו־BrickRanker, שנבדקו ב־6 וב־8 בדצמבר 2026, לא מכירות של החלקים האלה בדיוק. רוזן דוקו וג׳ק ספארו נבדקו שוב ב־8 בדצמבר.", "c3": "אף חלק לא נבדק ללוגו של לגו. ייתכן שכמה מהם של מותגים אחרים.", "c4": "הספירות אחרי ההחלפות מבוססות על מה שדווח ליד השולחן. חלק מהדמויות עדיין מוצגות בתמונה מלפני.", "pile_alt": "ערימת הלגו לפני המיון", "pile_note": "הארגז, שפוך על השולחן.", "st1": "צילום", "h_shoot": "{0} תמונות בתשע דקות", "sh1": "מלמעלה, על אותו שולחן, בלי למיין קודם. זו הערימה בראש העמוד. הטלפון עושה את העבודה, ו־Claude קורא את התמונות אחר כך.", "st3": "תיקון", "st4": "תמחור", "st0": "ניסיון ראשון", "h_first": "התשובה הראשונה של Claude: תצלם יותר טוב", "fi1": "התחלתי בדרך העצלה: בערך 30 תמונות רחבות של כל השולחן. Claude הצליח לזהות סדרות, כמה קסדות של סטורמטרופרים, שני שלדים, כמה נינג׳ות. לא דמויות בודדות. התשובה שלו הייתה מנומסת וברורה:", "ai_who": "Claude", "fi_q": "מהמרחק והזווית האלה אני יכול לזהות סדרות, לא דמויות מדויקות. [...] טיפים לצילום החוזר:", "fi_t1": "6 עד 8 דמויות בכל תמונה, פנים למעלה, ההדפס על הגוף גלוי", "fi_t2": "לצלם ישר מלמעלה, עם אור מהצד כדי שהצל שלך לא ייפול עליהן", "fi_t3": "להניח ראשים, שיער ואביזרים בודדים ליד הגוף שאליו הם שייכים", "fi2": "אז צילמתי שוב. הלכתי רחוק יותר ממה שהיא ביקשה: דמות אחת בכל תמונה.", "wb1": "אחר כך Claude הפך את הרשימה לשולחן עבודה: עמוד עם כל דמות, אלה שמוכנות לתצוגה, אלה ששווה לשמור, ההחלפות שנשארו ורשימת משימות בסדר הגיוני.", "wb_alt1": "עמוד שולחן העבודה ש־Claude בנה לארגז", "wb_alt2": "שלוש המשימות הראשונות ברשימה של Claude", "wb2": "המשימה הראשונה שלו לא הייתה החלפה. היא הייתה לבדוק אילו חלקים הם לגו אמיתי, ואז לשטוף הכול.", "g_ready": "באמת עצמן", "g_mixed": "בנויות מחלקים מעורבבים", "g_loose": "חלקים בודדים ואחרים", "w_hunt": "למצוא את האוצר", "hunt_title": "דמות אחת בארגז הזה שווה <span class=\"n\">25 עד 45 דולר</span>. דמות רגילה, 1 עד 2.5 דולר. תמצאו אותה?", "h_ask": "הקישו על תמונה כדי לראות כמה היא שווה.", "h_taps": "{0} ניסיונות. תמשיכו לחפש.", "h_win": "מצאתם אחרי {0} ניסיונות: הרוזן דוקו, שווה 25 עד 45 דולר גם בלי שיער ובלי גלימה.", "h_show": "תראו לי", "h_shown": "הנה הוא: הרוזן דוקו, שווה 25 עד 45 דולר. גם שאר הדמויות שיש להן מחיר מסומנות.", "h_common": "$1-2.50", "h_loose": "חלק בודד", "mid": "970 השקלים בכותרת הם בערך אמצע הטווח הזה, לכל הארגז במכירה דמות אחר דמות, לפי כ־2.96 שקלים לדולר בדצמבר 2026.", "b_src": "הארגז נאסף במשך שנים, מתרומות ומחברים שהעבירו הלאה את הלגו של הילדים שלהם. הדמויות הוותיקות ביותר שתיארכתי הן מ־2010.", "m_h2": "במה התמונות טעו", "sw4": "יומיים אחר כך חפרתי שוב בארגז ומצאתי עוד {0} דברים: {1} דמויות, שתי בובות מיני וגוף בודד. {2} מהדמויות היו שלמות, עם החלקים שלהן, ול־{3} לא היה כלום על הראש. עכשיו יש בארגז {4} דמויות, ו־{5} מהן הן באמת עצמן.", "v3": "למה דמות קירחת שווה כל כך הרבה? הגרסה הזו של רוזן דוקו יצאה רק בערכה אחת, Duel on Geonosis, שנמכרה ב־2013. לגו לא הכניסה אותה לאף קופסה אחרת, אז כל דוקו כזה שיש בעולם הגיע מהערכה הזו. דמות שלמה וחדשה מוצעת בכ־137 דולר (BrickPicker)."};
+const D={"b2img":true,"figs":[[6676,"Ninjago","M",false,"M",true,"Low",1],[6677,"Star Wars","M",true,"R",false,"High",1],[6678,"City","M",true,"M",true,"Medium",1],[6679,"City","R",true,"R",true,"Low",1],[6680,"Ninjago","M",true,"M",true,"Low",1],[6681,"City","M",true,"M",true,"Low",1],[6682,"City","R",false,"R",false,"Low",1],[6683,"City","R",true,"R",false,"Low",1],[6684,"Star Wars","M",true,"M",true,"Medium",1],[6685,"Star Wars","M",true,"M",true,"Low",1],[6686,"City","R",false,"R",false,"Low",1],[6687,"Super Heroes","M",true,"R",true,"Low",1],[6688,"Ninjago","R",true,"R",true,"Medium",1],[6689,"Pirates","R",true,"R",false,"Medium",1],[6690,"Classic and other","M",true,"M",true,"None",1],[6691,"Classic and other","M",true,"M",true,"Low",1],[6692,"Friends","S",true,"S",true,"Low",1],[6693,"Ninjago","M",true,"M",true,"Low",1],[6694,"City","R",true,"R",true,"Low",1],[6695,"Nexo Knights","R",true,"R",true,"High",1],[6696,"Classic and other","M",true,"M",true,"None",1],[6697,"Pirates","M",true,"M",true,"Medium",1],[6698,"Star Wars","M",true,"M",true,"Medium",1],[6699,"Harry Potter","M",true,"M",true,"High",1],[6700,"Super Heroes","M",true,"M",true,"Low",1],[6701,"Castle","R",true,"R",true,"Medium",1],[6702,"Star Wars","R",true,"R",true,"High",1],[6703,"Nexo Knights","M",true,"R",false,"Medium",1],[6704,"Classic and other","M",true,"M",true,"Low",1],[6705,"Star Wars","M",false,"M",false,"Low",1],[6706,"Harry Potter","M",true,"M",true,"High",1],[6707,"Ninjago","M",true,"M",true,"Medium",1],[6708,"Nexo Knights","M",true,"R",true,"High",1],[6709,"Super Heroes","M",true,"R",false,"Low",1],[6710,"City","R",false,"R",false,"Low",1],[6711,"City","R",true,"R",false,"Low",1],[6712,"City","R",true,"R",false,"High",1],[6713,"Ninjago","M",true,"M",true,"None",1],[6714,"Ninjago","S",false,"S",false,"Medium",1],[6715,"City","R",true,"R",false,"Low",1],[6716,"City","R",true,"R",true,"Medium",1],[6717,"Nexo Knights","M",true,"M",true,"None",1],[6718,"Classic and other","R",true,"R",true,"None",1],[6719,"Star Wars","R",true,"R",false,"Medium",1],[6720,"Ninjago","M",true,"M",true,"Low",1],[6721,"Pirates","M",false,"M",false,"Medium",1],[6722,"City","R",false,"R",false,"Low",1],[6723,"Classic and other","R",true,"R",false,"High",1],[6724,"Star Wars","M",true,"R",true,"Medium",1],[6725,"Ninjago","M",true,"M",true,"Low",1],[6726,"Ninjago","R",true,"R",true,"High",1],[6727,"Classic and other","M",true,"M",true,"Low",1],[6728,"Super Heroes","M",false,"M",true,"None",1],[6729,"Ninjago","M",true,"M",true,"Low",1],[6730,"City","R",false,"R",false,"Low",1],[6731,"Star Wars","M",true,"M",true,"Medium",1],[6732,"Ninjago","R",true,"R",true,"Medium",1],[6733,"City","R",false,"R",false,"Low",1],[6734,"Star Wars","M",true,"M",true,"Medium",1],[6735,"City","R",false,"R",false,"Low",1],[6736,"Ninjago","R",true,"R",false,"Low",1],[6737,"Nexo Knights","M",true,"R",false,"Medium",1],[6738,"Ninjago","M",true,"M",true,"Low",1],[6739,"Pirates","M",true,"M",true,"Medium",1],[6740,"Super Heroes","M",true,"L",false,"Medium",1],[6741,"Classic and other","M",true,"M",true,"None",1],[6742,"City","R",true,"R",true,"Medium",1],[6743,"Star Wars","R",false,"R",false,"Medium",1],[6744,"City","M",true,"M",true,"None",1],[6745,"Classic and other","R",true,"R",false,"None",1],[6746,"City","R",false,"R",false,"Low",1],[6747,"Super Heroes","M",true,"M",true,"Low",1],[6748,"City","R",false,"R",false,"Low",1],[6749,"Super Heroes","M",true,"L",false,"None",1],[6750,"Nexo Knights","R",true,"R",true,"Medium",1],[6751,"Pirates","M",false,"M",true,"Low",1],[6752,"Classic and other","M",false,"M",false,"Low",1],[6753,"City","R",true,"R",true,"Low",1],[6754,"City","R",false,"R",false,"Low",1],[6755,"Ninjago","M",true,"M",true,"Low",1],[6756,"Classic and other","M",true,"M",true,"None",1],[6757,"Super Heroes","M",true,"M",true,"Medium",1],[6758,"City","R",true,"R",false,"Low",1],[6759,"Classic and other","M",true,"M",true,"Low",1],[6760,"Classic and other","M",true,"M",true,"Medium",1],[6761,"Star Wars","M",true,"M",true,"Low",1],[6762,"Star Wars","R",true,"R",true,"Medium",1],[6763,"City","R",false,"R",false,"Low",1],[6764,"Friends","S",true,"S",true,"Low",1],[6765,"Pirates","M",true,"M",true,"Low",1],[6766,"Pirates","R",true,"R",false,"Medium",1],[6767,"Classic and other","M",true,"M",true,"None",1],[6768,"Star Wars","R",false,"R",false,"Medium",1],[6769,"City","R",true,"R",false,"Medium",1],[6770,"Classic and other","M",true,"M",true,"None",1],[6771,"Classic and other","M",true,"M",true,"Low",1],[6772,"Classic and other","M",false,"M",false,"Low",1],[6773,"Nexo Knights","R",false,"R",false,"High",1],[6774,"City","R",false,"R",false,"Low",1],[6775,"Classic and other","R",false,"R",false,"Low",1],[6776,"Star Wars","R",true,"R",true,"Low",1],[6777,"Pirates","M",true,"M",true,"None",1],[6778,"Super Heroes","M",true,"M",true,"Low",1],[6779,"City","R",false,"R",false,"Low",1],[6780,"Classic and other","M",true,"M",true,"Medium",1],[6781,"City","R",true,"R",true,"Medium",1],[6782,"City","R",false,"R",false,"Low",1],[6783,"Star Wars","S",false,"S",false,"Medium",1],[6784,"City","R",false,"R",false,"Low",1],[6785,"Classic and other","M",true,"M",true,"Medium",1],[6786,"Ninjago","R",true,"R",true,"Low",1],[6788,"Classic and other","M",true,"M",true,"None",1],[6789,"City","R",true,"R",false,"Low",1],[6790,"City","R",true,"R",false,"Low",1],[6791,"Pirates","M",true,"M",true,"Medium",1],[6792,"City","R",true,"R",false,"Low",1],[6793,"Star Wars","M",true,"L",false,"Medium",1],[6794,"Classic and other","M",true,"L",false,"None",1],[6795,"Classic and other","R",true,"R",true,"None",1],[6796,"City","M",true,"M",true,"Medium",1],[6797,"City","M",true,"L",false,"None",1],[6798,"City","M",true,"M",true,"Low",1],[6799,"City","M",false,"M",false,"Low",1],[6800,"Ninjago","M",true,"M",true,"Low",1],[6801,"Ninjago","R",true,"R",true,"Low",1],[6802,"Ninjago","R",true,"R",true,"Low",1],[6803,"Super Heroes","M",true,"R",true,"High",1],[6804,"Classic and other","M",true,"M",true,"None",1],[6805,"Nexo Knights","L",false,"L",false,"Low",1],[6806,"Friends","L",false,"L",false,"Low",1],[6807,"Pirates","L",false,"L",false,"None",1],[6808,"Pirates","L",false,"L",false,"Medium",1],[6809,"Super Heroes","L",false,"L",false,"Medium",1],[6810,"Classic and other","L",false,"R",false,"Low",1],[6811,"City","M",true,"M",true,"None",1],[6812,"Classic and other","L",false,"L",false,"Medium",1],[6813,"Classic and other","L",false,"L",false,"Medium",1],[6814,"Star Wars","L",false,"L",false,"Medium",1],[6815,"Pirates","L",false,"L",false,"Low",1],[6816,"Star Wars","L",false,"R",true,"Medium",1],[6817,"City","M",true,"R",false,"Low",1],[6818,"Classic and other","M",true,"M",true,"None",1],[6819,"Classic and other","L",false,"L",false,"Low",1],[6820,"Pirates","L",false,"L",false,"Low",1],[6821,"Classic and other","L",false,"L",false,"None",1],[6822,"Classic and other","S",true,"S",true,"None",1],[7060,"City","R",false,"R",false,"None",2],[7061,"Friends","S",true,"S",true,"None",2],[7063,"City","L",false,"L",false,"None",2],[7065,"City","M",true,"M",true,"None",2],[7066,"City","R",true,"R",true,"None",2],[7067,"City","R",true,"R",true,"None",2],[7068,"City","R",false,"R",false,"None",2],[7069,"City","R",false,"R",false,"None",2],[7070,"City","R",false,"R",false,"None",2],[7071,"Nexo Knights","R",false,"R",false,"None",2],[7062,"Friends","S",false,"S",false,"None",2],[7064,"City","R",false,"R",false,"None",2]],"prices":[{"key":"dooku","photos":[6702],"low":25,"high":45,"checked":"2026-12-08"},{"key":"boba","photos":[6684],"low":5,"high":12,"checked":"2026-12-06"},{"key":"yoda","photos":[6743],"low":5,"high":10,"checked":"2026-12-06"},{"key":"clone","photos":[6768],"low":4,"high":10,"checked":"2026-12-06"},{"key":"pilots","photos":[6719,6762],"low":4,"high":8,"checked":"2026-12-06"},{"key":"jack","photos":[6766],"low":5,"high":8,"checked":"2026-12-08"},{"key":"storm","photos":[6677],"low":3,"high":7,"checked":"2026-12-06"},{"key":"lantern","photos":[6803],"low":2,"high":4,"checked":"2026-12-06"},{"key":"r2","photos":[6783],"low":1,"high":3,"checked":"2026-12-06"},{"key":"c3po","photos":[6734],"low":1,"high":2,"checked":"2026-12-06"},{"key":"slyth","photos":[6699,6706],"low":1,"high":2,"checked":"2026-12-06"},{"key":"others","photos":[],"low":123,"high":307,"checked":"2026-12-10"},{"key":"loose","photos":[],"low":13,"high":48,"checked":"2026-12-06"}],"swaps":[{"key":"jack","to":"sw4","from":[6766,6751]},{"key":"lantern","to":"sw7","from":[6803,6740]},{"key":"monster","to":"sw5","from":[6737,6794]},{"key":"soldier","to":"sw3","from":[6708,6727]},{"key":"octan","to":"sw2","from":[6810,6755]},{"key":"pilot","to":"sw0","from":[6724,6811]}]};
+const IMG='../../minifigs/img/';
+const HE=document.documentElement.lang==='he';
+const TF=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const $=id=>document.getElementById(id);
+const F=D.figs.map(f=>({p:f[0],th:f[1],c0:f[2],b0:f[3],c1:f[4],b1:f[5],cf:f[6],bt:f[7]}));
+const fig=w=>F.filter(f=>'RM'.includes(f['c'+w])&&(w===1||f.bt===1));
+const IN=f=>f.bt===1||(W===1&&D.b2img);
+const NEW=F.filter(f=>f.bt===2), NEWF=NEW.filter(f=>'RM'.includes(f.c1));
+const N0=fig(0).length, R0=fig(0).filter(f=>f.c0==='R').length, M0=N0-R0;
+const N1=fig(1).length, R1=fig(1).filter(f=>f.c1==='R').length;
+const B0=fig(0).filter(f=>f.b0).length, B1=fig(1).filter(f=>f.b1).length;
+const RS=fig(1).filter(f=>f.bt===1&&f.c1==='R').length;
+const HIGH=F.filter(f=>f.cf==='High').length;
+const F1=F.filter(f=>f.bt===1).length;
+$('dek').textContent=TF(L_.dek,F1);
+$('b3').textContent=TF(L_.b3,F1);
+$('sw1').textContent=TF(L_.sw1,N0,M0,R0);
+$('sw3').textContent=TF(L_.sw3,R0,RS);
+$('sw4').textContent=TF(L_.sw4,NEW.length,NEWF.length,NEWF.filter(f=>f.c1==='R').length,NEWF.filter(f=>f.b1).length,N1,R1);
+$('hr1').textContent=TF(L_.hr1,B0,N0);
+$('h_shoot').textContent=TF(L_.h_shoot,F1);
+$('pileImg').src=IMG+'pile.jpg';
+document.querySelectorAll('.step').forEach((e,i)=>e.style.setProperty('--c',['var(--hi)','var(--blue)','var(--green)','#f2a900','var(--hi)','var(--blue)','var(--green)'][i%7]));
+$('c1').textContent=TF(L_.c1,HIGH,F.length);
+
+/* ---- the bin: a pile you can sort ---- */
+let W='h', FL='all', TAPS=0, WON=false;
+const PR={};D.prices.forEach(p=>(p.photos||[]).forEach(x=>PR[x]=p));
+const tests={all:()=>true,ready:(f,w)=>f['c'+w]==='R',mixed:(f,w)=>f['c'+w]==='M',bald:(f,w)=>'RM'.includes(f['c'+w])&&f['b'+w],loose:(f,w)=>f['c'+w]==='L'};
+function pills(el,items,cur,cb){el.innerHTML='';items.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.className=k===cur?'on':'';b.onclick=()=>cb(k);el.appendChild(b);});}
+const bin=$('bin');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const RK={R:0,M:1,L:2,S:2};
+F.forEach((f,i)=>{f.i=i;f.rx=(rnd()+rnd())/2;f.ry=(rnd()+rnd())/2;f.rr=(rnd()-.5)*70;
+  const b=document.createElement('button');b.className='tile';b.innerHTML=`<img loading="lazy" src="${IMG}t/${f.p}.jpg" alt=""><span class="pr"></span>`;b.setAttribute('aria-label',L_.photo+' '+f.p);b.onclick=()=>W==='h'&&!f.seen?hunt(f):open(f);f.el=b;bin.appendChild(b);});
+const labs=[0,1,2].map(()=>{const d=document.createElement('div');d.className='glab';bin.appendChild(d);return d;});
+function layout(){
+  const cw=bin.clientWidth, s0=cw<700?46:64, g=4, cols=Math.max(4,Math.floor((cw+g)/(s0+g))), s=(cw-(cols-1)*g)/cols, LH=26;
+  const w=W==='h'?0:W, groups=W==='h'?[F.filter(IN),[],[]]:[[],[],[]];
+  if(W!=='h')F.filter(IN).forEach(f=>groups[RK[f['c'+w]]].push(f));
+  let y=0;const pos=new Map();
+  groups.forEach((gr,k)=>{if(!gr.length)return;labs[k].style.transform=`translate(0,${y}px)`;labs[k].innerHTML=`<b>${gr.length}</b> ${k===0?L_.g_ready:k===1?L_.g_mixed:L_.g_loose}`;if(W!=='h')y+=LH;
+    gr.forEach((f,j)=>{pos.set(f,[ (j%cols)*(s+g), y+Math.floor(j/cols)*(s+g)]);});
+    y+=Math.ceil(gr.length/cols)*(s+g)+14;});
+  const H=y;bin.style.height=H+'px';
+  const ps=Math.round(s*1.15);
+  F.forEach(f=>{const e=f.el;e.style.display=IN(f)?'':'none';if(!IN(f))return;
+    if(W==='p'){e.style.width=e.style.height=ps+'px';e.style.transform=`translate(${(HE?-1:1)*0+f.rx*(cw-ps)}px,${f.ry*(H-ps)}px) rotate(${f.rr}deg)`;e.style.zIndex=Math.floor(f.ry*100);}
+    else{const [x,yy]=pos.get(f);e.style.width=e.style.height=s+'px';e.style.transform=`translate(${HE?cw-s-x:x}px,${yy}px) rotate(0deg)`;e.style.zIndex=1;}
+  });
+  labs.forEach(l=>{l.style.opacity=W==='h'?0:1;});
+}
+function draw(){
+  bin.classList.toggle('hunt',W==='h');
+  pills($('when'),[['h',L_.w_hunt],[0,L_.w0],[1,L_.w1]],W,k=>{W=k;if(k==='h')FL='all';draw();});
+  $('filt').style.display=W==='h'?'none':'flex';
+  pills($('filt'),[['all',L_.f_all],['ready',L_.f_ready],['mixed',L_.f_mixed],['bald',L_.f_bald],['loose',L_.f_loose]],FL,k=>{FL=k;draw();});
+  let n=0;F.filter(IN).forEach(f=>{const on=W==='h'||tests[FL](f,W);f.el.classList.toggle('out',!on);if(on)n++;});
+  const G=F.filter(IN).filter(f=>'RM'.includes(f['c'+(W==='h'?0:W)])), nf=G.length, nr=G.filter(f=>f['c'+(W==='h'?0:W)]==='R').length, na=F.filter(IN).length;
+  if(W==='h')huntStatus();else $('count').innerHTML=(FL==='all')?`${na}<small>${L_.cnt_all}</small>`:`${n}<small>${FL==='loose'?L_.cnt_loose:TF(L_.cnt_of,nf)}</small>`;
+  $('binTitle').innerHTML=W==='h'?L_.hunt_title:TF(L_.bin_title,`<span class="n">${nr}</span>`,nf);
+  layout();
+}
+function price(f){const q=PR[f.p];return q?`$${q.low}-${q.high}`:('LS'.includes(f.c0)?L_.h_loose:L_.h_common);}
+function hunt(f){f.seen=1;TAPS++;f.el.classList.add('seen');f.el.querySelector('.pr').textContent=price(f);
+  if(PR[f.p]&&PR[f.p].key==='dooku'){WON=true;f.el.classList.add('win');}huntStatus();}
+function huntStatus(){
+  $('count').innerHTML=`<span class="hs">${WON?TF(L_.h_win,TAPS):TAPS?TF(L_.h_taps,TAPS):L_.h_ask}</span>`+(WON?'':` <button class="reveal" id="reveal">${L_.h_show}</button>`);
+  const r=$('reveal');if(r)r.onclick=()=>{F.forEach(f=>{if(PR[f.p]){f.seen=1;f.el.classList.add('seen');f.el.querySelector('.pr').textContent=price(f);if(PR[f.p].key==='dooku')f.el.classList.add('win');}});WON=true;$('count').innerHTML=`<span class="hs">${L_.h_shown}</span>`;};
+}
+draw();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120);});
+function open(f){
+  const w=W==='h'?0:W, c=f['c'+w], ch=[`<span>${L_.th[f.th]||f.th}</span>`,`<span class="${c==='M'?'h':''}">${L_.cond[c]}</span>`];
+  if('RM'.includes(c)) ch.push(`<span class="${f['b'+w]?'h':''}">${f['b'+w]?L_.f_bald:L_.has_hair}</span>`);
+  ch.push(`<span>${L_.conf_l} ${L_.conf[f.cf]}</span>`);
+  $('lbImg').src=`${IMG}l/${f.p}.jpg`;
+  $('lbTx').innerHTML=`<b>${L_.photo} ${f.p}</b> <span style="color:var(--muted)">${w?L_.w1:L_.w0}</span><div class="chips">${ch.join('')}</div>`;
+  $('lb').showModal();
+}
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close();});
+
+/* ---- swaps ---- */
+$('swaps').innerHTML=D.swaps.filter(s=>['jack','lantern','monster','pilot'].includes(s.key)).map(s=>`<div class="sw"><div class="row">${s.from.map(p=>`<img loading="lazy" src="${IMG}t/${p}.jpg" alt="${L_.photo} ${p}">`).join('')}<div class="ar">${HE?'←':'→'}</div><img class="after" loading="lazy" src="${IMG}sw/${s.to}.jpg" alt="${L_.sw_txt[s.key]}"></div><p>${L_.sw_txt[s.key]}</p></div>`).join('');
+
+/* ---- hair ---- */
+$('hairTitle').innerHTML=TF(L_.hair_title,`<span class="n">${B0}</span>`,N0);
+$('waf').innerHTML=[0,1].map(w=>{const g=fig(w).slice().sort((a,b)=>b['b'+w]-a['b'+w]);const b=g.filter(f=>f['b'+w]).length;
+  return `<div><h4>${w?L_.w1:L_.w0}: <b>${b}</b> ${TF(L_.of,g.length)}</h4><div class="cells">${g.map(f=>`<i class="${f['b'+w]?'b':''}"></i>`).join('')}</div></div>`;}).join('');
+
+/* ---- value ---- */
+(function(){
+  const P=D.prices.filter(p=>!['others','loose'].includes(p.key));
+  const mx=50;
+  $('val').innerHTML=P.map((q,i)=>{const best=i===0;
+    const imgs=(q.photos||[]).slice(0,2).map(x=>`<img loading="lazy" src="${IMG}t/${x}.jpg" alt="">`).join('');
+    return `<div class="vr${best?' best':''}"><span class="rk">${i+1}</span><span class="vp">${imgs}</span><span class="vt"><b>${L_.items[q.key]}</b><span class="vb"><i style="inset-inline-start:${q.low/mx*100}%;width:${(q.high-q.low)/mx*100}%"></i></span></span><span class="vn">$${q.low}-${q.high}</span></div>`;}).join('');
+  const lo=D.prices.reduce((a,p)=>a+p.low,0), hi=D.prices.reduce((a,p)=>a+p.high,0);
+  $('tot').innerHTML=`<div><b>$${lo} - $${hi}</b><span>${L_.t_piece}</span></div><div><b>$${Math.round(lo*.6)} - $${Math.round(hi*.6)}</b><span>${L_.t_lot}</span></div>`;
+  $('v2').textContent=L_.v2;$('v3').textContent=L_.v3;
+})();
+</script>
+</body>
+</html>

@@ -16,6 +16,12 @@ SITE = 'https://yonatanback.com/'
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='minifigs', lang='he', langs=['he', 'en'], paths={'en': 'minifigs/en/'}, img_en='minifigs/card.png', img_he='minifigs/preview.png',
+       alt='Title card: I Used Claude to Turn a Pile of LEGO Into a $330 Price Tag. A grid of photos of LEGO minifigures on a wooden table',
+       t_en='I Used Claude to Turn a Pile of LEGO Into a $330 Price Tag',
+       b_en='How Claude, an AI, helped turn a bin of loose LEGO into a priced list: the first blurry try, 146 photos, the swaps and the mistakes. Then find the one figure worth more than ten of the others.',
+       t_he='בעזרת Claude הפכתי ערימת לגו לתג מחיר של 970 שקל',
+       b_he='איך Claude עזר להפוך ארגז לגו לרשימה עם מחירים: הניסיון הראשון, 146 תמונות, ההחלפות והטעויות. ואז מצאו את הדמות ששווה יותר מעשר אחרות.'),
   dict(slug='rain', lang='he', langs=['he', 'en'], paths={'en': 'rain/en/'}, img_en='rain/card.png', img_he='rain/preview.png',
        alt="Title card: The Week the Rain Didn't Stop. A grid of every hour from 28 November to 6 December 2026, blue where it rained, solid blue from 2 December on",
        t_en="The Week the Rain Didn't Stop",
@@ -120,7 +126,7 @@ TOPICS = {
   'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['skyline', 'geddes', 'block']),
   'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
-  'kids':    dict(en='Growing up', he='ילדים', slugs=['winter', 'ships', 'geddes']),
+  'kids':    dict(en='Growing up', he='ילדים', slugs=['minifigs', 'winter', 'ships', 'geddes']),
   'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
   'past':    dict(en='History', he='היסטוריה', slugs=['cousins', 'settlements', 'ships']),
   'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),
