@@ -67,6 +67,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 .topfind input{font-size:17px;padding:12px 14px;border-width:2px;border-color:var(--ink)}
 .topfind .card{font-size:16px}
 .card button{margin-top:8px;border:0;background:var(--ink);color:var(--paper);border-radius:16px;padding:6px 14px;font-size:14px}
+.card .wa{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:#25d366;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border-radius:999px;padding:6px 15px}.card .wa:hover{background:#1fb457}
 .card{font-size:14.5px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-top:8px;display:none}
 .keyline span{display:inline-flex;align-items:center;gap:6px}
 .keyline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-top:8px}
@@ -275,9 +276,11 @@ const tchips={};TYPES.forEach(([k,l])=>{const b=document.createElement('button')
 $('names').innerHTML=pts.map(p=>`<option value="${p.lab.replace(/"/g,'&quot;')}">`).join('');
 function find(src){const v=(src||$('q')).value.trim();const lv=v.toLowerCase(),p=pts.find(p=>p.lab==v)||(v.length>1&&pts.find(p=>p.lab.toLowerCase().startsWith(lv)));if(!p)return;stop();iso=-1;typeF='all';sel=p;year=p.yr;render();
  const same=perYear[p.yr]-1,before=pts.filter(q=>q.yr<p.yr).length;
- $('card').style.display='block';$('card').innerHTML=S.card.replace('{n}',`<b>${p.n}</b>`).replace('{y}',p.yr).replace('{era}',ERAS[p.e][2]).replace('{same}',same?S.same.replace('{n}',same):S.same0).replace('{before}',before)+(p.end?S.ended.replace('{y}',p.end):'');
+ $('card').style.display='block';$('card').innerHTML=S.card.replace('{n}',`<b>${p.n}</b>`).replace('{y}',p.yr).replace('{era}',ERAS[p.e][2]).replace('{same}',same?S.same.replace('{n}',same):S.same0).replace('{before}',before)+(p.end?S.ended.replace('{y}',p.end):'')+'<br><a class="wa" target="_blank" rel="noopener" data-t="'+p.lab.replace(/"/g,'&quot;')+'" href="https://wa.me/?text='+encodeURIComponent(S.share_msg.replace('{n}',p.n).replace('{y}',p.yr)+'\n'+location.origin+location.pathname+'?t='+encodeURIComponent(p.lab)+'&utm_source=whatsapp&utm_medium=share&utm_campaign=settlements')+'"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.3z"/></svg>'+S.share_wa+'</a>';
  if(src){$('q').value=p.lab;$('card0').style.display='block';$('card0').innerHTML=$('card').innerHTML+'<br><button id="go0">${S.show}</button>';$('go0').onclick=()=>$('mapbox').scrollIntoView({behavior:'smooth',block:'center'})}}
-$('q').addEventListener('change',()=>find());$('q').addEventListener('input',()=>{if(pts.some(p=>p.lab==$('q').value.trim()))find()});
+$('q').addEventListener('change',()=>find());
+addEventListener('load',()=>{const t0=new URLSearchParams(location.search).get('t');if(t0){$('q').value=t0;find();$('card').scrollIntoView({block:'center'})}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.wa');if(a&&window.gtag)gtag('event','share',{method:'whatsapp',content_type:'settlements',item_id:a.dataset.t,placement:'result'})});$('q').addEventListener('input',()=>{if(pts.some(p=>p.lab==$('q').value.trim()))find()});
 // designs
 const thChips=THEMES.map(([k,l,pal],i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML=pal.map(c=>`<i class="sw" style="background:${c};width:8px;height:8px;margin-inline-end:-4px"></i>`).join('')+'<span style="margin-inline-start:6px">'+l+'</span>';b.onclick=()=>setTheme(i);return b});
 function setTheme(i){document.body.dataset.t=THEMES[i][0];PAL=THEMES[i][2];thChips.forEach((b,j)=>b.classList.toggle('on',i==j));render()}
