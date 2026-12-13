@@ -13,22 +13,20 @@
 html,body{margin:0}
 body{background:var(--paper);color:#16181d;font:17px/1.65 Heebo,system-ui,sans-serif;overflow-x:clip}
 .mono{font-family:'JetBrains Mono',Heebo,monospace}
-.stage{position:relative;background:var(--bg);color:var(--ink);height:max(720px,100svh);overflow:hidden}
+.stage{position:relative;background:var(--bg);color:var(--ink)}
 .stage canvas#map{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fade{display:none}
-.fadeT{display:none}
-.top{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;padding:16px max(3vw,16px);font-size:13px}
+.fade,.fadeT{display:none}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:13px}
 .top a{color:var(--ink);text-decoration:none;opacity:.85}
-.head{position:absolute;top:44px;inset-inline-start:max(3vw,16px);width:min(50%,640px)}
 h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01em}
 .sub{color:#b8c2cc;font-weight:300;font-size:clamp(15px,1.6vw,18px);margin:10px 0 0;max-width:52ch}
-.hud{position:absolute;top:calc(44px + clamp(34px,6vw,68px) + 80px);inset-inline-start:max(3vw,16px);font-size:12px;color:var(--dim);line-height:1.7}
-.hud b{display:block;font:500 clamp(30px,4vw,44px)/1 'JetBrains Mono',monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.hud{font-size:12px;color:var(--dim);line-height:1.7;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.hud b{display:inline;font:500 clamp(30px,4vw,44px)/1 'JetBrains Mono',monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.hud br{display:none}
 .hud .cy{color:var(--cy)}
-.look{display:inline-flex;gap:0;margin-top:8px;border:1px solid var(--line)}
+.look{display:inline-flex;gap:0;margin:0;border:1px solid var(--line)}
 .look button{background:none;border:0;color:var(--dim);font:500 12px 'JetBrains Mono',Heebo,monospace;padding:6px 10px;min-height:32px;cursor:pointer}
 .look button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.bot{position:absolute;inset-inline-start:0;bottom:0;width:min(54%,760px);padding:0 max(3vw,16px) 18px}
 .ann{display:flex;align-items:flex-start;gap:22px;margin-bottom:12px;height:110px}
 .ann>div:last-child{flex:1}
 .ann p{min-height:4.5em}
@@ -46,28 +44,23 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 .play{flex:none;width:44px;height:44px;border:1.5px solid var(--cy);background:none;color:var(--cy);cursor:pointer;display:grid;place-items:center}
 .tl{position:relative;flex:1;height:64px;touch-action:none;cursor:ew-resize}
 .tl canvas{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;bottom:12px;inset-inline-start:max(3vw,16px);font-size:11px;color:var(--dim)}
-.cvwrap{position:absolute;inset:0}
-@media(max-width:700px){
- .stage{height:auto}
- .mapbox{display:flex;flex-direction:column}.top{order:0}.head{order:1}.cvwrap{order:2}.hud{order:3}
- .top,.head,.hud{position:static}
- .top{padding:14px 16px 0}.head{padding:14px 16px 8px}
- .cvwrap{position:relative;height:138vw;max-height:84svh}
- .fade,.fadeT{display:none}
- .hud{text-align:start;padding:8px 16px 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
- .hud b{display:inline;font-size:30px}.hud br{display:none}.look{margin:0}
- .bot{position:relative;padding-top:8px;width:auto}
- .head{width:auto}
- .ann{height:auto}
- .ann{min-height:0;gap:6px;flex-direction:column;align-items:flex-start}
+.cvwrap{position:relative}
+/* phone: headline, map, readout, controls, stacked */
+@media(max-width:900px){
+ .stage{display:flex;flex-direction:column}.panel{display:contents}
+ .top{order:0;padding:14px 16px 0}.head{order:1;padding:14px 16px 8px}.cvwrap{order:2;height:138vw;max-height:88svh}
+ .hud{order:3;padding:8px 16px 0}.bot{order:4;padding:8px 16px 18px}
+ .hud b{font-size:30px}
+ .ann{height:auto;min-height:0;gap:6px;flex-direction:column;align-items:flex-start}
 }
-@media(min-width:701px){.mapbox{position:absolute;inset:0}
- .head{top:auto;bottom:118px;inset-inline-start:auto;inset-inline-end:max(3vw,16px);width:min(42%,560px)}
- .hud{top:auto;bottom:18px;inset-inline-start:auto;inset-inline-end:max(3vw,16px);display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap;width:min(42%,560px)}
- .hud b{display:inline}.hud br{display:none}
- h1{font-size:clamp(34px,4.4vw,60px)}
- .ann{height:96px}.clk{font-size:clamp(44px,5vw,70px)}
+/* wide: north-up map fills its whole column and runs taller than the screen; the panel stays put */
+@media(min-width:901px){
+ .stage{display:grid;grid-template-columns:clamp(380px,32vw,500px) 1fr;align-items:start}
+ .panel{grid-column:1;grid-row:1;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;gap:14px;padding:16px clamp(18px,2.2vw,32px);box-sizing:border-box;border-inline-end:1px solid var(--line);background:var(--bg);z-index:2}
+ .cvwrap{grid-column:2;grid-row:1;min-height:100svh}
+ .bot{margin-top:auto}
+ h1{font-size:clamp(34px,3.6vw,54px)}
+ .ann{height:auto;min-height:136px;flex-direction:column;gap:6px}.clk{font-size:clamp(48px,4.6vw,72px)}
 }
 section{max-width:760px;margin:0 auto;padding:36px max(4vw,16px) 0}
 section h2{font:700 clamp(22px,3vw,30px)/1.2 Heebo,sans-serif;margin:0 0 12px}
@@ -82,17 +75,18 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 </head>
 <body>
 <div class="stage" id="stage">
- <div class="mapbox" id="mapbox"><div class="cvwrap" id="cvwrap"><canvas id="map"></canvas><div class="fadeT"></div><div class="fade"></div></div>
+ <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas></div>
+ <div class="panel">
   <div class="top mono"><a href="/he/">← All stories</a><span style="opacity:.6">טיוטה · English</span></div>
   <div class="head"><h1>מי בחוץ עכשיו?</h1><p class="sub">תל אביב, שעה אחר שעה. כל נקודה היא כ־250 אנשים שלא בבית.</p></div>
   <div class="hud mono"><span>תושבים מחוץ לבית</span><b id="pall">0%</b><span id="nall"></span><br><span>באים מחוץ לעיר: <span class="cy" id="nout"></span></span><br>
    <div class="look" id="look"><button data-m="calm">נקודות</button><button data-m="field">חום</button></div></div>
- </div>
- <div class="bot">
-  <div class="ann"><div class="clk" id="clk">08:00</div><div><h3 id="ah"></h3><p id="ap"></p></div></div>
-  <div class="chips" id="days"></div>
-  <div class="chips" id="ages"></div>
-  <div class="strip"><button class="play" id="play" aria-label="נגן"></button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
+  <div class="bot">
+   <div class="ann"><div class="clk" id="clk">08:00</div><div><h3 id="ah"></h3><p id="ap"></p></div></div>
+   <div class="chips" id="days"></div>
+   <div class="chips" id="ages"></div>
+   <div class="strip"><button class="play" id="play" aria-label="נגן"></button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
+  </div>
  </div>
 </div>
 
@@ -190,15 +184,9 @@ function drawBase(){
 }
 function resize(){
   DPR=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();CW=r.width;CH=r.height;if(!CW||!CH)return;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);
-  // fit the city; on wide screens keep it in the middle-left so the text has room
-  const wide=CW>900&&innerWidth>700;
-  if(wide){
-    // turn the city so its long side runs across the screen: sea at the bottom, north to the left
-    ROT=-110*Math.PI/180;const c=Math.cos(ROT),sn=Math.sin(ROT);let a=1e9,b=-1e9,e=1e9,f=-1e9;
-    all.forEach(p=>{const X=p[0]-X0,Y=Y1-p[1];const u=X*c-Y*sn,v=X*sn+Y*c;a=Math.min(a,u);b=Math.max(b,u);e=Math.min(e,v);f=Math.max(f,v)});
-    S=Math.min(CW*.97/(b-a),(CH-345)/(f-e));const uc=(a+b)/2,vc=(e+f)/2;const mx=uc*c+vc*sn,my=-uc*sn+vc*c;
-    RCX=CW*.5;RCY=(CH-345)/2+20;OX=RCX-mx*S;OY=RCY-my*S;
-  }else{ROT=0;S=Math.min(CW/(X1-X0),CH/(Y1-Y0));OX=CW/2-((X1-X0)*S)/2;OY=(CH-(Y1-Y0)*S)/2;RCX=CW/2;RCY=CH/2}
+  if(innerWidth>900){const want=Math.round(CW*(Y1-Y0)/(X1-X0)*0.94);const wr=$('cvwrap');if(Math.abs(wr.offsetHeight-want)>2){wr.style.height=want+'px';CH=want;cv.height=Math.round(CH*DPR)}}
+  else $('cvwrap').style.height='';
+  ROT=0;S=Math.min(CW/(X1-X0),CH/(Y1-Y0));OX=CW/2-((X1-X0)*S)/2;OY=(CH-(Y1-Y0)*S)/2;RCX=CW/2;RCY=CH/2;
   base=drawBase();tlResize();
 }
 function light(t){const h=t%24;if(h<6.0||h>17.2)return 0;if(h<7.0)return h-6.0;if(h>16.2)return 17.2-h;return 1}
