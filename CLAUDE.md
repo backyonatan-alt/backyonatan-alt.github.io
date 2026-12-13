@@ -22,6 +22,7 @@ Live at https://yonatanback.com/
 | `/forecast/`, `/forecast/en/` | Who Knew It Would Rain? (Hebrew page, title מי ידע שיירד גשם?, RTL, plus an English version: four global weather models, one an AI, against the rain measured in Israel in winter 2025-26; a playable dark map of forecast rain from 7 days ahead to 1, average miss by days ahead, the whole winter in three cities) | `src/forecast/` (`page.html`, `strings.json`, `data.json`, `grid.json`; `prep.py` and `prep_grid.py` make the data from raw forecast files that are not in the repo) | `python3 src/forecast/build.py site` |
 | `/rain/`, `/rain/en/` | The Week the Rain Didn't Stop (Hebrew page, title השבוע שבו הגשם לא הפסיק, RTL, plus an English version: the 2-6 Dec 2026 rain in Tel Aviv counted hour by hour from airport weather reports since 1973; a playable week with three speeds, a race against the biggest storms, the longest streak per winter, London as background) | `src/rain/` (`page.html`, `strings.json`, `data.json`; `fetch_isd.py`, `decode_recent.py`, `fetch_daily.py` + `prep.py` make `data.json`) | `python3 src/rain/build.py site` |
 | `/skyline/`, `/skyline/en/` | Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv (Hebrew page, title 34 שנה כמעט כלום. ואז מאה מגדלים בתל אביב והסביבה, RTL, plus an English version: every tower 120 m and up in Gush Dan on a white 3D model you can turn and play 1965-2026, nine named clusters, height record steps, a block per tower by year) | `src/skyline/` (`page.html`, `strings.json`, `data.json`, `map.json`, `basemap.json`, `footprints.json`; `data/` + `build_table.py`, `prep.py`, `footprints.py` make the data) | `python3 src/skyline/build.py site` |
+| `/passes/`, `/passes/en/` | Every Road from Africa to Europe Runs Through a Few Small Spots in Israel (Hebrew page, title כל הדרכים מאפריקה לאירופה עוברות בכמה נקודות קטנות בארץ, RTL, plus an English version: eight passes fortified again and again, a dark topo 3D relief map with five moments per pass, a small Africa-Asia-Europe map, a flat map of all eight) | `src/passes/` (`page.html`, `strings.json`, `tour.json`, `tour_he.json`, `data.json`, `locator.json`; `relief.py`, `web_assets.py`, `dry.py`, `locator.py` make the data; `og.js` makes the share images) | `python3 src/passes/build.py site` |
 
 Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor `cousins/index.html`, `cousins/he/index.html`, `settlements/en/index.html`, `streams/en/index.html`, `ships/en/index.html`, `dogfight/index.html`, `dogfight/he/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `block/en/index.html`, `streams/index.html`, `geddes/index.html`, `forecast/index.html`, `forecast/en/index.html`, `rain/index.html`, `rain/en/index.html` or the three sports `index.html` files (English and `he/`). They are build output and get overwritten.
 
@@ -53,7 +54,7 @@ Every article ships in Hebrew and English. New articles do it from day one. Olde
 - Home page: in `STORIES` set `langs=['he','en']` and `paths={'en': 'name/en/'}` (or `'he'`) so each home links to its own language and drops the language tag.
 - Translations are full translations, not summaries. Hebrew rules still apply (never שדה for field size, no chapter numbers). In English, add a short line where a Hebrew term needs explaining (kibbutz, moshav), and use everyday English spelling for place names.
 
-In both languages: rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
+In both languages: passes, rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
 
 `src/i18n.py` has shared helpers for two-language builds: `fill()` puts one language's strings into the template, `head()` writes the share tags, hreflang pair and GA tag.
 
@@ -190,6 +191,14 @@ In both languages: rain, skyline, settlements, streams, forecast, block, ships, 
 - The opening is personal, his idea and his exception to "no personal references" (like geddes): driving on the Ayalon, seeing the towers, asking when Tel Aviv started to look like Manhattan. The rest of the text is not personal.
 - Headline is his: 34 שנה כמעט כלום. ואז מאה מגדלים בתל אביב והסביבה. Say "Tel Aviv and around", not Tel Aviv alone: 57 of the 100 are in Tel Aviv itself.
 - Share images: `NODE_PATH=$(npm root -g) node src/skyline/og.js` renders `skyline/preview.png` (Hebrew) and `skyline/card.png` (English) from the built drafts.
+
+## Passes notes
+
+- Two languages from one source: `page.html` with `{{key}}`, the page reads text as `L_`; `strings.json`; step texts in `tour.json` (English) and `tour_he.json` (Hebrew). `build.py site` writes `/passes/` (Hebrew) and `/passes/en/`; no argument writes local drafts; `build.py preview <dir>` writes a self-contained folder. History and sources in `src/passes/README.md`.
+- Look: topo, Yonatan's pick out of three (dark map, desaturated relief, contour lines, mono type, coordinate readout). The pass is a flat red line with a name pill; he dislikes glow. Today's road is white with a road-number tag. One fixed place name on each tag, the name of the time small under it.
+- Data: SRTM relief, Roman roads from Itiner-e (CC BY 4.0), today's roads from OpenStreetMap via the browser on his Mac, streams from the streams story's flow model (dry wadis above the Yarkon springs dashed, `dry.py`). Never draw a fort or road without a source.
+- Headline and sub are his picks (10 Dec). The Ladder of Tyre pass is called Rosh HaNikra. Hebrew spellings: ואדי מילק, צומת מגידו, יקנעם.
+- Share images: `NODE_PATH=$(npm root -g) node src/passes/og.js <fontsource dir> [three.min.js]` renders `passes/preview.png` (Hebrew) and `passes/card.png` (English) from the drafts.
 
 ## Sports notes (moneyball, moreyball, expected-goals)
 
