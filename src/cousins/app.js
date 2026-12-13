@@ -108,10 +108,11 @@ const DUR=95; // seconds for a full run at 1x
 /* ---------- map canvas ---------- */
 const cv=$('map'),ctx=cv.getContext('2d'),box=$('mapbox');
 let W=800,H=500,dpr=1;
-const landPath=new Path2D(),borderPath=new Path2D();
+const landPath=new Path2D(),borderPath=new Path2D(),lakePath=new Path2D();
 (function decode(){
   const P=MAP.p;
   for(const ring of MAP.land){let x=0,y=0;for(let i=0;i<ring.length;i+=2){x+=ring[i];y+=ring[i+1];const px=x/P,py=PY(Math.max(-85,Math.min(85,y/P)));i?landPath.lineTo(px,py):landPath.moveTo(px,py)}landPath.closePath()}
+  const LP=MAP.lp;for(const ring of MAP.lakes||[]){let x=0,y=0;for(let i=0;i<ring.length;i+=2){x+=ring[i];y+=ring[i+1];const px=x/LP,py=PY(y/LP);i?lakePath.lineTo(px,py):lakePath.moveTo(px,py)}lakePath.closePath()}
   for(const l of MAP.borders){let x=0,y=0;for(let i=0;i<l.length;i+=2){x+=l[i];y+=l[i+1];const px=x/P,py=PY(y/P);i?borderPath.lineTo(px,py):borderPath.moveTo(px,py)}}
 })();
 const cam={x:35,y:PY(32),k:20},kW={v:3};
@@ -149,7 +150,7 @@ function draw(now){
   const year=p2y(S.p);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.sea;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(W/2,H/2);ctx.scale(cam.k,cam.k);ctx.translate(-cam.x,-cam.y);
-  ctx.fillStyle=C.land;ctx.fill(landPath);
+  ctx.fillStyle=C.land;ctx.fill(landPath);ctx.fillStyle=C.sea;ctx.fill(lakePath);
   ctx.lineWidth=0.6/cam.k;ctx.strokeStyle=C.coast;ctx.globalAlpha=Math.min(.75,.18+cam.k/kW.v*.05);ctx.stroke(borderPath);ctx.globalAlpha=1;
   ctx.restore();
 
