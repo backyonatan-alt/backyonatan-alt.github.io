@@ -13,13 +13,24 @@ for(const w of [600,800,900])FF+=ff('Sofia Sans Extra Condensed','sofia-sans-ext
 const args=process.argv.slice(2),FEED=args.includes('45'),H=FEED?675:960;      // CSS px, filmed at 2x: 1080x1350 or 1080x1920
 const src=args.find(a=>/\.html$/.test(a))||path.join(D,'../../../../cousins/he/index.html');
 const still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
-// Lines: [start, end, subtitle]. Empty until Yonatan's voice memo is in: he narrates in his own words, and the video is fitted to it.
-const SC=[];
-// the map plays the whole 3,000 years from T.play to T.full, holds on today, then the end card
-const T={play:1.2,full:27.5,END:29.6,DUR:33.0};
+// Lines: [start, end, subtitle]. TIMING: from the pauses in Yonatan's recording of 13 Dec 2026 (27.9 s, kept out of the repo). The line-to-pause mapping is a guess from the script he read: there is no Hebrew transcription tool.
+const SC=[
+ [0.0,2.7,'קחו שני אשכנזים, מכל מקום בעולם'],
+ [2.9,6.0,'ה-DNA שלהם יגיד שהם בערך<br><em>בני דודים מדרגה רביעית</em>'],
+ [6.4,7.3,'איך זה קרה?'],
+ [7.5,10.4,'שמתי <em>3,000 שנה</em> של העם היהודי<br>על מפה אחת'],
+ [10.8,14.6,'בימי הביניים האשכנזים עברו<br>דרך <em>צוואר בקבוק</em>'],
+ [15.0,18.0,'כל מי שחי היום יצא<br>מקבוצת מייסדים <em>קטנה מאוד</em>'],
+ [18.3,21.7,'מהקבוצה הזאת צמחו <em>מיליונים</em><br>במזרח אירופה'],
+ [22.2,24.7,'ואז השואה.<br>ואחריה הקמת מדינת ישראל'],
+ [25.1,27.0,'ואיפה המשפחה שלכם על המפה?']];
+if(FEED)SC.forEach(s=>{s[2]=s[2].replace(/<br>/g,' ')});
+// the year follows the voice: [time, year] keys, straight lines between them on the page's own stretched time axis
+const KEY=[[0,-1000],[6.4,135],[10.8,1000],[14.6,1350],[18.3,1800],[21.7,1900],[22.2,1939],[23.4,1945],[24.7,1950],[26.7,2025]];
+const T={END:27.5,DUR:30.6};
 const L=FEED?{top:96,mapH:470,tlH:64}:{top:206,mapH:604,tlH:78};
 const html=fs.readFileSync(src,'utf8').replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'').replace(/<script src="\/more\.js"[^>]*><\/script>/,'')
- .replace('const S={p:0,','const S=window.S_={p:0,')
+ .replace('const S={p:0,','const S=window.S_={p:0,').replace('function chapterAt(p){','window.p2y_=function(p){return p2y(p)};function chapterAt(p){')
  .replace('<head>','<head><script>window.__raf=[];window.requestAnimationFrame=function(f){window.__raf.push(f);return 1};window.IntersectionObserver=function(){this.observe=function(){};this.disconnect=function(){}};</script>')
  .replace('</head>',`<style>${FF}
 html,body{margin:0!important;padding:0!important;width:540px;height:${H}px;overflow:hidden;background:#0b1226!important}
@@ -50,12 +61,14 @@ body>*:not(.rr):not(#mapbox):not(#tlwrap){display:none!important}
 <div class="rr srcl">לפני 1800 הנתונים לפי אזור הם שחזור. מ-1880 הסך העולמי לפי דלה-פרגולה</div>
 <div class="rr end" id="rend"><div class="t2">המפה המלאה,<br><em>3,000 שנה</em></div><div class="u">yonatanback.com/cousins/he</div></div>
 <script>(function(){
-var SC=${JSON.stringify(SC)},T=${JSON.stringify(T)},$=function(i){return document.getElementById(i)},cl=function(x){return Math.max(0,Math.min(1,x))};
+var SC=${JSON.stringify(SC)},KEY=${JSON.stringify(KEY)},T=${JSON.stringify(T)},$=function(i){return document.getElementById(i)},cl=function(x){return Math.max(0,Math.min(1,x))};
 document.body.appendChild($('mapbox'));document.body.appendChild($('tlwrap'));
 window.dispatchEvent(new Event('resize'));
+function y2p(y){var a=0,b=1;for(var i=0;i<40;i++){var m=(a+b)/2;if(p2y_(m)<y)a=m;else b=m}return (a+b)/2}
+var KP=KEY.map(function(k){return [k[0],y2p(k[1])]});
 window.reel=function(t){
   S_.playing=false;S_.auto=true;
-  var u=cl((t-T.play)/(T.full-T.play));S_.p=u;
+  var u=KP[KP.length-1][1];for(var i=1;i<KP.length;i++)if(t<KP[i][0]){u=KP[i-1][1]+(KP[i][1]-KP[i-1][1])*cl((t-KP[i-1][0])/(KP[i][0]-KP[i-1][0]));break}S_.p=u;
   for(var k=0;k<2;k++){var q=__raf;__raf=[];q.forEach(function(f){f(t*1000+k*8)})}
   $('rta').textContent=$('totlab').textContent;$('rtb').textContent=$('tot').textContent;
   var c=null;SC.forEach(function(s){if(t>=s[0]&&t<s[1])c=s});
