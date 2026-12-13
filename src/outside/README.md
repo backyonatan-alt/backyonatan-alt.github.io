@@ -23,7 +23,34 @@ weekday / Friday / Saturday, day and night light). Not in the repo yet.
 - School and gan end times, Friday schedule: Ministry of Education rules. Shabbat times: published tables.
 - Commuters into Tel Aviv by day: CBS 2022 census place of work (to check).
 
+## Decided 13 Dec
+- Real Tel Aviv (Yonatan picked it on the card).
+
+## Real Tel Aviv inputs (all in data/, pulled 13 Dec through the browser on Yonatan's Mac;
+## tel-aviv.gov.il and meyda.education.gov.il are blocked from the cloud shell)
+- ta_neighborhood_age_2023.csv: yearbook table 2.14 "אוכלוסייה, לפי שכונה וגיל" (2024 yearbook, data XII.2023),
+  59 rows, 468,745 residents, shares 0-14/15-24/25-34/35-44/45-64/65-74/75+.
+- ta_neighborhoods_gis.txt: GIS layer 511 (71 neighborhoods). Rows "1-3", "10-11", "20-21", "60-61" in the table
+  cover several GIS neighborhoods. 7 have no residents row (parks, port, fairgrounds, Atidim, Holon junction jobs zone).
+- ta_schools_gans_gis.txt: layers 461/460, school year תשפ"ז: 108 primary + 70 secondary sites, 551 gan classes
+  at 212 sites, 331 with a named afternoon (tzaharon) provider. Staff names/phones in the layer were not copied.
+- ta_landuse_night_gis.txt: layer 514 job/commerce/mixed land use summed on a 250 m grid (planned use, not jobs),
+  layer 575 night policy zones with closing hour (201 zones, 41 until 05:00).
+- ta_streets_gis.txt: layer 508 main streets.
+- Commuters (real): "תל-אביב-יפו בראי המספרים", July 2026, data 2025 from CBS LFS: 466,200 jobs in the city,
+  279,600 held by non-residents, 186,700 by residents; 282,000 employed residents, 95,300 work outside.
+  Population 2025: 467,160 (+24,770 foreign).
+
+## Model (hand-set, labeled on the page)
+- 1 dot = 250 people. Ages per neighborhood are real; everything about the day is a model: employment by age
+  (scaled to the real 282,000), gan/school end times (14:00, 13:30, 14:30; tzaharon odds = the gan's real share),
+  Friday/Saturday rhythms, night out to the real night zones, Friday dinner at 65+ homes.
+- Still need a source for school and gan clock hours (Ministry/city pages were down or only list weekly hours).
+
+## Files
+- prep.py -> data.json; proto.html (English draft); build_draft.py -> draft.html (local, not in git).
+- Draft artifact: https://claude.ai/artifact/CeDEJVvxazRRGa7rJ1Urjr
+
 ## Open
-- City: real Tel Aviv vs stylized.
-- Design: proposal is a dark map stage that brightens with the sun (like streams and forecast),
-  article on white. That keeps the site's light-mode rule.
+- Design: dark map stage that brightens with the sun on a light page (proposed, he hasn't answered).
+- Hebrew version and strings.json once the shape is approved.
