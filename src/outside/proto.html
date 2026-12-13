@@ -82,6 +82,7 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 40px}
 <div class="ctrl">
   <button class="b" id="play">Pause</button>
   <div class="seg" id="days"></div>
+  <div class="seg" id="looks"><button data-m="calm">A: Calm dots</button><button data-m="field">B: Heat</button><button data-m="hood">C: Neighborhoods</button></div>
   <div class="seg sp" id="speeds"></div>
 </div>
 <div class="tl" id="tl"><canvas id="tlc"></canvas></div>
@@ -116,7 +117,7 @@ const G=[
  {id:'b',name:'35-44',c:'#9b5cff'},
  {id:'m',name:'45-64',c:'#1fb8e8'},
  {id:'s',name:'65+',c:'#2ccf6e'}];
-const OUTC='#c8ccd6';
+const OUTC='#c8ccd6';const ACC_='#ff3d7f';
 const DAYS=['Weekday (Sun-Thu)','Friday','Saturday'],DSHORT=['Weekday','Friday','Saturday'];
 function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const R0=mul(20261213);
@@ -226,7 +227,7 @@ function where(a,day,t){
   for(const s of a.d[day].s){
     if(t<s.a-s.tt)return null;
     if(t<s.a){const f=(t-(s.a-s.tt))/s.tt;return{m:1,x:a.home[0]+(s.p[0]-a.home[0])*f,y:a.home[1]+(s.p[1]-a.home[1])*f}}
-    if(t<=s.b)return{m:2,x:s.p[0],y:s.p[1]};
+    if(t<=s.b)return{m:2,x:s.p[0],y:s.p[1],ia:t-s.a,ib:s.b-t};
     if(t<s.b+s.tt){const f=1-(t-s.b)/s.tt;return{m:1,x:a.home[0]+(s.p[0]-a.home[0])*f,y:a.home[1]+(s.p[1]-a.home[1])*f}}
   }
   return null;
@@ -265,7 +266,8 @@ const $=id=>document.getElementById(id);
 $('days').innerHTML=DSHORT.map((d,i)=>`<button id="day${i}" aria-pressed="${i===day}">${d}</button>`).join('');
 const SP=[['Slow',.12],['Normal',.35],['Fast',1]];
 $('speeds').innerHTML=SP.map((s,i)=>`<button id="sp${i}" aria-pressed="${s[1]===speed}">${s[0]}</button>`).join('');
-$('rows').innerHTML=G.map((g,i)=>`<button class="row" id="g${i}" aria-pressed="true"><span class="sw" style="background:${g.c}"></span><span>${g.name}<div class="bar"><i id="gb${i}" style="background:${g.c}"></i></div></span><em id="gv${i}">0%</em></button>`).join('')+
+const MONO=!['dots'].includes((location.hash||'#calm').slice(1));
+$('rows').innerHTML=G.map((g,i)=>`<button class="row" id="g${i}" aria-pressed="true"><span class="sw" style="background:${MONO?'#aab1bd':g.c}"></span><span>${g.name}<div class="bar"><i id="gb${i}" style="background:${MONO?ACC_:g.c}"></i></div></span><em id="gv${i}">0%</em></button>`).join('')+
  `<button class="row" id="gout" aria-pressed="true"><span class="sw" style="background:${OUTC}"></span><span>Live outside Tel Aviv<div class="small" id="gon"></div></span><em></em></button>`;
 
 const cv=$('map'),cx=cv.getContext('2d');let S=1,OX=0,OY=0,DPR=1,dayC,nightC,CW=0,CH=0;
@@ -301,16 +303,68 @@ const glow={};
 function light(t){const h=t%24;if(h<6.0||h>17.2)return 0;if(h<7.0)return h-6.0;if(h>16.2)return 17.2-h;return 1}
 function stats(){const k=Math.max(0,Math.min(STEPS-1,Math.round((t-4)*12)));const c=series[day][k];const n=c.slice(0,6).reduce((x,y)=>x+y,0);
   return{c,n,o:c[6],all:n/NRES,g:c.slice(0,6).map((v,i)=>v/tot[i]),m:c.slice(0,6).map(v=>n?v/n:0)}}
-function render(){
-  const Lt=light(t);
-  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.drawImage(nightC,0,0);if(Lt>0){cx.globalAlpha=Lt;cx.drawImage(dayC,0,0)}cx.globalAlpha=1;
-  cx.setTransform(DPR,0,0,DPR,0,0);
-  if(Lt<1){cx.globalAlpha=(1-Lt)*.8;cx.fillStyle='#ffe3a0';for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-1.2,ty_(a.home[1])-1.2,2.4,2.4)}cx.globalAlpha=1}
+
+let MODE=(location.hash||'#calm').slice(1);if(!['dots','calm','field','hood'].includes(MODE))MODE='calm';
+const ACC='#ff3d7f';
+const solo=()=>{const k=on.filter(Boolean).length;return k===1&&!onOut?on.indexOf(true):-1};
+function drawDots(Lt){
   const dark=Lt<.5;if(dark)cx.globalCompositeOperation='lighter';
   const sz=Math.max(8,S*340);
   for(const a of P){const w=where(a,day,t);if(!w)continue;if(a.out&&w.m===2)continue;const vis=a.g<0?onOut:on[a.g];const col=a.g<0?OUTC:G[a.g].c;
     if(dark){cx.globalAlpha=vis?(w.m===1?.6:.75):.06;const s=w.m===1?sz*.8:sz;cx.drawImage(glow[col],tx_(w.x)-s/2,ty_(w.y)-s/2,s,s)}
     else{cx.globalAlpha=vis?1:.1;cx.fillStyle=col;cx.beginPath();cx.arc(tx_(w.x),ty_(w.y),w.m===1?2.2:2.8,0,7);cx.fill();cx.strokeStyle='#0007';cx.lineWidth=.8;cx.stroke()}}
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+}
+// calm: only people who have arrived somewhere, fading in and out; one neutral colour, the chosen age group in the accent
+function drawCalm(Lt){
+  const so=solo();const neu=Lt<.5?'#b9c3d6':'#59616f';const r=Math.max(1.6,S*55);
+  const lay=[[],[]];
+  for(const a of P){const w=where(a,day,t);if(!w||w.m!==2)continue;if(a.out)continue;
+    const f=Math.min(1,w.ia/.25,w.ib/.25);const hi=so>=0&&a.g===so;lay[hi?1:0].push([w.x,w.y,f])}
+  cx.fillStyle=neu;lay[0].forEach(q=>{cx.globalAlpha=q[2]*(so>=0?.35:.85);cx.fillRect(tx_(q[0])-r/2,ty_(q[1])-r/2,r,r)});
+  cx.fillStyle=ACC;lay[1].forEach(q=>{cx.globalAlpha=q[2];cx.beginPath();cx.arc(tx_(q[0]),ty_(q[1]),r*.75,0,7);cx.fill()});
+  cx.globalAlpha=1;
+}
+// field: smooth density of everyone who is out, like a heat map
+const FC=document.createElement('canvas'),FCELL=110;FC.width=Math.ceil((X1-X0)/FCELL);FC.height=Math.ceil((Y1-Y0)/FCELL);const fx=FC.getContext('2d');
+const RAMPN=[[8,12,30],[90,20,80],[255,61,127],[255,200,220],[255,255,255]],RAMPD=[[251,251,249],[255,214,228],[255,61,127],[160,10,70],[70,0,30]];
+const ramp=(R,v)=>{v=Math.max(0,Math.min(.999,v))*(R.length-1);const i=Math.floor(v),f=v-i;return R[i].map((c,k)=>Math.round(c+(R[i+1][k]-c)*f))};
+function drawField(Lt){
+  const W=FC.width,H=FC.height,grid=new Float32Array(W*H);const so=solo();
+  for(const a of P){const w=where(a,day,t);if(!w)continue;if(a.out&&w.m===2)continue;if(so>=0&&a.g!==so)continue;
+    const i=Math.floor((w.x-X0)/FCELL),j=Math.floor((Y1-w.y)/FCELL);if(i<0||j<0||i>=W||j>=H)continue;grid[j*W+i]+=1}
+  const img=fx.createImageData(W,H);const dark=Lt<.5;const R=dark?RAMPN:RAMPD;const k=so>=0?1.6:.55;
+  for(let q=0;q<W*H;q++){const v=1-Math.exp(-grid[q]*k);const c=ramp(R,v);img.data[q*4]=c[0];img.data[q*4+1]=c[1];img.data[q*4+2]=c[2];img.data[q*4+3]=grid[q]?Math.min(255,60+v*255):0}
+  fx.putImageData(img,0,0);
+  cx.save();cx.imageSmoothingEnabled=true;cx.filter='blur('+Math.max(2,S*160)+'px)';if(dark)cx.globalCompositeOperation='lighter';
+  cx.drawImage(FC,OX,OY,W*FCELL*S,H*FCELL*S);cx.restore();
+}
+// hood: people in each neighbourhood now, against the people who live there
+const HC=150,HW=Math.ceil((X1-X0)/HC),HHt=Math.ceil((Y1-Y0)/HC),hgrid=new Int16Array(HW*HHt).fill(-1);
+const hoodRings=DATA.hoods.map((h,i)=>h.rings.map(r=>[r,bbox(r)]));
+for(let j=0;j<HHt;j++)for(let i=0;i<HW;i++){const p=[X0+(i+.5)*HC,Y1-(j+.5)*HC];for(let h=0;h<hoodRings.length;h++){if(hoodRings[h].some(([r,b])=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3]&&inPoly(p,r))){hgrid[j*HW+i]=h;break}}}
+const hoodOf=(x,y)=>{const i=Math.floor((x-X0)/HC),j=Math.floor((Y1-y)/HC);return(i<0||j<0||i>=HW||j>=HHt)?-1:hgrid[j*HW+i]};
+P.forEach(a=>{if(a.g>=0)a.hi=hoodOf(a.home[0],a.home[1])});
+const resN=DATA.hoods.map(()=>0);P.forEach(a=>{if(a.g>=0&&a.hi>=0)resN[a.hi]++});
+const DIV=[[46,111,190],[150,185,225],[240,240,236],[255,160,190],[214,20,90]];
+function drawHood(Lt){
+  const now=DATA.hoods.map(()=>0);
+  for(const a of P){const w=where(a,day,t);let h;if(!w){if(a.g<0)continue;h=a.hi}else{if(w.m!==2)continue;h=hoodOf(w.x,w.y)}if(h>=0)now[h]++}
+  DATA.hoods.forEach((hd,i)=>{if(resN[i]<4)return;const ratio=now[i]/resN[i];const v=.5+Math.max(-.5,Math.min(.5,Math.log2(ratio)/4));const c=ramp(DIV,v);
+    cx.fillStyle=`rgb(${c})`;cx.globalAlpha=.88;hd.rings.forEach(r=>{cx.beginPath();r.forEach((p,k)=>k?cx.lineTo(tx_(p[0]),ty_(p[1])):cx.moveTo(tx_(p[0]),ty_(p[1])));cx.closePath();cx.fill()})});
+  cx.globalAlpha=1;
+  // legend
+  const lw=Math.min(180,CW*.45),lx=CW-lw-14,ly=34;cx.fillStyle='#000a';cx.fillRect(lx-8,ly-18,lw+16,44);
+  for(let k=0;k<lw;k++){cx.fillStyle=`rgb(${ramp(DIV,k/lw)})`;cx.fillRect(lx+k,ly,1,8)}
+  cx.fillStyle='#fff';cx.font='11px Heebo,sans-serif';cx.textAlign='left';cx.fillText('Emptier',lx,ly-5);cx.textAlign='right';cx.fillText('Fuller than at night',lx+lw,ly-5);
+  cx.textAlign='center';cx.fillText('4x less',lx+6,ly+21);cx.fillText('same',lx+lw/2,ly+21);cx.fillText('4x more',lx+lw-8,ly+21);
+}
+function render(){
+  const Lt=light(t);
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.drawImage(nightC,0,0);if(Lt>0){cx.globalAlpha=Lt;cx.drawImage(dayC,0,0)}cx.globalAlpha=1;
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  if(Lt<1&&MODE!=='hood'&&MODE!=='field'){cx.globalAlpha=(1-Lt)*.8;cx.fillStyle='#ffe3a0';for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-1.2,ty_(a.home[1])-1.2,2.4,2.4)}cx.globalAlpha=1}
+  if(MODE==='dots')drawDots(Lt);else if(MODE==='calm')drawCalm(Lt);else if(MODE==='field')drawField(Lt);else drawHood(Lt);
   cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
@@ -330,8 +384,9 @@ function drawTL(){
   tx.setTransform(DPR,0,0,DPR,0,0);tx.clearRect(0,0,TW,TH);const h0=TH-PADB,hh=h0-PADT;
   for(let k=0;k<STEPS;k++){const tt=4+k/12;if(light(tt)<.5){tx.fillStyle='#eef0f5';tx.fillRect(tX(tt),PADT,tX(tt+1/12)-tX(tt)+.5,hh)}}
   const ser=series[day];const maxV=1.2;const Y=v=>h0-v/maxV*hh;let base=new Array(STEPS).fill(0);
-  G.forEach((g,i)=>{if(!on[i])return;const top=base.map((b,k)=>b+ser[k][i]/NRES);tx.beginPath();for(let k=0;k<STEPS;k++)tx.lineTo(tX(4+k/12),Y(top[k]));for(let k=STEPS-1;k>=0;k--)tx.lineTo(tX(4+k/12),Y(base[k]));tx.closePath();tx.fillStyle=g.c;tx.fill();base=top});
-  if(onOut){const top=base.map((b,k)=>b+ser[k][6]/NRES);tx.beginPath();for(let k=0;k<STEPS;k++)tx.lineTo(tX(4+k/12),Y(top[k]));for(let k=STEPS-1;k>=0;k--)tx.lineTo(tX(4+k/12),Y(base[k]));tx.closePath();tx.fillStyle=OUTC;tx.fill()}
+  const mono=MODE!=='dots';const so=solo();
+  G.forEach((g,i)=>{if(!on[i]&&!(mono&&so>=0))return;const top=base.map((b,k)=>b+ser[k][i]/NRES);tx.beginPath();for(let k=0;k<STEPS;k++)tx.lineTo(tX(4+k/12),Y(top[k]));for(let k=STEPS-1;k>=0;k--)tx.lineTo(tX(4+k/12),Y(base[k]));tx.closePath();tx.fillStyle=mono?(so===i?ACC:'#aab1bd'):g.c;tx.fill();base=top});
+  if(onOut||mono){const top=base.map((b,k)=>b+ser[k][6]/NRES);tx.beginPath();for(let k=0;k<STEPS;k++)tx.lineTo(tX(4+k/12),Y(top[k]));for(let k=STEPS-1;k>=0;k--)tx.lineTo(tX(4+k/12),Y(base[k]));tx.closePath();tx.fillStyle=mono?'#dde0e6':OUTC;tx.fill()}
   tx.fillStyle='#5f6673';tx.font='12px Heebo,sans-serif';tx.textAlign='center';
   for(let hr=4;hr<=28;hr+=4){const x=tX(hr);tx.fillRect(x,h0,1,4);tx.fillText(String(hr%24).padStart(2,'0')+':00',Math.min(Math.max(x,20),TW-22),TH-7)}
   tx.textAlign='right';[0,.5,1].forEach(v=>{tx.fillText(Math.round(v*100)+'%',PADL-5,Y(v)+4);tx.fillStyle='#00000012';tx.fillRect(PADL,Y(v),TW-PADL-PADR,1);tx.fillStyle='#5f6673'});
@@ -351,6 +406,8 @@ $('gout').onclick=()=>{const solo=onOut&&!on.some(Boolean);if(solo){on.fill(true
 const q=new URLSearchParams(location.search);if(q.has('t'))t=+q.get('t');if(q.has('d')){day=+q.get('d');DSHORT.forEach((_,j)=>$('day'+j).setAttribute('aria-pressed',String(j===day)))}if(q.has('still'))setPlay(false);
 let last=performance.now();
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing&&!drag){t+=dt*speed;if(t>=28)t=4}render();requestAnimationFrame(loop)}
+window.addEventListener('hashchange',()=>location.reload());
+document.querySelectorAll('#looks button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===MODE));b.onclick=()=>{location.hash=b.dataset.m}});
 const ro=new ResizeObserver(()=>{resize();render()});ro.observe($('stage'));ro.observe(tl);
 resize();requestAnimationFrame(loop);
 }
