@@ -21,9 +21,9 @@ html,body{margin:0!important;overflow:hidden!important;background:#06090c!import
 .rr{position:absolute;z-index:50;font-family:"IBM Plex Sans Hebrew",Heebo;color:#f2f5f7;direction:rtl}
 .hk{top:${FEED?20:84}px;right:26px;left:26px;font-weight:700;font-size:${FEED?25:31}px;line-height:1.2;text-wrap:balance;text-shadow:0 2px 14px #000,0 0 3px #000}
 .hk em{font-style:normal;color:#ff6a4d}
-.end{left:0;right:0;top:0;height:${H}px;background:#06090c;opacity:0;display:flex;flex-direction:column;justify-content:center;padding:0 34px;box-sizing:border-box}
-.end .t2{font-weight:700;font-size:${FEED?40:46}px;line-height:1.12}.end .t2 em{font-style:normal;color:#ff6a4d}
-.end .u{font-family:Inter;font-weight:600;font-size:${FEED?24:27}px;color:#5fd3e6;margin-top:18px;direction:ltr;text-align:right}`;
+.rend{left:0;right:0;top:0;height:${H}px;background:#06090c;opacity:0;display:flex;flex-direction:column;justify-content:center;padding:0 34px;box-sizing:border-box}
+.rend .t2{font-weight:700;font-size:${FEED?40:46}px;line-height:1.12}.rend .t2 em{font-style:normal;color:#ff6a4d}
+.rend .u{font-family:Inter;font-weight:600;font-size:${FEED?24:27}px;color:#5fd3e6;margin-top:18px;direction:ltr;text-align:right}`;
 (async()=>{const s=http.createServer((q,r)=>{fs.readFile(path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html')),(e,d)=>{if(e){r.writeHead(404);r.end()}else r.end(d)})}).listen(0);
 const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:540,height:H},deviceScaleFactor:2});
@@ -34,7 +34,7 @@ await p.goto(`http://localhost:${s.address().port}/passes/?still`);await p.waitF
 await p.addStyleTag({content:CSS});
 await p.evaluate(({SC,T,PASS})=>{
  const st=document.getElementById('stage');
- st.insertAdjacentHTML('beforeend','<div class="rr hk" id="rhk"></div><div class="rr end" id="rend"><div class="t2">שמונה מעברים,<br><em>סובבו את המפה</em></div><div class="u">yonatanback.com/passes</div></div>');
+ st.insertAdjacentHTML('beforeend','<div class="rr hk" id="rhk"></div><div class="rr rend" id="rend"><div class="t2">שמונה מעברים,<br><em>סובבו את המפה</em></div><div class="u">yonatanback.com/passes</div></div>');
  window.dispatchEvent(new Event('resize'));
  const cl=x=>Math.max(0,Math.min(1,x)),HOOK='מגידו נחרבה שוב ושוב.<br>ובכל פעם מישהו בנה אותה מחדש, <em>בדיוק באותו מקום</em>';
  window.reel=t=>{const u=cl((t-T.play)/(T.full-T.play))*14.98;passesGo(PASS,u);
