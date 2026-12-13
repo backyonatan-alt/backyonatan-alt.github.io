@@ -131,7 +131,9 @@
    "אילת, 1951",
    "1949: {n} יישובים"
   ],
-  "wave": "{n} יישובים"
+  "wave": "{n} יישובים",
+  "share_wa": "שתפו בוואטסאפ",
+  "share_msg": "ידעתם ש{n} נוסד ב-{y}? בדקו מתי קם היישוב שלכם"
  },
  "en": {
   "title": "Draft: settlement map 1870-2023",
@@ -265,6 +267,8 @@
    "Eilat, 1951",
    "1949: {n} localities"
   ],
-  "wave": "{n} localities"
+  "wave": "{n} localities",
+  "share_wa": "Share on WhatsApp",
+  "share_msg": "Did you know {n} was founded in {y}? See when your town was founded"
  }
 }

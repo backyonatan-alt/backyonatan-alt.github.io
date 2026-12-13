@@ -23,6 +23,7 @@ Live at https://yonatanback.com/
 | `/minifigs/`, `/minifigs/en/` | I Used Claude to Turn a Pile of LEGO Into a $330 Price Tag (Hebrew page, title בעזרת Claude הפכתי ערימת לגו לתג מחיר של 970 שקל, RTL, plus an English version: find-the-treasure grid of real photos, the AI's steps from first try to prices, six swaps, value by figure) | `src/minifigs/` (`page.html`, `strings.json`; `data/*.csv` + `prep.py` make `data.json`; photos in `/minifigs/img/` from `make_images.py`) | `python3 src/minifigs/build.py site` |
 | `/rain/`, `/rain/en/` | The Week the Rain Didn't Stop (Hebrew page, title השבוע שבו הגשם לא הפסיק, RTL, plus an English version: the 2-6 Dec 2026 rain in Tel Aviv counted hour by hour from airport weather reports since 1973; a playable week with three speeds, a race against the biggest storms, the longest streak per winter, London as background) | `src/rain/` (`page.html`, `strings.json`, `data.json`; `fetch_isd.py`, `decode_recent.py`, `fetch_daily.py` + `prep.py` make `data.json`) | `python3 src/rain/build.py site` |
 | `/skyline/`, `/skyline/en/` | Almost Nothing for 34 Years. Then a Hundred Towers in and Around Tel Aviv (Hebrew page, title 34 שנה כמעט כלום. ואז מאה מגדלים בתל אביב והסביבה, RTL, plus an English version: every tower 120 m and up in Gush Dan on a white 3D model you can turn and play 1965-2026, nine named clusters, height record steps, a block per tower by year) | `src/skyline/` (`page.html`, `strings.json`, `data.json`, `map.json`, `basemap.json`, `footprints.json`; `data/` + `build_table.py`, `prep.py`, `footprints.py` make the data) | `python3 src/skyline/build.py site` |
+| `/passes/`, `/passes/en/` | Every Road from Africa to Europe Runs Through a Few Small Spots in Israel (Hebrew page, title כל הדרכים מאפריקה לאירופה עוברות בכמה נקודות קטנות בארץ, RTL, plus an English version: eight passes fortified again and again, a dark topo 3D relief map with five moments per pass, a small Africa-Asia-Europe map, a flat map of all eight) | `src/passes/` (`page.html`, `strings.json`, `tour.json`, `tour_he.json`, `data.json`, `locator.json`; `relief.py`, `web_assets.py`, `dry.py`, `locator.py` make the data; `og.js` makes the share images) | `python3 src/passes/build.py site` |
 
 Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor `cousins/index.html`, `cousins/he/index.html`, `settlements/en/index.html`, `streams/en/index.html`, `ships/en/index.html`, `dogfight/index.html`, `dogfight/he/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `block/en/index.html`, `streams/index.html`, `geddes/index.html`, `forecast/index.html`, `forecast/en/index.html`, `rain/index.html`, `rain/en/index.html`, `minifigs/index.html`, `minifigs/en/index.html` or the three sports `index.html` files (English and `he/`). They are build output and get overwritten.
 
@@ -40,6 +41,7 @@ Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor 
 - Light mode only. No dark-mode rules (`prefers-color-scheme`) in any article, so every reader sees the same colors. The dark map stage and dark home page are fixed designs, not a dark mode.
 - Phones matter. Check every change at about 390px wide for sideways overflow before pushing.
 - Copy style: short plain sentences, no em dashes.
+- Every article has a green "Share on WhatsApp" / "שתפו בוואטסאפ" button above the More stories block (added by `/more.js`, link tagged `utm_source=whatsapp&utm_medium=share`, GA event `share`). Stories with a personal result (streams town) also get one under the result that sends the reader's own answer. Yonatan picked green and that label (9 Dec 2026).
 
 ## Languages
 
@@ -54,6 +56,7 @@ Every article ships in Hebrew and English. New articles do it from day one. Olde
 - Translations are full translations, not summaries. Hebrew rules still apply (never שדה for field size, no chapter numbers). In English, add a short line where a Hebrew term needs explaining (kibbutz, moshav), and use everyday English spelling for place names.
 
 In both languages: minifigs, rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
+In both languages: passes, rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
 
 `src/i18n.py` has shared helpers for two-language builds: `fill()` puts one language's strings into the template, `head()` writes the share tags, hreflang pair and GA tag.
 
@@ -191,12 +194,21 @@ In both languages: minifigs, rain, skyline, settlements, streams, forecast, bloc
 - Data: towers 120 m and up in Tel Aviv, Ramat Gan, Givatayim, Bnei Brak, Petah Tikva, Bat Yam (Holon has none). List, heights and years from English Wikipedia, five additions with a source each; positions, outlines, roads and parks from OpenStreetMap (pulled by hand, dated files in `data/`). A tower with no position is counted but not drawn.
 - The 3D (three.js r128 from cdnjs) opens the page. Yonatan's picks, do not undo: the white model look, grey for towers finished by 2014 and orange from 2015, soft light, no textures or stripes on towers (he rejected both), towers under construction in plain pale orange, Rothschild Boulevard on the map, name tags on the height-record towers, the nine cluster rings with names he approved, the opening view wide enough to show Shalom Meir Tower.
 - Tower shapes: real proportions, enlarged 1.5 times. Each tower is its OpenStreetMap outline; nine use OSM 3D parts (`data/parts_osm_*.txt`); six are hand-shaped (`SPECIAL` and `sarona()` in `page.html`) from how they look, not measured. The page says it is an illustration. Yonatan rejected the Sarona built from OSM parts.
+- A flat 2D map of every tower sits under the opening text (`map2d()` in `page.html`), added at his request after launch: same basemap as the 3D, north up, a dot per tower, zoom buttons, drag, tap for the name. Its title number (towers within 750 m of the Ayalon) is computed on the page. Streets come from `data/streets_osm_2026-12-10.txt` (OpenStreetMap primary, secondary and tertiary, pulled through the browser on his Mac) via `streets.py`, which writes `streets.json`. He picked the phone-map look (warm beige land, white streets, yellow main roads, orange Ayalon) out of four on 10 Dec 2026; the other three stay in `THS` unused.
 - The second chart is one block per tower by year finished. He rejected the stacked five-year bars.
 - The record chart is silhouettes of the height-record towers side by side at true height (`SH` in `page.html`, hand-drawn shapes, widths enlarged), with the Spiral dashed as under construction. It replaced a step line.
 - The player runs past 2026: under-construction towers with an expected year of 2027 or later in the source rise in that year (three at Kikar HaMedina 2027, the Spiral 2028), marked "expected". The last stop (2028+) shows the rest under construction. Never give a year to a tower that has none in the source.
 - The opening is personal, his idea and his exception to "no personal references" (like geddes): driving on the Ayalon, seeing the towers, asking when Tel Aviv started to look like Manhattan. The rest of the text is not personal.
 - Headline is his: 34 שנה כמעט כלום. ואז מאה מגדלים בתל אביב והסביבה. Say "Tel Aviv and around", not Tel Aviv alone: 57 of the 100 are in Tel Aviv itself.
 - Share images: `NODE_PATH=$(npm root -g) node src/skyline/og.js` renders `skyline/preview.png` (Hebrew) and `skyline/card.png` (English) from the built drafts.
+
+## Passes notes
+
+- Two languages from one source: `page.html` with `{{key}}`, the page reads text as `L_`; `strings.json`; step texts in `tour.json` (English) and `tour_he.json` (Hebrew). `build.py site` writes `/passes/` (Hebrew) and `/passes/en/`; no argument writes local drafts; `build.py preview <dir>` writes a self-contained folder. History and sources in `src/passes/README.md`.
+- Look: topo, Yonatan's pick out of three (dark map, desaturated relief, contour lines, mono type, coordinate readout). The pass is a flat red line with a name pill; he dislikes glow. Today's road is white with a road-number tag. One fixed place name on each tag, the name of the time small under it.
+- Data: SRTM relief, Roman roads from Itiner-e (CC BY 4.0), today's roads from OpenStreetMap via the browser on his Mac, streams from the streams story's flow model (dry wadis above the Yarkon springs dashed, `dry.py`). Never draw a fort or road without a source.
+- Headline and sub are his picks (10 Dec). The Ladder of Tyre pass is called Rosh HaNikra. Hebrew spellings: ואדי מילק, צומת מגידו, יקנעם.
+- Share images: `NODE_PATH=$(npm root -g) node src/passes/og.js <fontsource dir> [three.min.js]` renders `passes/preview.png` (Hebrew) and `passes/card.png` (English) from the drafts.
 
 ## Sports notes (moneyball, moreyball, expected-goals)
 
