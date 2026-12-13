@@ -17,10 +17,10 @@ SITE = 'https://yonatanback.com/'
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
   dict(slug='minifigs', lang='he', langs=['he', 'en'], paths={'en': 'minifigs/en/'}, img_en='minifigs/card.png', img_he='minifigs/preview.png',
-       alt='Title card: I Used Claude to Turn a Pile of LEGO Into a $330 Price Tag. A grid of photos of LEGO minifigures on a wooden table',
-       t_en='I Used Claude to Turn a Pile of LEGO Into a $330 Price Tag',
+       alt='Title card: This Pile of LEGO Is Worth $330. Claude Helped Me Find Out. A grid of photos of LEGO minifigures on a wooden table',
+       t_en='This Pile of LEGO Is Worth $330. Claude Helped Me Find Out',
        b_en='How Claude, an AI, helped turn a bin of loose LEGO into a priced list: the first blurry try, 146 photos, the swaps and the mistakes. Then find the one figure worth more than ten of the others.',
-       t_he='בעזרת Claude הפכתי ערימת לגו לתג מחיר של 970 שקל',
+       t_he='ערימת הלגו הזו שווה 970 שקל. Claude עזר לי לגלות',
        b_he='איך Claude עזר להפוך ארגז לגו לרשימה עם מחירים: הניסיון הראשון, 146 תמונות, ההחלפות והטעויות. ואז מצאו את הדמות ששווה יותר מעשר אחרות.'),
   dict(slug='passes', lang='he', langs=['he', 'en'], paths={'en': 'passes/en/'}, img_en='passes/card.png', img_he='passes/preview.png',
        alt='Title card: Every Road from Africa to Europe Runs Through a Few Small Spots in Israel. A dark 3D relief map of Wadi Ara with the pass in red and a beam of light on Megiddo',
