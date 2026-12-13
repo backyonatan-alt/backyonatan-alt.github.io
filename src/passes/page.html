@@ -281,7 +281,7 @@ TOUR.forEach(p=>{const mk=p.mark,src=mk.kind==='T'?D.today.filter(q=>q.pass===p.
  d.querySelector('h3').textContent=p.name;{const w=document.createElement('small');w.className='wh';w.textContent=L_.where[p.id];d.querySelector('h3').appendChild(w)}d.querySelector('p').textContent=p.why;const b=d.querySelector('button');b.textContent=L_.show;b.onclick=()=>{$('#stage').scrollIntoView({behavior:'smooth'});window.pickPass&&window.pickPass(i)};
  d.querySelector('summary').textContent=TX(L_.allsteps,p.steps.length);const ul=d.querySelector('ul');
  p.steps.forEach(s=>{const li=document.createElement('li');if(!s[4])li.className='off';li.innerHTML='<time></time><span><b></b> <span></span></span>';li.querySelector('time').textContent=s[0];li.querySelector('b').textContent=s[1]+': '+s[2]+'.';li.querySelector('span span').textContent=s[3];ul.appendChild(li)});
- const sr=d.querySelector('.src');sr.textContent=L_.sources+' ';p.src.forEach((u,k)=>{const a=document.createElement('a');a.href=u;a.rel='noopener';a.textContent=decodeURIComponent(u.split('/wiki/')[1]||u).replace(/_/g,' ');if(k)sr.append(', ');sr.append(a)});box.appendChild(d)})}
+ const sr=d.querySelector('.src');sr.textContent=L_.sources+' ';p.src.forEach((u,k)=>{const a=document.createElement('a');a.href=u;a.rel='noopener';a.textContent=u.includes('/wiki/')?decodeURIComponent(u.split('/wiki/')[1]).replace(/_/g,' '):new URL(u).hostname.replace(/^www\./,'');if(k)sr.append(', ');sr.append(a)});box.appendChild(d)})}
 
 // ---------- the map ----------
 (async()=>{

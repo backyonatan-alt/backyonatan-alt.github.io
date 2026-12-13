@@ -64,3 +64,9 @@ Design options, 8 Dec 2026 (Yonatan asked for three dramatically better looks):
 - Water labels: Kishon, Jordan River (twice), snapped to points on the named streams in streams.json.
 - The Ladder of Tyre pass is called Rosh HaNikra; the why line says the old name.
 - Flight between passes: 3.2 s, low arc, smootherstep (the 1.8 s high arc made him dizzy).
+
+## Sources check (13 Dec)
+
+- Every key step was read against its source page. Fixed: Legio is about 1 km south of the mound (not "a mile", and no "500 empty years"); the post road runs from Egypt, not Cairo; Megiddo prison is not said to be the old police fort, so that line is gone; Yokneam's double wall is a late 800s BC rebuild; Aphek's walls are up to 3.5 m wide; Beth Shean's end of Egyptian rule is a 12th century ash layer, no exact 1150 date; Rosh HaNikra tunnels were cut by Allied army engineers (the source credits South African sappers); the 1918 bridge arch fell in the battle, the source does not say who blew it.
+- Added sources beyond Wikipedia: UNESCO Biblical Tels (Megiddo, also confirms its position), Harvard Yoqne'am III report (Middle Bronze walls), levantineceramics.org (Aphek position and role), Tel Dor Excavation Project (Persian walls), Jewish Virtual Library / Encyclopaedia Judaica (Beth Shean).
+- Positions: Beth Shean moved to Mazar's map reference 1977.2124 (Palestine grid, converted with pyproj EPSG:28191): 32.5054, 35.5050. Atlit castle stays at 32.705, 34.934, on the headland in the elevation grid and within about 1 km of the Wikipedia grid reference 144/233; Le Destroit is drawn at the castle, it stood on the ridge just east of it.

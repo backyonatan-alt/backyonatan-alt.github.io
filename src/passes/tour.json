@@ -17,7 +17,8 @@
    "src": [
     "https://en.wikipedia.org/wiki/Tel_Megiddo",
     "https://en.wikipedia.org/wiki/Lajjun",
-    "https://en.wikipedia.org/wiki/Wadi_Ara"
+    "https://en.wikipedia.org/wiki/Wadi_Ara",
+    "https://whc.unesco.org/en/list/1108"
    ],
    "steps": [
     [
@@ -84,7 +85,7 @@
      "100s AD",
      "Legio",
      "Roman legion camp",
-     "After about 500 empty years the Sixth Legion camps a mile from the mound, to guard the same road.",
+     "Long after Megiddo is abandoned, Rome's Sixth Legion camps about 1 km south of the mound, to guard Wadi Ara.",
      1,
      32.57472,
      35.17778,
@@ -114,7 +115,7 @@
      "1400s",
      "Lajjun",
      "Mamluk fort and post station",
-     "The Mamluks fortify Lajjun, a stop on the post road from Cairo to Damascus.",
+     "The Mamluks fortify Lajjun, a stop on the post road from Egypt to Damascus.",
      1,
      32.57472,
      35.17778,
@@ -134,7 +135,7 @@
      "1940",
      "Megiddo Junction",
      "British police fort",
-     "The British build a police fort at the Lajjun junction, known today as Megiddo Junction. The fort is now Megiddo prison.",
+     "The British build a police fort at the Lajjun junction, known today as Megiddo Junction.",
      1,
      32.57472,
      35.17778,
@@ -191,7 +192,8 @@
     32.665
    ],
    "src": [
-    "https://en.wikipedia.org/wiki/Tel_Yokneam"
+    "https://en.wikipedia.org/wiki/Tel_Yokneam",
+    "https://whitelevy.fas.harvard.edu/publications/yoqneam-iii-middle-and-late-bronze-ages-final-report-archaeological"
    ],
    "steps": [
     [
@@ -235,10 +237,10 @@
      1
     ],
     [
-     "700s BC",
+     "late 800s BC",
      "Yokneam",
      "Double wall",
-     "Rebuilt on the border with a double wall, stronger than the one at Megiddo.",
+     "Rebuilt with a double wall, much stronger than the walls of nearby Megiddo.",
      1,
      32.66417,
      35.10175,
@@ -334,14 +336,15 @@
    "src": [
     "https://en.wikipedia.org/wiki/Antipatris",
     "https://en.wikipedia.org/wiki/Majdal_Yaba",
-    "https://en.wikipedia.org/wiki/Migdal_Afek"
+    "https://en.wikipedia.org/wiki/Migdal_Afek",
+    "https://www.levantineceramics.org/sites/2247-aphek-antipatris"
    ],
    "steps": [
     [
      "Bronze Age",
      "Aphek",
      "Walled city",
-     "Walls up to 3.5 meters thick by the springs. An Egyptian governor lives here.",
+     "Walls up to 3.5 meters wide by the springs. An Egyptian governor lives here.",
      1,
      32.105,
      34.930417,
@@ -676,7 +679,7 @@
      "1942",
      "Rosh HaNikra",
      "Army railway through the cape",
-     "The British army blasts rail tunnels through the rock to reach Beirut.",
+     "Allied army engineers blast rail tunnels through the rock, for the line to Beirut.",
      1,
      33.0931,
      35.1048,
@@ -736,7 +739,8 @@
     "https://en.wikipedia.org/wiki/Tel_Dor",
     "https://en.wikipedia.org/wiki/Atlit_fortress",
     "https://en.wikipedia.org/wiki/Le_Destroit",
-    "https://en.wikipedia.org/wiki/Tantura"
+    "https://en.wikipedia.org/wiki/Tantura",
+    "https://dor.huji.ac.il/periods_PR.html"
    ],
    "steps": [
     [
@@ -881,7 +885,8 @@
    ],
    "src": [
     "https://en.wikipedia.org/wiki/Beit_She%27an",
-    "https://en.wikipedia.org/wiki/Tegart_fort"
+    "https://en.wikipedia.org/wiki/Tegart_fort",
+    "https://www.jewishvirtuallibrary.org/bet-h-shean"
    ],
    "steps": [
     [
@@ -890,18 +895,18 @@
      "Egyptian garrison town",
      "Egypt rules from here for about 300 years.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      1
     ],
     [
-     "1150 BC",
+     "1100s BC",
      "Beth Shean",
      "Burned",
-     "The Egyptian town is destroyed by fire.",
+     "The last Egyptian town ends in a layer of ash, and Egypt pulls out.",
      0,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      1
     ],
     [
@@ -910,8 +915,8 @@
      "Fortified city",
      "A walled city of the kingdom of Israel.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      0
     ],
     [
@@ -920,8 +925,8 @@
      "Burned again",
      "Assyria conquers and burns it.",
      0,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      0
     ],
     [
@@ -930,8 +935,8 @@
      "A wall around the city",
      "A provincial capital, with a wall around the whole city.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      1
     ],
     [
@@ -940,8 +945,8 @@
      "Earthquake",
      "An earthquake flattens the city.",
      0,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      1
     ],
     [
@@ -950,8 +955,8 @@
      "Crusader fortress",
      "A small moated fortress.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      0
     ],
     [
@@ -960,8 +965,8 @@
      "Destroyed",
      "Saladin destroys the fortress.",
      0,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      0
     ],
     [
@@ -970,8 +975,8 @@
      "Post station",
      "A relay station on the post road between Damascus and Cairo.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      0
     ],
     [
@@ -980,8 +985,8 @@
      "British police fort",
      "One of the police forts the British built across the country.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      1
     ],
     [
@@ -990,8 +995,8 @@
      "Taken",
      "Jewish forces take the town three days before the British leave.",
      1,
-     32.504,
-     35.503,
+     32.5054,
+     35.505,
      0
     ]
    ],
@@ -1017,7 +1022,7 @@
     "w": 3.5
    },
    "site": {
-    "32.504,35.503": "Beit She'an"
+    "32.5054,35.505": "Beit She'an"
    },
    "same": [
     "Beth Shean"
@@ -1106,7 +1111,7 @@
      "1918",
      "The bridge",
      "Blown up",
-     "The retreating Ottoman army destroys the middle arch.",
+     "In a battle as the Ottoman army retreats, the middle arch is destroyed.",
      0,
      33.01421,
      35.62856,
