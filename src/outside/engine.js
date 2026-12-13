@@ -13,7 +13,7 @@ const cen=r=>{const b=bbox(r);return[(b[0]+b[2])/2,(b[1]+b[3])/2]};
 const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
 const nearest=(p,list)=>{let best=list[0],d=1e18;for(const q of list){const e=d2(p,q);if(e<d){d=e;best=q}}return best};
 const all=[];DATA.hoods.forEach(h=>h.rings.forEach(r=>r.forEach(p=>all.push(p))));DATA.other.forEach(o=>o.ring.forEach(p=>all.push(p)));
-const BB=bbox(all);const X0=BB[0]-900,X1=BB[2]+250,Y0=BB[1]-250,Y1=BB[3]+250;
+const BB=bbox(all);const X0=BB[0]-350,X1=BB[2]+120,Y0=BB[1]-60,Y1=BB[3]+60;
 const coastX=y=>{const c=DATA.coast;let best=c[0];for(const q of c)if(Math.abs(q[1]-y)<Math.abs(best[1]-y))best=q;return best[0]};
 const beach=r=>{const y=BB[1]+600+r()*(BB[3]-BB[1]-1400);return[coastX(y)+60+r()*90,y]};
 const byName=n=>DATA.other.find(o=>o.name===n);
