@@ -78,7 +78,7 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 <div class="stage" id="stage">
  <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas></div>
  <div class="panel">
-  <div class="top mono"><a href="/he/">← All stories</a><span id="palpick" style="display:flex;gap:4px;align-items:center"><span style="opacity:.6">צבעים:</span><a href="?pal=1">1</a><a href="?pal=2">2</a><a href="?pal=3">3</a><a href="?pal=0">לפני</a></span></div>
+  <div class="top mono"><a href="/he/">← All stories</a><span id="palpick" style="display:flex;gap:4px;align-items:center"><span style="opacity:.6">צבעים:</span><a href="?pal=4">A</a><a href="?pal=5">B</a><a href="?pal=6">C</a></span></div>
   <div class="head"><h1>מי בחוץ עכשיו?</h1><p class="sub">תל אביב, שעה אחר שעה. כל נקודה היא כ־250 אנשים שלא בבית.</p></div>
   <div class="hud mono"><span>תושבים מחוץ לבית</span><b id="pall">0%</b><span id="nall"></span><br><span>באים מחוץ לעיר: <span class="cy" id="nout"></span></span><br>
    <div class="look" id="look"><button data-m="calm">נקודות</button><button data-m="field">חום</button></div></div>
@@ -118,7 +118,11 @@ const CY='#46e3ff';
 const PALS={0:['#ffcf3f','#ff8a3d','#ff4d6d','#b18cff','#46e3ff','#62e38f','#e9eef2'],
  1:['#ffe45c','#ffa53d','#ff5a4e','#e0409a','#9a5cf0','#4f7dff','#7b8692'],
  2:['#f3d27a','#eda27c','#e07b91','#ad9be3','#7cc5da','#97d3a1','#7b8692'],
- 3:['#4ea8ff','#ff6b6b','#ffd166','#06d6a0','#c77dff','#ff9f1c','#7b8692']};
+ 3:['#4ea8ff','#ff6b6b','#ffd166','#06d6a0','#c77dff','#ff9f1c','#7b8692'],
+ 4:['#22d3ee','#3b82f6','#6366f1','#a855f7','#ec4899','#fb7185','#5b6573'],
+ 5:['#c6ff00','#00f0ff','#3d7bff','#b388ff','#ff2e93','#ff9e00','#5b6573'],
+ 6:['#e0fbfc','#7df9ff','#2dd4bf','#38bdf8','#818cf8','#c084fc','#4b5563']};
+const PAL=+(new URLSearchParams(location.search).get('pal')||0);const MB=PAL>=4?{land:'#0c0f14',sea:'#081324',hood:'#11151b',hl:'#1c232c',park:'#0e1d19',pl:'#1b3a30',st:'#232b35',cst:'#ffffff38'}:{land:'#14181c',sea:'#0b2240',hood:'#1a1f25',hl:'#2f3842',park:'#173524',pl:'#2f6b45',st:'#5a4c33',cst:'#46e3ff99'};
 const GC=PALS[+(new URLSearchParams(location.search).get('pal')||0)]||PALS[0];const GRGB=GC.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
 const gOf=a=>a.g<0?6:a.g;
 const DAYS=['יום חול','שישי','שבת'];
@@ -161,23 +165,23 @@ const rp=(x,y)=>{const X=tx_(x)-RCX,Y=ty_(y)-RCY,c=Math.cos(ROT),s=Math.sin(ROT)
 const LON0=34.7,LAT0=32,KX=111320*Math.cos(32.08*Math.PI/180),KY=110950;
 function drawBase(){
   const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.scale(DPR,DPR);
-  g.fillStyle='#14181c';g.fillRect(0,0,CW,CH);
+  g.fillStyle=MB.land;g.fillRect(0,0,CW,CH);
   // sea everywhere, then land east of a smoothed coastline
   const cs0=DATA.coast,cs=cs0.map((p,i)=>{const w=cs0.slice(Math.max(0,i-3),i+4).map(q=>q[0]).sort((a,b)=>a-b);return[w[Math.floor(w.length/2)]+40,p[1]]});
-  g.fillStyle='#0b2240';g.fillRect(0,0,CW,CH);
+  g.fillStyle=MB.sea;g.fillRect(0,0,CW,CH);
   g.save();rot(g);const BIG=6000;
-  g.fillStyle='#14181c';g.beginPath();g.moveTo(tx_(cs[0][0]),BIG);cs.forEach(p=>g.lineTo(tx_(p[0]),ty_(p[1])));g.lineTo(tx_(cs[cs.length-1][0]),-BIG);g.lineTo(BIG,-BIG);g.lineTo(BIG,BIG);g.closePath();g.fill();
+  g.fillStyle=MB.land;g.beginPath();g.moveTo(tx_(cs[0][0]),BIG);cs.forEach(p=>g.lineTo(tx_(p[0]),ty_(p[1])));g.lineTo(tx_(cs[cs.length-1][0]),-BIG);g.lineTo(BIG,-BIG);g.lineTo(BIG,BIG);g.closePath();g.fill();
   // grid every 0.01 degree with readouts, like a survey sheet
   g.strokeStyle='#ffffff0d';g.lineWidth=1;g.fillStyle='#3b4651';g.font='10px JetBrains Mono,monospace';
   for(let lo=34.74;lo<=34.86;lo+=.01){const x=tx_((lo-LON0)*KX);g.beginPath();g.moveTo(x,-BIG);g.lineTo(x,BIG);g.stroke()}
   for(let la=32.03;la<=32.16;la+=.01){const y=ty_((la-LAT0)*KY);g.beginPath();g.moveTo(-BIG,y);g.lineTo(BIG,y);g.stroke();if(CW>500&&!ROT){g.textAlign='left';g.fillText(la.toFixed(2)+'°N',6,y-3)}}
   const poly=(r)=>{g.beginPath();r.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.closePath()};
-  DATA.hoods.forEach(h=>h.rings.forEach(r=>{poly(r);g.fillStyle='#1a1f25';g.fill();g.strokeStyle='#2f3842';g.lineWidth=1;g.stroke()}));
-  DATA.other.forEach(o=>{poly(o.ring);const pk=/פארק/.test(o.name);g.fillStyle=pk?'#173524':'#1a1f25';g.fill();g.strokeStyle=pk?'#2f6b45':'#2f3842';g.stroke()});
-  g.strokeStyle='#5a4c33';g.lineWidth=Math.max(1.2,S*22);g.lineCap='round';g.lineJoin='round';
+  DATA.hoods.forEach(h=>h.rings.forEach(r=>{poly(r);g.fillStyle=MB.hood;g.fill();g.strokeStyle=MB.hl;g.lineWidth=1;g.stroke()}));
+  DATA.other.forEach(o=>{poly(o.ring);const pk=/פארק/.test(o.name);g.fillStyle=pk?MB.park:MB.hood;g.fill();g.strokeStyle=pk?MB.pl:MB.hl;g.stroke()});
+  g.strokeStyle=MB.st;g.lineWidth=Math.max(1.2,S*22);g.lineCap='round';g.lineJoin='round';
   DATA.streets.forEach(s=>{g.beginPath();s.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.stroke()});
   // coastline
-  g.strokeStyle='#46e3ff99';g.lineWidth=1.5;g.beginPath();cs.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.stroke();
+  g.strokeStyle=MB.cst;g.lineWidth=1.5;g.beginPath();cs.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.stroke();
   g.restore();
   // place names, never turned
   g.fillStyle='#7d8995';g.font='500 13px Heebo,sans-serif';g.textAlign='center';
