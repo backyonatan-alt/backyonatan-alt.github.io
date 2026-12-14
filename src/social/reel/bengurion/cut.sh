@@ -13,10 +13,11 @@ seg(){ n=$1; f=$R/$2.mp4; s=$3; e=$4; sp=$5; yo=$6
   if [ "$M" = 45 ]; then post=",crop=1080:1350:0:$yo"; else post=""; fi
   ffmpeg -v error -y -ss $s -to $e -i $f -i $WK/$n.png -filter_complex "[0:v]$c,scale=1080:1920:flags=lanczos,setpts=PTS/$sp,fps=30$post[v];[v][1:v]overlay=0:0[o]" -map "[o]" -an -c:v libx264 -crf 18 -pix_fmt yuv420p $WK/$n.mp4; }
 # Real speed (Yonatan, 14 Dec: the fast version was jumpy), soft fades between shots.
-seg a1 rec2 45 49.5 1 285
-seg a2 rec2 49.5 54 1 285
+seg a1 rec2 39.8 44.3 1 285
+seg a2 rec2 44.3 48.8 1 285
 # rec3 (tap a taxiing plane) is not used: the plane there moves tail first, Yonatan asked to cut it.
-seg b rec2 54 58.6 1 285
+# stops at 53.2: right after touchdown the plane snaps back on screen
+seg b rec2 48.8 53.2 1 285
 seg c rec1 0.3 10.3 1.25 285
 seg d rec5 5.3 10.5 1 285
 seg e rec6 7 11.2 1 285
