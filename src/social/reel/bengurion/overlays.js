@@ -7,7 +7,7 @@ const W = 1080, H = R45 ? 1350 : 1920;
 const F = '/home/claude/fonts/node_modules/@fontsource/heebo/files/';
 const b64 = f => fs.readFileSync(F + f).toString('base64');
 const TX = {
-  a1: ['בניתי את נתב״ג כמפה אחת', 'נתונים: adsb.lol, מקלטים של מתנדבים'],
+  a1: ['בניתי את נתב״ג כמפה אחת'],
   a2: ['המטוסים אמיתיים. בזמן אמת'],
   b: ['לחצו על מטוס ועקבו אחריו'],
   c: ['מכל שדה התעופה עד שער אחד'],
