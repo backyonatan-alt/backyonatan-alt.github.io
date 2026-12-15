@@ -7,7 +7,7 @@ const W = 1080, H = R45 ? 1350 : 1920;
 const F = '/home/claude/fonts/node_modules/@fontsource/heebo/files/';
 const b64 = f => fs.readFileSync(F + f).toString('base64');
 const TX = {
-  a1: ['קבלו את נתב״ג 3D'],
+  a1: ['קבלו את נתב״ג ב-3D'],
   a2: ['המטוסים אמיתיים. בזמן אמת'],
   b: ['לחצו על מטוס: לאן הוא טס?'],
   c: ['מכל שדה התעופה עד שער אחד'],
@@ -34,7 +34,7 @@ html,body{margin:0;background:transparent}body{width:${W}px;height:${H}px;font-f
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(out, k + '.png'), omitBackground: true });
   }
-  await p.setContent(`<style>${css}</style><div class=end><div class=h>נתב״ג 3D</div><div class=u>bengurion.yonatanback.com</div><div class=f>בחינם, בלי הרשמה</div></div>`);
+  await p.setContent(`<style>${css}</style><div class=end><div class=h>נתב״ג ב-3D</div><div class=u>bengurion.yonatanback.com</div><div class=f>בחינם, בלי הרשמה</div></div>`);
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: path.join(out, 'end.png') });
   await b.close();
