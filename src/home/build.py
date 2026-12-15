@@ -162,9 +162,9 @@ UI = {
              other='he', other_label='עברית', other_href='he/',
              tag='In Hebrew', open='Open &rarr;', follow_text='New stories go up on LinkedIn first.',
              follow='Follow on LinkedIn &rarr;', linkedin='LinkedIn &#8599;',
-             bn_new='New', bn_t='Isometric Ben Gurion',
+             bn_new='New', bn_t='Ben Gurion 3D', bn_path='',
              bn_b='Planes landing and taking off at Ben Gurion airport, live, on a map you can zoom.',
-             bn_go='Open &rarr;', bn_alt='Isometric map of the Ben Gurion airport terminal with planes parked at the gates'),
+             bn_go='Open &rarr;', bn_alt='3D map of the Ben Gurion airport terminal with planes parked at the gates'),
   'he': dict(dir='rtl', base='../', title='סיפורי דאטה של יונתן',
              desc='עמודים אינטראקטיביים שמסבירים נושא אחד דרך המספרים שלו.',
              kicker='מאת יונתן בק', h1='סיפורי דאטה',
@@ -172,9 +172,9 @@ UI = {
              other='en', other_label='English', other_href='../',
              tag='באנגלית', open='לפתיחה &larr;', follow_text='סיפורים חדשים עולים קודם בלינקדאין.',
              follow='לעקוב בלינקדאין &larr;', linkedin='LinkedIn &#8599;',
-             bn_new='חדש', bn_t='נתב״ג איזומטרי',
+             bn_new='חדש', bn_t='נתב״ג 3D', bn_path='he',
              bn_b='מטוסים נוחתים וממריאים בנתב״ג בזמן אמת, על מפה שאפשר להתקרב בה.',
-             bn_go='לפתיחה &larr;', bn_alt='מפה איזומטרית של טרמינל נתב״ג עם מטוסים בשערים'),
+             bn_go='לפתיחה &larr;', bn_alt='מפת 3D של טרמינל נתב״ג עם מטוסים בשערים'),
 }
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900'
@@ -218,7 +218,7 @@ p{margin:0;max-width:60ch}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
-/* Banner for the Isometric Ben Gurion site, above the header: a big card with a screenshot */
+/* Banner for the Ben Gurion 3D site, above the header: a big card with a screenshot */
 .bn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:2px solid var(--gold);background:#16224a;color:inherit;text-decoration:none}
 .bn img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;min-width:0}
 .bn .tx{padding:26px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
@@ -299,7 +299,7 @@ def page(lang):
 </head>
 <body>
 <main>
-  <a class="bn" href="https://bengurion.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{{banner:'bengurion',page_lang:'{lang}'}})">
+  <a class="bn" href="https://bengurion.yonatanback.com/{u['bn_path']}?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{{banner:'bengurion',page_lang:'{lang}'}})">
     <img src="/bengurion-banner.jpg" alt="{e(u['bn_alt'])}" width="1200" height="630">
     <span class="tx"><em>{u['bn_new']}</em><strong>{u['bn_t']}</strong><span>{e(u['bn_b'])}</span><b>{u['bn_go']}</b></span>
   </a>
