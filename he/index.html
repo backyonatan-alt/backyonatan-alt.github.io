@@ -54,20 +54,21 @@ p{margin:0;max-width:60ch}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
-/* Banner for the Isometric Ben Gurion site, above the header */
-.bn{display:flex;align-items:center;gap:14px;border:1px solid var(--gold);background:#16224a;padding:14px 18px;color:inherit;text-decoration:none}
-.bn .pl{font-size:26px;line-height:1;color:var(--gold);flex:none}
-.bn .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.bn strong{color:var(--on);font:800 24px/1 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.bn em{font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--sea);padding:3px 6px;margin-inline-end:10px;vertical-align:3px}
-.bn .tx>span{color:var(--mut);font-size:15px;line-height:1.35}
-.bn b{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap;flex:none}
+/* Banner for the Isometric Ben Gurion site, above the header: a big card with a screenshot */
+.bn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:2px solid var(--gold);background:#16224a;color:inherit;text-decoration:none}
+.bn img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;min-width:0}
+.bn .tx{padding:26px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
+.bn em{align-self:flex-start;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--sea);padding:5px 8px}
+.bn strong{color:var(--on);font:900 54px/.92 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase}
+.bn .tx>span{color:var(--mut);font-size:17px;line-height:1.45}
+.bn b{font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .bn:hover,.bn:focus-visible{background:#1c2b5c;outline:none}
-[lang=he] .bn em,[lang=he] .bn b{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:13px}
+[lang=he] .bn em,[lang=he] .bn b{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 @media (max-width:700px){
-  .bn{padding:12px 14px;gap:12px;align-items:flex-start}
-  .bn b{display:none}
-  .bn strong{font-size:22px}
+  .bn{grid-template-columns:minmax(0,1fr)}
+  .bn img{height:auto}
+  .bn .tx{padding:16px 16px 18px;gap:10px}
+  .bn strong{font-size:40px}
   main{padding-block:28px 56px;gap:22px}
   h1{font-size:clamp(46px,15vw,72px)}
   .row .card{grid-template-columns:minmax(0,1fr)}
@@ -88,7 +89,10 @@ p{margin:0;max-width:60ch}
 </head>
 <body>
 <main>
-  <a class="bn" href="https://bengurion.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{banner:'bengurion',page_lang:'he'})"><span class="pl" aria-hidden="true">&#9992;</span><span class="tx"><strong><em>חדש</em><bdi dir="ltr">Isometric Ben Gurion</bdi></strong><span>מטוסים נוחתים וממריאים בנתב״ג בזמן אמת, על מפה שאפשר להתקרב בה.</span></span><b>לפתיחה &larr;</b></a>
+  <a class="bn" href="https://bengurion.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{banner:'bengurion',page_lang:'he'})">
+    <img src="/bengurion-banner.jpg" alt="מפה איזומטרית של טרמינל נתב״ג עם מטוסים בשערים" width="1200" height="630">
+    <span class="tx"><em>חדש</em><strong><bdi dir="ltr">Isometric Ben Gurion</bdi></strong><span>מטוסים נוחתים וממריאים בנתב״ג בזמן אמת, על מפה שאפשר להתקרב בה.</span><b>לפתיחה &larr;</b></span>
+  </a>
   <header>
     <div class="top"><span class="k">מאת יונתן בק</span><nav class="nav"><a class="tl lang" href="../" lang="en" hreflang="en">English</a><a class="tl" lang="en" href="https://www.linkedin.com/in/yonatan-back/" target="_blank" rel="noopener">LinkedIn &#8599;</a></nav></div>
     <h1>סיפורי דאטה</h1>

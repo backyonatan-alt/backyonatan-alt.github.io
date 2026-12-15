@@ -164,7 +164,7 @@ UI = {
              follow='Follow on LinkedIn &rarr;', linkedin='LinkedIn &#8599;',
              bn_new='New', bn_t='Isometric Ben Gurion',
              bn_b='Planes landing and taking off at Ben Gurion airport, live, on a map you can zoom.',
-             bn_go='Open &rarr;'),
+             bn_go='Open &rarr;', bn_alt='Isometric map of the Ben Gurion airport terminal with planes parked at the gates'),
   'he': dict(dir='rtl', base='../', title='סיפורי דאטה של יונתן',
              desc='עמודים אינטראקטיביים שמסבירים נושא אחד דרך המספרים שלו.',
              kicker='מאת יונתן בק', h1='סיפורי דאטה',
@@ -174,7 +174,7 @@ UI = {
              follow='לעקוב בלינקדאין &larr;', linkedin='LinkedIn &#8599;',
              bn_new='חדש', bn_t='Isometric Ben Gurion',
              bn_b='מטוסים נוחתים וממריאים בנתב״ג בזמן אמת, על מפה שאפשר להתקרב בה.',
-             bn_go='לפתיחה &larr;'),
+             bn_go='לפתיחה &larr;', bn_alt='מפה איזומטרית של טרמינל נתב״ג עם מטוסים בשערים'),
 }
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900'
@@ -218,20 +218,21 @@ p{margin:0;max-width:60ch}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
-/* Banner for the Isometric Ben Gurion site, above the header */
-.bn{display:flex;align-items:center;gap:14px;border:1px solid var(--gold);background:#16224a;padding:14px 18px;color:inherit;text-decoration:none}
-.bn .pl{font-size:26px;line-height:1;color:var(--gold);flex:none}
-.bn .tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.bn strong{color:var(--on);font:800 24px/1 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.bn em{font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--sea);padding:3px 6px;margin-inline-end:10px;vertical-align:3px}
-.bn .tx>span{color:var(--mut);font-size:15px;line-height:1.35}
-.bn b{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap;flex:none}
+/* Banner for the Isometric Ben Gurion site, above the header: a big card with a screenshot */
+.bn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:2px solid var(--gold);background:#16224a;color:inherit;text-decoration:none}
+.bn img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;min-width:0}
+.bn .tx{padding:26px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
+.bn em{align-self:flex-start;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--sea);padding:5px 8px}
+.bn strong{color:var(--on);font:900 54px/.92 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase}
+.bn .tx>span{color:var(--mut);font-size:17px;line-height:1.45}
+.bn b{font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .bn:hover,.bn:focus-visible{background:#1c2b5c;outline:none}
-[lang=he] .bn em,[lang=he] .bn b{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:13px}
+[lang=he] .bn em,[lang=he] .bn b{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 @media (max-width:700px){
-  .bn{padding:12px 14px;gap:12px;align-items:flex-start}
-  .bn b{display:none}
-  .bn strong{font-size:22px}
+  .bn{grid-template-columns:minmax(0,1fr)}
+  .bn img{height:auto}
+  .bn .tx{padding:16px 16px 18px;gap:10px}
+  .bn strong{font-size:40px}
   main{padding-block:28px 56px;gap:22px}
   h1{font-size:clamp(46px,15vw,72px)}
   .row .card{grid-template-columns:minmax(0,1fr)}
@@ -296,7 +297,10 @@ def page(lang):
 </head>
 <body>
 <main>
-  <a class="bn" href="https://bengurion.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{{banner:'bengurion',page_lang:'{lang}'}})"><span class="pl" aria-hidden="true">&#9992;</span><span class="tx"><strong><em>{u['bn_new']}</em><bdi dir="ltr">{u['bn_t']}</bdi></strong><span>{e(u['bn_b'])}</span></span><b>{u['bn_go']}</b></a>
+  <a class="bn" href="https://bengurion.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{{banner:'bengurion',page_lang:'{lang}'}})">
+    <img src="/bengurion-banner.jpg" alt="{e(u['bn_alt'])}" width="1200" height="630">
+    <span class="tx"><em>{u['bn_new']}</em><strong><bdi dir="ltr">{u['bn_t']}</bdi></strong><span>{e(u['bn_b'])}</span><b>{u['bn_go']}</b></span>
+  </a>
   <header>
     <div class="top"><span class="k">{e(u['kicker'])}</span><nav class="nav"><a class="tl lang" href="{u['other_href']}" lang="{u['other']}" hreflang="{u['other']}">{u['other_label']}</a><a class="tl" lang="en" href="https://www.linkedin.com/in/yonatan-back/" target="_blank" rel="noopener">{u['linkedin']}</a></nav></div>
     <h1>{e(u['h1'])}</h1>
