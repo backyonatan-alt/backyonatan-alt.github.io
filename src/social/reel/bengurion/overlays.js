@@ -6,7 +6,7 @@ const out = process.argv[2], R45 = process.argv[3] === '45';
 const W = 1080, H = R45 ? 1350 : 1920;
 const F = '/home/claude/fonts/node_modules/@fontsource/heebo/files/';
 const b64 = f => fs.readFileSync(F + f).toString('base64');
-const TX = {
+const TX = process.env.TXJSON ? JSON.parse(fs.readFileSync(process.env.TXJSON)) : {
   a1: ['קבלו את נתב״ג ב-3D'],
   a2: ['המטוסים אמיתיים. בזמן אמת'],
   b: ['לחצו על מטוס: לאן הוא טס?'],
