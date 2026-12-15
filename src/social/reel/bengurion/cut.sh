@@ -18,7 +18,8 @@ seg(){ n=$1; f=$R/$2.mp4; s=$3; e=$4; sp=$5; yo=$6
 # "landed" snap. rec2/rec3 (night landing, tail-first taxi) are no longer used.
 seg a1 new1 59.3 63.8 1 285
 seg a2 new1 63.8 68.3 1 285
-seg b new3 3.5 8.7 1 500
+# starts at 5.7: before that his finger drags the map and the view jumps to the plane (shaky)
+seg b new3 5.7 10.9 1 500
 # Gate zoom: new4 (15 Dec, his third try) is three smooth pinches with two short pauses.
 # The pauses are cut out (the frames there are identical, so the joins do not jump).
 # Earlier tries: rec1 hand zoom (too shaky), then push-ins on two stills.
