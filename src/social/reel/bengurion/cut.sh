@@ -24,7 +24,7 @@ seg d rec5 5.3 10.5 1 285
 seg e rec6 7 11.2 1 285
 ffmpeg -v error -y -loop 1 -t 3.4 -i $WK/end.png -vf "fps=30,scale=1080:$H" -c:v libx264 -crf 18 -pix_fmt yuv420p $WK/end.mp4
 # a1+a2 are one continuous shot: plain join. Everything else gets a 0.4 s crossfade.
-printf "file a1.mp4\nfile a2.mp4\nfile b.mp4\n" > $WK/list.txt
+printf "file a1.mp4\nfile a2.mp4\n" > $WK/list.txt
 ffmpeg -v error -y -f concat -i $WK/list.txt -c copy $WK/a.mp4
 python3 - $WK $OUT <<'P'
 import subprocess,sys
