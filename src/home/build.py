@@ -172,7 +172,7 @@ UI = {
              other='en', other_label='English', other_href='../',
              tag='באנגלית', open='לפתיחה &larr;', follow_text='סיפורים חדשים עולים קודם בלינקדאין.',
              follow='לעקוב בלינקדאין &larr;', linkedin='LinkedIn &#8599;',
-             bn_new='חדש', bn_t='Isometric Ben Gurion',
+             bn_new='חדש', bn_t='נתב״ג איזומטרי',
              bn_b='מטוסים נוחתים וממריאים בנתב״ג בזמן אמת, על מפה שאפשר להתקרב בה.',
              bn_go='לפתיחה &larr;', bn_alt='מפה איזומטרית של טרמינל נתב״ג עם מטוסים בשערים'),
 }
@@ -227,12 +227,14 @@ p{margin:0;max-width:60ch}
 .bn .tx>span{color:var(--mut);font-size:17px;line-height:1.45}
 .bn b{font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .bn:hover,.bn:focus-visible{background:#1c2b5c;outline:none}
+[lang=he] .bn strong{font:900 46px/1 Heebo,system-ui,sans-serif}
 [lang=he] .bn em,[lang=he] .bn b{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 @media (max-width:700px){
   .bn{grid-template-columns:minmax(0,1fr)}
   .bn img{height:auto}
   .bn .tx{padding:16px 16px 18px;gap:10px}
   .bn strong{font-size:40px}
+  [lang=he] .bn strong{font-size:34px}
   main{padding-block:28px 56px;gap:22px}
   h1{font-size:clamp(46px,15vw,72px)}
   .row .card{grid-template-columns:minmax(0,1fr)}
@@ -299,7 +301,7 @@ def page(lang):
 <main>
   <a class="bn" href="https://bengurion.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{{banner:'bengurion',page_lang:'{lang}'}})">
     <img src="/bengurion-banner.jpg" alt="{e(u['bn_alt'])}" width="1200" height="630">
-    <span class="tx"><em>{u['bn_new']}</em><strong><bdi dir="ltr">{u['bn_t']}</bdi></strong><span>{e(u['bn_b'])}</span><b>{u['bn_go']}</b></span>
+    <span class="tx"><em>{u['bn_new']}</em><strong>{u['bn_t']}</strong><span>{e(u['bn_b'])}</span><b>{u['bn_go']}</b></span>
   </a>
   <header>
     <div class="top"><span class="k">{e(u['kicker'])}</span><nav class="nav"><a class="tl lang" href="{u['other_href']}" lang="{u['other']}" hreflang="{u['other']}">{u['other_label']}</a><a class="tl" lang="en" href="https://www.linkedin.com/in/yonatan-back/" target="_blank" rel="noopener">{u['linkedin']}</a></nav></div>
