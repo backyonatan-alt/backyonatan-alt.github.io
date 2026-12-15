@@ -13,21 +13,22 @@ seg(){ n=$1; f=$R/$2.mp4; s=$3; e=$4; sp=$5; yo=$6
   if [ "$M" = 45 ]; then post=",crop=1080:1350:0:$yo"; else post=""; fi
   ffmpeg -v error -y -ss $s -to $e -i $f -i $WK/$n.png -filter_complex "[0:v]$c,scale=1080:1920:flags=lanczos,setpts=PTS/$sp,fps=30$post[v];[v][1:v]overlay=0:0[o]" -map "[o]" -an -c:v libx264 -crf 18 -pix_fmt yuv420p $WK/$n.mp4; }
 # Real speed (Yonatan, 14 Dec: the fast version was jumpy), soft fades between shots.
-seg a1 rec2 39.8 44.3 1 285
-seg a2 rec2 44.3 48.8 1 285
-# rec3 (tap a taxiing plane) is not used: the plane there moves tail first, Yonatan asked to cut it.
-# stops at 53.2: right after touchdown the plane snaps back on screen
-seg b rec2 48.8 53.2 1 285
+# 15 Dec re-records (English interface): new1 = El Al landing from Budapest in follow mode,
+# new3 = tap a Transavia plane, card opens, follow. The landing stops at 68.3, before the
+# "landed" snap. rec2/rec3 (night landing, tail-first taxi) are no longer used.
+seg a1 new1 59.3 63.8 1 285
+seg a2 new1 63.8 68.3 1 285
+seg b new3 3.5 8.7 1 500
 seg c rec1 0.3 10.3 1.25 285
 seg d rec5 5.3 10.5 1 285
 seg e rec6 7 11.2 1 285
 ffmpeg -v error -y -loop 1 -t 3.4 -i $WK/end.png -vf "fps=30,scale=1080:$H" -c:v libx264 -crf 18 -pix_fmt yuv420p $WK/end.mp4
-# a1+a2+b are one continuous shot: plain join. Everything else gets a 0.4 s crossfade.
+# a1+a2 are one continuous shot: plain join. Everything else gets a 0.4 s crossfade.
 printf "file a1.mp4\nfile a2.mp4\nfile b.mp4\n" > $WK/list.txt
 ffmpeg -v error -y -f concat -i $WK/list.txt -c copy $WK/a.mp4
 python3 - $WK $OUT <<'P'
 import subprocess,sys
-wk,out=sys.argv[1],sys.argv[2]; names=['a','c','d','e','end']; X=0.4
+wk,out=sys.argv[1],sys.argv[2]; names=['a','b','c','d','e','end']; X=0.4
 dur=[float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{wk}/{n}.mp4'])) for n in names]
 fc=[];last='0:v';off=0
 for i in range(1,len(names)):
