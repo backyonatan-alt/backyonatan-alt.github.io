@@ -74,7 +74,7 @@ button{font-family:inherit;cursor:pointer}
 <p class="sub">{{sub}}</p>
 
 <div id="C">
-  <div class="stage"><div class="hud"><div class="yr">1965</div><div class="cnt"><b>1</b> {{n_lbl}}</div><div class="news"></div></div><canvas></canvas><div class="labs"></div>
+  <div class="stage"><div class="hud"><div class="yr">1965</div><div class="cnt"><b>1</b> <span class="nl">{{n_lbl1}}</span></div><div class="news"></div></div><canvas></canvas><div class="labs"></div>
    <div class="zoom"><button data-z="0.8" aria-label="{{zin}}">+</button><button data-z="1.25" aria-label="{{zout}}">−</button></div><div class="drag">{{drag}}</div><div class="tip"></div></div>
   <div class="ctrl"><button class="play">▶ {{play}}</button><input type="range" min="1960" max="2029" value="2029" aria-label="{{year}}"></div>
   <div class="views">{{view_l}} <button data-p="sea">{{v_sea}}</button><button data-p="top">{{v_all}}</button><button data-p="ayalon">{{v_ayalon}}</button><button data-p="roth">{{v_roth}}</button></div>
@@ -327,8 +327,8 @@ const mv=e=>{const b=cv.getBoundingClientRect();pt.set((e.clientX-b.left)/b.widt
  tip.innerHTML=`<b>${nm(t)}</b><br>${CITY[t.c]}${t.h?' · '+Math.round(t.h)+' '+S.m:''}${t.u?' · '+S.k_uc+(t.y>=2027?' · '+S.exp+' '+t.y:''):t.y?' · '+t.y:''}`};
 cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',()=>tip.style.display='none');
 /* timeline */
-const pb=root.querySelector('.play'),rg=root.querySelector('input[type=range]'),yr=root.querySelector('.yr'),cn=root.querySelector('.cnt b');let tm=null;const news=root.querySelector('.news');
-const set=y=>{Y=y;rg.value=y;yr.textContent=y>=LAST?'2028+':y;cn.textContent=D.filter(t=>!t.u&&vis(t,y)).length;for(const m of items)m.userData.g=vis(m.userData.t,y)?1:0;for(const z of zones){z.c=z.m.filter(m=>m.userData.g).length;z.d.innerHTML='<bdi>'+z.n+'</bdi><b>'+z.c+'</b>'}const nw=y>=LAST?[]:D.filter(t=>(y>2026?t.u:!t.u)&&t.y===y);news.innerHTML=y>=LAST?S.uc_more.replace('{n}','<b>'+D.filter(t=>t.u&&!(t.y>=2027)).length+'</b>'):nw.length?'<b>'+(y>2026?S.exp:S.new_)+'</b> '+nw.slice(0,2).map(nm).join(', ')+(nw.length>2?' '+S.more.replace('{n}',nw.length-2):''):''};
+const pb=root.querySelector('.play'),rg=root.querySelector('input[type=range]'),yr=root.querySelector('.yr'),cn=root.querySelector('.cnt b'),nl=root.querySelector('.cnt .nl');let tm=null;const news=root.querySelector('.news');
+const set=y=>{Y=y;rg.value=y;yr.textContent=y>=LAST?'2028+':y;{const n=D.filter(t=>!t.u&&vis(t,y)).length;cn.textContent=n;nl.textContent=n===1?S.n_lbl1:S.n_lbl}for(const m of items)m.userData.g=vis(m.userData.t,y)?1:0;for(const z of zones){z.c=z.m.filter(m=>m.userData.g).length;z.d.innerHTML='<bdi>'+z.n+'</bdi><b>'+z.c+'</b>'}const nw=y>=LAST?[]:D.filter(t=>(y>2026?t.u:!t.u)&&t.y===y);news.innerHTML=y>=LAST?S.uc_more.replace('{n}','<b>'+D.filter(t=>t.u&&!(t.y>=2027)).length+'</b>'):nw.length?'<b>'+(y>2026?S.exp:S.new_)+'</b> '+nw.slice(0,2).map(nm).join(', ')+(nw.length>2?' '+S.more.replace('{n}',nw.length-2):''):''};
 const stop=()=>{clearTimeout(tm);tm=null;pb.textContent='▶ '+S.play};
 const step=()=>{set(Y+1);if(Y>=LAST)stop();else tm=setTimeout(step,Y<1997?90:Y<2014?330:Y<2026?480:1300)};
 const start=()=>{if(Y>=LAST)set(1962);pb.textContent='❚❚ '+S.pause;tm=setTimeout(step,300)};
