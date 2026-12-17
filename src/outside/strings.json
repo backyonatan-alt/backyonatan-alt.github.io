@@ -243,7 +243,7 @@
   "c_out": "מחוץ לבית עכשיו · מודל",
   "c_day": "לאורך היום",
   "c_close": "סגירה",
-  "tapme": "לחצו על שכונה"
+  "tapme": "גללו כדי להתקרב, גררו כדי לזוז, לחצו על שכונה"
  },
  "en": {
   "title": "A Different City Every Hour",
@@ -489,6 +489,6 @@
   "c_out": "out of home now · model",
   "c_day": "through the day",
   "c_close": "Close",
-  "tapme": "Tap a neighborhood"
+  "tapme": "Scroll to zoom in, drag to move, click a neighborhood"
  }
 }
