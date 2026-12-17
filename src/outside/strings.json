@@ -13,8 +13,8 @@
   "facts_h2": "מה כאן אמיתי",
   "f1": "אנשים שגרים מחוץ לתל אביב עובדים בה. 95,300 תושבים יוצאים לעבוד בחוץ.",
   "f1_src": "למ״ס, סקר כוח אדם 2025, דרך העירייה",
-  "f3": "אזורים בעיר רשאים להישאר פתוחים עד 5 בבוקר. רוב השאר נסגרים ב־1 או ב־2.",
-  "f3_src": "מדיניות לילה, GIS עיריית תל אביב",
+  "f3": "אזורים בעיר שבהם ברים, מסעדות ועסקים אחרים רשאים להישאר פתוחים עד 5 בבוקר. ברוב שאר האזורים הם נסגרים ב־1 או ב־2 בלילה.",
+  "f3_src": "מדיניות שעות הפתיחה בלילה, GIS עיריית תל אביב",
   "note_h2": "איך עובד המודל",
   "real_b": "אמיתי:",
   "real": "כמה אנשים גרים בכל שכונה ובני כמה הם (שנתון העירייה, סוף 2023), גבולות השכונות, כל בית ספר וגן, שטחים לתעסוקה ולמסחר, אזורי לילה ושעות הסגירה שלהם (GIS העירייה), ונוסעים לעבודה פנימה והחוצה (למ״ס 2025).",
@@ -29,9 +29,9 @@
   ],
   "nobody": "כמעט אף אחד",
   "hl": "הדגישו גיל",
-  "commuters": "גרים מחוץ לעיר",
+  "commuters": "מחוץ לעיר",
   "sea": "הים התיכון",
-  "of_age": "מבני {a} · מודל",
+  "of_age": "{a} · מודל",
   "approx": "כ־{n} מתוך {t} · מודל",
   "after_mid": ", אחרי חצות",
   "ann": [
@@ -116,7 +116,14 @@
      "במודל {all} מהתושבים בחוץ, ו־{y} מהם בני 15 עד 34."
     ]
    ]
-  ]
+  ],
+  "ages4": [
+   "ילדים 0-14",
+   "צעירים 15-34",
+   "מבוגרים 35-64",
+   "65+"
+  ],
+  "legend": "צבע לפי גיל · כמה מהם בחוץ"
  },
  "en": {
   "title": "Who's Out Right Now?",
@@ -132,8 +139,8 @@
   "facts_h2": "What is real here",
   "f1": "People who live outside Tel Aviv work in it. 95,300 residents go out to work elsewhere.",
   "f1_src": "CBS Labour Force Survey 2025, via the city",
-  "f3": "Zones in the city may stay open until 5 AM. Most others close at 1 or 2.",
-  "f3_src": "Night policy, Tel Aviv city GIS",
+  "f3": "Areas of the city where bars, restaurants and other businesses may stay open until 5 AM. In most other areas they close at 1 or 2 at night.",
+  "f3_src": "Night opening hours policy, Tel Aviv city GIS",
   "note_h2": "How the model works",
   "real_b": "Real:",
   "real": "how many people live in each neighborhood and how old they are (city yearbook, end of 2023), neighborhood outlines, every school and kindergarten, land zoned for jobs and commerce, night zones and their closing times (city GIS), and commuters in and out (CBS 2025).",
@@ -148,9 +155,9 @@
   ],
   "nobody": "almost nobody",
   "hl": "Highlight an age",
-  "commuters": "Live outside the city",
+  "commuters": "From outside the city",
   "sea": "Mediterranean Sea",
-  "of_age": "aged {a} · model",
+  "of_age": "{a} · model",
   "approx": "about {n} of {t} · model",
   "after_mid": ", after midnight",
   "ann": [
@@ -235,6 +242,13 @@
      "In the model {all} of residents are out, and {y} of them are 15 to 34."
     ]
    ]
-  ]
+  ],
+  "ages4": [
+   "Kids 0-14",
+   "Young 15-34",
+   "Adults 35-64",
+   "65+"
+  ],
+  "legend": "Color by age · share out now"
  }
 }

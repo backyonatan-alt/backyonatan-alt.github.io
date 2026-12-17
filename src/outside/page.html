@@ -44,6 +44,12 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 .tl{position:relative;flex:1;height:64px;touch-action:none;cursor:ew-resize}
 .tl canvas{position:absolute;inset:0;width:100%;height:100%}
 .cvwrap{position:relative}
+.mleg{position:absolute;top:14px;inset-inline-end:14px;background:#0b0e12e6;border:1px solid var(--line);padding:10px 12px;font-size:13px;color:var(--ink);display:grid;gap:6px;min-width:190px;pointer-events:none}
+.mleg .t{font-size:11px;color:var(--dim);margin-bottom:2px}
+.mleg .r{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
+.mleg .r i{width:12px;height:12px;border-radius:50%}
+.mleg .r b{font:500 13px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;direction:ltr}
+@media(max-width:900px){.mleg{top:8px;inset-inline-end:8px;padding:7px 9px;font-size:12px;min-width:0;gap:4px}}
 /* phone: headline, map, readout, controls, stacked */
 @media(max-width:900px){
  .stage{display:flex;flex-direction:column}.panel{display:contents}
@@ -75,7 +81,7 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 </head>
 <body>
 <div class="stage" id="stage">
- <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas></div>
+ <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas><div class="mleg" id="mleg"></div></div>
  <div class="panel">
   <div class="top mono"><a href="{{home}}">{{back}}</a><span><span class="proto" style="opacity:.6">{{draft}} · </span><a href="{{other_href}}" hreflang="{{other}}">{{other_label}}</a></span></div>
   <div class="head"><h1>{{h1}}</h1><p class="sub">{{sub}}</p></div>
@@ -121,10 +127,13 @@ const PALS={0:['#ffcf3f','#ff8a3d','#ff4d6d','#b18cff','#46e3ff','#62e38f','#e9e
  5:['#c6ff00','#00f0ff','#3d7bff','#b388ff','#ff2e93','#ff9e00','#5b6573'],
  6:['#e0fbfc','#7df9ff','#2dd4bf','#38bdf8','#818cf8','#c084fc','#4b5563']};
 const PAL=+(new URLSearchParams(location.search).get('pal')||6);const MB=PAL>=4?{land:'#0c0f14',sea:'#081324',hood:'#11151b',hl:'#1c232c',park:'#0e1d19',pl:'#1b3a30',st:'#232b35',cst:'#ffffff38'}:{land:'#14181c',sea:'#0b2240',hood:'#1a1f25',hl:'#2f3842',park:'#173524',pl:'#2f6b45',st:'#5a4c33',cst:'#46e3ff99'};
-const GC=PALS[PAL]||PALS[6];const GRGB=GC.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+// four clear age colors (Yonatan, 18 Dec: the six close ice tones made ages hard to tell apart); grey = lives outside the city
+const VG=[0,1,1,2,2,3],GC4=['#ffd43b','#22e1ff','#a27dff','#ff5c93','#4b5563'];
+const GC=[...VG.map(v=>GC4[v]),GC4[4]];const GRGB=GC4.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const mOf=a=>a.g<0?4:VG[a.g];
 const gOf=a=>a.g<0?6:a.g;
 const DAYS=L_.days;
-const AGES=['0-14','15-24','25-34','35-44','45-64','65+'];
+const AGES=L_.ages4;
 const pc=v=>Math.round(v*100)+'%';
 const fk=n=>{const k=Math.round(n*PER/1000);return k?k.toLocaleString('en')+',000':L_.nobody};
 const ganN=gans.reduce((s,g)=>s+g[2],0),ganZ=gans.reduce((s,g)=>s+g[3],0),late5=night.filter(n=>n.c===5).length,late2=night.filter(n=>n.c>=2).length;
@@ -136,9 +145,10 @@ let day=0,t=7.4,playing=true,speed=.35,sel=-1;
 let MODE=(location.hash||'#calm').slice(1);if(!['calm','field'].includes(MODE))MODE='calm';
 const $=id=>document.getElementById(id);
 $('days').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
-$('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip mono" dir="ltr" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC[6]}"></i>${L_.commuters}</button>`;
+$('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<div class="r"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></div>`).join('')+`<div class="r"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></div>`;
+$('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC4[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC4[4]}"></i>${L_.commuters}</button>`;
 document.querySelectorAll('#look button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===MODE));b.onclick=()=>{MODE=b.dataset.m;document.querySelectorAll('#look button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));try{history.replaceState(null,'','#'+MODE)}catch(e){}render()}});
-const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g===sel);
+const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g>=0&&VG[a.g]===sel);
 
 // ---------- map ----------
 const cv=$('map'),cx=cv.getContext('2d');let S=1,OX=0,OY=0,DPR=1,CW=0,CH=0,base=null;
@@ -188,7 +198,7 @@ function drawCalm(){
   for(const a of P){const w=where(a,day,t);if(!w||w.m!==2||a.out)continue;const f=Math.min(1,w.ia/.25,w.ib/.25);
     if(sel>=0&&!isSel(a)){cx.globalAlpha=f*.22;cx.fillStyle='#7d8995';cx.beginPath();cx.arc(tx_(w.x),ty_(w.y),r*.8,0,7);cx.fill();continue}
     hi.push([w.x,w.y,f,gOf(a)])}
-  hi.forEach(q=>{cx.globalAlpha=q[2]*.95;cx.fillStyle=GC[q[3]];cx.beginPath();cx.arc(tx_(q[0]),ty_(q[1]),r*(sel>=0?1.25:1),0,7);cx.fill()});
+  hi.forEach(q=>{cx.globalAlpha=q[2]*.95;cx.fillStyle=GC[q[3]];cx.beginPath();cx.arc(tx_(q[0]),ty_(q[1]),r*(sel>=0?1.3:1.15),0,7);cx.fill()});
   cx.globalAlpha=1;
 }
 const FC=document.createElement('canvas'),FCELL=110;FC.width=Math.ceil((X1-X0)/FCELL);FC.height=Math.ceil((Y1-Y0)/FCELL);const fx=FC.getContext('2d');
@@ -197,14 +207,14 @@ const ramp=v=>{v=Math.max(0,Math.min(.999,v))*(RAMP.length-1);const i=Math.floor
 function drawField(){
   const W=FC.width,H=FC.height,M=W*H,cnt=new Float32Array(M*7),n=new Float32Array(M);
   for(const a of P){const w=where(a,day,t);if(!w||(a.out&&w.m===2))continue;if(sel>=0&&!isSel(a))continue;const i=Math.floor((w.x-X0)/FCELL),j=Math.floor((Y1-w.y)/FCELL);if(i<0||j<0||i>=W||j>=H)continue;
-    const q=j*W+i;n[q]++;cnt[q*7+gOf(a)]++}
+    const q=j*W+i;n[q]++;cnt[q*7+mOf(a)]++}
   const img=fx.createImageData(W,H);const k=sel>=0?1.2:.5;
-  for(let q=0;q<M;q++){if(!n[q])continue;let b=0;for(let gi=1;gi<7;gi++)if(cnt[q*7+gi]>cnt[q*7+b])b=gi;const c=GRGB[b];const v=1-Math.exp(-n[q]*k);
+  for(let q=0;q<M;q++){if(!n[q])continue;let b=0;for(let gi=1;gi<5;gi++)if(cnt[q*7+gi]>cnt[q*7+b])b=gi;const c=GRGB[b];const v=1-Math.exp(-n[q]*k);
     img.data[q*4]=c[0];img.data[q*4+1]=c[1];img.data[q*4+2]=c[2];img.data[q*4+3]=Math.min(255,80+v*175)}
   fx.putImageData(img,0,0);cx.save();cx.imageSmoothingEnabled=true;cx.filter='blur('+Math.max(2,S*90)+'px)';cx.drawImage(FC,OX,OY,W*FCELL*S,H*FCELL*S);cx.restore();
 }
 function stats(){const k=Math.max(0,Math.min(STEPS-1,Math.round((t-4)*12)));const c=series[day][k];const n=c.slice(0,6).reduce((x,y)=>x+y,0);
-  return{n,o:c[6],all:n/NRES,g:c.slice(0,6).map((v,i)=>v/tot[i]),m:c.slice(0,6).map(v=>n?v/n:0)}}
+  return{n,c,o:c[6],all:n/NRES,g:c.slice(0,6).map((v,i)=>v/tot[i]),m:c.slice(0,6).map(v=>n?v/n:0)}}
 function render(){
   const Lt=light(t);
   cx.setTransform(1,0,0,1,0,0);cx.drawImage(base,0,0);
@@ -215,7 +225,8 @@ function render(){
   if(MODE==='calm')drawCalm();else drawField();
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
-  if(sel>=0&&sel<6){$('pall').textContent=pc(st.g[sel]);$('nall').textContent=TF(L_.of_age,{a:AGES[sel]})}else{$('pall').textContent=pc(st.all);$('nall').textContent=TF(L_.approx,{n:fk(st.n),t:fk(NRES)})}
+  for(let m=0;m<4;m++){let u=0,v=0;VG.forEach((x,i)=>{if(x===m){u+=st.c[i];v+=tot[i]}});$('lg'+m).textContent=pc(v?u/v:0)}
+  if(sel>=0&&sel<6){let u=0,v=0;VG.forEach((m,i)=>{if(m===sel){u+=st.c[i];v+=tot[i]}});$('pall').textContent=pc(v?u/v:0);$('nall').textContent=TF(L_.of_age,{a:AGES[sel]})}else{$('pall').textContent=pc(st.all);$('nall').textContent=TF(L_.approx,{n:fk(st.n),t:fk(NRES)})}
   $('nout').textContent=fk(st.o);
   const A=ANN[day].find(a=>t>=a.t-.1&&t<a.t+1.1);
   if(A){$('ah').textContent=A.h;$('ap').textContent=A.x(st)}else{$('ah').textContent=DAYS[day]+(t>=24?L_.after_mid:'');$('ap').textContent=''}
@@ -231,7 +242,7 @@ function drawTL(){
   const area=(f,col)=>{tx.beginPath();for(let k=0;k<STEPS;k++)tx.lineTo(tX(4+k/12),Y(f(k)));tx.lineTo(TW,h0);tx.lineTo(0,h0);tx.closePath();tx.fillStyle=col;tx.fill()};
   const band=(lo,hi,col)=>{tx.beginPath();for(let k=0;k<STEPS;k++)tx.lineTo(tX(4+k/12),Y(hi(k)));for(let k=STEPS-1;k>=0;k--)tx.lineTo(tX(4+k/12),Y(lo(k)));tx.closePath();tx.fillStyle=col;tx.fill()};
   let acc=()=>0;
-  for(const gi of [0,1,2,3,4,5,6]){const lo=acc;const idx=gi;const hi=k=>lo(k)+ser[k][idx]/NRES;const dim=sel>=0&&sel!==gi;band(lo,hi,dim?'#ffffff18':GC[gi]+(sel===gi?'':'cc'));acc=hi}
+  for(const gi of [0,1,2,3,4,5,6]){const lo=acc;const idx=gi;const hi=k=>lo(k)+ser[k][idx]/NRES;const on=gi===6?sel===6:VG[gi]===sel;const dim=sel>=0&&!on;band(lo,hi,dim?'#ffffff18':GC[gi]+(on?'':'cc'));acc=hi}
   tx.fillStyle='#ffffff40';tx.fillRect(0,h0,TW,1);
   tx.fillStyle='#8a96a3';tx.font='10px JetBrains Mono,monospace';tx.textAlign='center';
   for(let hr=4;hr<=28;hr+=4){const x=tX(hr);tx.fillRect(x,h0,1,4);tx.fillText(String(hr%24).padStart(2,'0'),Math.min(Math.max(x,8),TW-8),TH-3)}
