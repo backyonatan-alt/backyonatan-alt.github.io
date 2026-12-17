@@ -140,7 +140,100 @@
   "two_x": "פי {r} ב־{h}",
   "two_p2": "ההורים לא נעלמים בבת אחת. הם פשוט חוזרים הביתה מוקדם יותר. באמצע השבוע פחות מעשירית מהם בחוץ כבר ב־21:00. אצל הצעירים זה קורה רק ב־23:00. בליל שישי הפער הכי גדול: ההורים בבית ב־22:00, והצעירים רק אחרי חצות.",
   "two_src": "סקר שימושי הזמן האמריקאי (ATUS) 2022 עד 2024, הלשכה לסטטיסטיקה של העבודה בארה״ב. כ־1,800 אנשים בכל קבוצה. ימים בארה״ב, שבה סוף השבוע הוא שבת וראשון. בשעות המאוחרות יש מעט אנשים בחוץ, אז המספרים שם בקירוב.",
-  "note_us": "הגרף של ההורים והצעירים מבוסס על נתונים אמיתיים מארה״ב, לא על המודל. ״לא בבית״ פירושו כל מקום חוץ מהבית שלך: עבודה, בית של חברים, רחוב, מסעדה או דרך."
+  "note_us": "הגרף של ההורים והצעירים מבוסס על נתונים אמיתיים מארה״ב, לא על המודל. ״לא בבית״ פירושו כל מקום חוץ מהבית שלך: עבודה, בית של חברים, רחוב, מסעדה או דרך.",
+  "places": [
+   [
+    "יפו העתיקה, נמל יפו",
+    "יפו",
+    1
+   ],
+   [
+    "לב תל אביב",
+    "לב העיר",
+    1
+   ],
+   [
+    "הצפון הישן - החלק הצפוני",
+    "הצפון הישן",
+    1
+   ],
+   [
+    "רמת אביב ואוניברסיטת תל אביב",
+    "רמת אביב",
+    1
+   ],
+   [
+    "פארק הירקון",
+    "פארק הירקון",
+    1
+   ],
+   [
+    "פלורנטין",
+    "פלורנטין",
+    1
+   ],
+   [
+    "נווה צדק",
+    "נווה צדק",
+    0
+   ],
+   [
+    "גני שרונה",
+    "שרונה",
+    0
+   ],
+   [
+    "יד אליהו",
+    "יד אליהו",
+    1
+   ],
+   [
+    "התקווה",
+    "התקווה",
+    0
+   ],
+   [
+    "נווה שאנן",
+    "נווה שאנן",
+    0
+   ],
+   [
+    "רמת החייל",
+    "רמת החייל",
+    1
+   ],
+   [
+    "בבלי",
+    "בבלי",
+    0
+   ],
+   [
+    "קרית שלום",
+    "קריית שלום",
+    0
+   ],
+   [
+    "צהלה",
+    "צהלה",
+    0
+   ],
+   [
+    "עג'מי וגבעת העלייה",
+    "עג׳מי",
+    0
+   ],
+   [
+    "הצפון החדש - סביבת כיכר המדינה",
+    "כיכר המדינה",
+    0
+   ],
+   [
+    "נמל תל-אביב",
+    "נמל תל אביב",
+    0
+   ]
+  ],
+  "km": "1 ק״מ"
  },
  "en": {
   "title": "A Different City Every Hour",
@@ -283,6 +376,99 @@
   "two_x": "{r}x at {h}",
   "two_p2": "The parents do not vanish all at once. They just go home earlier. Midweek, fewer than one in ten of them is out by 9 PM. For the young that happens only at 11 PM. Friday night has the widest gap: the parents are home by 10 PM, the young only after midnight.",
   "two_src": "American Time Use Survey (ATUS) 2022 to 2024, US Bureau of Labor Statistics. About 1,800 people in each group. US days, where the weekend is Saturday and Sunday. Few people are out late at night, so the numbers there are rough.",
-  "note_us": "The chart of parents and young people is real US data, not the model. \"Away from home\" means anywhere but your own home: work, a friend's home, the street, a restaurant or on the way."
+  "note_us": "The chart of parents and young people is real US data, not the model. \"Away from home\" means anywhere but your own home: work, a friend's home, the street, a restaurant or on the way.",
+  "places": [
+   [
+    "יפו העתיקה, נמל יפו",
+    "Jaffa",
+    1
+   ],
+   [
+    "לב תל אביב",
+    "City Center",
+    1
+   ],
+   [
+    "הצפון הישן - החלק הצפוני",
+    "Old North",
+    1
+   ],
+   [
+    "רמת אביב ואוניברסיטת תל אביב",
+    "Ramat Aviv",
+    1
+   ],
+   [
+    "פארק הירקון",
+    "Yarkon Park",
+    1
+   ],
+   [
+    "פלורנטין",
+    "Florentin",
+    1
+   ],
+   [
+    "נווה צדק",
+    "Neve Tzedek",
+    0
+   ],
+   [
+    "גני שרונה",
+    "Sarona",
+    0
+   ],
+   [
+    "יד אליהו",
+    "Yad Eliyahu",
+    1
+   ],
+   [
+    "התקווה",
+    "Hatikva",
+    0
+   ],
+   [
+    "נווה שאנן",
+    "Neve Sha'anan",
+    0
+   ],
+   [
+    "רמת החייל",
+    "Ramat HaHayal",
+    1
+   ],
+   [
+    "בבלי",
+    "Bavli",
+    0
+   ],
+   [
+    "קרית שלום",
+    "Kiryat Shalom",
+    0
+   ],
+   [
+    "צהלה",
+    "Tzahala",
+    0
+   ],
+   [
+    "עג'מי וגבעת העלייה",
+    "Ajami",
+    0
+   ],
+   [
+    "הצפון החדש - סביבת כיכר המדינה",
+    "Kikar HaMedina",
+    0
+   ],
+   [
+    "נמל תל-אביב",
+    "Tel Aviv Port",
+    0
+   ]
+  ],
+  "km": "1 km"
  }
 }

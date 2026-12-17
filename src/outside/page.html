@@ -178,19 +178,28 @@ const tx_=x=>OX+(x-X0)*S,ty_=y=>OY+(Y1-y)*S;
 let ROT=0,RCX=0,RCY=0;
 const rot=g=>{if(!ROT)return;g.translate(RCX,RCY);g.rotate(ROT);g.translate(-RCX,-RCY)};
 const rp=(x,y)=>{const X=tx_(x)-RCX,Y=ty_(y)-RCY,c=Math.cos(ROT),s=Math.sin(ROT);return[RCX+X*c-Y*s,RCY+X*s+Y*c]};
-const LON0=34.7,LAT0=32,KX=111320*Math.cos(32.08*Math.PI/180),KY=110950;
+// coastline: the west edge of the city's own neighborhood outlines (100 m bands), the coarse coast line only outside the city
+const COAST=(()=>{const V=[];DATA.hoods.forEach(h=>h.rings.forEach(r=>r.forEach(p=>V.push(p))));DATA.other.forEach(o=>o.ring.forEach(p=>V.push(p)));
+  const B=100,out=[];for(let y=Y0-600;y<=Y1+600;y+=B){let m=1e9;for(const p of V)if(Math.abs(p[1]-y)<=B*0.75&&p[0]<m)m=p[0];out.push([m<1e9?m:coastX(y)+40,y])}
+  return out.map((p,i)=>{const w=out.slice(Math.max(0,i-1),i+2).map(q=>q[0]).sort((a,b)=>a-b);return[w[1]!==undefined?w[1]:p[0],p[1]]})})();
+// place names: centre of the neighborhood's biggest ring
+const ringArea=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]+r[i][0])*(r[j][1]-r[i][1]);return Math.abs(a/2)};
+const PLACES=L_.places.map(([key,name,big])=>{const h=DATA.hoods.find(h=>h.name===key);const rings=h?h.rings:(DATA.other.filter(o=>o.name===key).map(o=>o.ring));if(!rings.length)return null;
+  const r=rings.slice().sort((a,b)=>ringArea(b)-ringArea(a))[0];let x=0,y=0;r.forEach(p=>{x+=p[0];y+=p[1]});return{name,big,x:x/r.length,y:y/r.length}}).filter(Boolean);
+function drawPlaces(){const ph=CW<600;cx.save();cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
+  for(const q of PLACES){if(ph&&!q.big)continue;cx.font=(q.big?'700 ':'500 ')+(ph?(q.big?12:11):(q.big?15:13))+'px Heebo,sans-serif';
+    const X=tx_(q.x),Y=ty_(q.y);cx.strokeStyle='#0c0f14';cx.lineWidth=4;cx.globalAlpha=.85;cx.strokeText(q.name,X,Y);cx.globalAlpha=1;cx.fillStyle=q.big?'#f2f5f7':'#c3ccd5';cx.fillText(q.name,X,Y)}
+  // scale bar, 1 km
+  const L=1000*S,x0=16,y0=CH-22;cx.strokeStyle='#c3ccd5';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0,y0-5);cx.lineTo(x0,y0);cx.lineTo(x0+L,y0);cx.lineTo(x0+L,y0-5);cx.stroke();
+  cx.fillStyle='#c3ccd5';cx.font='500 12px Heebo,sans-serif';cx.fillText(L_.km,x0+L/2,y0-10);cx.restore()}
 function drawBase(){
   const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.scale(DPR,DPR);
   g.fillStyle=MB.land;g.fillRect(0,0,CW,CH);
   // sea everywhere, then land east of a smoothed coastline
-  const cs0=DATA.coast,cs=cs0.map((p,i)=>{const w=cs0.slice(Math.max(0,i-3),i+4).map(q=>q[0]).sort((a,b)=>a-b);return[w[Math.floor(w.length/2)]+40,p[1]]});
+  const cs=COAST;
   g.fillStyle=MB.sea;g.fillRect(0,0,CW,CH);
   g.save();rot(g);const BIG=6000;
   g.fillStyle=MB.land;g.beginPath();g.moveTo(tx_(cs[0][0]),BIG);cs.forEach(p=>g.lineTo(tx_(p[0]),ty_(p[1])));g.lineTo(tx_(cs[cs.length-1][0]),-BIG);g.lineTo(BIG,-BIG);g.lineTo(BIG,BIG);g.closePath();g.fill();
-  // grid every 0.01 degree with readouts, like a survey sheet
-  g.strokeStyle='#ffffff0d';g.lineWidth=1;g.fillStyle='#3b4651';g.font='10px JetBrains Mono,monospace';
-  for(let lo=34.74;lo<=34.86;lo+=.01){const x=tx_((lo-LON0)*KX);g.beginPath();g.moveTo(x,-BIG);g.lineTo(x,BIG);g.stroke()}
-  for(let la=32.03;la<=32.16;la+=.01){const y=ty_((la-LAT0)*KY);g.beginPath();g.moveTo(-BIG,y);g.lineTo(BIG,y);g.stroke();if(CW>500&&!ROT){g.textAlign='left';g.fillText(la.toFixed(2)+'°N',6,y-3)}}
   const poly=(r)=>{g.beginPath();r.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.closePath()};
   DATA.hoods.forEach(h=>h.rings.forEach(r=>{poly(r);g.fillStyle=MB.hood;g.fill();g.strokeStyle=MB.hl;g.lineWidth=1;g.stroke()}));
   DATA.other.forEach(o=>{poly(o.ring);const pk=/פארק/.test(o.name);g.fillStyle=pk?MB.park:MB.hood;g.fill();g.strokeStyle=pk?MB.pl:MB.hl;g.stroke()});
@@ -216,7 +225,7 @@ function resize(){
 }
 function light(t){const h=t%24;if(h<6.0||h>17.2)return 0;if(h<7.0)return h-6.0;if(h>16.2)return 17.2-h;return 1}
 function drawCalm(){
-  const r=Math.max(1.4,S*42);const hi=[];
+  const r=Math.max(1.3,S*32);const hi=[];
   for(const a of P){const w=where(a,day,t);if(!w||w.m!==2||a.out)continue;const f=Math.min(1,w.ia/.25,w.ib/.25);
     if(sel>=0&&!isSel(a)){cx.globalAlpha=f*.22;cx.fillStyle='#7d8995';cx.beginPath();cx.arc(tx_(w.x),ty_(w.y),r*.8,0,7);cx.fill();continue}
     hi.push([w.x,w.y,f,gOf(a)])}
@@ -245,6 +254,7 @@ function render(){
   cx.setTransform(DPR,0,0,DPR,0,0);rot(cx);
   if(Lt<1&&MODE==='calm'){cx.globalAlpha=(1-Lt)*.35;cx.fillStyle='#fff1d0';const q=Math.max(1,S*28);for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-q/2,ty_(a.home[1])-q/2,q,q)}cx.globalAlpha=1}
   if(MODE==='calm')drawCalm();else drawField();
+  drawPlaces();
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
   for(let m=0;m<4;m++){let u=0,v=0;VG.forEach((x,i)=>{if(x===m){u+=st.c[i];v+=tot[i]}});$('lg'+m).textContent=pc(v?u/v:0)}
