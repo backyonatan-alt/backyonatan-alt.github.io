@@ -44,6 +44,25 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 .tl{position:relative;flex:1;height:64px;touch-action:none;cursor:ew-resize}
 .tl canvas{position:absolute;inset:0;width:100%;height:100%}
 .cvwrap{position:relative}
+#map{touch-action:pan-y}
+.stp{flex:none;width:34px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);font:300 26px/1 Inter,sans-serif;cursor:pointer;direction:ltr}
+.strip{direction:ltr}
+.spd{display:flex;gap:0;border:1px solid var(--line);width:max-content;margin:0 0 10px}
+.spd button{background:none;border:0;color:var(--dim);font:500 12px 'JetBrains Mono',monospace;padding:6px 12px;min-height:32px;cursor:pointer}
+.spd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.zm{position:absolute;bottom:44px;inset-inline-end:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.zm button{width:38px;height:38px;background:#0b0e12e6;border:1px solid var(--line);color:var(--ink);font:300 22px/1 Inter,sans-serif;cursor:pointer}
+.zm .wide{width:auto;padding:0 10px;font:500 12px Heebo,sans-serif}
+.tapme{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;color:var(--dim);background:#0b0e12b3;padding:4px 8px;pointer-events:none}
+.hcard{position:absolute;bottom:14px;inset-inline-start:14px;width:min(300px,calc(100% - 80px));background:#0b0e12f2;border:1px solid #46e3ff66;padding:12px 14px;font-size:13px;color:var(--ink)}
+.hcard h4{margin:0 26px 2px 0;font:700 16px/1.25 Heebo,sans-serif}[dir=rtl] .hcard h4{margin:0 0 2px 26px}
+.hcard .x{position:absolute;top:6px;inset-inline-end:8px;background:none;border:0;color:var(--dim);font-size:20px;cursor:pointer}
+.hcard .s{color:var(--dim);font-size:12px}.hcard .big{font:500 30px/1.1 'JetBrains Mono',monospace;margin:6px 0 2px}
+.hcard .b{display:grid;grid-template-columns:96px 1fr 38px;gap:6px;align-items:center;margin-top:4px;font-size:12px}
+.hcard .b i{display:block;height:6px;background:#ffffff14}.hcard .b i b{display:block;height:100%}
+.hcard .b span:last-child{font-family:'JetBrains Mono',monospace;direction:ltr;text-align:end}
+.hcard svg{display:block;width:100%;height:46px;margin-top:8px;direction:ltr}
+@media(max-width:900px){.zm{bottom:10px;inset-inline-end:8px}.zm button{width:34px;height:34px}.hcard{bottom:8px;inset-inline-start:8px;padding:10px 12px}.tapme{display:none}}
 .mleg{position:absolute;top:14px;inset-inline-end:14px;background:#0b0e12e6;border:1px solid var(--line);padding:10px 12px;font-size:13px;color:var(--ink);display:grid;gap:6px;min-width:190px;pointer-events:none}
 .mleg .t{font-size:11px;color:var(--dim);margin-bottom:2px}
 .mleg .r{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
@@ -87,7 +106,7 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 </head>
 <body>
 <div class="stage" id="stage">
- <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas><div class="mleg" id="mleg"></div></div>
+ <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas><div class="mleg" id="mleg"></div><div class="zm"><button id="zin" aria-label="{{zin}}" title="{{zin}}">+</button><button id="zout" aria-label="{{zout}}" title="{{zout}}">−</button><button id="zall" class="wide">{{zall}}</button></div><div class="hcard" id="hcard" hidden></div><div class="tapme" id="tapme">{{tapme}}</div></div>
  <div class="panel">
   <div class="top mono"><a href="{{home}}">{{back}}</a><span><span class="proto" style="opacity:.6">{{draft}} · </span><a href="{{other_href}}" hreflang="{{other}}">{{other_label}}</a></span></div>
   <div class="head"><h1>{{h1}}</h1><p class="sub">{{sub}}</p></div>
@@ -97,7 +116,8 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
    <div class="ann"><div class="clk" id="clk">08:00</div><div><h3 id="ah"></h3><p id="ap"></p></div></div>
    <div class="chips" id="days"></div>
    <div class="chips" id="ages"></div>
-   <div class="strip"><button class="play" id="play" aria-label="{{play}}"></button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
+   <div class="spd mono" id="spd"><button data-s="0.35">x1</button><button data-s="0.7">x2</button><button data-s="1.4">x4</button></div>
+   <div class="strip"><button class="stp" id="back" aria-label="{{back15}}" title="{{back15}}">‹</button><button class="play" id="play" aria-label="{{play}}"></button><button class="stp" id="fwd" aria-label="{{fwd15}}" title="{{fwd15}}">›</button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
   </div>
  </div>
 </div>
@@ -175,6 +195,10 @@ const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g>=0&&VG[a.g]===sel);
 // ---------- map ----------
 const cv=$('map'),cx=cv.getContext('2d');let S=1,OX=0,OY=0,DPR=1,CW=0,CH=0,base=null;
 const tx_=x=>OX+(x-X0)*S,ty_=y=>OY+(Y1-y)*S;
+// ---------- zoom and pan: Z times the fitted scale, (WX,WY) is the world point at the centre of the map ----------
+let S0=1,Z=1,WX=0,WY=0,WX0=0,WY0=0;
+function view(){S=S0*Z;OX=CW/2-(WX-X0)*S;OY=CH/2-(Y1-WY)*S;cv.style.touchAction=Z>1.01?'none':'pan-y'}
+function zoomAt(f,sx,sy){const wx=X0+(sx-OX)/S,wy=Y1-(sy-OY)/S;Z=Math.max(1,Math.min(8,Z*f));if(Z<=1.001){WX=WX0;WY=WY0}else{S=S0*Z;WX=wx-(sx-CW/2)/S;WY=wy+(sy-CH/2)/S}view();base=drawBase();render()}
 let ROT=0,RCX=0,RCY=0;
 const rot=g=>{if(!ROT)return;g.translate(RCX,RCY);g.rotate(ROT);g.translate(-RCX,-RCY)};
 const rp=(x,y)=>{const X=tx_(x)-RCX,Y=ty_(y)-RCY,c=Math.cos(ROT),s=Math.sin(ROT);return[RCX+X*c-Y*s,RCY+X*s+Y*c]};
@@ -185,7 +209,7 @@ const ringArea=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]
 const PLACES=L_.places.map(([key,name,big])=>{const h=DATA.hoods.find(h=>h.name===key);const rings=h?h.rings:(DATA.other.filter(o=>o.name===key).map(o=>o.ring));if(!rings.length)return null;
   const r=rings.slice().sort((a,b)=>ringArea(b)-ringArea(a))[0];let x=0,y=0;r.forEach(p=>{x+=p[0];y+=p[1]});return{name,big,x:x/r.length,y:y/r.length}}).filter(Boolean);
 function drawPlaces(){const ph=CW<600;cx.save();cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
-  for(const q of PLACES){if(ph&&!q.big)continue;cx.font=(q.big?'700 ':'500 ')+(ph?(q.big?12:11):(q.big?15:13))+'px Heebo,sans-serif';
+  for(const q of PLACES){if(ph&&!q.big&&Z<1.6)continue;cx.font=(q.big?'700 ':'500 ')+(ph?(q.big?12:11):(q.big?15:13))+'px Heebo,sans-serif';
     const X=tx_(q.x),Y=ty_(q.y);cx.strokeStyle='#0c0f14';cx.lineWidth=4;cx.globalAlpha=.85;cx.strokeText(q.name,X,Y);cx.globalAlpha=1;cx.fillStyle=q.big?'#f2f5f7':'#c3ccd5';cx.fillText(q.name,X,Y)}
   // scale bar, 1 km
   const L=1000*S,x0=16,y0=CH-22;cx.strokeStyle='#c3ccd5';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0,y0-5);cx.lineTo(x0,y0);cx.lineTo(x0+L,y0);cx.lineTo(x0+L,y0-5);cx.stroke();
@@ -219,6 +243,7 @@ function resize(){
   if(innerWidth>900){const want=innerHeight;const wr=$('cvwrap');if(Math.abs(wr.offsetHeight-want)>2){wr.style.height=want+'px';CH=want;cv.height=Math.round(CH*DPR)}}
   else $('cvwrap').style.height='';
   ROT=0;S=Math.min(CW/(X1-X0),CH/(Y1-Y0));OX=CW/2-((X1-X0)*S)/2;OY=(CH-(Y1-Y0)*S)/2;RCX=CW/2;RCY=CH/2;
+  S0=S;WX=X0+(CW/2-OX)/S;WY=Y1-(CH/2-OY)/S;WX0=WX;WY0=WY;Z=1;view();
   base=drawBase();tlResize();
 }
 function light(t){const h=t%24;if(h<6.0||h>17.2)return 0;if(h<7.0)return h-6.0;if(h>16.2)return 17.2-h;return 1}
@@ -252,6 +277,7 @@ function render(){
   cx.setTransform(DPR,0,0,DPR,0,0);rot(cx);
   if(Lt<1&&MODE==='calm'){cx.globalAlpha=(1-Lt)*.35;cx.fillStyle='#fff1d0';const q=Math.max(1,S*28);for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-q/2,ty_(a.home[1])-q/2,q,q)}cx.globalAlpha=1}
   if(MODE==='calm')drawCalm();else drawField();
+  drawHood();
   drawPlaces();
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
@@ -288,6 +314,37 @@ document.querySelectorAll('#days .chip').forEach(b=>b.onclick=()=>{day=+b.datase
 document.querySelectorAll('#ages .chip').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;sel=sel===g?-1:g;document.querySelectorAll('#ages .chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.g===sel)));render()});
 const q=new URLSearchParams(location.search);if(q.has('t'))t=+q.get('t');if(q.has('d')){day=+q.get('d');document.querySelectorAll('#days .chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.d===day)))}if(q.has('g')){sel=+q.get('g');document.querySelectorAll('#ages .chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.g===sel)))}if(q.has('still'))setPlay(false);
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlay(false);
+// ---------- time steps, speed, keys ----------
+const step=d=>{setPlay(false);t=Math.round((t+d)*4)/4;if(t<4)t=27.75;if(t>=28)t=4;render()};
+$('back').onclick=()=>step(-.25);$('fwd').onclick=()=>step(.25);
+const spdB=document.querySelectorAll('#spd button');const setSpd=v=>{speed=v;spdB.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===v)))};spdB.forEach(b=>b.onclick=()=>{setSpd(+b.dataset.s);setPlay(true)});setSpd(.35);
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;const r=$('stage').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();step(-.25)}else if(e.key==='ArrowRight'){e.preventDefault();step(.25)}else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
+// ---------- map gestures: buttons, ctrl/pinch wheel, drag when zoomed in, two-finger pinch, tap a neighborhood ----------
+$('zin').onclick=()=>zoomAt(1.6,CW/2,CH/2);$('zout').onclick=()=>zoomAt(1/1.6,CW/2,CH/2);$('zall').onclick=()=>{Z=1;WX=WX0;WY=WY0;view();base=drawBase();render()};
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();zoomAt(1.8,e.clientX-r.left,e.clientY-r.top)});
+const PT=new Map();let moved=0,pinch0=0,pz=null;
+cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(PT.size===2){const[a,b]=[...PT.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);pz=Z}if(Z>1.01||PT.size===2)cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(PT.size===2){PT.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...PT.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const r=cv.getBoundingClientRect();if(pinch0)zoomAt(pz*d/pinch0/Z,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);moved=99;return}
+  moved+=Math.abs(dx)+Math.abs(dy);if(Z>1.01){WX-=dx/S;WY+=dy/S;view();base=drawBase();render()}PT.set(e.pointerId,[e.clientX,e.clientY])});
+const up=e=>{const was=PT.has(e.pointerId);PT.delete(e.pointerId);if(PT.size<2)pinch0=0;if(was&&moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect();pickHood(e.clientX-r.left,e.clientY-r.top)}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+// ---------- neighborhood card ----------
+const HN=/*HN*/;const hname=h=>HN[h.name]||h.name;
+const inRing=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+let selH=null,hcurve=null;
+function pickHood(sx,sy){const wx=X0+(sx-OX)/S,wy=Y1-(sy-OY)/S;const h=DATA.hoods.find(h=>h.rings.some(r=>inRing(wx,wy,r)));selH=h&&h!==selH?h:null;hcurve=null;$('hcard').hidden=!selH;$('tapme').hidden=true;render()}
+function hoodCurve(){if(hcurve&&hcurve.h===selH&&hcurve.d===day)return hcurve.v;const R_=P.filter(a=>a.hood===selH);const v=[];for(let k=0;k<96;k++){const tt=4+k/4;let n=0;for(const a of R_)if(where(a,day,tt))n++;v.push(R_.length?n/R_.length:0)}hcurve={h:selH,d:day,v};return v}
+function drawHood(){if(!selH)return;cx.save();cx.strokeStyle=CY;cx.lineWidth=2;cx.setLineDash([]);selH.rings.forEach(r=>{cx.beginPath();r.forEach((p,i)=>i?cx.lineTo(tx_(p[0]),ty_(p[1])):cx.moveTo(tx_(p[0]),ty_(p[1])));cx.closePath();cx.stroke()});cx.restore();
+  const R_=P.filter(a=>a.hood===selH),n=[0,0,0,0],o=[0,0,0,0];for(const a of R_){const m=VG[a.g];n[m]++;if(where(a,day,t))o[m]++}const all=o.reduce((x,y)=>x+y,0)/Math.max(1,R_.length);
+  const v=hoodCurve(),W=280,H=46,X=i=>i/95*W,Y=f=>H-2-f*(H-6);const k=Math.max(0,Math.min(95,Math.round((t-4)*4)));
+  const html=`<button class="x" aria-label="${L_.c_close}">×</button><h4>${hname(selH)}</h4><div class="s">${Math.round(selH.pop).toLocaleString('en')} ${L_.c_res}</div><div class="big">${pc(all)}</div><div class="s">${L_.c_out}</div>`+
+    AGES.map((a,i)=>`<div class="b"><span>${a}</span><i><b style="width:${n[i]?Math.round(o[i]/n[i]*100):0}%;background:${GC4[i]}"></b></i><span>${n[i]?pc(o[i]/n[i]):'–'}</span></div>`).join('')+
+    `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${CY}" stroke-width="1.5" points="${v.map((f,i)=>X(i).toFixed(1)+','+Y(f).toFixed(1)).join(' ')}"/><line x1="${X(k)}" x2="${X(k)}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".6"/></svg><div class="s">${L_.c_day} · 04:00–04:00</div>`;
+  if(html!==lastCard){lastCard=html;$('hcard').innerHTML=html}}
+let lastCard='';$('hcard').addEventListener('click',e=>{if(e.target.closest('.x')){selH=null;$('hcard').hidden=true;render()}});
 let last=performance.now();
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing&&!drag){t+=dt*speed;if(t>=28)t=4}render();requestAnimationFrame(loop)}
 // ---------- real data chart: parents of small kids vs young without kids (ATUS) ----------

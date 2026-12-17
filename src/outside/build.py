@@ -29,6 +29,8 @@ def render(lang):
     else: s.update(home='/' if lang == 'en' else '/he/', other_href='draft.html' if lang == 'en' else 'draft-en.html')
     page = tpl
     assert page.count('/*STR*/') == 1; page = page.replace('/*STR*/', json.dumps(js, ensure_ascii=False), 1)
+    hn = json.load(open('names_en.json', encoding='utf8')) if lang == 'en' else {}
+    assert page.count('/*HN*/') == 1; page = page.replace('/*HN*/', json.dumps(hn, ensure_ascii=False), 1)
     missing = set(re.findall(r'\{\{(\w+)\}\}', page)) - set(s); assert not missing, missing
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: str(s[m.group(1)]), page)
     if SITE:

@@ -127,7 +127,7 @@
   "o1": "נסעתי במוצאי שבת בלילה בתל אביב. אני בן 40, עם ילדה קטנה, ובשעה הזאת אני כמעט תמיד בבית. הרחובות היו מלאים, ולא זיהיתי את העיר. אותם רחובות, אנשים אחרים. כאילו נחתתי בעולם אחר.",
   "o2": "אז בדקתי. ביום, הורים לילדים קטנים וצעירים בלי ילדים יוצאים מהבית כמעט באותה מידה. אחרי 20:00 הם נפרדים. בליל שישי ב־23:00 צעיר בן 20 עד 34 נמצא בחוץ כמעט פי 5 מהורה לילד עד גיל 5. זו אותה עיר, אבל בכל שעה גרים בה אנשים אחרים.",
   "o3": "בישראל אין נתונים על מי בחוץ בכל שעה. סקר שימושי הזמן האחרון נערך כאן ב־1991. לכן המפה של תל אביב למעלה היא מודל: השכונות, הגילים, בתי הספר והגנים ואזורי הלילה אמיתיים, והיום של כל נקודה נבנה ביד. את המספרים האמיתיים לקחתי מהסקר האמריקאי, שבו אלפי אנשים רושמים כל שנה איפה היו בכל דקה ביום.",
-  "o4": "נגנו את המפה או גררו את השעה. לחצו על גיל כדי לראות מתי הוא בחוץ.",
+  "o4": "נגנו את המפה, גררו את השעה או זוזו ברבע שעה קדימה ואחורה. לחצו על גיל כדי לראות מתי הוא בחוץ, ועל שכונה כדי לראות את המספרים שלה. אפשר להגדיל את המפה ולגרור אותה.",
   "two_h2": "אחרי 20:00 ההורים נעלמים מהרחוב",
   "two_p": "אחוז האנשים שלא בבית, בכל שעה. ביום שתי הקבוצות בחוץ כמעט באותה מידה. בערב הן נפרדות.",
   "two_y": "בני 20 עד 34 בלי ילדים",
@@ -233,7 +233,17 @@
     0
    ]
   ],
-  "km": "1 ק״מ"
+  "km": "1 ק״מ",
+  "zin": "הגדלה",
+  "zout": "הקטנה",
+  "zall": "כל העיר",
+  "back15": "רבע שעה אחורה",
+  "fwd15": "רבע שעה קדימה",
+  "c_res": "תושבים",
+  "c_out": "מחוץ לבית עכשיו · מודל",
+  "c_day": "לאורך היום",
+  "c_close": "סגירה",
+  "tapme": "לחצו על שכונה"
  },
  "en": {
   "title": "A Different City Every Hour",
@@ -363,7 +373,7 @@
   "o1": "I drove through Tel Aviv late on a Saturday night. I am 40, with a little daughter, and at that hour I am almost always at home. The streets were full, and I did not recognize the city. Same streets, different people. As if I had landed in another world.",
   "o2": "So I checked. By day, parents of small kids and young people without kids are out of home at almost the same rate. After 8 PM they split. At 11 PM on a Friday night, someone aged 20 to 34 is almost 5 times as likely to be out as a parent of a child up to 5. It is the same city, but every hour different people live in it.",
   "o3": "Israel has no data on who is out at each hour. Its last time use survey was in 1991. So the Tel Aviv map above is a model: the neighborhoods, ages, schools, kindergartens and night zones are real, and each dot's day was built by hand. The real numbers come from the American survey, where thousands of people record every year where they were each minute of the day.",
-  "o4": "Play the map or drag the time. Tap an age to see when it is out.",
+  "o4": "Play the map, drag the time or step it 15 minutes back and forward. Tap an age to see when it is out, and a neighborhood to see its own numbers. You can zoom in and drag the map.",
   "two_h2": "After 8 PM, the Parents Vanish from the Street",
   "two_p": "Share of people away from home, hour by hour. By day the two groups are out at almost the same rate. In the evening they split.",
   "two_y": "20 to 34, no kids",
@@ -469,6 +479,16 @@
     0
    ]
   ],
-  "km": "1 km"
+  "km": "1 km",
+  "zin": "Zoom in",
+  "zout": "Zoom out",
+  "zall": "Whole city",
+  "back15": "15 minutes back",
+  "fwd15": "15 minutes forward",
+  "c_res": "residents",
+  "c_out": "out of home now · model",
+  "c_day": "through the day",
+  "c_close": "Close",
+  "tapme": "Tap a neighborhood"
  }
 }
