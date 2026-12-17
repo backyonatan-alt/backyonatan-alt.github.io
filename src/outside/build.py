@@ -12,7 +12,8 @@ SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
 tpl = open('page.html', encoding='utf8').read()
 STR = json.load(open('strings.json', encoding='utf8'))
 data = open('data.json', encoding='utf8').read(); json.loads(data)
-for k, v in (('/*DATA*/', data), ('/*ENGINE*/', open('engine.js', encoding='utf8').read())):
+atus = json.load(open('data/atus_hourly_2022_2024.json', encoding='utf8')); atus = {k: {'away': atus[k]['away']} for k in ('young20_34_nokids', 'parents_young_kid')}
+for k, v in (('/*DATA*/', data), ('/*ENGINE*/', open('engine.js', encoding='utf8').read()), ('/*ATUS*/', json.dumps(atus, separators=(',', ':')))):
     assert tpl.count(k) == 1, k; tpl = tpl.replace(k, v, 1)
 U = 'https://yonatanback.com/outside/'
 DESC = {

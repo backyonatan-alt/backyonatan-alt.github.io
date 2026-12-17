@@ -69,6 +69,12 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 }
 section{max-width:760px;margin:0 auto;padding:36px max(4vw,16px) 0}
 section h2{font:700 clamp(22px,3vw,30px)/1.2 Heebo,sans-serif;margin:0 0 12px}
+.open .lead{font-size:20px;line-height:1.6;font-weight:500}
+.open p,.two p{margin:0 0 14px}.hint{color:#6b737d;font-size:15px}
+.chips.light .chip{background:#fff;border-color:#d4d6d2;color:#16181d}
+.chips.light .chip[aria-pressed=true]{background:#16181d;border-color:#16181d;color:#fff}
+.tkey{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#4a525c;margin:4px 0 6px}.tkey i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-inline-end:6px}
+#two svg{display:block;width:100%;height:auto;direction:ltr}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:8px}
 .facts .n{font:500 32px/1 'JetBrains Mono',monospace;direction:ltr;text-align:right}
 [dir=ltr] .facts .n{text-align:left}
@@ -96,6 +102,21 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
  </div>
 </div>
 
+<section class="open">
+<p class="lead">{{o1}}</p>
+<p>{{o2}}</p>
+<p>{{o3}}</p>
+<p class="hint">{{o4}}</p>
+</section>
+<section class="two">
+<h2>{{two_h2}}</h2>
+<p>{{two_p}}</p>
+<div class="chips light" id="twodays"></div>
+<div class="tkey"><span><i style="background:#16181d"></i>{{two_y}}</span><span><i style="background:#e8472b"></i>{{two_par}}</span></div>
+<div id="two"></div>
+<p class="src">{{two_src}}</p>
+<p>{{two_p2}}</p>
+</section>
 <section>
 <h2>{{facts_h2}}</h2>
 <div class="facts">
@@ -108,6 +129,7 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 <ul>
 <li><b>{{real_b}}</b> {{real}}</li>
 <li><b>{{model_b}}</b> {{model}}</li>
+<li>{{note_us}}</li>
 <li>{{land}}</li>
 </ul>
 </section>
@@ -260,6 +282,22 @@ const q=new URLSearchParams(location.search);if(q.has('t'))t=+q.get('t');if(q.ha
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlay(false);
 let last=performance.now();
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing&&!drag){t+=dt*speed;if(t>=28)t=4}render();requestAnimationFrame(loop)}
+// ---------- real data chart: parents of small kids vs young without kids (ATUS) ----------
+const ATUS=/*ATUS*/;let tday=1;
+function two(){const Y=ATUS.young20_34_nokids.away[tday],Pa=ATUS.parents_young_kid.away[tday];
+  const W=720,H=320,m={l:40,r:16,t:30,b:30},x=i=>m.l+(i+.5)/24*(W-m.l-m.r),y=v=>H-m.b-v/70*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Heebo,sans-serif">`;
+  for(const v of [0,20,40,60])s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3df"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#6b737d">${v}%</text>`;
+  for(const i of [0,4,8,12,16,20])s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6b737d">${String((i+4)%24).padStart(2,'0')}:00</text>`;
+  let bi=16,br=0;for(let i=16;i<21;i++){const r=Y[i]/Pa[i];if(r>br){br=r;bi=i}}
+  s+=`<rect x="${x(16)-8}" y="${m.t}" width="${x(20)-x(16)+16}" height="${H-m.t-m.b}" fill="#e8472b0f"/>`;
+  const pl=(a,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;
+  s+=pl(Y,'#16181d',2.4)+pl(Pa,'#e8472b',3);
+  const lab=TF(L_.two_x,{h:String((bi+4)%24).padStart(2,'0')+':00',r:(Math.round(br*10)/10).toString()});
+  s+=`<line x1="${x(bi)}" x2="${x(bi)}" y1="${y(Pa[bi])}" y2="${y(Y[bi])-6}" stroke="#16181d" stroke-dasharray="2 3"/><text x="${x(bi)}" y="${y(Y[bi])-18}" text-anchor="middle" font-size="15" font-weight="700" fill="#16181d" stroke="#fbfbf9" stroke-width="5" paint-order="stroke" direction="${document.dir}">${lab}</text>`;
+  $('two').innerHTML=s+'</svg>'}
+$('twodays').innerHTML=L_.two_days.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===tday}">${d}</button>`).join('');
+document.querySelectorAll('#twodays .chip').forEach(b=>b.onclick=()=>{tday=+b.dataset.d;document.querySelectorAll('#twodays .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));two()});two();
 const ro=new ResizeObserver(()=>{resize();render()});ro.observe($('cvwrap'));ro.observe(tl);
 resize();requestAnimationFrame(loop);
 }
