@@ -21,7 +21,7 @@
   "model_b": "מודל:",
   "model": "היום של כל נקודה. גן ובית ספר מ־8 עד 16, ומגיל 9 עד 14. שעות עבודה, יציאות בלילה, ארוחת שישי ובוקר שבת בים נקבעו ביד לפי הקצב הישראלי המוכר. סקר שימושי הזמן האחרון בישראל הוא מ־1991, אז אין נתונים חדשים לכייל אליהם.",
   "land": "שטחי תעסוקה הם ייעוד קרקע מתוכנן ולא מקומות עבודה בפועל. לכן אזור שדה דב נראה עמוס יותר ממה שהוא היום.",
-  "footer": "טיוטה לבדיקה. לא פורסם.",
+  "footer": "המפה היא מודל. נתונים: עיריית תל אביב-יפו (שנתון 2023, GIS), הלמ״ס 2025, סקר שימושי הזמן האמריקאי ATUS 2022 עד 2024.",
   "days": [
    "יום חול",
    "שישי",
@@ -164,7 +164,7 @@
   "model_b": "Model:",
   "model": "each dot's day. Kindergarten and school run 8 to 16, and from age 9 they end at 14. Work hours, nights out, Friday dinner and Saturday morning at the beach were set by hand to the familiar Israeli rhythm. Israel's last time use survey is from 1991, so there is no recent data to check against.",
   "land": "Job zones are planned land use, not actual workplaces. That is why the Sde Dov area looks busier than it is today.",
-  "footer": "Draft for review. Not published.",
+  "footer": "The map is a model. Data: Tel Aviv-Yafo municipality (2023 yearbook, GIS), Israel CBS 2025, American Time Use Survey 2022 to 2024.",
   "days": [
    "Weekday",
    "Friday",

@@ -8,7 +8,8 @@
 import os, sys, json, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '..'); from i18n import head
-SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
+SITE = len(sys.argv) > 1 and sys.argv[1] in ('site', 'preview')
+PREVIEW = len(sys.argv) > 2 and sys.argv[1] == 'preview'  # build.py preview <dir>: the site pages as a reader sees them, no analytics, for a private review link
 tpl = open('page.html', encoding='utf8').read()
 STR = json.load(open('strings.json', encoding='utf8'))
 data = open('data.json', encoding='utf8').read(); json.loads(data)
@@ -36,8 +37,25 @@ def render(lang):
                     'he_IL' if lang == 'he' else 'en_US', '#0d1013')
         anchor = f'<title>{s["title"]}</title>\n'; assert anchor in page; page = page.replace(anchor, anchor + meta, 1)
         a = f'<span class="proto" style="opacity:.6">{s["draft"]} · </span>'; assert a in page; page = page.replace(a, '')
+        if PREVIEW: page = preview(page, lang)
     return page
-OUT = {'he': '../../outside/index.html', 'en': '../../outside/en/index.html'} if SITE else {'he': 'draft.html', 'en': 'draft-en.html'}
+def preview(page, lang):
+    # strip analytics, inline the More stories block with the real stories list, point links at the live site
+    page = re.sub(r'<!-- Google Analytics -->.*?</script>\n<script>.*?</script>\n', '', page, flags=re.S)
+    st = json.load(open('../../stories.json', encoding='utf8'))
+    for x in st['stories']:
+        for k in ('href', 'img'):
+            x[k] = {l: ('https://yonatanback.com' + v if v.startswith('/') else v) for l, v in x[k].items()}
+    js = re.sub(r'^/\*.*?\*/\s*', '', open('../more/more.js', encoding='utf8').read(), flags=re.S)  # its header comment holds a </script> tag
+    for a, c in (("fetch('/stories.json').then(function(r){return r.json()})", 'Promise.resolve(' + json.dumps(st, ensure_ascii=False) + ')'),
+                 ("var here=location.pathname.split('/').filter(Boolean)[0]||'';", "var here='outside';"),
+                 ("(HE?'/he/':'/')", "(HE?'https://yonatanback.com/he/':'https://yonatanback.com/')")):
+        assert a in js, a; js = js.replace(a, c)
+    assert page.count('<script src="/more.js" defer></script>') == 1 and page.count('</body>') == 1
+    page = page.replace('<script src="/more.js" defer></script>', '').replace('</body>', '<script>' + js + '</script>\n</body>')
+    page = page.replace('href="../../"', 'href="https://yonatanback.com/"').replace('href="../he/"', 'href="https://yonatanback.com/he/"')
+    return page
+OUT = {'he': sys.argv[2] + '/index.html', 'en': sys.argv[2] + '/en/index.html'} if PREVIEW else {'he': '../../outside/index.html', 'en': '../../outside/en/index.html'} if SITE else {'he': 'draft.html', 'en': 'draft-en.html'}
 for lang, path in OUT.items():
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     p = render(lang); open(path, 'w', encoding='utf8').write(p); print('wrote', path, len(p))
