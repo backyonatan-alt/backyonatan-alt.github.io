@@ -179,9 +179,7 @@ let ROT=0,RCX=0,RCY=0;
 const rot=g=>{if(!ROT)return;g.translate(RCX,RCY);g.rotate(ROT);g.translate(-RCX,-RCY)};
 const rp=(x,y)=>{const X=tx_(x)-RCX,Y=ty_(y)-RCY,c=Math.cos(ROT),s=Math.sin(ROT);return[RCX+X*c-Y*s,RCY+X*s+Y*c]};
 // coastline: the west edge of the city's own neighborhood outlines (100 m bands), the coarse coast line only outside the city
-const COAST=(()=>{const V=[];DATA.hoods.forEach(h=>h.rings.forEach(r=>r.forEach(p=>V.push(p))));DATA.other.forEach(o=>o.ring.forEach(p=>V.push(p)));
-  const B=100,out=[];for(let y=Y0-600;y<=Y1+600;y+=B){let m=1e9;for(const p of V)if(Math.abs(p[1]-y)<=B*0.75&&p[0]<m)m=p[0];out.push([m<1e9?m:coastX(y)+40,y])}
-  return out.map((p,i)=>{const w=out.slice(Math.max(0,i-1),i+2).map(q=>q[0]).sort((a,b)=>a-b);return[w[1]!==undefined?w[1]:p[0],p[1]]})})();
+const COAST=DATA.coast; // OpenStreetMap coastline, north to south
 // place names: centre of the neighborhood's biggest ring
 const ringArea=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]+r[i][0])*(r[j][1]-r[i][1]);return Math.abs(a/2)};
 const PLACES=L_.places.map(([key,name,big])=>{const h=DATA.hoods.find(h=>h.name===key);const rings=h?h.rings:(DATA.other.filter(o=>o.name===key).map(o=>o.ring));if(!rings.length)return null;
@@ -199,7 +197,7 @@ function drawBase(){
   const cs=COAST;
   g.fillStyle=MB.sea;g.fillRect(0,0,CW,CH);
   g.save();rot(g);const BIG=6000;
-  g.fillStyle=MB.land;g.beginPath();g.moveTo(tx_(cs[0][0]),BIG);cs.forEach(p=>g.lineTo(tx_(p[0]),ty_(p[1])));g.lineTo(tx_(cs[cs.length-1][0]),-BIG);g.lineTo(BIG,-BIG);g.lineTo(BIG,BIG);g.closePath();g.fill();
+  g.fillStyle=MB.land;g.beginPath();g.moveTo(tx_(cs[0][0]),-BIG);cs.forEach(p=>g.lineTo(tx_(p[0]),ty_(p[1])));g.lineTo(tx_(cs[cs.length-1][0]),BIG);g.lineTo(BIG,BIG);g.lineTo(BIG,-BIG);g.closePath();g.fill();
   const poly=(r)=>{g.beginPath();r.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.closePath()};
   DATA.hoods.forEach(h=>h.rings.forEach(r=>{poly(r);g.fillStyle=MB.hood;g.fill();g.strokeStyle=MB.hl;g.lineWidth=1;g.stroke()}));
   DATA.other.forEach(o=>{poly(o.ring);const pk=/פארק/.test(o.name);g.fillStyle=pk?MB.park:MB.hood;g.fill();g.strokeStyle=pk?MB.pl:MB.hl;g.stroke()});
@@ -211,7 +209,7 @@ function drawBase(){
   // place names, never turned
   g.fillStyle='#7d8995';g.font='500 13px Heebo,sans-serif';g.textAlign='center';
   const L=(s,x,y)=>{const q=rp(x,y);g.fillText(s,q[0],q[1])};
-  {const my=(BB[1]+BB[3])/2;if(!ROT){g.textAlign='right';if(tx_(coastX(my))-14>g.measureText(L_.sea).width+8)g.fillText(L_.sea,tx_(coastX(my))-14,ty_(my));g.textAlign='center'}}
+  {const my=(BB[1]+BB[3])/2;if(!ROT){g.textAlign='right';if(tx_(coastX(my))-40>g.measureText(L_.sea).width+8)g.fillText(L_.sea,tx_(coastX(my))-40,ty_(my));g.textAlign='center'}}
   if(ROT){const ox=58,oy=78,L2=22,dx=Math.sin(-ROT)*0,ux=-Math.sin(ROT)*-1,uy=-Math.cos(ROT);const nx=Math.sin(ROT)*1,ny=-Math.cos(ROT);
     g.strokeStyle='#8a96a3';g.lineWidth=1.2;g.beginPath();g.moveTo(ox-nx*L2,oy-ny*L2);g.lineTo(ox+nx*L2,oy+ny*L2);g.stroke();g.fillStyle='#8a96a3';g.font='11px JetBrains Mono,monospace';g.fillText('N',ox+nx*(L2+10),oy+ny*(L2+10)+4);g.font='500 13px Heebo,sans-serif';g.fillStyle='#7d8995'}
   return c;

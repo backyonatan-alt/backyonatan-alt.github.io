@@ -67,16 +67,11 @@ for l in lines('ta_streets_gis.txt'):
     for path in l.split()[1:]:
         streets.append([pt(p) for p in path.split(';')])
 
-# rough coastline: westmost neighbourhood vertex per 300 m band of latitude
-allv = [p for h in gis.values() for p in h['ring']]
-ymin = min(p[1] for p in allv); ymax = max(p[1] for p in allv)
+# coastline from OpenStreetMap (data/coast_osm_2026-12-18.txt), north to south, metres like everything else
 coast = []
-y = ymin - 600
-while y <= ymax + 600:
-    band = [p for p in allv if abs(p[1] - y) < 260]
-    if band:
-        coast.append([min(p[0] for p in band) - 60, y])
-    y += 300
+for l in lines('coast_osm_2026-12-18.txt'):
+    for q in l.split():
+        x, y = q.split(','); coast.append([round(int(x) / 10 * KX), round(int(y) / 10 * KY)])
 
 out = {'total_pop': total, 'hoods': hoods, 'other': other, 'schools': schools, 'high': high,
        'gans': gans, 'emp': emp, 'night': night, 'streets': streets, 'coast': coast,
