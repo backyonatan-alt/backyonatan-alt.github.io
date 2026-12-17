@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מי בחוץ עכשיו? (טיוטה)</title>
-<meta name="claude:search" content="Draft of an interactive data story in Hebrew: a dark map of Tel Aviv where small dots or a heat field show who is out of home at each hour of a weekday, Friday and Saturday, by age group. Press play or drag the timeline; numbers in a monospace readout. Neighborhood populations and places come from city open data; the daily schedules are a model.">
+<title>{{title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Inter:wght@200;300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +64,8 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 section{max-width:760px;margin:0 auto;padding:36px max(4vw,16px) 0}
 section h2{font:700 clamp(22px,3vw,30px)/1.2 Heebo,sans-serif;margin:0 0 12px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:8px}
-.facts .n{font:500 32px/1 'JetBrains Mono',monospace;direction:ltr;text-align:end}
+.facts .n{font:500 32px/1 'JetBrains Mono',monospace;direction:ltr;text-align:right}
+[dir=ltr] .facts .n{text-align:left}
 .facts p{margin:6px 0 0;font-size:15px;color:#4a525c}
 .src{font-size:13px;color:#6b737d}
 .note li{margin-bottom:8px;font-size:15.5px}
@@ -77,41 +77,40 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 <div class="stage" id="stage">
  <div class="cvwrap" id="cvwrap"><canvas id="map"></canvas></div>
  <div class="panel">
-  <div class="top mono"><a href="/he/">← All stories</a><span style="opacity:.6">טיוטה · English</span></div>
-  <div class="head"><h1>מי בחוץ עכשיו?</h1><p class="sub">תל אביב, שעה אחר שעה. כל נקודה היא כ־250 אנשים שלא בבית.</p></div>
-  <div class="hud mono"><span>תושבים מחוץ לבית</span><b id="pall">0%</b><span id="nall"></span><br><span>באים מחוץ לעיר: <span class="cy" id="nout"></span></span><br>
-   <div class="look" id="look"><button data-m="calm">נקודות</button><button data-m="field">חום</button></div></div>
+  <div class="top mono"><a href="{{home}}">{{back}}</a><span><span class="proto" style="opacity:.6">{{draft}} · </span><a href="{{other_href}}" hreflang="{{other}}">{{other_label}}</a></span></div>
+  <div class="head"><h1>{{h1}}</h1><p class="sub">{{sub}}</p></div>
+  <div class="hud mono"><span>{{hud_out}}</span><b id="pall">0%</b><span id="nall"></span><br><span>{{hud_in}} <span class="cy" id="nout"></span></span><br>
+   <div class="look" id="look"><button data-m="calm">{{look_dots}}</button><button data-m="field">{{look_heat}}</button></div></div>
   <div class="bot">
    <div class="ann"><div class="clk" id="clk">08:00</div><div><h3 id="ah"></h3><p id="ap"></p></div></div>
    <div class="chips" id="days"></div>
    <div class="chips" id="ages"></div>
-   <div class="strip"><button class="play" id="play" aria-label="נגן"></button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
+   <div class="strip"><button class="play" id="play" aria-label="{{play}}"></button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
   </div>
  </div>
 </div>
 
 <section>
-<h2>מה כאן אמיתי</h2>
+<h2>{{facts_h2}}</h2>
 <div class="facts">
- <div><div class="n">279,600</div><p>אנשים שגרים מחוץ לתל אביב עובדים בה. 95,300 תושבים יוצאים לעבוד בחוץ.<br><span class="src">למ״ס, סקר כוח אדם 2025, דרך העירייה</span></p></div>
- <div><div class="n" id="fgan"></div><p>כיתות גן בעיר רשומות עם צהרון. השאר נגמרות בסוף יום הגן.<br><span class="src">שכבת הגנים, GIS עיריית תל אביב, תשפ״ז</span></p></div>
- <div><div class="n" id="fnight"></div><p>אזורים בעיר רשאים להישאר פתוחים עד 5 בבוקר. רוב השאר נסגרים ב־1 או ב־2.<br><span class="src">מדיניות לילה, GIS עיריית תל אביב</span></p></div>
+ <div><div class="n">279,600</div><p>{{f1}}<br><span class="src">{{f1_src}}</span></p></div>
+ <div><div class="n" id="fnight"></div><p>{{f3}}<br><span class="src">{{f3_src}}</span></p></div>
 </div>
 </section>
 <section class="note">
-<h2>איך עובד המודל</h2>
+<h2>{{note_h2}}</h2>
 <ul>
-<li><b>אמיתי:</b> כמה אנשים גרים בכל שכונה ובני כמה הם (שנתון העירייה, סוף 2023), גבולות השכונות, כל בית ספר וגן, שטחים לתעסוקה ולמסחר, אזורי לילה ושעות הסגירה שלהם (GIS העירייה), ונוסעים לעבודה פנימה והחוצה (למ״ס 2025).</li>
-<li><b>מודל:</b> היום של כל נקודה. שעות גן ובית ספר, שעות עבודה, יציאות בלילה, ארוחת שישי ובוקר שבת בים נקבעו ביד לפי הקצב הישראלי המוכר. סקר שימושי הזמן האחרון בישראל הוא מ־1991, אז אין נתונים חדשים לכייל אליהם.</li>
-<li>שטחי תעסוקה הם ייעוד קרקע מתוכנן ולא מקומות עבודה בפועל. לכן אזור שדה דב נראה עמוס יותר ממה שהוא היום.</li>
+<li><b>{{real_b}}</b> {{real}}</li>
+<li><b>{{model_b}}</b> {{model}}</li>
+<li>{{land}}</li>
 </ul>
 </section>
-<footer>טיוטה לבדיקה. לא פורסם.</footer>
+<footer>{{footer}}</footer>
 
 <script>
-const DATA=__DATA__;
+const DATA=/*DATA*/;const L_=/*STR*/;
 {
-__ENGINE__
+/*ENGINE*/
 // ---------- page ----------
 const CY='#46e3ff';
 const PALS={0:['#ffcf3f','#ff8a3d','#ff4d6d','#b18cff','#46e3ff','#62e38f','#e9eef2'],
@@ -124,34 +123,20 @@ const PALS={0:['#ffcf3f','#ff8a3d','#ff4d6d','#b18cff','#46e3ff','#62e38f','#e9e
 const PAL=+(new URLSearchParams(location.search).get('pal')||6);const MB=PAL>=4?{land:'#0c0f14',sea:'#081324',hood:'#11151b',hl:'#1c232c',park:'#0e1d19',pl:'#1b3a30',st:'#232b35',cst:'#ffffff38'}:{land:'#14181c',sea:'#0b2240',hood:'#1a1f25',hl:'#2f3842',park:'#173524',pl:'#2f6b45',st:'#5a4c33',cst:'#46e3ff99'};
 const GC=PALS[PAL]||PALS[6];const GRGB=GC.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
 const gOf=a=>a.g<0?6:a.g;
-const DAYS=['יום חול','שישי','שבת'];
+const DAYS=L_.days;
 const AGES=['0-14','15-24','25-34','35-44','45-64','65+'];
 const pc=v=>Math.round(v*100)+'%';
-const fk=n=>{const k=Math.round(n*PER/1000);return k?k.toLocaleString('en')+',000':'כמעט אף אחד'};
+const fk=n=>{const k=Math.round(n*PER/1000);return k?k.toLocaleString('en')+',000':L_.nobody};
 const ganN=gans.reduce((s,g)=>s+g[2],0),ganZ=gans.reduce((s,g)=>s+g[3],0),late5=night.filter(n=>n.c===5).length,late2=night.filter(n=>n.c>=2).length;
-document.getElementById('fgan').textContent=ganZ+' / '+ganN;document.getElementById('fnight').textContent=late5;
-const ANN=[
- [{t:4.5,h:'השעה הכי ריקה',x:s=>`לפי המודל ${pc(s.all)} מהתושבים בחוץ. בסקר האמריקאי 94% מבני 15 ומעלה ישנים ב־2 בלילה. בישראל אין סקר עדכני כזה.`},
-  {t:7.7,h:'הסבב של הבוקר',x:s=>`גנים נפתחים ב־7:30 ובתי ספר ב־8. במודל ${pc(s.g[0])} מהילדים עד גיל 14 כבר בחוץ.`},
-  {t:8.9,h:'העיר מתמלאת',x:()=>`כ־280 אלף איש שגרים מחוץ לעיר באים לעבוד בה, ו־95 אלף תושבים יוצאים החוצה (למ״ס 2025).`},
-  {t:13.6,h:'הטוויסט הישראלי',x:()=>`בית הספר נגמר ב־13:30 והגן ב־14:00, שעות לפני העבודה. ל־${ganZ} מתוך ${ganN} כיתות הגן בעיר יש צהרון. השאר הולכים הביתה.`},
-  {t:17.6,h:'חוזרים הביתה בחושך',x:()=>`באמצע דצמבר השמש שוקעת בערך ב־16:40. כל הפקק של הערב קורה בלילה.`},
-  {t:20.3,h:'האורות כבים, הקטנים ראשונים',x:()=>`בבתים עם ילדים קטנים האור כבה ראשון. במודל, אצל בני ה־20 הוא כבה אחרון.`},
-  {t:23.7,h:'חצות באמצע השבוע',x:s=>`במודל ${pc(s.all)} מהתושבים בחוץ, ו־${pc(s.m[1]+s.m[2])} מהם מתחת לגיל 35.`}],
- [{t:9.6,h:'סידורים של שישי',x:s=>`הבוקר הכי עמוס בשבוע לבני 45 עד 64 במודל: ${pc(s.g[4])} מהם בחוץ.`},
-  {t:12.4,h:'הסופ״ש מתחיל בצהריים',x:()=>`הלימודים נגמרים מוקדם ורוב המשרדים סגורים. מי שבא מחוץ לעיר כבר כמעט לא כאן.`},
-  {t:19.5,h:'ארוחת שישי',x:()=>`משפחות חוצות את העיר לסבא ולסבתא. במודל הנקודות מתאספות בבתים של בני 65 ומעלה.`},
-  {t:24.8,h:'1 בלילה, ליל שישי',x:s=>`${pc(s.m[1]+s.m[2])} מהתושבים שבחוץ עכשיו הם בני 15 עד 34. רובם באחד מ־${late2} האזורים שמותר להם להישאר פתוחים אחרי 1.`}],
- [{t:6.9,h:'שחר של שבת',x:()=>`הראשונים בחוץ הם ההולכים על החוף, רובם בני 45 ומעלה במודל.`},
-  {t:10.4,h:'ים ופארקים',x:s=>`המשפחות יוצאות ראשונות: ${pc(s.g[0])} מהילדים בחוץ, ורוב בני 25 עד 34 עוד בבית.`},
-  {t:17.4,h:'צאת שבת',x:()=>`באמצע דצמבר השבת יוצאת בתל אביב בערך ב־17:30, והעיר נדלקת מחדש.`},
-  {t:24.6,h:'מוצאי שבת',x:s=>`במודל ${pc(s.all)} מהתושבים בחוץ, ו־${pc(s.m[1]+s.m[2])} מהם בני 15 עד 34.`}]];
+document.getElementById('fnight').textContent=late5;
+const TF=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
+const ANN=L_.ann.map(d=>d.map(e=>({t:e[0],h:e[1],x:st=>TF(e[2],{all:pc(st.all),g0:pc(st.g[0]),g4:pc(st.g[4]),y:pc(st.m[1]+st.m[2]),late2:late2})})));
 
 let day=0,t=7.4,playing=true,speed=.35,sel=-1;
 let MODE=(location.hash||'#calm').slice(1);if(!['calm','field'].includes(MODE))MODE='calm';
 const $=id=>document.getElementById(id);
 $('days').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
-$('ages').innerHTML='<span class="lab">הדגישו גיל</span>'+AGES.map((a,i)=>`<button class="chip mono" dir="ltr" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC[6]}"></i>גרים מחוץ לעיר</button>`;
+$('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip mono" dir="ltr" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC[6]}"></i>${L_.commuters}</button>`;
 document.querySelectorAll('#look button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===MODE));b.onclick=()=>{MODE=b.dataset.m;document.querySelectorAll('#look button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));try{history.replaceState(null,'','#'+MODE)}catch(e){}render()}});
 const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g===sel);
 
@@ -185,7 +170,7 @@ function drawBase(){
   // place names, never turned
   g.fillStyle='#7d8995';g.font='500 13px Heebo,sans-serif';g.textAlign='center';
   const L=(s,x,y)=>{const q=rp(x,y);g.fillText(s,q[0],q[1])};
-  {const my=(BB[1]+BB[3])/2;if(!ROT){g.textAlign='right';g.fillText('הים התיכון',tx_(coastX(my))-14,ty_(my));g.textAlign='center'}}
+  {const my=(BB[1]+BB[3])/2;if(!ROT){g.textAlign='right';if(tx_(coastX(my))-14>g.measureText(L_.sea).width+8)g.fillText(L_.sea,tx_(coastX(my))-14,ty_(my));g.textAlign='center'}}
   if(ROT){const ox=58,oy=78,L2=22,dx=Math.sin(-ROT)*0,ux=-Math.sin(ROT)*-1,uy=-Math.cos(ROT);const nx=Math.sin(ROT)*1,ny=-Math.cos(ROT);
     g.strokeStyle='#8a96a3';g.lineWidth=1.2;g.beginPath();g.moveTo(ox-nx*L2,oy-ny*L2);g.lineTo(ox+nx*L2,oy+ny*L2);g.stroke();g.fillStyle='#8a96a3';g.font='11px JetBrains Mono,monospace';g.fillText('N',ox+nx*(L2+10),oy+ny*(L2+10)+4);g.font='500 13px Heebo,sans-serif';g.fillStyle='#7d8995'}
   return c;
@@ -230,10 +215,10 @@ function render(){
   if(MODE==='calm')drawCalm();else drawField();
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
-  if(sel>=0&&sel<6){$('pall').textContent=pc(st.g[sel]);$('nall').textContent=`מבני ${AGES[sel]} · מודל`}else{$('pall').textContent=pc(st.all);$('nall').textContent=`כ־${fk(st.n)} מתוך ${fk(NRES)} · מודל`}
+  if(sel>=0&&sel<6){$('pall').textContent=pc(st.g[sel]);$('nall').textContent=TF(L_.of_age,{a:AGES[sel]})}else{$('pall').textContent=pc(st.all);$('nall').textContent=TF(L_.approx,{n:fk(st.n),t:fk(NRES)})}
   $('nout').textContent=fk(st.o);
   const A=ANN[day].find(a=>t>=a.t-.1&&t<a.t+1.1);
-  if(A){$('ah').textContent=A.h;$('ap').textContent=A.x(st)}else{$('ah').textContent=DAYS[day]+(t>=24?', אחרי חצות':'');$('ap').textContent=''}
+  if(A){$('ah').textContent=A.h;$('ap').textContent=A.x(st)}else{$('ah').textContent=DAYS[day]+(t>=24?L_.after_mid:'');$('ap').textContent=''}
   drawTL();
 }
 // ---------- timeline ----------

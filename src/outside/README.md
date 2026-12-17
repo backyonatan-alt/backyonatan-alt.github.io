@@ -48,7 +48,8 @@ weekday / Friday / Saturday, day and night light). Not in the repo yet.
 - Still need a source for school and gan clock hours (Ministry/city pages were down or only list weekly hours).
 
 ## Files
-- prep.py -> data.json; proto.html (English draft); build_draft.py -> draft.html (local, not in git).
+- prep.py -> data.json. engine.js is the model. page.html + strings.json (Hebrew and English) -> build.py writes draft.html and draft-en.html (local, not in git); build.py site writes /outside/ and /outside/en/ (only after Yonatan's go).
+- School and kindergarten hours are Yonatan's (17 Dec 2026): 8 to 16, and from age 9 school ends at 14. Daycare (0-2) 7:30 to 16:15. High school 8 to 14.
 - Draft artifact: https://claude.ai/artifact/CeDEJVvxazRRGa7rJ1Urjr
 
 ## Open

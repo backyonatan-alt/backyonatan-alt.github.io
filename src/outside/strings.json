@@ -1,0 +1,240 @@
+{
+ "he": {
+  "title": "מי בחוץ עכשיו?",
+  "h1": "מי בחוץ עכשיו?",
+  "sub": "תל אביב, שעה אחר שעה. כל נקודה היא כ־250 אנשים שלא בבית.",
+  "back": "← All stories",
+  "draft": "טיוטה",
+  "hud_out": "תושבים מחוץ לבית",
+  "hud_in": "באים מחוץ לעיר:",
+  "look_dots": "נקודות",
+  "look_heat": "חום",
+  "play": "נגן",
+  "facts_h2": "מה כאן אמיתי",
+  "f1": "אנשים שגרים מחוץ לתל אביב עובדים בה. 95,300 תושבים יוצאים לעבוד בחוץ.",
+  "f1_src": "למ״ס, סקר כוח אדם 2025, דרך העירייה",
+  "f3": "אזורים בעיר רשאים להישאר פתוחים עד 5 בבוקר. רוב השאר נסגרים ב־1 או ב־2.",
+  "f3_src": "מדיניות לילה, GIS עיריית תל אביב",
+  "note_h2": "איך עובד המודל",
+  "real_b": "אמיתי:",
+  "real": "כמה אנשים גרים בכל שכונה ובני כמה הם (שנתון העירייה, סוף 2023), גבולות השכונות, כל בית ספר וגן, שטחים לתעסוקה ולמסחר, אזורי לילה ושעות הסגירה שלהם (GIS העירייה), ונוסעים לעבודה פנימה והחוצה (למ״ס 2025).",
+  "model_b": "מודל:",
+  "model": "היום של כל נקודה. גן ובית ספר מ־8 עד 16, ומגיל 9 עד 14. שעות עבודה, יציאות בלילה, ארוחת שישי ובוקר שבת בים נקבעו ביד לפי הקצב הישראלי המוכר. סקר שימושי הזמן האחרון בישראל הוא מ־1991, אז אין נתונים חדשים לכייל אליהם.",
+  "land": "שטחי תעסוקה הם ייעוד קרקע מתוכנן ולא מקומות עבודה בפועל. לכן אזור שדה דב נראה עמוס יותר ממה שהוא היום.",
+  "footer": "טיוטה לבדיקה. לא פורסם.",
+  "days": [
+   "יום חול",
+   "שישי",
+   "שבת"
+  ],
+  "nobody": "כמעט אף אחד",
+  "hl": "הדגישו גיל",
+  "commuters": "גרים מחוץ לעיר",
+  "sea": "הים התיכון",
+  "of_age": "מבני {a} · מודל",
+  "approx": "כ־{n} מתוך {t} · מודל",
+  "after_mid": ", אחרי חצות",
+  "ann": [
+   [
+    [
+     4.5,
+     "השעה הכי ריקה",
+     "לפי המודל {all} מהתושבים בחוץ. בסקר האמריקאי 94% מבני 15 ומעלה ישנים ב־2 בלילה. בישראל אין סקר עדכני כזה."
+    ],
+    [
+     7.7,
+     "הסבב של הבוקר",
+     "גנים ובתי ספר נפתחים ב־8. במודל {g0} מהילדים עד גיל 14 כבר בחוץ."
+    ],
+    [
+     8.9,
+     "העיר מתמלאת",
+     "כ־280 אלף איש שגרים מחוץ לעיר באים לעבוד בה, ו־95 אלף תושבים יוצאים החוצה (למ״ס 2025)."
+    ],
+    [
+     14.1,
+     "הטוויסט הישראלי",
+     "מגיל 9 הלימודים נגמרים ב־14:00, שעות לפני סוף יום העבודה. הגן והכיתות הנמוכות נשארים עד 16:00."
+    ],
+    [
+     17.6,
+     "חוזרים הביתה בחושך",
+     "באמצע דצמבר השמש שוקעת בערך ב־16:40. כל הפקק של הערב קורה בלילה."
+    ],
+    [
+     20.3,
+     "האורות כבים, הקטנים ראשונים",
+     "בבתים עם ילדים קטנים האור כבה ראשון. במודל, אצל בני ה־20 הוא כבה אחרון."
+    ],
+    [
+     23.7,
+     "חצות באמצע השבוע",
+     "במודל {all} מהתושבים בחוץ, ו־{y} מהם מתחת לגיל 35."
+    ]
+   ],
+   [
+    [
+     9.6,
+     "סידורים של שישי",
+     "הבוקר הכי עמוס בשבוע לבני 45 עד 64 במודל: {g4} מהם בחוץ."
+    ],
+    [
+     12.4,
+     "הסופ״ש מתחיל בצהריים",
+     "הלימודים נגמרים מוקדם ורוב המשרדים סגורים. מי שבא מחוץ לעיר כבר כמעט לא כאן."
+    ],
+    [
+     19.5,
+     "ארוחת שישי",
+     "משפחות חוצות את העיר לסבא ולסבתא. במודל הנקודות מתאספות בבתים של בני 65 ומעלה."
+    ],
+    [
+     24.8,
+     "1 בלילה, ליל שישי",
+     "{y} מהתושבים שבחוץ עכשיו הם בני 15 עד 34. רובם באחד מ־{late2} האזורים שמותר להם להישאר פתוחים אחרי 1."
+    ]
+   ],
+   [
+    [
+     6.9,
+     "שחר של שבת",
+     "הראשונים בחוץ הם ההולכים על החוף, רובם בני 45 ומעלה במודל."
+    ],
+    [
+     10.4,
+     "ים ופארקים",
+     "המשפחות יוצאות ראשונות: {g0} מהילדים בחוץ, ורוב בני 25 עד 34 עוד בבית."
+    ],
+    [
+     17.4,
+     "צאת שבת",
+     "באמצע דצמבר השבת יוצאת בתל אביב בערך ב־17:30, והעיר נדלקת מחדש."
+    ],
+    [
+     24.6,
+     "מוצאי שבת",
+     "במודל {all} מהתושבים בחוץ, ו־{y} מהם בני 15 עד 34."
+    ]
+   ]
+  ]
+ },
+ "en": {
+  "title": "Who's Out Right Now?",
+  "h1": "Who's Out Right Now?",
+  "sub": "Tel Aviv, hour by hour. Each dot is about 250 people who are not at home.",
+  "back": "← All stories",
+  "draft": "Draft",
+  "hud_out": "Residents out of home",
+  "hud_in": "Coming in from outside:",
+  "look_dots": "Dots",
+  "look_heat": "Heat",
+  "play": "Play",
+  "facts_h2": "What is real here",
+  "f1": "People who live outside Tel Aviv work in it. 95,300 residents go out to work elsewhere.",
+  "f1_src": "CBS Labour Force Survey 2025, via the city",
+  "f3": "Zones in the city may stay open until 5 AM. Most others close at 1 or 2.",
+  "f3_src": "Night policy, Tel Aviv city GIS",
+  "note_h2": "How the model works",
+  "real_b": "Real:",
+  "real": "how many people live in each neighborhood and how old they are (city yearbook, end of 2023), neighborhood outlines, every school and kindergarten, land zoned for jobs and commerce, night zones and their closing times (city GIS), and commuters in and out (CBS 2025).",
+  "model_b": "Model:",
+  "model": "each dot's day. Kindergarten and school run 8 to 16, and from age 9 they end at 14. Work hours, nights out, Friday dinner and Saturday morning at the beach were set by hand to the familiar Israeli rhythm. Israel's last time use survey is from 1991, so there is no recent data to check against.",
+  "land": "Job zones are planned land use, not actual workplaces. That is why the Sde Dov area looks busier than it is today.",
+  "footer": "Draft for review. Not published.",
+  "days": [
+   "Weekday",
+   "Friday",
+   "Saturday"
+  ],
+  "nobody": "almost nobody",
+  "hl": "Highlight an age",
+  "commuters": "Live outside the city",
+  "sea": "Mediterranean Sea",
+  "of_age": "aged {a} · model",
+  "approx": "about {n} of {t} · model",
+  "after_mid": ", after midnight",
+  "ann": [
+   [
+    [
+     4.5,
+     "The emptiest hour",
+     "In the model {all} of residents are out. In the US survey, 94% of people 15 and over are asleep at 2 AM. Israel has no recent survey like it."
+    ],
+    [
+     7.7,
+     "The morning run",
+     "Kindergartens and schools open at 8. In the model {g0} of kids up to 14 are already out."
+    ],
+    [
+     8.9,
+     "The city fills up",
+     "About 280,000 people who live outside the city come in to work, and 95,000 residents go out (CBS 2025)."
+    ],
+    [
+     14.1,
+     "The Israeli twist",
+     "From age 9, school ends at 14:00, hours before the workday does. Kindergarten and the lower grades stay until 16:00."
+    ],
+    [
+     17.6,
+     "Going home in the dark",
+     "In mid December the sun sets at about 16:40. The whole evening rush happens at night."
+    ],
+    [
+     20.3,
+     "Lights out, little ones first",
+     "In homes with small kids the lights go out first. In the model, people in their twenties are last."
+    ],
+    [
+     23.7,
+     "Midnight midweek",
+     "In the model {all} of residents are out, and {y} of them are under 35."
+    ]
+   ],
+   [
+    [
+     9.6,
+     "Friday errands",
+     "The busiest morning of the week for ages 45 to 64 in the model: {g4} of them are out."
+    ],
+    [
+     12.4,
+     "The weekend starts at noon",
+     "School ends early and most offices are closed. Hardly anyone from outside the city is still here."
+    ],
+    [
+     19.5,
+     "Friday dinner",
+     "Families cross the city to their grandparents. In the model the dots gather in the homes of people 65 and over."
+    ],
+    [
+     24.8,
+     "1 AM, Friday night",
+     "{y} of residents out now are 15 to 34. Most are in one of the {late2} zones allowed to stay open past 1."
+    ]
+   ],
+   [
+    [
+     6.9,
+     "Saturday dawn",
+     "The first ones out are the beach walkers, mostly 45 and over in the model."
+    ],
+    [
+     10.4,
+     "Beach and parks",
+     "Families go out first: {g0} of kids are out, and most people 25 to 34 are still home."
+    ],
+    [
+     17.4,
+     "Shabbat ends",
+     "In mid December Shabbat ends in Tel Aviv at about 17:30, and the city lights up again."
+    ],
+    [
+     24.6,
+     "Saturday night",
+     "In the model {all} of residents are out, and {y} of them are 15 to 34."
+    ]
+   ]
+  ]
+ }
+}

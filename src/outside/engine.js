@@ -67,14 +67,14 @@ function build(a,d){
     if(d===2&&r()<.06)add(a.work,N(r,9,.5),N(r,18,.8));
   } else if(g===0){
     const ag=a.age;
-    if(d===0&&a.place){if(ag<3)add(a.place,N(r,7.6,.2),N(r,16.2,.3));else if(ag<6)add(a.place,N(r,7.7,.2),a.late?N(r,16.4,.25):N(r,14.05,.1));else add(a.place,N(r,7.95,.08),a.late?N(r,16,.3):N(r,ag<12?13.4:14.3,.25));
+    if(d===0&&a.place){if(ag<3)add(a.place,N(r,7.6,.2),N(r,16.2,.3));else if(ag<6)add(a.place,N(r,7.8,.15),N(r,16.05,.2));else add(a.place,N(r,7.95,.08),ag<9?N(r,16.05,.2):N(r,14.05,.15));
       if(r()<.35){const s=N(r,17,.5);add(pick(r,parks),s,s+N(r,1.2,.3))}}
     if(d===0)sl=[N(r,ag<6?19.9:20.8,.4),6.7];
     if(d===1){if(ag>=6&&r()<.5)add(a.place,N(r,7.95,.1),N(r,12.2,.2));if(ag>=3&&ag<6&&r()<.4)add(a.place,7.7,N(r,12.4,.2));if(r()<.45)add(pick(r,hosts).home,N(r,19,.3),N(r,21.8,.4));sl=[N(r,21.5,.5),7]}
     if(d===2){if(r()<.45){const s=N(r,9.8,.5);add(r()<.5?beach(r):pick(r,parks),s,s+N(r,2.2,.5))}if(r()<.3){const s=N(r,16,.5);add(pick(r,HH).home,s,s+2)}sl=[N(r,20.8,.5),7.3]}
   } else if(g===1){
     if(a.place){ // 15-17 high school
-      if(d===0){add(a.place,N(r,7.9,.1),N(r,14.4,.4));if(r()<.45){const s=N(r,17.5,.8);add(r()<.5?pick(r,parks):pick(r,HH).home,s,s+N(r,2,.5))}sl=[N(r,23.4,.5),6.8]}
+      if(d===0){add(a.place,N(r,7.95,.08),N(r,14.1,.2));if(r()<.45){const s=N(r,17.5,.8);add(r()<.5?pick(r,parks):pick(r,HH).home,s,s+N(r,2,.5))}sl=[N(r,23.4,.5),6.8]}
       if(d===1){if(r()<.5)add(a.place,7.95,N(r,12.4,.3));if(r()<.45)add(r()<.4?pick(r,hosts).home:pick(r,HH).home,N(r,19.2,.3),N(r,21.5,.4));if(r()<.4)add(nightOut(false),N(r,22.2,.4),N(r,24.8,.6));sl=[25.3,9.5]}
       if(d===2){if(r()<.35){const s=N(r,12,.6);add(beach(r),s,s+2.5)}if(r()<.45)add(r()<.5?nightOut(false):pick(r,HH).home,N(r,20.6,.5),N(r,23.9,.5));sl=[24.4,9.5]}
     } else {
