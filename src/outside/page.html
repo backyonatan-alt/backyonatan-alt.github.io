@@ -218,7 +218,7 @@ function drawBase(){
 }
 function resize(){
   DPR=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();CW=r.width;CH=r.height;if(!CW||!CH)return;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);
-  if(innerWidth>900){const want=Math.round(CW*(Y1-Y0)/(X1-X0)*0.94);const wr=$('cvwrap');if(Math.abs(wr.offsetHeight-want)>2){wr.style.height=want+'px';CH=want;cv.height=Math.round(CH*DPR)}}
+  if(innerWidth>900){const want=innerHeight;const wr=$('cvwrap');if(Math.abs(wr.offsetHeight-want)>2){wr.style.height=want+'px';CH=want;cv.height=Math.round(CH*DPR)}}
   else $('cvwrap').style.height='';
   ROT=0;S=Math.min(CW/(X1-X0),CH/(Y1-Y0));OX=CW/2-((X1-X0)*S)/2;OY=(CH-(Y1-Y0)*S)/2;RCX=CW/2;RCY=CH/2;
   base=drawBase();tlResize();
