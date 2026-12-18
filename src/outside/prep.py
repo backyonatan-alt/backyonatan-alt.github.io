@@ -67,6 +67,21 @@ for l in lines('ta_streets_gis.txt'):
     for path in l.split()[1:]:
         streets.append([pt(p) for p in path.split(';')])
 
+# main streets from OpenStreetMap (primary, secondary, tertiary; same file as the skyline map), kept near the city
+xs=[q[0] for h in hoods for r in h['rings'] for q in r]; ys=[q[1] for h in hoods for r in h['rings'] for q in r]
+bx0,bx1,by0,by1=min(xs)-1500,max(xs)+1500,min(ys)-1500,max(ys)+1500
+roads = {}
+for l in lines('streets_osm_2026-12-10.txt'):
+    cls, body = l.split(' ', 1)
+    for seg in body.split(';'):
+        x = y = 0; pts = []
+        for i, q in enumerate(seg.split(' ')):
+            a, b = map(int, q.split(','))
+            x, y = (a, b) if i == 0 else (x + a, y + b)
+            pts.append([round(x * KX), round(y * KY)])
+        if any(bx0 < q[0] < bx1 and by0 < q[1] < by1 for q in pts):
+            roads.setdefault(cls, []).append(pts)
+
 # coastline from OpenStreetMap (data/coast_osm_2026-12-18.txt), north to south, metres like everything else
 coast = []
 for l in lines('coast_osm_2026-12-18.txt'):
@@ -74,7 +89,7 @@ for l in lines('coast_osm_2026-12-18.txt'):
         x, y = q.split(','); coast.append([round(int(x) / 10 * KX), round(int(y) / 10 * KY)])
 
 out = {'total_pop': total, 'hoods': hoods, 'other': other, 'schools': schools, 'high': high,
-       'gans': gans, 'emp': emp, 'night': night, 'streets': streets, 'coast': coast,
+       'gans': gans, 'emp': emp, 'night': night, 'roads': roads, 'coast': coast,
        'facts': {'jobs_in_city': 466200, 'in_commuters': 279600, 'residents_working_in_city': 186700,
                  'out_commuters': 95300, 'year': 2025,
                  'source': 'Tel Aviv-Yafo in figures, July 2026 (CBS Labour Force Survey)'}}
