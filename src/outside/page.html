@@ -284,7 +284,7 @@ function render(){
   if(Lt<1&&MODE==='calm'){cx.globalAlpha=(1-Lt)*.35;cx.fillStyle='#fff1d0';const q=Math.max(1,S0*28*Math.pow(Z,.4));for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-q/2,ty_(a.home[1])-q/2,q,q)}cx.globalAlpha=1}
   drawCalm();
   drawHood();
-  drawPlaces();if(SEL===3&&selH){cx.save();const[a,b,,d]=hoodBox();const t_=hname(selH).split(/ - |, /)[0];cx.font='800 15px Heebo,sans-serif';const tw=cx.measureText(t_).width+18,X=tx_((a+b)/2),Y=Math.max(16,ty_(d)-18);
+  drawPlaces();if((SEL===3||SEL===5)&&selH){cx.save();const[a,b,,d]=hoodBox();const t_=hname(selH).split(/ - |, /)[0];cx.font='800 15px Heebo,sans-serif';const tw=cx.measureText(t_).width+18,X=tx_((a+b)/2),Y=Math.max(16,ty_(d)-18);
     cx.fillStyle=CY;cx.fillRect(X-tw/2,Y-12,tw,24);cx.beginPath();cx.moveTo(X-6,Y+12);cx.lineTo(X+6,Y+12);cx.lineTo(X,Y+18);cx.fill();cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#0b0e12';cx.fillText(t_,X,Y+1);cx.restore()}
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
@@ -342,16 +342,16 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 const HN=/*HN*/;const hname=h=>HN[h.name]||h.name;
 const inRing=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 let selH=null,hcurve=null;
-function pickHood(sx,sy){const wx=X0+(sx-OX)/S,wy=Y1-(sy-OY)/S;const h=DATA.hoods.find(h=>h.rings.some(r=>inRing(wx,wy,r)));selH=h&&h!==selH?h:null;hcurve=null;$('hcard').hidden=!selH;$('tapme').hidden=true;if(SEL===4)flyTo(selH);render()}
-document.querySelectorAll('#selpick button').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.s===SEL));b.onclick=e=>{e.stopPropagation();SEL=+b.dataset.s;document.querySelectorAll('#selpick button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(SEL===4&&selH)flyTo(selH);else if(Z>1&&SEL!==4){Z=1;WX=WX0;WY=WY0;view();base=drawBase()}render()}});
+function pickHood(sx,sy){const wx=X0+(sx-OX)/S,wy=Y1-(sy-OY)/S;const h=DATA.hoods.find(h=>h.rings.some(r=>inRing(wx,wy,r)));selH=h&&h!==selH?h:null;hcurve=null;$('hcard').hidden=!selH;$('tapme').hidden=true;if(SEL===4||SEL===5)flyTo(selH);render()}
+document.querySelectorAll('#selpick button').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.s===SEL));b.onclick=e=>{e.stopPropagation();SEL=+b.dataset.s;document.querySelectorAll('#selpick button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if((SEL===4||SEL===5)&&selH)flyTo(selH);else if(Z>1&&SEL<4){Z=1;WX=WX0;WY=WY0;view();base=drawBase()}render()}});
 function flyTo(h){let tz=1,tx=WX0,ty=WY0;if(h){const[a,b,c,d]=hoodBox();tz=Math.max(1,Math.min(6,Math.min(CW/((b-a)*S0*1.6),CH/((d-c)*S0*1.6))));tx=(a+b)/2;ty=(c+d)/2}
   const z0=Z,x0=WX,y0=WY,T0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-T0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;Z=z0+(tz-z0)*e;WX=x0+(tx-x0)*e;WY=y0+(ty-y0)*e;view();base=drawBase();render();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function hoodCurve(){if(hcurve&&hcurve.h===selH&&hcurve.d===day)return hcurve.v;const R_=P.filter(a=>a.hood===selH);const v=[];for(let k=0;k<96;k++){const tt=4+k/4;let n=0;for(const a of R_)if(where(a,day,tt))n++;v.push(R_.length?n/R_.length:0)}hcurve={h:selH,d:day,v};return v}
 function hoodPath(){cx.beginPath();selH.rings.forEach(r=>{r.forEach((p,i)=>i?cx.lineTo(tx_(p[0]),ty_(p[1])):cx.moveTo(tx_(p[0]),ty_(p[1])));cx.closePath()})}
 function hoodBox(){let a=1e9,b=-1e9,c=1e9,d=-1e9;selH.rings.forEach(r=>r.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}));return[a,b,c,d]}
 function drawHood(){if(!selH)return;cx.save();cx.setLineDash([]);cx.lineJoin='round';
-  if(SEL===2||SEL===4){cx.beginPath();cx.rect(-50,-50,CW+100,CH+100);selH.rings.forEach(r=>{r.forEach((p,i)=>i?cx.lineTo(tx_(p[0]),ty_(p[1])):cx.moveTo(tx_(p[0]),ty_(p[1])));cx.closePath()});cx.fillStyle=SEL===4?'#05070acc':'#05070ab3';cx.fill('evenodd');
-    hoodPath();cx.strokeStyle='#ffffff';cx.lineWidth=1.5;cx.stroke()}
+  if(SEL===2||SEL===4||SEL===5){cx.beginPath();cx.rect(-50,-50,CW+100,CH+100);selH.rings.forEach(r=>{r.forEach((p,i)=>i?cx.lineTo(tx_(p[0]),ty_(p[1])):cx.moveTo(tx_(p[0]),ty_(p[1])));cx.closePath()});cx.fillStyle=SEL===4?'#05070acc':'#05070ab3';cx.fill('evenodd');
+    hoodPath();if(SEL===5){cx.fillStyle='#46e3ff14';cx.fill();cx.strokeStyle=CY;cx.lineWidth=2.5}else{cx.strokeStyle='#ffffff';cx.lineWidth=1.5}cx.stroke()}
   else if(SEL===3){hoodPath();cx.fillStyle='#46e3ff1f';cx.fill();cx.strokeStyle=CY;cx.lineWidth=3;cx.stroke();
     }
   else{hoodPath();cx.strokeStyle=CY;cx.lineWidth=2;cx.stroke()}
