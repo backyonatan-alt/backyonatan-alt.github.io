@@ -185,7 +185,7 @@ const TF=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 const ANN=L_.ann.map(d=>d.map(e=>({t:e[0],h:e[1],x:st=>TF(e[2],{all:pc(st.all),g0:pc(st.g[0]),g4:pc(st.g[4]),y:pc(st.m[1]+st.m[2]),late2:late2})})));
 
 let day=0,t=7.4,playing=true,speed=.35,sel=-1;
-const MODE='calm';let SEL=+(new URLSearchParams(location.search).get('sel')||1);
+const MODE='calm';let SEL=+(new URLSearchParams(location.search).get('sel')||1);const SC='#'+(new URLSearchParams(location.search).get('selc')||'46e3ff');
 const $=id=>document.getElementById(id);
 $('days').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
 $('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<div class="r"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></div>`).join('')+`<div class="r"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></div><div class="r"><i style="background:#fff1d0;opacity:.6;border-radius:1px;width:9px;height:9px;margin:auto"></i><span>${L_.homelit}</span><b></b></div>`;
@@ -285,7 +285,7 @@ function render(){
   drawCalm();
   drawHood();
   drawPlaces();if((SEL===3||SEL===5)&&selH){cx.save();const[a,b,,d]=hoodBox();const t_=hname(selH).split(/ - |, /)[0];cx.font='800 15px Heebo,sans-serif';const tw=cx.measureText(t_).width+18,X=tx_((a+b)/2),Y=Math.max(16,ty_(d)-18);
-    cx.fillStyle=CY;cx.fillRect(X-tw/2,Y-12,tw,24);cx.beginPath();cx.moveTo(X-6,Y+12);cx.lineTo(X+6,Y+12);cx.lineTo(X,Y+18);cx.fill();cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#0b0e12';cx.fillText(t_,X,Y+1);cx.restore()}
+    cx.fillStyle=SC;cx.fillRect(X-tw/2,Y-12,tw,24);cx.beginPath();cx.moveTo(X-6,Y+12);cx.lineTo(X+6,Y+12);cx.lineTo(X,Y+18);cx.fill();cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#0b0e12';cx.fillText(t_,X,Y+1);cx.restore()}
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
   for(let m=0;m<4;m++){let u=0,v=0;VG.forEach((x,i)=>{if(x===m){u+=st.c[i];v+=tot[i]}});$('lg'+m).textContent=pc(v?u/v:0)}
@@ -352,7 +352,7 @@ function hoodBox(){let a=1e9,b=-1e9,c=1e9,d=-1e9;selH.rings.forEach(r=>r.forEach
 function drawHood(){if(!selH)return;cx.save();cx.setLineDash([]);cx.lineJoin='round';
   if(SEL===2||SEL===4||SEL===5){cx.beginPath();cx.rect(-50,-50,CW+100,CH+100);selH.rings.forEach(r=>{r.forEach((p,i)=>i?cx.lineTo(tx_(p[0]),ty_(p[1])):cx.moveTo(tx_(p[0]),ty_(p[1])));cx.closePath()});cx.fillStyle=SEL===4?'#05070acc':'#05070ab3';cx.fill('evenodd');
     hoodPath();if(SEL===5){cx.fillStyle='#46e3ff14';cx.fill();cx.strokeStyle=CY;cx.lineWidth=2.5}else{cx.strokeStyle='#ffffff';cx.lineWidth=1.5}cx.stroke()}
-  else if(SEL===3){hoodPath();cx.fillStyle='#46e3ff1f';cx.fill();cx.strokeStyle=CY;cx.lineWidth=3;cx.stroke();
+  else if(SEL===3){hoodPath();cx.fillStyle=SC+'24';cx.fill();cx.strokeStyle=SC;cx.lineWidth=3;cx.stroke();
     }
   else{hoodPath();cx.strokeStyle=CY;cx.lineWidth=2;cx.stroke()}
   cx.restore();
