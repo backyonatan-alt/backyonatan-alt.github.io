@@ -111,7 +111,7 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
   <div class="top mono"><a href="{{home}}">{{back}}</a><span><span class="proto" style="opacity:.6">{{draft}} · </span><a href="{{other_href}}" hreflang="{{other}}">{{other_label}}</a></span></div>
   <div class="head"><h1>{{h1}}</h1><p class="sub">{{sub}}</p></div>
   <div class="hud mono"><span>{{hud_out}}</span><b id="pall">0%</b><span id="nall"></span><br><span>{{hud_in}} <span class="cy" id="nout"></span></span><br>
-   <div class="look" id="look"><button data-m="calm">{{look_dots}}</button><button data-m="field">{{look_heat}}</button></div></div>
+   </div>
   <div class="bot">
    <div class="ann"><div class="clk" id="clk">08:00</div><div><h3 id="ah"></h3><p id="ap"></p></div></div>
    <div class="chips" id="days"></div>
@@ -184,12 +184,12 @@ const TF=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 const ANN=L_.ann.map(d=>d.map(e=>({t:e[0],h:e[1],x:st=>TF(e[2],{all:pc(st.all),g0:pc(st.g[0]),g4:pc(st.g[4]),y:pc(st.m[1]+st.m[2]),late2:late2})})));
 
 let day=0,t=7.4,playing=true,speed=.35,sel=-1;
-let MODE=(location.hash||'#calm').slice(1);if(!['calm','field'].includes(MODE))MODE='calm';
+const MODE='calm';
 const $=id=>document.getElementById(id);
 $('days').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
 $('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<div class="r"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></div>`).join('')+`<div class="r"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></div><div class="r"><i style="background:#fff1d0;opacity:.6;border-radius:1px;width:9px;height:9px;margin:auto"></i><span>${L_.homelit}</span><b></b></div>`;
 $('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC4[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC4[4]}"></i>${L_.commuters}</button>`;
-document.querySelectorAll('#look button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===MODE));b.onclick=()=>{MODE=b.dataset.m;document.querySelectorAll('#look button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));try{history.replaceState(null,'','#'+MODE)}catch(e){}render()}});
+
 const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g>=0&&VG[a.g]===sel);
 
 // ---------- map ----------
@@ -281,7 +281,7 @@ function render(){
   if(Lt>0){cx.globalAlpha=Lt*.09;cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}
   cx.setTransform(DPR,0,0,DPR,0,0);rot(cx);
   if(Lt<1&&MODE==='calm'){cx.globalAlpha=(1-Lt)*.35;cx.fillStyle='#fff1d0';const q=Math.max(1,S0*28*Math.pow(Z,.4));for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-q/2,ty_(a.home[1])-q/2,q,q)}cx.globalAlpha=1}
-  if(MODE==='calm')drawCalm();else drawField();
+  drawCalm();
   drawHood();
   drawPlaces();
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
