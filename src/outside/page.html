@@ -230,7 +230,7 @@ function drawBase(){
   DATA.other.forEach(o=>{poly(o.ring);const pk=/פארק/.test(o.name);g.fillStyle=pk?MB.park:MB.hood;g.fill();g.strokeStyle=pk?MB.pl:MB.hl;g.stroke()});
   // main streets, OpenStreetMap: tertiary thin, secondary and primary wider and lighter
   g.lineCap='round';g.lineJoin='round';const zw=Math.pow(Z,.5);
-  [['t',.6,'#2a3440'],['s',.95,'#364353'],['p',1.25,'#425063']].forEach(([c,w,col])=>{g.strokeStyle=col;g.lineWidth=Math.max(.7,S0*22*w*zw);
+  [['r',.35,'#26303b'],['t',.6,'#2a3440'],['s',.95,'#364353'],['p',1.25,'#425063']].forEach(([c,w,col])=>{g.strokeStyle=col;g.lineWidth=Math.max(.7,S0*22*w*zw);
     g.beginPath();(DATA.roads[c]||[]).forEach(s=>s.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1]))));g.stroke()});
   // coastline
   g.strokeStyle=MB.cst;g.lineWidth=1.5;g.beginPath();cs.forEach((p,i)=>i?g.lineTo(tx_(p[0]),ty_(p[1])):g.moveTo(tx_(p[0]),ty_(p[1])));g.stroke();

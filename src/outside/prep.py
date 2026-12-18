@@ -82,6 +82,16 @@ for l in lines('streets_osm_2026-12-10.txt'):
         if any(bx0 < q[0] < bx1 and by0 < q[1] < by1 for q in pts):
             roads.setdefault(cls, []).append(pts)
 
+# small streets of the city center, OpenStreetMap (units 1e-5 deg)
+for l in lines('minor_streets_osm_2026-12-18.txt'):
+    for seg in l.split(';'):
+        x = y = 0; pts = []
+        for i, q in enumerate(seg.split(' ')):
+            a, b = map(int, q.split(','))
+            x, y = (a, b) if i == 0 else (x + a, y + b)
+            pts.append([round(x * KX / 10), round(y * KY / 10)])
+        roads.setdefault('r', []).append(pts)
+
 # coastline from OpenStreetMap (data/coast_osm_2026-12-18.txt), north to south, metres like everything else
 coast = []
 for l in lines('coast_osm_2026-12-18.txt'):
