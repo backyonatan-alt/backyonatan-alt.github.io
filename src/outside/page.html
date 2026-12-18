@@ -187,7 +187,7 @@ let day=0,t=7.4,playing=true,speed=.35,sel=-1;
 let MODE=(location.hash||'#calm').slice(1);if(!['calm','field'].includes(MODE))MODE='calm';
 const $=id=>document.getElementById(id);
 $('days').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
-$('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<div class="r"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></div>`).join('')+`<div class="r"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></div>`;
+$('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<div class="r"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></div>`).join('')+`<div class="r"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></div><div class="r"><i style="background:#fff1d0;opacity:.6;border-radius:1px;width:9px;height:9px;margin:auto"></i><span>${L_.homelit}</span><b></b></div>`;
 $('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC4[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC4[4]}"></i>${L_.commuters}</button>`;
 document.querySelectorAll('#look button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===MODE));b.onclick=()=>{MODE=b.dataset.m;document.querySelectorAll('#look button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));try{history.replaceState(null,'','#'+MODE)}catch(e){}render()}});
 const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g>=0&&VG[a.g]===sel);
@@ -280,7 +280,7 @@ function render(){
   // daylight lifts the land a little; night keeps it dark
   if(Lt>0){cx.globalAlpha=Lt*.09;cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}
   cx.setTransform(DPR,0,0,DPR,0,0);rot(cx);
-  if(Lt<1&&MODE==='calm'){cx.globalAlpha=(1-Lt)*.35;cx.fillStyle='#fff1d0';const q=Math.max(1,S*28);for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-q/2,ty_(a.home[1])-q/2,q,q)}cx.globalAlpha=1}
+  if(Lt<1&&MODE==='calm'){cx.globalAlpha=(1-Lt)*.35;cx.fillStyle='#fff1d0';const q=Math.max(1,S0*28*Math.pow(Z,.4));for(let i=0;i<NRES;i++){const a=P[i];if(awake(a,day,t)&&!where(a,day,t))cx.fillRect(tx_(a.home[0])-q/2,ty_(a.home[1])-q/2,q,q)}cx.globalAlpha=1}
   if(MODE==='calm')drawCalm();else drawField();
   drawHood();
   drawPlaces();

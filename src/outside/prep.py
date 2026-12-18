@@ -82,7 +82,19 @@ for l in lines('streets_osm_2026-12-10.txt'):
         if any(bx0 < q[0] < bx1 and by0 < q[1] < by1 for q in pts):
             roads.setdefault(cls, []).append(pts)
 
-# small streets of the city center, OpenStreetMap (units 1e-5 deg)
+# small streets, OpenStreetMap (units 1e-5 deg), kept only where they touch a city neighborhood or open area
+CITY = [r for h in hoods for r in h['rings']] + [o['ring'] for o in other]
+CB = [(min(p[0] for p in r), max(p[0] for p in r), min(p[1] for p in r), max(p[1] for p in r)) for r in CITY]
+def in_ring(x, y, r):
+    c = False; j = len(r) - 1
+    for i in range(len(r)):
+        xi, yi = r[i]; xj, yj = r[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi: c = not c
+        j = i
+    return c
+def in_city(q):
+    return any(b[0] <= q[0] <= b[1] and b[2] <= q[1] <= b[3] and in_ring(q[0], q[1], r) for r, b in zip(CITY, CB))
+
 for l in lines('minor_streets_osm_2026-12-18.txt'):
     for seg in l.split(';'):
         x = y = 0; pts = []
@@ -90,7 +102,8 @@ for l in lines('minor_streets_osm_2026-12-18.txt'):
             a, b = map(int, q.split(','))
             x, y = (a, b) if i == 0 else (x + a, y + b)
             pts.append([round(x * KX / 10), round(y * KY / 10)])
-        roads.setdefault('r', []).append(pts)
+        if any(in_city(q) for q in pts):
+            roads.setdefault('r', []).append(pts)
 
 # coastline from OpenStreetMap (data/coast_osm_2026-12-18.txt), north to south, metres like everything else
 coast = []
