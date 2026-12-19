@@ -74,15 +74,16 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 @media(max-width:900px){
  .stage{display:flex;flex-direction:column}.panel{display:contents}
  .top{order:0;padding:14px 16px 0}.head{order:1;padding:14px 16px 8px}.cvwrap{order:2;height:138vw;max-height:88svh}
- .hud{order:3;padding:8px 16px 0}.bot{order:4;padding:8px 16px 18px}
+ .hud{order:3;padding:8px 16px 0}.bot{order:4;padding:8px 16px 8px}.tlrow{order:5;padding:0 16px 18px}
  .hud b{font-size:30px}
  .ann{height:auto;min-height:0;gap:6px;flex-direction:column;align-items:flex-start}
 }
 /* wide: north-up map fills its whole column and runs taller than the screen; the panel stays put */
 @media(min-width:901px){
  .stage{display:grid;grid-template-columns:clamp(380px,32vw,500px) 1fr;align-items:start}
- .panel{grid-column:1;grid-row:1;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;gap:14px;padding:16px clamp(18px,2.2vw,32px);box-sizing:border-box;border-inline-end:1px solid var(--line);background:var(--bg);z-index:2}
- .cvwrap{grid-column:2;grid-row:1;min-height:100svh}
+ .panel{grid-column:1;grid-row:1;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:16px clamp(18px,2.2vw,32px);box-sizing:border-box;border-inline-end:1px solid var(--line);background:var(--bg);z-index:2}
+ .cvwrap{grid-column:2;grid-row:1;height:calc(100svh - 92px)}
+ .tlrow{grid-column:1/-1;grid-row:2;padding:10px clamp(18px,2.2vw,32px) 14px;border-top:1px solid var(--line);background:var(--bg)}
  .bot{margin-top:auto}
  h1{font-size:clamp(34px,3.6vw,54px)}
  .ann{height:auto;min-height:136px;flex-direction:column;gap:6px}.clk{font-size:clamp(48px,4.6vw,72px)}
@@ -118,9 +119,9 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
    <div class="chips" id="days"></div>
    <div class="chips" id="ages"></div>
    <div class="spd mono" id="spd"><button data-s="0.35">x1</button><button data-s="0.7">x2</button><button data-s="1.4">x4</button></div>
-   <div class="strip"><button class="stp" id="back" aria-label="{{back15}}" title="{{back15}}">‹</button><button class="play" id="play" aria-label="{{play}}"></button><button class="stp" id="fwd" aria-label="{{fwd15}}" title="{{fwd15}}">›</button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div>
   </div>
  </div>
+ <div class="tlrow" id="tlrow"><div class="strip"><button class="stp" id="back" aria-label="{{back15}}" title="{{back15}}">‹</button><button class="play" id="play" aria-label="{{play}}"></button><button class="stp" id="fwd" aria-label="{{fwd15}}" title="{{fwd15}}">›</button><div class="tl" id="tl"><canvas id="tlc"></canvas></div></div></div>
 </div>
 
 <section class="open">
@@ -135,26 +136,23 @@ footer{max-width:760px;margin:0 auto;color:#6b737d;font-size:13px;padding:30px m
 <div class="chips light" id="twodays"></div>
 <div class="tkey"><span><i style="background:#16181d"></i>{{two_y}}</span><span><i style="background:#e8472b"></i>{{two_par}}</span></div>
 <div id="two"></div>
-<p class="src">{{two_src}}</p>
 <p>{{two_p2}}</p>
 </section>
 <section>
 <h2>{{facts_h2}}</h2>
 <div class="facts">
- <div><div class="n">279,600</div><p>{{f1}}<br><span class="src">{{f1_src}}</span></p></div>
- <div><div class="n" id="fnight"></div><p>{{f3}}<br><span class="src">{{f3_src}}</span></p></div>
+ <div><div class="n">279,600</div><p>{{f1}}</p></div>
+ <div><div class="n" id="fnight"></div><p>{{f3}}</p></div>
 </div>
 </section>
 <section class="note">
 <h2>{{note_h2}}</h2>
 <ul>
-<li><b>{{real_b}}</b> {{real}}</li>
-<li><b>{{model_b}}</b> {{model}}</li>
+<li>{{model}}</li>
 <li>{{note_us}}</li>
 <li>{{land}}</li>
 </ul>
 </section>
-<footer>{{footer}}</footer>
 
 <script>
 const DATA=/*DATA*/;const L_=/*STR*/;
@@ -246,7 +244,7 @@ function drawBase(){
 }
 function resize(){
   DPR=Math.min(2,window.devicePixelRatio||1);const r=cv.getBoundingClientRect();CW=r.width;CH=r.height;if(!CW||!CH)return;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);
-  if(innerWidth>900){const want=innerHeight;const wr=$('cvwrap');if(Math.abs(wr.offsetHeight-want)>2){wr.style.height=want+'px';CH=want;cv.height=Math.round(CH*DPR)}}
+  if(innerWidth>900){const want=innerHeight-$('tlrow').offsetHeight;const wr=$('cvwrap');if(Math.abs(wr.offsetHeight-want)>2){wr.style.height=want+'px';CH=want;cv.height=Math.round(CH*DPR)}}
   else $('cvwrap').style.height='';
   ROT=0;S=Math.min(CW/(X1-X0),CH/(Y1-Y0));OX=CW/2-((X1-X0)*S)/2;OY=(CH-(Y1-Y0)*S)/2;RCX=CW/2;RCY=CH/2;
   S0=S;WX=X0+(CW/2-OX)/S;WY=Y1-(CH/2-OY)/S;WX0=WX;WY0=WY;Z=1;view();
@@ -292,7 +290,7 @@ function render(){
   if(sel>=0&&sel<6){let u=0,v=0;VG.forEach((m,i)=>{if(m===sel){u+=st.c[i];v+=tot[i]}});$('pall').textContent=pc(v?u/v:0);$('nall').textContent=TF(L_.of_age,{a:AGES[sel]})}else{$('pall').textContent=pc(st.all);$('nall').textContent=TF(L_.approx,{n:fk(st.n),t:fk(NRES)})}
   $('nout').textContent=fk(st.o);
   const A=ANN[day].find(a=>t>=a.t-.1&&t<a.t+1.1);
-  if(A){$('ah').textContent=A.h;$('ap').textContent=A.x(st)}else{$('ah').textContent=DAYS[day]+(t>=24?L_.after_mid:'');$('ap').textContent=''}
+  if(A){$('ah').textContent=A.h;$('ap').textContent=A.x(st)}else{$('ah').textContent='';$('ap').textContent=''}
   drawTL();
 }
 // ---------- timeline ----------
