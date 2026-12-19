@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const BASE = process.argv[2], OUT = process.argv[3], R45 = process.argv[4] === '45';
-const W = 1080, H = R45 ? 1350 : 1920, FPS = 30, DUR = 27;
+const W = 1080, H = R45 ? 1350 : 1920, FPS = 30, DUR = 29.8;
 const F = '/home/claude/fonts/node_modules/@fontsource/heebo/files/';
 const b64 = f => fs.readFileSync(F + f).toString('base64');
 const THUMBS = fs.readdirSync(process.env.THUMBDIR).filter(f => f.endsWith('.jpg') && +f.slice(0, 4) < 7000).sort(); // first shoot only: 146 photos
@@ -48,19 +48,21 @@ const html = `<style>${css}</style>
 <div class=sc id=A><div class=img id=Ai style="background-image:${im('pile.jpg')}"></div>
  <div class=pill><span>ערימת הלגו הזו<br>שווה 970 שקל</span></div></div>
 <div class=sc id=B><div class=img style="background-image:${im('pile.jpg')};filter:blur(18px) brightness(.45)"></div>
- <div class=pill><span>146 תמונות</span></div>
+ <div class=pill><span>צילמתי 146 תמונות</span></div>
  <div class=grid id=G style="left:${gx}px;top:${gy}px;width:${cols * cell}px">${THUMBS.map(t => `<div style="width:${cell}px;height:${cell}px;background-image:${im('t/' + t)}"></div>`).join('')}</div>
- <div class=sub style="top:${bot + 30}px"><span>דמות אחת בכל תמונה</span></div></div>
+ <div class=sub style="top:${bot + 30}px"><span>דמות אחת בכל תמונה,<br>ונתתי ל-Claude לעבור עליהן</span></div></div>
 <div class=sc id=C0><div class=img style="background-image:${im('pile.jpg')};filter:blur(18px) brightness(.45)"></div>
- <div class=pill><span>73 מתוך 127 דמויות<br>לבשו חלקים של מישהו אחר</span></div></div>
-${swap('C1', 6766, 6751, 'sw4', 'ג׳ק ספארו קיבל<br>את השיער שלו בחזרה')}${swap('C2', 6737, 6794, 'sw5', 'הראש של מפלצת האבן<br>ישב על גוף אחר')}
+ <div class=pill><span>התברר שרוב הדמויות<br>לבשו חלקים של מישהו אחר</span></div>
+ <div class=sub style="top:${R45 ? 1150 : 1500}px"><span>73 מתוך 127 דמויות</span></div></div>
+${swap('C1', 6766, 6751, 'sw4', 'ג׳ק ספארו קיבל<br>את השיער שלו בחזרה')}${swap('C2', 6737, 6794, 'sw5', 'Claude מצא את החלקים<br>החסרים באותו ארגז')}
 <div class=sc id=D><div class=img id=Di style="background-image:${im('l/6702.jpg')}"></div>
- <div class=pill><span>רוזן דוקו, קירח</span></div>
+ <div class=pill id=Dq><span>והדמות הכי יקרה?</span></div><div class=pill id=Dn style="opacity:0"><span>רוזן דוקו, קירח</span></div>
  <div class=price style="top:${R45 ? 1000 : 1420}px"><span>$25-45</span></div>
  <div class=sub style="top:${R45 ? 1210 : 1640}px"><span>דמות רגילה: דולר עד שניים וחצי</span></div></div>
 <div class="sc end" id=E> <div class=h>ערימת הלגו הזו<br>שווה 970 שקל</div><div class=c>Claude עזר לי לגלות</div><div class=u>yonatanback.com</div></div>`;
 // scene timing [id, start, end]
-const SC = [['A', 0, 5], ['B', 5, 10.6], ['C0', 10.6, 13], ['C1', 13, 16.6], ['C2', 16.6, 20.2], ['D', 20.2, 24.4], ['E', 24.4, 27.1]];
+// timed to Yonatan's voice memo (19 Dec): lines at 0.98, 4.24, 9.69, 14.75, 17.27, 19.96 s
+const SC = [['A', 0, 4.1], ['B', 4.1, 9.4], ['C0', 9.4, 14.4], ['C2', 14.4, 17.0], ['C1', 17.0, 19.6], ['D', 19.6, 26.8], ['E', 26.8, 29.9]];
 (async () => {
   const tmp = fs.mkdtempSync('/tmp/claude-0/legoframes-');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
@@ -75,14 +77,15 @@ const SC = [['A', 0, 5], ['B', 5, 10.6], ['C0', 10.6, 13], ['C1', 13, 16.6], ['C
       }
       document.getElementById('Ai').style.transform = `scale(${1 + 0.12 * ease(t / 5.4)})`;
       const tiles = document.querySelectorAll('#G div'), n = tiles.length;
-      tiles.forEach((d, i) => { const k = ease((t - 5.3 - 3.6 * i / n) / 0.35); d.style.opacity = k; d.style.transform = `scale(${0.6 + 0.4 * k})`; });
-      for (const [id, s] of [['C1', 13], ['C2', 16.6]]) {
+      tiles.forEach((d, i) => { const k = ease((t - 4.4 - 3.6 * i / n) / 0.35); d.style.opacity = k; d.style.transform = `scale(${0.6 + 0.4 * k})`; });
+      for (const [id, s] of [['C1', 17.0], ['C2', 14.4]]) {
         const af = document.querySelector('#' + id + ' .af'), ar = document.querySelector('#' + id + ' .arrow');
-        const k = ease((t - s - 1.2) / 0.5); af.style.opacity = k; af.style.transform = `scale(${0.85 + 0.15 * k})`; ar.style.opacity = ease((t - s - 0.8) / 0.4);
+        const k = ease((t - s - 0.8) / 0.5); af.style.opacity = k; af.style.transform = `scale(${0.85 + 0.15 * k})`; ar.style.opacity = ease((t - s - 0.5) / 0.3);
       }
-      document.getElementById('Di').style.transform = `scale(${1.25 + 0.15 * ease((t - 19.8) / 4.6)})`;
-      const pr = document.querySelector('#D .price'); const k = ease((t - 21.3) / 0.4); pr.style.opacity = k; pr.style.transform = `scale(${0.7 + 0.3 * k})`;
-      document.querySelector('#D .sub').style.opacity = ease((t - 22.2) / 0.4);
+      document.getElementById('Di').style.transform = `scale(${1.25 + 0.15 * ease((t - 19.2) / 7.4)})`;
+      const pr = document.querySelector('#D .price'); const k = ease((t - 24.0) / 0.4); pr.style.opacity = k; pr.style.transform = `scale(${0.7 + 0.3 * k})`;
+      document.querySelector('#D .sub').style.opacity = ease((t - 25.0) / 0.4);
+      document.getElementById('Dq').style.opacity = 1 - ease((t - 21.0) / 0.2); document.getElementById('Dn').style.opacity = ease((t - 21.1) / 0.2);
     };
   }, SC);
   const N = Math.round(DUR * FPS);

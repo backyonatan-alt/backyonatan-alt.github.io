@@ -10,9 +10,10 @@ const args=process.argv.slice(2),FEED=args.includes('45'),H=FEED?675:960;
 const src=args.find(a=>/\.html$/.test(a)),still=args.find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
 const STORM='Byron';
 // Lines: [start, end, subtitle]. Empty until Yonatan's voice memo is in.
-const SC=[];
+// timed to Yonatan's voice memo (19 Dec): speech at 1.38-11.04, 11.59-15.98, 16.71-24.25 s
+const SC=[[1.3,5.9,'הידעתם שכמעט כל תחזית מזג אוויר בעולם<br>נשענת על אותו <em>קומץ מודלים</em>?'],[5.9,11.3,'בדקתי ארבעה מהם מול הגשם שירד כאן בחורף שעבר.<br>אחד מהם הוא <em>AI</em>.'],[11.4,16.4,'זו הסערה ביירון,<br>מהתחזית של שבוע מראש ועד יום לפני'],[16.5,24.6,'והתחזית של ה-AI <em>משבוע מראש</em> הייתה טובה<br>מזו של המודל הפיזיקלי <em>מאתמול</em>']];
 // the forecast runs from 7 days ahead (T.play) to 1 day ahead (T.full), holds, then the end card
-const T={play:5.0,full:18.0,END:21.5,DUR:24.5};
+const T={play:6.0,full:20.0,END:24.7,DUR:27.6};
 const Z=FEED?0.655:0.86,TOP=FEED?76:172;
 const html=fs.readFileSync(src,'utf8').replace(/<link[^>]*fonts\.g[^>]*>/g,'').replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/,'').replace(/<script src="\/more\.js"[^>]*><\/script>/,'')
  .replace('<head>','<head><script>window.IntersectionObserver=function(){this.observe=function(){};this.disconnect=function(){}};</script>')
@@ -22,7 +23,7 @@ body>*:not(.rr):not(#fm){display:none!important}
 #fm{position:absolute;left:${Math.round((540-540*Z)/2/Z)}px;top:${Math.round(TOP/Z)}px;width:540px;margin:0!important;border-radius:0!important;zoom:${Z};box-sizing:border-box}
 #b-st,#pl,#fm .key,#tm{display:none!important}
 .rr{position:absolute;z-index:9;font-family:Heebo;color:#e9edf7;direction:rtl}
-.cap{top:${FEED?16:84}px;right:26px;left:26px;font-family:Rubik;font-weight:800;font-size:${FEED?23:29}px;line-height:1.22;text-wrap:balance}
+.cap{top:${FEED?16:84}px;right:26px;left:26px;font-family:Rubik;font-weight:800;font-size:${FEED?20:25}px;line-height:1.2;text-wrap:balance}
 .cap em{font-style:normal;color:#ffd166}
 .srcl{bottom:${FEED?5:16}px;right:26px;left:26px;font-size:11px;color:#8794b0}
 .rend{left:0;right:0;top:0;height:${H}px;background:#0e1730;opacity:0;display:flex;flex-direction:column;justify-content:center;padding:0 34px;box-sizing:border-box}
