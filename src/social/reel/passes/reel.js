@@ -11,9 +11,10 @@ const args=process.argv.slice(2),FEED=args.includes('45'),H=FEED?675:960;
 const ROOT=args[0],THREE=args[1],still=args.slice(2).find(a=>/^[\d.,]+$/.test(a)&&a!=='45');
 const PASS=0;   // Wadi Ara
 // Lines: [start, end, subtitle]. Empty until Yonatan's voice memo is in.
-const SC=[];
+// timed to Yonatan's voice memo (19 Dec): speech 0.71-5.70, 6.26-7.61, 7.95-10.20, 10.85-13.46, 13.82-16.71, 17.22-20.04, 20.55-26.57 s
+const SC=[[0.6,6.0,'תמיד תהיתי למה הדרך צפונה עוברת<br>בוואדי עארה או בוואדי מילק.'],[6.0,7.8,'למה תמיד <em>ואדי</em>?'],[7.8,10.5,'כי ואדי הוא פרצה בהרים.'],[10.5,13.6,'ומי שהחזיק בפרצה, <em>החזיק בדרך כולה</em>.'],[13.6,17.0,'מגידו, בפתח של ואדי עארה,<br>נחרבה שוב ושוב.'],[17.0,20.3,'ובכל פעם מישהו בנה אותה מחדש,<br><em>בדיוק באותו מקום</em>.'],[20.3,26.9,'כנענים, מצרים, רומאים, צלבנים, עות׳מאנים, בריטים.<br>השליטים התחלפו, <em>הקרקע לא</em>.']];
 // the pass's five moments (3 s each on the page) are stretched from T.play to T.full; the map turns the whole time
-const T={play:1.0,full:23.0,END:24.6,DUR:27.6};
+const T={play:1.0,full:25.5,END:26.9,DUR:29.9};
 const CSS=`${FF}
 html,body{margin:0!important;overflow:hidden!important;background:#06090c!important}
 #stage{height:${H}px!important;min-height:0!important}
