@@ -16,6 +16,12 @@ SITE = 'https://yonatanback.com/'
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='outside', lang='he', langs=['he', 'en'], paths={'en': 'outside/en/'}, img_en='outside/card.png', img_he='outside/preview.png',
+       alt='Title card: A Different City Every Hour. A dark map of Tel Aviv with colored dots for people out of home, one color per age',
+       t_en='A Different City Every Hour',
+       b_en='By day, parents of small kids and young people are out at about the same rate. After 8 PM they split. A live map of Tel Aviv, quarter hour by quarter hour: who is out, by age, in your neighborhood.',
+       t_he='עיר אחרת בכל שעה',
+       b_he='ביום, הורים לילדים קטנים וצעירים בחוץ כמעט באותה מידה. אחרי 20:00 הם נפרדים. מפה חיה של תל אביב, רבע שעה אחר רבע שעה: מי בחוץ, לפי גיל, בשכונה שלכם.'),
   dict(slug='minifigs', lang='he', langs=['he', 'en'], paths={'en': 'minifigs/en/'}, img_en='minifigs/card.png', img_he='minifigs/preview.png',
        alt='Title card: This Pile of LEGO Is Worth $330. Claude Helped Me Find Out. A grid of photos of LEGO minifigures on a wooden table',
        t_en='This Pile of LEGO Is Worth $330. Claude Helped Me Find Out',
@@ -129,10 +135,10 @@ STORIES = [
 # Topics for the "More stories" block at the end of every article (src/more/more.js).
 # Every story should sit in at least one topic: the block shows stories that share a topic first, then the newest.
 TOPICS = {
-  'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['skyline', 'geddes', 'block']),
+  'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['outside', 'skyline', 'geddes', 'block']),
   'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['passes', 'streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
-  'kids':    dict(en='Growing up', he='ילדים', slugs=['minifigs', 'winter', 'ships', 'geddes']),
+  'kids':    dict(en='Growing up', he='ילדים', slugs=['outside', 'minifigs', 'winter', 'ships', 'geddes']),
   'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
   'past':    dict(en='History', he='היסטוריה', slugs=['passes', 'cousins', 'settlements', 'ships']),
   'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),

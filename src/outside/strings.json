@@ -1,0 +1,500 @@
+{
+ "he": {
+  "title": "עיר אחרת בכל שעה",
+  "h1": "עיר אחרת בכל שעה",
+  "sub": "תל אביב, שעה אחר שעה. כל נקודה היא כ־250 אנשים שלא בבית.",
+  "back": "← All stories",
+  "draft": "טיוטה",
+  "hud_out": "תושבים מחוץ לבית",
+  "hud_in": "באים מחוץ לעיר:",
+  "look_dots": "נקודות",
+  "look_heat": "חום",
+  "play": "נגן",
+  "facts_h2": "מי עוד בעיר",
+  "f1": "אנשים שגרים מחוץ לתל אביב עובדים בה. 95,300 תושבים יוצאים לעבוד בחוץ.",
+  "f1_src": "למ״ס, סקר כוח אדם 2025, דרך העירייה",
+  "f3": "אזורים בעיר שבהם ברים, מסעדות ועסקים אחרים רשאים להישאר פתוחים עד 5 בבוקר. ברוב שאר האזורים הם נסגרים ב־1 או ב־2 בלילה.",
+  "f3_src": "מדיניות שעות הפתיחה בלילה, GIS עיריית תל אביב",
+  "note_h2": "איך זה עובד",
+  "real_b": "אמיתי:",
+  "real": "כמה אנשים גרים בכל שכונה ובני כמה הם (שנתון העירייה, סוף 2023), גבולות השכונות, כל בית ספר וגן, שטחים לתעסוקה ולמסחר, אזורי לילה ושעות הסגירה שלהם (GIS העירייה), ונוסעים לעבודה פנימה והחוצה (למ״ס 2025).",
+  "model_b": "מודל:",
+  "model": "המפה היא מודל. מספר התושבים והגילים בכל שכונה, בתי הספר, הגנים ואזורי הלילה אמיתיים (עיריית תל אביב, 2023). היום של כל נקודה נקבע ביד: גן ובית ספר מ־8 עד 16, ומגיל 9 עד 14, ושאר היום לפי הקצב הישראלי. בישראל אין סקר עדכני של מי בחוץ בכל שעה. האחרון נערך ב־1991.",
+  "land": "נוסעים לעבודה: הלמ״ס, סקר כוח אדם 2025. שעות הפתיחה בלילה: GIS עיריית תל אביב.",
+  "footer": "המפה היא מודל. נתונים: עיריית תל אביב-יפו (שנתון 2023, GIS), הלמ״ס 2025, סקר שימושי הזמן האמריקאי ATUS 2022 עד 2024.",
+  "days": [
+   "יום חול",
+   "שישי",
+   "שבת"
+  ],
+  "nobody": "כמעט אף אחד",
+  "hl": "הדגישו גיל",
+  "commuters": "מחוץ לעיר",
+  "homelit": "בבית וערים (אור דולק, בחושך)",
+  "sea": "הים התיכון",
+  "of_age": "{a} · מודל",
+  "approx": "כ־{n} מתוך {t} · מודל",
+  "after_mid": ", אחרי חצות",
+  "ann": [
+   [
+    [
+     4.5,
+     "השעה הכי ריקה",
+     "רק {all} מהתושבים בחוץ. כמעט כולם ישנים."
+    ],
+    [
+     7.7,
+     "הסבב של הבוקר",
+     "גנים ובתי ספר נפתחים ב־8. {g0} מהילדים עד גיל 14 כבר בחוץ."
+    ],
+    [
+     8.9,
+     "העיר מתמלאת",
+     "כ־280 אלף איש שגרים מחוץ לעיר באים לעבוד בה, ו־95 אלף תושבים יוצאים החוצה."
+    ],
+    [
+     14.1,
+     "הטוויסט הישראלי",
+     "מגיל 9 הלימודים נגמרים ב־14:00, שעות לפני סוף יום העבודה. הגן והכיתות הנמוכות נשארים עד 16:00."
+    ],
+    [
+     17.6,
+     "חוזרים הביתה בחושך",
+     "באמצע דצמבר השמש שוקעת בערך ב־16:40. כל הפקק של הערב קורה בלילה."
+    ],
+    [
+     20.3,
+     "האורות כבים, הקטנים ראשונים",
+     "בבתים עם ילדים קטנים האור כבה ראשון. אצל בני ה־20 הוא כבה אחרון."
+    ],
+    [
+     23.7,
+     "חצות באמצע השבוע",
+     "{all} מהתושבים בחוץ, ו־{y} מהם מתחת לגיל 35."
+    ]
+   ],
+   [
+    [
+     9.6,
+     "סידורים של שישי",
+     "הבוקר הכי עמוס בשבוע לבני 45 עד 64: {g4} מהם בחוץ."
+    ],
+    [
+     12.4,
+     "הסופ״ש מתחיל בצהריים",
+     "הלימודים נגמרים מוקדם ורוב המשרדים סגורים. מי שבא מחוץ לעיר כבר כמעט לא כאן."
+    ],
+    [
+     19.5,
+     "ארוחת שישי",
+     "משפחות חוצות את העיר לסבא ולסבתא. הנקודות מתאספות בבתים של בני 65 ומעלה."
+    ],
+    [
+     24.8,
+     "1 בלילה, ליל שישי",
+     "{y} מהתושבים שבחוץ עכשיו הם בני 15 עד 34. רובם באחד מ־{late2} האזורים שמותר להם להישאר פתוחים אחרי 1."
+    ]
+   ],
+   [
+    [
+     6.9,
+     "שחר של שבת",
+     "הראשונים בחוץ הם ההולכים על החוף, רובם בני 45 ומעלה."
+    ],
+    [
+     10.4,
+     "ים ופארקים",
+     "המשפחות יוצאות ראשונות: {g0} מהילדים בחוץ, ורוב בני 25 עד 34 עוד בבית."
+    ],
+    [
+     17.4,
+     "צאת שבת",
+     "באמצע דצמבר השבת יוצאת בתל אביב בערך ב־17:30, והעיר נדלקת מחדש."
+    ],
+    [
+     24.6,
+     "מוצאי שבת",
+     "{all} מהתושבים בחוץ, ו־{y} מהם בני 15 עד 34."
+    ]
+   ]
+  ],
+  "ages4": [
+   "ילדים 0-14",
+   "צעירים 15-34",
+   "מבוגרים 35-64",
+   "65+"
+  ],
+  "legend": "צבע לפי גיל · כמה מהם בחוץ",
+  "o1": "נסעתי במוצאי שבת בלילה בתל אביב. אני בן 40, עם ילדה קטנה, ובשעה הזאת אני כמעט תמיד בבית. הרחובות היו מלאים, ולא זיהיתי את העיר. אותם רחובות, אנשים אחרים. כאילו נחתתי בעולם אחר.",
+  "o2": "אז בדקתי. ביום, הורים לילדים קטנים וצעירים בלי ילדים יוצאים מהבית כמעט באותה מידה. אחרי 20:00 הם נפרדים. בליל שישי ב־23:00 צעיר בן 20 עד 34 נמצא בחוץ כמעט פי 5 מהורה לילד עד גיל 5. זו אותה עיר, אבל בכל שעה גרים בה אנשים אחרים.",
+  "o3": "המפה למעלה היא תל אביב ביום רגיל, רבע שעה אחר רבע שעה. כל נקודה היא כ־250 תושבים, והצבע שלה הוא הגיל.",
+  "o4": "נגנו את המפה, גררו את השעה או זוזו ברבע שעה קדימה ואחורה. לחצו על גיל כדי לראות מתי הוא בחוץ, ועל שכונה כדי לראות את המספרים שלה. אפשר להגדיל את המפה ולגרור אותה.",
+  "two_h2": "אחרי 20:00 ההורים נעלמים מהרחוב",
+  "two_p": "אחוז האנשים שלא בבית, בכל שעה. ביום שתי הקבוצות בחוץ כמעט באותה מידה. בערב הן נפרדות.",
+  "two_y": "בני 20 עד 34 בלי ילדים",
+  "two_par": "הורים לילד עד גיל 5",
+  "two_days": [
+   "שני עד חמישי",
+   "שישי",
+   "שבת"
+  ],
+  "two_x": "פי {r} ב־{h}",
+  "two_p2": "ההורים לא נעלמים בבת אחת. הם פשוט חוזרים הביתה מוקדם יותר. באמצע השבוע פחות מעשירית מהם בחוץ כבר ב־21:00. אצל הצעירים זה קורה רק ב־23:00. בליל שישי הפער הכי גדול: ההורים בבית ב־22:00, והצעירים רק אחרי חצות.",
+  "two_src": "סקר שימושי הזמן האמריקאי (ATUS) 2022 עד 2024, הלשכה לסטטיסטיקה של העבודה בארה״ב. כ־1,800 אנשים בכל קבוצה. ימים בארה״ב, שבה סוף השבוע הוא שבת וראשון. בשעות המאוחרות יש מעט אנשים בחוץ, אז המספרים שם בקירוב.",
+  "note_us": "הגרף של ההורים והצעירים הוא נתונים אמיתיים מסקר שימושי הזמן האמריקאי (ATUS 2022 עד 2024), כ־1,800 איש בכל קבוצה. ״לא בבית״ הוא כל מקום חוץ מהבית. בשעות המאוחרות המספרים בקירוב.",
+  "places": [
+   [
+    "יפו העתיקה, נמל יפו",
+    "יפו",
+    1
+   ],
+   [
+    "לב תל אביב",
+    "לב העיר",
+    1
+   ],
+   [
+    "הצפון הישן - החלק הצפוני",
+    "הצפון הישן",
+    1
+   ],
+   [
+    "רמת אביב ואוניברסיטת תל אביב",
+    "רמת אביב",
+    1
+   ],
+   [
+    "פארק הירקון",
+    "פארק הירקון",
+    1
+   ],
+   [
+    "פלורנטין",
+    "פלורנטין",
+    1
+   ],
+   [
+    "נווה צדק",
+    "נווה צדק",
+    0
+   ],
+   [
+    "גני שרונה",
+    "שרונה",
+    0
+   ],
+   [
+    "יד אליהו",
+    "יד אליהו",
+    1
+   ],
+   [
+    "התקווה",
+    "התקווה",
+    0
+   ],
+   [
+    "נווה שאנן",
+    "נווה שאנן",
+    0
+   ],
+   [
+    "רמת החייל",
+    "רמת החייל",
+    1
+   ],
+   [
+    "בבלי",
+    "בבלי",
+    0
+   ],
+   [
+    "קרית שלום",
+    "קריית שלום",
+    0
+   ],
+   [
+    "צהלה",
+    "צהלה",
+    0
+   ],
+   [
+    "עג'מי וגבעת העלייה",
+    "עג׳מי",
+    0
+   ],
+   [
+    "הצפון החדש - סביבת כיכר המדינה",
+    "כיכר המדינה",
+    0
+   ],
+   [
+    "נמל תל-אביב",
+    "נמל תל אביב",
+    0
+   ]
+  ],
+  "km": "1 ק״מ",
+  "zin": "הגדלה",
+  "zout": "הקטנה",
+  "zall": "כל העיר",
+  "back15": "רבע שעה אחורה",
+  "fwd15": "רבע שעה קדימה",
+  "c_res": "תושבים",
+  "c_out": "מחוץ לבית עכשיו · מודל",
+  "c_day": "לאורך היום",
+  "c_close": "סגירה",
+  "tapme": "גללו כדי להתקרב, גררו כדי לזוז, לחצו על שכונה",
+  "c_mix": "מי מבין אלה שבחוץ",
+  "legtap": "לחצו על גיל כדי להדגיש"
+ },
+ "en": {
+  "title": "A Different City Every Hour",
+  "h1": "A Different City Every Hour",
+  "sub": "Tel Aviv, hour by hour. Each dot is about 250 people who are not at home.",
+  "back": "← All stories",
+  "draft": "Draft",
+  "hud_out": "Residents out of home",
+  "hud_in": "Coming in from outside:",
+  "look_dots": "Dots",
+  "look_heat": "Heat",
+  "play": "Play",
+  "facts_h2": "Who else is in the city",
+  "f1": "People who live outside Tel Aviv work in it. 95,300 residents go out to work elsewhere.",
+  "f1_src": "CBS Labour Force Survey 2025, via the city",
+  "f3": "Areas of the city where bars, restaurants and other businesses may stay open until 5 AM. In most other areas they close at 1 or 2 at night.",
+  "f3_src": "Night opening hours policy, Tel Aviv city GIS",
+  "note_h2": "How this works",
+  "real_b": "Real:",
+  "real": "how many people live in each neighborhood and how old they are (city yearbook, end of 2023), neighborhood outlines, every school and kindergarten, land zoned for jobs and commerce, night zones and their closing times (city GIS), and commuters in and out (CBS 2025).",
+  "model_b": "Model:",
+  "model": "The map is a model. How many people live in each neighborhood and their ages, the schools, kindergartens and night zones are real (Tel Aviv municipality, 2023). Each dot's day was set by hand: kindergarten and school 8 to 16, from age 9 until 14, and the rest of the day to the usual Israeli rhythm. Israel has no recent survey of who is out at each hour. The last one was in 1991.",
+  "land": "Commuters: Israel CBS Labour Force Survey 2025. Night opening hours: Tel Aviv city GIS.",
+  "footer": "The map is a model. Data: Tel Aviv-Yafo municipality (2023 yearbook, GIS), Israel CBS 2025, American Time Use Survey 2022 to 2024.",
+  "days": [
+   "Weekday",
+   "Friday",
+   "Saturday"
+  ],
+  "nobody": "almost nobody",
+  "hl": "Highlight an age",
+  "commuters": "From outside the city",
+  "homelit": "Home and awake (light on, after dark)",
+  "sea": "Mediterranean Sea",
+  "of_age": "{a} · model",
+  "approx": "about {n} of {t} · model",
+  "after_mid": ", after midnight",
+  "ann": [
+   [
+    [
+     4.5,
+     "The emptiest hour",
+     "Only {all} of residents are out. Almost everyone is asleep."
+    ],
+    [
+     7.7,
+     "The morning run",
+     "Kindergartens and schools open at 8. {g0} of kids up to 14 are already out."
+    ],
+    [
+     8.9,
+     "The city fills up",
+     "About 280,000 people who live outside the city come in to work, and 95,000 residents go out."
+    ],
+    [
+     14.1,
+     "The Israeli twist",
+     "From age 9, school ends at 14:00, hours before the workday does. Kindergarten and the lower grades stay until 16:00."
+    ],
+    [
+     17.6,
+     "Going home in the dark",
+     "In mid December the sun sets at about 16:40. The whole evening rush happens at night."
+    ],
+    [
+     20.3,
+     "Lights out, little ones first",
+     "In homes with small kids the lights go out first. People in their twenties are last."
+    ],
+    [
+     23.7,
+     "Midnight midweek",
+     "{all} of residents are out, and {y} of them are under 35."
+    ]
+   ],
+   [
+    [
+     9.6,
+     "Friday errands",
+     "The busiest morning of the week for ages 45 to 64: {g4} of them are out."
+    ],
+    [
+     12.4,
+     "The weekend starts at noon",
+     "School ends early and most offices are closed. Hardly anyone from outside the city is still here."
+    ],
+    [
+     19.5,
+     "Friday dinner",
+     "Families cross the city to their grandparents. The dots gather in the homes of people 65 and over."
+    ],
+    [
+     24.8,
+     "1 AM, Friday night",
+     "{y} of residents out now are 15 to 34. Most are in one of the {late2} zones allowed to stay open past 1."
+    ]
+   ],
+   [
+    [
+     6.9,
+     "Saturday dawn",
+     "The first ones out are the beach walkers, mostly 45 and over."
+    ],
+    [
+     10.4,
+     "Beach and parks",
+     "Families go out first: {g0} of kids are out, and most people 25 to 34 are still home."
+    ],
+    [
+     17.4,
+     "Shabbat ends",
+     "In mid December Shabbat ends in Tel Aviv at about 17:30, and the city lights up again."
+    ],
+    [
+     24.6,
+     "Saturday night",
+     "{all} of residents are out, and {y} of them are 15 to 34."
+    ]
+   ]
+  ],
+  "ages4": [
+   "Kids 0-14",
+   "Young 15-34",
+   "Adults 35-64",
+   "65+"
+  ],
+  "legend": "Color by age · share out now",
+  "o1": "I drove through Tel Aviv late on a Saturday night. I am 40, with a little daughter, and at that hour I am almost always at home. The streets were full, and I did not recognize the city. Same streets, different people. As if I had landed in another world.",
+  "o2": "So I checked. By day, parents of small kids and young people without kids are out of home at almost the same rate. After 8 PM they split. At 11 PM on a Friday night, someone aged 20 to 34 is almost 5 times as likely to be out as a parent of a child up to 5. It is the same city, but every hour different people live in it.",
+  "o3": "The map above is Tel Aviv on an ordinary day, quarter hour by quarter hour. Each dot is about 250 residents, and its color is their age.",
+  "o4": "Play the map, drag the time or step it 15 minutes back and forward. Tap an age to see when it is out, and a neighborhood to see its own numbers. You can zoom in and drag the map.",
+  "two_h2": "After 8 PM, the Parents Vanish from the Street",
+  "two_p": "Share of people away from home, hour by hour. By day the two groups are out at almost the same rate. In the evening they split.",
+  "two_y": "20 to 34, no kids",
+  "two_par": "Parents of a child up to 5",
+  "two_days": [
+   "Mon to Thu",
+   "Friday",
+   "Saturday"
+  ],
+  "two_x": "{r}x at {h}",
+  "two_p2": "The parents do not vanish all at once. They just go home earlier. Midweek, fewer than one in ten of them is out by 9 PM. For the young that happens only at 11 PM. Friday night has the widest gap: the parents are home by 10 PM, the young only after midnight.",
+  "two_src": "American Time Use Survey (ATUS) 2022 to 2024, US Bureau of Labor Statistics. About 1,800 people in each group. US days, where the weekend is Saturday and Sunday. Few people are out late at night, so the numbers there are rough.",
+  "note_us": "The chart of parents and young people is real data from the American Time Use Survey (ATUS 2022 to 2024), about 1,800 people in each group. \"Not at home\" means anywhere but your own home. Late at night the numbers are rough.",
+  "places": [
+   [
+    "יפו העתיקה, נמל יפו",
+    "Jaffa",
+    1
+   ],
+   [
+    "לב תל אביב",
+    "City Center",
+    1
+   ],
+   [
+    "הצפון הישן - החלק הצפוני",
+    "Old North",
+    1
+   ],
+   [
+    "רמת אביב ואוניברסיטת תל אביב",
+    "Ramat Aviv",
+    1
+   ],
+   [
+    "פארק הירקון",
+    "Yarkon Park",
+    1
+   ],
+   [
+    "פלורנטין",
+    "Florentin",
+    1
+   ],
+   [
+    "נווה צדק",
+    "Neve Tzedek",
+    0
+   ],
+   [
+    "גני שרונה",
+    "Sarona",
+    0
+   ],
+   [
+    "יד אליהו",
+    "Yad Eliyahu",
+    1
+   ],
+   [
+    "התקווה",
+    "Hatikva",
+    0
+   ],
+   [
+    "נווה שאנן",
+    "Neve Sha'anan",
+    0
+   ],
+   [
+    "רמת החייל",
+    "Ramat HaHayal",
+    1
+   ],
+   [
+    "בבלי",
+    "Bavli",
+    0
+   ],
+   [
+    "קרית שלום",
+    "Kiryat Shalom",
+    0
+   ],
+   [
+    "צהלה",
+    "Tzahala",
+    0
+   ],
+   [
+    "עג'מי וגבעת העלייה",
+    "Ajami",
+    0
+   ],
+   [
+    "הצפון החדש - סביבת כיכר המדינה",
+    "Kikar HaMedina",
+    0
+   ],
+   [
+    "נמל תל-אביב",
+    "Tel Aviv Port",
+    0
+   ]
+  ],
+  "km": "1 km",
+  "zin": "Zoom in",
+  "zout": "Zoom out",
+  "zall": "Whole city",
+  "back15": "15 minutes back",
+  "fwd15": "15 minutes forward",
+  "c_res": "residents",
+  "c_out": "out of home now · model",
+  "c_day": "through the day",
+  "c_close": "Close",
+  "tapme": "Scroll to zoom in, drag to move, click a neighborhood",
+  "c_mix": "Who the people out are",
+  "legtap": "Tap an age to highlight it"
+ }
+}
