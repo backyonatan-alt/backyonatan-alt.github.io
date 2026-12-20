@@ -31,7 +31,7 @@ OFF = {w: {x['pid']: x for x in v} for w, v in WRL['weights'].items()}
 ALSO = {w: sorted(x['pid'] for x in v if x['nat'] == 'ISR' and x['place'] <= TOP) for w, v in WRL['weights'].items()}
 HE = {'ASHPIZ Izhak': 'יצחק אשפיז', 'PRIMO Gefen': 'גפן פרימו', 'SHEMESH Inbal': 'ענבל שמש', 'PRIMO Kerem': 'כרם פרימו',
       'SHARIR Gili': 'גילי שריר', 'GOSHEN Maya': 'מאיה גושן', 'LANIR Inbar': 'ענבר לניר', 'HERSHKO Raz': 'רז הרשקו',
-      'MISHINER Yuli Alma': 'יולי עלמה מישינר', 'ELBAZ Yehonatan': 'יהונתן אלבז', 'PALTCHIK Peter': 'פיטר פלצ׳יק', 'SHMAILOV Baruch': 'ברוך שמאילוב',
+      'MISHINER Yuli Alma': 'יולי עלמה מישינר', 'ELBAZ Yehonatan': 'יהונתן אלבז', 'SIMIN Iosif': 'יוסף סימין', 'PALTCHIK Peter': 'פיטר פלצ׳יק', 'SHMAILOV Baruch': 'ברוך שמאילוב',
       'BUTBUL Tohar': 'טוהר בוטבול', 'MUKI Sagi': 'שגיא מוקי', 'MALCA Tamar': 'תמר מלכה',
       'NELSON LEVY Timna': 'תמנע נלסון לוי', 'WOLCZAK Yam': 'ים וולצ׳ק', 'KOKOLAYEV Matan': 'מתן קוקולייב'}
 SLUG = {'PRIMO Kerem': 'kerem-primo', 'PRIMO Gefen': 'gefen-primo'}
