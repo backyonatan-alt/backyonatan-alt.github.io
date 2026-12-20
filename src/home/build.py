@@ -18,7 +18,7 @@ SITE = 'https://yonatanback.com/'
 # full addresses too, read live from that site, because the number on them changes with every update.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
-  dict(slug='radar', lang='he', langs=['he', 'en'],
+  dict(slug='radar', lang='he', langs=['he', 'en'], whole=True,
        url={'he': 'https://radar.yonatanback.com/', 'en': 'https://radar.yonatanback.com/en/'},
        img_en='https://radar.yonatanback.com/en/preview.png', img_he='https://radar.yonatanback.com/preview.png',
        alt='Title card: Olympic Radar. How many judo medals will Israel bring home from Los Angeles? A big blue number of expected medals',
@@ -243,6 +243,8 @@ p{margin:0;max-width:60ch}
 [lang=he] .k,[lang=he] .card b,[lang=he] .li b,[lang=he] .card i,[lang=he] .tl:not([lang=en]){font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 [lang=he] h1{font-family:Heebo,system-ui,sans-serif;font-weight:900;line-height:1}
 [lang=he] .card img{height:auto;align-self:center}
+/* a row image with text right up to its edges (the radar card) is shown whole, never cropped */
+.card img.whole{height:auto;align-self:center}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
@@ -294,7 +296,7 @@ def card(s, lang):
     tag = '' if native else f'<i>{u["tag"]}</i>'
     hl = '' if native else f' hreflang="{s["lang"]}"'
     return (f'    <a class="card" href="{href}"{hl}>\n'
-            f'      <img src="{img}" alt="{e(s["alt"])}" width="1200" height="630">\n'
+            f'      <img src="{img}"{' class="whole"' if s.get('whole') else ''} alt="{e(s["alt"])}" width="1200" height="630">\n'
             f'      <div><h2>{e(title)}</h2><span>{e(blurb)}</span><div class="meta"><b>{u["open"]}</b>{tag}</div></div>\n'
             f'    </a>')
 

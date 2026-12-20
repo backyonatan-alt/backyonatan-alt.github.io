@@ -51,6 +51,8 @@ p{margin:0;max-width:60ch}
 [lang=he] .k,[lang=he] .card b,[lang=he] .li b,[lang=he] .card i,[lang=he] .tl:not([lang=en]){font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 [lang=he] h1{font-family:Heebo,system-ui,sans-serif;font-weight:900;line-height:1}
 [lang=he] .card img{height:auto;align-self:center}
+/* a row image with text right up to its edges (the radar card) is shown whole, never cropped */
+.card img.whole{height:auto;align-self:center}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
@@ -102,7 +104,7 @@ p{margin:0;max-width:60ch}
   <p>Each page takes one subject and explains it through its numbers, with charts and maps you can play with.</p>
   <div class="row">
     <a class="card" href="https://radar.yonatanback.com/en/?utm_source=yonatanback&amp;utm_medium=home">
-      <img src="https://radar.yonatanback.com/en/preview.png" alt="Title card: Olympic Radar. How many judo medals will Israel bring home from Los Angeles? A big blue number of expected medals" width="1200" height="630">
+      <img src="https://radar.yonatanback.com/en/preview.png" class="whole" alt="Title card: Olympic Radar. How many judo medals will Israel bring home from Los Angeles? A big blue number of expected medals" width="1200" height="630">
       <div><h2>Olympic Radar: How Many Judo Medals Will Israel Bring Home from Los Angeles?</h2><span>A live forecast. Every Israeli judoka&#x27;s odds of a medal at Los Angeles 2028, worked out from every international fight since 2012 and updated after each competition.</span><div class="meta"><b>Open &rarr;</b></div></div>
     </a>
     <a class="card" href="outside/en/">
