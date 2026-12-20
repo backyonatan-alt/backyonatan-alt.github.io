@@ -26,8 +26,15 @@ He allowed the site to update itself every night without asking. That covers dat
 
 - Every number on a page comes from `data.json`. Nothing is typed in, except the backtest figures in the
   method text (from `../judo/backtest.txt`; retype them if the backtest is rerun).
-- A judoka is tracked while in the world top 40 of a weight by the model's rating. The meter counts only
-  Israel's top-rated judoka in each weight. A second Israeli in a weight is shown lighter, with "if picked".
+- Two rankings, never mixed up (Yonatan caught this on 20 Dec 2026: the page said Hershko was 11th "in the
+  world" when she is the official world no. 1). "World rank" on any page is the official IJF ranking
+  (`../judo/wrl.json`, refreshed by `fetch.py`). The model's Elo is called the form rating, and its order is
+  given one per country. The odds come from the form rating. Seeding the simulated draw by the official
+  ranking instead was tested: it moved Hershko from 30% to 31%, so the tested model stays as it is.
+- `../judo/audit.py` compares every tracked Israeli's fights since Paris with the IJF's own per-person fight
+  list and exits with an error on any difference. `update.sh` runs it before building.
+- A judoka is tracked while in the top 40 of a weight on the model's rating, or in the official top 40
+  today. The big number counts only the Israeli the model rates highest in each weight. A second Israeli in a weight is shown lighter, with "if picked".
 - Hebrew names exist only for judoka in `HE` in `radar_data.py`. Everyone else keeps the IJF spelling in
   Latin letters. Do not guess a Hebrew spelling of a person's name.
 - Event names are built from the tier and the city (`EV_FMT`, `CITY_HE` in `build.py`), so sponsor names

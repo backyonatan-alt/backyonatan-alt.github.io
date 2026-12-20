@@ -4,7 +4,7 @@ python3 fetch.py            # event lists + contests, skips events already saved
 Raw files go to raw/ (gitignored): raw/lists/YYYY.json, raw/events/ID.json.gz (every contest),
 raw/results/ID.json.gz (top 8 per weight). Run it again to fill gaps or add new events.
 """
-import gzip, json, os, sys, time, urllib.parse, urllib.request
+import datetime, gzip, json, os, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, 'raw')
@@ -59,9 +59,12 @@ def main():
     json.dump(evs, open(os.path.join(HERE, 'events.json'), 'w'), indent=0, ensure_ascii=False)
     print(len(evs), 'events')
     os.makedirs(os.path.join(RAW, 'events'), exist_ok=True)
+    # an event of the last three weeks is downloaded again on every run: it may have been fetched while
+    # still running, and the IJF corrects results for some days after
+    fresh = str(datetime.date.today() - datetime.timedelta(days=21))
     for i, e in enumerate(evs):
         p = os.path.join(RAW, 'events', e['id'] + '.json.gz')
-        if os.path.exists(p):
+        if os.path.exists(p) and e['date'] < fresh:
             continue
         data = get({'action': 'contest.find', 'id_competition': e['id'], 'id_weight': 0,
                     'order_by': 'cnum', 'limit': 0})
@@ -73,11 +76,27 @@ def main():
     os.makedirs(os.path.join(RAW, 'results'), exist_ok=True)
     for e in evs:
         p = os.path.join(RAW, 'results', e['id'] + '.json.gz')
-        if os.path.exists(p):
+        if os.path.exists(p) and e['date'] < fresh:
             continue
         with gzip.open(p, 'wb') as f:
             f.write(get({'action': 'competition.results', 'id_competition': e['id']}))
         time.sleep(PAUSE)
+    wrl()
+
+
+def wrl():
+    """The official IJF world ranking as it stands today, every weight: wrl.json. Shown on the site next to the
+    model's own rating. The API serves only the current list here, so the file is rewritten on every run."""
+    d = json.loads(get({'action': 'wrl.by_category', 'category_limit': 400}))
+    out = {}
+    for c in d['categories'].values():
+        for x in c['competitors']:
+            out.setdefault(x['weight_name'], []).append(dict(pid=x['id_person'], place=int(x['place']), points=int(x['points']),
+                                                             name=f"{x['family_name']} {x['given_name']}", nat=x['country_short']))
+    for v in out.values():
+        v.sort(key=lambda x: x['place'])
+    json.dump(dict(fetched=str(datetime.date.today()), weights=out), open(os.path.join(HERE, 'wrl.json'), 'w'), ensure_ascii=False)
+    print('world ranking:', {w: len(v) for w, v in out.items()})
 
 
 if __name__ == '__main__':

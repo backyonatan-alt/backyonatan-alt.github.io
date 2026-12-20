@@ -25,10 +25,13 @@ from odds import ACTIVE_MONTHS, SIGMA, SIMS
 PARIS = '2653'
 SINCE = date(2024, 8, 1)
 HIST_SIMS = 6000
-TOP = 40          # an Israeli is tracked while in the top 40 of a weight
+TOP = 40          # an Israeli is tracked while in the model's top 40 of a weight, or the official top 40 today
+WRL = json.load(open(os.path.join(J, 'wrl.json')))          # the official IJF world ranking, from fetch.py
+OFF = {w: {x['pid']: x for x in v} for w, v in WRL['weights'].items()}
+ALSO = {w: sorted(x['pid'] for x in v if x['nat'] == 'ISR' and x['place'] <= TOP) for w, v in WRL['weights'].items()}
 HE = {'ASHPIZ Izhak': 'יצחק אשפיז', 'PRIMO Gefen': 'גפן פרימו', 'SHEMESH Inbal': 'ענבל שמש', 'PRIMO Kerem': 'כרם פרימו',
       'SHARIR Gili': 'גילי שריר', 'GOSHEN Maya': 'מאיה גושן', 'LANIR Inbar': 'ענבר לניר', 'HERSHKO Raz': 'רז הרשקו',
-      'MISHINER Yuli Alma': 'יולי עלמה מישינר', 'PALTCHIK Peter': 'פיטר פלצ׳יק', 'SHMAILOV Baruch': 'ברוך שמאילוב',
+      'MISHINER Yuli Alma': 'יולי עלמה מישינר', 'ELBAZ Yehonatan': 'יהונתן אלבז', 'PALTCHIK Peter': 'פיטר פלצ׳יק', 'SHMAILOV Baruch': 'ברוך שמאילוב',
       'BUTBUL Tohar': 'טוהר בוטבול', 'MUKI Sagi': 'שגיא מוקי', 'MALCA Tamar': 'תמר מלכה',
       'NELSON LEVY Timna': 'תמנע נלסון לוי', 'WOLCZAK Yam': 'ים וולצ׳ק', 'KOKOLAYEV Matan': 'מתן קוקולייב'}
 SLUG = {'PRIMO Kerem': 'kerem-primo', 'PRIMO Gefen': 'gefen-primo'}
@@ -60,7 +63,7 @@ def snapshot(R, on, NW, sims):
     per, indiv = {}, {}
     for w in WEIGHTS:
         act, field = field_at(R, w, on, NW[w])
-        il = [(p, r, i + 1) for i, (r, p) in enumerate(act[:TOP]) if R.nat[p] == 'ISR']
+        il = [(p, r, i + 1) for i, (r, p) in enumerate(act) if R.nat[p] == 'ISR' and (i < TOP or p in ALSO[w])]
         if not il:
             continue
         base = None
@@ -73,7 +76,8 @@ def snapshot(R, on, NW, sims):
                 if all(x[0] != p for x in f2):
                     f2 = f2[:-1] + [(p, r)]
                 s = simulate(f2, sims, seed=7, sigma=SIGMA)[p]
-            indiv[p] = dict(w=w, medal=round(s[3], 4), gold=round(s[0], 4), rating=round(r), rank=rank, no1=k == 0)
+            nations = {R.nat[q] for rr, q in act if rr > r and R.nat[q] != 'ISR'}
+            indiv[p] = dict(w=w, medal=round(s[3], 4), gold=round(s[0], 4), rating=round(r), rank=rank, no1=k == 0, frank=len(nations) + 1)
             if k == 0:
                 per[w] = [p, round(s[3], 4)]
     exp = sum(v[1] for v in per.values())
@@ -88,7 +92,7 @@ def main():
     today = rows[-1]['d']
     EV = {e['id']: e for e in json.load(open(os.path.join(J, 'events.json')))}
     NW = {w: len(v) for w, v in entrants(rows, PARIS).items()}
-    key = hashlib.md5(json.dumps([PARAMS, TIER_W, SIGMA, HIST_SIMS, SIMS, TOP, NW], sort_keys=True).encode()).hexdigest()[:10]
+    key = hashlib.md5(json.dumps([PARAMS, TIER_W, SIGMA, HIST_SIMS, SIMS, TOP, NW, ALSO], sort_keys=True).encode()).hexdigest()[:10]
     cpath = os.path.join(HERE, 'cache.json')
     cache = json.load(open(cpath)) if os.path.exists(cpath) else {}
     if cache.get('key') != key:
@@ -175,14 +179,16 @@ def main():
         oh = ([dict(d=trend[0]['d'], e=PARIS, medal=par['medal'], gold=par['gold'])] if par and par['w'] == w else []) + [dict(d=EV[e['id']]['date'], e=e['id'], medal=e['after']['indiv'][pid]['medal'], gold=e['after']['indiv'][pid]['gold'])
               for e in events if pid in e['after']['indiv'] and e['after']['indiv'][pid]['w'] == w]
         since = [f for f in fl if f['d'] >= '2024-08-15']
+        off = OFF[w].get(pid)
         judoka.append(dict(pid=pid, slug=slug(n), name=n, en=en_name(n), he=HE.get(n, en_name(n)), sex=R.sex[pid], w=w,
-                           rating=a['rating'], rank=a['rank'], no1=a['no1'], medal=a['medal'], gold=a['gold'],
+                           rating=a['rating'], rank=a['rank'], frank=a['frank'], wrl=off['place'] if off else None,
+                           wrl_points=off['points'] if off else None, no1=a['no1'], medal=a['medal'], gold=a['gold'],
                            record=[sum(f['won'] for f in since), len(since)],
                            odds_hist=oh, fights=[f for f in fl if f['w'] == w][-60:],
                            seed8=[[m, v] for m, v in sorted(seed8[w].items())],
                            placings=sorted(plc[pid], reverse=True)[:30],
                            rivals=[dict(name=en_name(x['name']), nat=x['nat'], rating=x['rating'], medal=x['medal'],
-                                        me=x['pid'] == pid, h2h=h2h.get(x['pid'])) for x in top]))
+                                        wrl=OFF[w].get(x['pid'], {}).get('place'), me=x['pid'] == pid, h2h=h2h.get(x['pid'])) for x in top]))
     tracked = {j['pid'] for j in judoka}
 
     # event pages
@@ -207,9 +213,9 @@ def main():
                            one1=e['after']['one'], people=ppl))
 
     weights = {w: [dict(name=en_name(x['name']), nat=x['nat'], rating=x['rating'], medal=x['medal'], gold=x['gold'],
-                        slug=slug(x['name']) if x['pid'] in tracked else None, he=HE.get(x['name']))
+                        wrl=OFF[w].get(x['pid'], {}).get('place'), slug=slug(x['name']) if x['pid'] in tracked else None, he=HE.get(x['name']))
                    for x in odds['weights'][w][:16]] for w in WEIGHTS}
-    out = dict(as_of=str(today), n_fights=len(rows), n_events=len(blocks), k=PARAMS['k'], sims=SIMS, last_event=ev_meta(events[-1]['id']),
+    out = dict(as_of=str(today), wrl_date=WRL['fetched'], n_fights=len(rows), n_events=len(blocks), k=PARAMS['k'], sims=SIMS, last_event=ev_meta(events[-1]['id']),
                now=dict(exp=now['exp'], one=now['one']), paris=dict(exp=trend[0]['exp'], one=trend[0]['one']),
                trend=trend, judoka=judoka, events=ev_out, weights=weights,
                event_names={e['id']: ev_meta(e['id']) for e in events} | {PARIS: ev_meta(PARIS)},

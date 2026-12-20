@@ -103,6 +103,10 @@ class Page:
             return self.T['place'].format(n=n)
         return self.T['place'].format(n=f"{n}{'st' if n == 1 else 'nd' if n == 2 else 'rd' if n == 3 else 'th'}")
 
+    def rank(self, j):
+        """The official IJF world ranking place. The model's own order is never called a world rank."""
+        return self.T['rank'].format(n=j['wrl']) if j['wrl'] else self.T['unranked']
+
     def round(self, r): return ROUND_HE.get(r, r) if self.L == 'he' else r
 
     def change(self, a, b, kind='pct'):
@@ -186,7 +190,7 @@ def fights_table(P, fights):
 
 def judoka_row(P, j):
     T = P.T
-    sub = f'{P.weight(j["w"], False)} · {T["rank"].format(n=j["rank"])}'
+    sub = f'{P.weight(j["w"], False)} · {P.rank(j)}'
     extra = '' if j['no1'] else f'<small>{T["if_f" if j["sex"] == "W" else "if_m"]}</small>'
     return (f'<a class="row{"" if j["no1"] else " alt"}" href="{P.href("j/" + j["slug"] + "/")}"><span><span class="nm">{esc(P.name(j))}</span>'
             f'<small>{sub}</small>{extra}</span><span class="bar"><i style="width:{min(100, j["medal"] / 0.5 * 100):.1f}%"></i></span>'
@@ -270,7 +274,7 @@ def judoka(L, j):
     for i, r in enumerate(j['rivals']):
         h = ltr(f'{r["h2h"][0]}-{r["h2h"][1]}') if r['h2h'] else ''
         riv += (f'<tr class="{"me" if r["me"] else ""}"><td>{esc(nm) if r["me"] else bdi(r["name"])} <small>{r["nat"]}</small></td>'
-                f'<td class="num">{r["rating"]}</td><td class="num">{pct(r["medal"])}</td><td class="num">{h}</td></tr>')
+                f'<td class="num">{r["wrl"] or ""}</td><td class="num">{r["rating"]}</td><td class="num">{pct(r["medal"])}</td><td class="num">{h}</td></tr>')
     # the last four competitions, fight by fight
     by_e, order = {}, []
     for x in j['fights']:
@@ -293,15 +297,16 @@ def judoka(L, j):
                   + (f'<a href="{P.href("e/" + p[1] + "/")}">{esc(P.ev(ALL_EV[p[1]]))}</a>' if p[1] in EVENTS else esc(P.ev(ALL_EV[p[1]])) if p[1] in ALL_EV else '')
                   + f'</td><td class="num">{p[3]}</td></tr>' for p in j['placings'][:12])
     note = '' if j['no1'] else f'<p class="note">{T["if_f" if f else "if_m"]}.</p>'
-    body = f'''<p class="kick"><a href="{P.href('w/' + wslug(j['w']) + '/')}">{P.weight(j['w'])}</a> · {T['rank'].format(n=j['rank'])}</p>
+    body = f'''<p class="kick"><a href="{P.href('w/' + wslug(j['w']) + '/')}">{P.weight(j['w'])}</a> · {P.rank(j)}</p>
 <h1>{esc(nm)}</h1>
-<div class="jh"><div class="big">{pct(j['medal'])}</div><div class="bigsub"><b>{T['j_medal']}</b><span>{T['j_gold'].format(p=pct(j['gold']))} · {T['j_record'].format(w=j['record'][0], n=j['record'][1])}</span></div></div>{note}
+<div class="jh"><div class="big">{pct(j['medal'])}</div><div class="bigsub"><b>{T['j_medal']}</b><span>{T['j_gold'].format(p=pct(j['gold']))} · {T['j_record'].format(w=j['record'][0], n=j['record'][1])}</span></div></div>
+<p class="lede">{(T['j_two'].format(o=j['wrl'], m=j['frank']) if j['wrl'] else T['j_two_un'].format(m=j['frank']))}</p>{note}
 <section><h2>{ot}</h2><p class="sub">{T['j_odds_sub'].format(d=P.month(oh[0]['d']))}</p>{c1}</section>
 {P.share(T['share_j'].format(name=nm, p=pct(j['medal'])), j['slug'], T['share_jq'].format(name=nm), T['share_s'])}
 <section><h2>{T['j_rate_above' if above else 'j_rate_below']}</h2><p class="sub">{T['j_rate_sub']}</p>
 <div class="key"><span><i></i>{esc(nm)}</span><span><i class="ref"></i>{T['seed8']}</span></div>{c2}</section>
 <section><h2>{T['riv_f' if f else 'riv_m']}</h2><p class="sub">{T['riv_sub_f' if f else 'riv_sub']}</p>
-<table class="tbl"><tr><th>{T['c_name']}</th><th class="num">{T['c_rating']}</th><th class="num">{T['c_medal']}</th><th class="num">{T['c_h2h_f' if f else 'c_h2h_m']}</th></tr>{riv}</table>
+<table class="tbl"><tr><th>{T['c_name']}</th><th class="num">{T['c_wrl']}</th><th class="num">{T['c_rating']}</th><th class="num">{T['c_medal']}</th><th class="num">{T['c_h2h']}</th></tr>{riv}</table>
 <a class="more" href="{P.href('w/' + wslug(j['w']) + '/')}">{T['full_board']}</a></section>
 <section><h2>{T['fights_h']}</h2>{blocks}</section>
 <section><h2>{T['res_h']}</h2><table class="tbl"><tr><th>{T['c_date']}</th><th>{T['c_event']}</th><th class="num">{T['c_place']}</th></tr>{res}</table></section>
@@ -325,7 +330,7 @@ def weight(L, w):
         if r['slug']:
             nm = f'<a href="{P.href("j/" + r["slug"] + "/")}">{nm}</a>'
         rows += (f'<tr class="{"me" if il else ""}"><td class="num" style="text-align:start">{i + 1}</td><td>{nm} <small>{r["nat"]}</small></td>'
-                 f'<td class="num hide-s">{r["rating"]}</td><td class="num"><span class="mini"><i style="width:{min(100, r["medal"] * 100):.0f}%"></i></span>{pct(r["medal"])}</td>'
+                 f'<td class="num">{r["wrl"] or ""}</td><td class="num hide-s">{r["rating"]}</td><td class="num"><span class="mini"><i style="width:{min(100, r["medal"] * 100):.0f}%"></i></span>{pct(r["medal"])}</td>'
                  f'<td class="num">{pct(r["gold"])}</td></tr>')
     il = [j for j in D['judoka'] if j['w'] == w]
     ilh = (f'<div class="rows">{"".join(judoka_row(P, j) for j in il)}</div>' if il else f'<p class="note">{T["w_isr_none"]}</p>')
@@ -334,7 +339,7 @@ def weight(L, w):
 <h1>{T['w_h1'].format(w=P.weight(w))}</h1>
 <p class="lede">{T['w_sub']}</p>
 {ilh}
-<section><table class="tbl"><tr><th></th><th>{T['c_name']}</th><th class="num hide-s">{T['c_rating']}</th><th class="num">{T['c_medal']}</th><th class="num">{T['c_gold']}</th></tr>{rows}</table></section>
+<section><table class="tbl"><tr><th></th><th>{T['c_name']}</th><th class="num">{T['c_wrl']}</th><th class="num hide-s">{T['c_rating']}</th><th class="num">{T['c_medal']}</th><th class="num">{T['c_gold']}</th></tr>{rows}</table></section>
 <section><h2>{T['weights_h']}</h2><div class="wg">{nav}</div></section>
 <a class="more" href="{P.href()}">{T['back_home']}</a>'''
     P.write(T['w_title'].format(w=P.weight(w)), T['w_sub'], body)

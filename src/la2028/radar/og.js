@@ -24,5 +24,5 @@ async function shot(html,file){await p.setContent(html,{waitUntil:'networkidle'}
   fs.mkdirSync(path.dirname(file),{recursive:true});await p.screenshot({path:file});n++}
 for(const L of ['he','en']){const T=S[L],pre=L==='he'?'':'en/';
   await shot(page(L,'',T.h1,D.now.exp.toFixed(1),T.exp_lab,T.one_lab.replace('{p}',pct(D.now.one)),null),path.join(OUT,pre,'preview.png'));
-  for(const j of D.judoka)await shot(page(L,wname(T,L,j.w)+' · '+T.rank.replace('{n}',j.rank),L==='he'?j.he:j.en,pct(j.medal),T.j_medal,T.j_gold.replace('{p}',pct(j.gold)),Math.min(100,j.medal*100)),path.join(OUT,pre,'j',j.slug,'preview.png'))}
+  for(const j of D.judoka)await shot(page(L,wname(T,L,j.w)+' · '+(j.wrl?T.rank.replace('{n}',j.wrl):T.unranked),L==='he'?j.he:j.en,pct(j.medal),T.j_medal,T.j_gold.replace('{p}',pct(j.gold)),Math.min(100,j.medal*100)),path.join(OUT,pre,'j',j.slug,'preview.png'))}
 console.log('share images:',n);await b.close()})()
