@@ -16,6 +16,18 @@ SITE = 'https://yonatanback.com/'
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='minifigs', lang='he', langs=['he', 'en'], paths={'en': 'minifigs/en/'}, img_en='minifigs/card.png', img_he='minifigs/preview.png',
+       alt='Title card: This Pile of LEGO Is Worth $330. Claude Helped Me Find Out. A grid of photos of LEGO minifigures on a wooden table',
+       t_en='This Pile of LEGO Is Worth $330. Claude Helped Me Find Out',
+       b_en='How Claude, an AI, helped turn a bin of loose LEGO into a priced list: the first blurry try, 146 photos, the swaps and the mistakes. Then find the one figure worth more than ten of the others.',
+       t_he='ערימת הלגו הזו שווה 970 שקל. Claude עזר לי לגלות',
+       b_he='איך Claude עזר להפוך ארגז לגו לרשימה עם מחירים: הניסיון הראשון, 146 תמונות, ההחלפות והטעויות. ואז מצאו את הדמות ששווה יותר מעשר אחרות.'),
+  dict(slug='passes', lang='he', langs=['he', 'en'], paths={'en': 'passes/en/'}, img_en='passes/card.png', img_he='passes/preview.png',
+       alt='Title card: Every Road from Africa to Europe Runs Through a Few Small Spots in Israel. A dark 3D relief map of Wadi Ara with the pass in red and a beam of light on Megiddo',
+       t_en='Every Road from Africa to Europe Runs Through a Few Small Spots in Israel',
+       b_en='The hills leave only a few passes, and whoever held them held the road. Eight passes on a 3D map you can turn: pick one and watch forts rise, burn and rise again on the same spot, from Megiddo to Latrun.',
+       t_he='כל הדרכים מאפריקה לאירופה עוברות בכמה נקודות קטנות בארץ',
+       b_he='ההרים משאירים רק כמה מעברים, ומי ששלט בהם שלט בדרך. שמונה מעברים על מפה תלת ממדית שאפשר לסובב: בוחרים מעבר ורואים מבצרים קמים, נחרבים וקמים שוב באותו מקום, ממגידו ועד לטרון.'),
   dict(slug='rain', lang='he', langs=['he', 'en'], paths={'en': 'rain/en/'}, img_en='rain/card.png', img_he='rain/preview.png',
        alt="Title card: The Week the Rain Didn't Stop. A grid of every hour from 28 November to 6 December 2026, blue where it rained, solid blue from 2 December on",
        t_en="The Week the Rain Didn't Stop",
@@ -118,11 +130,11 @@ STORIES = [
 # Every story should sit in at least one topic: the block shows stories that share a topic first, then the newest.
 TOPICS = {
   'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['skyline', 'geddes', 'block']),
-  'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['streams', 'settlements', 'forecast', 'ships']),
+  'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['passes', 'streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
-  'kids':    dict(en='Growing up', he='ילדים', slugs=['winter', 'ships', 'geddes']),
+  'kids':    dict(en='Growing up', he='ילדים', slugs=['minifigs', 'winter', 'ships', 'geddes']),
   'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
-  'past':    dict(en='History', he='היסטוריה', slugs=['cousins', 'settlements', 'ships']),
+  'past':    dict(en='History', he='היסטוריה', slugs=['passes', 'cousins', 'settlements', 'ships']),
   'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),
 }
 
@@ -149,14 +161,20 @@ UI = {
              intro='Each page takes one subject and explains it through its numbers, with charts and maps you can play with.',
              other='he', other_label='עברית', other_href='he/',
              tag='In Hebrew', open='Open &rarr;', follow_text='New stories go up on LinkedIn first.',
-             follow='Follow on LinkedIn &rarr;', linkedin='LinkedIn &#8599;'),
+             follow='Follow on LinkedIn &rarr;', linkedin='LinkedIn &#8599;',
+             bn_new='New', bn_t='Ben Gurion 3D', bn_path='',
+             bn_b='Planes landing and taking off at Ben Gurion airport, live, on a map you can zoom.',
+             bn_go='Open &rarr;', bn_alt='3D map of the Ben Gurion airport terminal with planes parked at the gates'),
   'he': dict(dir='rtl', base='../', title='סיפורי דאטה של יונתן',
              desc='עמודים אינטראקטיביים שמסבירים נושא אחד דרך המספרים שלו.',
              kicker='מאת יונתן בק', h1='סיפורי דאטה',
              intro='דברים שרציתי לדעת, ובדקתי.',
              other='en', other_label='English', other_href='../',
              tag='באנגלית', open='לפתיחה &larr;', follow_text='סיפורים חדשים עולים קודם בלינקדאין.',
-             follow='לעקוב בלינקדאין &larr;', linkedin='LinkedIn &#8599;'),
+             follow='לעקוב בלינקדאין &larr;', linkedin='LinkedIn &#8599;',
+             bn_new='חדש', bn_t='נתב״ג 3D', bn_path='he',
+             bn_b='מטוסים נוחתים וממריאים בנתב״ג בזמן אמת, על מפה שאפשר להתקרב בה.',
+             bn_go='לפתיחה &larr;', bn_alt='מפת 3D של טרמינל נתב״ג עם מטוסים בשערים'),
 }
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900'
@@ -200,7 +218,23 @@ p{margin:0;max-width:60ch}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
+/* Banner for the Ben Gurion 3D site, above the header: a big card with a screenshot */
+.bn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:2px solid var(--gold);background:#16224a;color:inherit;text-decoration:none}
+.bn img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1200/630;min-width:0}
+.bn .tx{padding:26px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
+.bn em{align-self:flex-start;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--sea);padding:5px 8px}
+.bn strong{color:var(--on);font:900 54px/.92 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase}
+.bn .tx>span{color:var(--mut);font-size:17px;line-height:1.45}
+.bn b{font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.bn:hover,.bn:focus-visible{background:#1c2b5c;outline:none}
+[lang=he] .bn strong{font:900 46px/1 Heebo,system-ui,sans-serif}
+[lang=he] .bn em,[lang=he] .bn b{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 @media (max-width:700px){
+  .bn{grid-template-columns:minmax(0,1fr)}
+  .bn img{height:auto}
+  .bn .tx{padding:16px 16px 18px;gap:10px}
+  .bn strong{font-size:40px}
+  [lang=he] .bn strong{font-size:34px}
   main{padding-block:28px 56px;gap:22px}
   h1{font-size:clamp(46px,15vw,72px)}
   .row .card{grid-template-columns:minmax(0,1fr)}
@@ -265,6 +299,10 @@ def page(lang):
 </head>
 <body>
 <main>
+  <a class="bn" href="https://bengurion.yonatanback.com/{u['bn_path']}?utm_source=yonatanback&amp;utm_medium=banner&amp;utm_campaign=bengurion-launch" onclick="typeof gtag=='function'&&gtag('event','banner_click',{{banner:'bengurion',page_lang:'{lang}'}})">
+    <img src="/bengurion-banner.jpg" alt="{e(u['bn_alt'])}" width="1200" height="630">
+    <span class="tx"><em>{u['bn_new']}</em><strong>{u['bn_t']}</strong><span>{e(u['bn_b'])}</span><b>{u['bn_go']}</b></span>
+  </a>
   <header>
     <div class="top"><span class="k">{e(u['kicker'])}</span><nav class="nav"><a class="tl lang" href="{u['other_href']}" lang="{u['other']}" hreflang="{u['other']}">{u['other_label']}</a><a class="tl" lang="en" href="https://www.linkedin.com/in/yonatan-back/" target="_blank" rel="noopener">{u['linkedin']}</a></nav></div>
     <h1>{e(u['h1'])}</h1>

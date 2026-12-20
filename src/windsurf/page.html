@@ -246,7 +246,7 @@ const COL={W:'#ff7a59',M:'#3cc8dc'},SOFT={W:'#7a3a2a',M:'#1f5e6e'};
 const HE=L_.comp;
 const name=r=>EN?r.a:(r.he||r.a);
 const senior=R.filter(r=>r.age==='senior'&&r.pos);
-['nRows2','nRows3'].forEach(id=>$(id).textContent=R.length);
+['nRows2','nRows3'].forEach(id=>$(id).textContent=R.length.toLocaleString('en-US'));
 const cycle=y=>(y-1)-((y-1)%4)+1;
 const cyc=c=>c+'-'+(c+3);
 const S=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
