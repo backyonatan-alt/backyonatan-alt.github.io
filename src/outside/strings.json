@@ -244,7 +244,9 @@
   "c_out": "מחוץ לבית עכשיו · מודל",
   "c_day": "לאורך היום",
   "c_close": "סגירה",
-  "tapme": "גללו כדי להתקרב, גררו כדי לזוז, לחצו על שכונה"
+  "tapme": "גללו כדי להתקרב, גררו כדי לזוז, לחצו על שכונה",
+  "wa_btn": "שתפו בוואטסאפ",
+  "wa_hood": "השכונה שלי, {h}: ב־{c} ב{d}, {p} מהתושבים לא בבית. ומה אצלכם?"
  },
  "en": {
   "title": "A Different City Every Hour",
@@ -491,6 +493,8 @@
   "c_out": "out of home now · model",
   "c_day": "through the day",
   "c_close": "Close",
-  "tapme": "Scroll to zoom in, drag to move, click a neighborhood"
+  "tapme": "Scroll to zoom in, drag to move, click a neighborhood",
+  "wa_btn": "Share on WhatsApp",
+  "wa_hood": "My neighborhood, {h}: at {c} ({d}), {p} of residents are out of home. What about yours?"
  }
 }
