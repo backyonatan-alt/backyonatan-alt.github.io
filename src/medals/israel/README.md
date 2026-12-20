@@ -1,0 +1,11 @@
+# Israel: do World Championship medals predict Olympic medals?
+
+Started 20 Dec 2026 from Yonatan's `medals_table_v12.pdf` (75 Israeli Worlds medals in Olympic events, 1983-2026;
+no taekwondo, no open weight, no single apparatus in rhythmic, no short course). The PDF text layer is broken,
+so `worlds_isr.csv` was typed from the rendered pages. `olympics_isr.csv` is Israel's Olympic medals in the same
+sports (Semberg, taekwondo 2021, left out like the table).
+
+- Unit is a slot: one Games x one event where Israel had a Worlds medal in the cycle before. Avoids the one-per-nation problem.
+- Cycle = Worlds after the previous Games up to the Games. Olympic-year Worlds count as before the Games, except the 2024 track Worlds (Oct), which go to 2028.
+- Checked: Ze'evi's only Worlds medal (2001 silver) was open weight, Sasson has none. So both are real "no Worlds medal" cases under the table's rules.
+- `python3 analyze.py` prints everything; `report.txt` is the last run.
