@@ -64,7 +64,7 @@
   "how_45": "בדקנו קודם את ישראל לבד. ב־45 מקרים ישראלי זכה במדליה בעולם לפני משחקים, ו־14 מהם נגמרו במדליה אולימפית. זה סימן, אבל 45 מקרים הם מעט מדי כדי לדעת כמה שווה זהב לעומת ארד.",
   "how_461": "אז עברנו לעולם. אספנו את כל מי שזכה במדליה בשתי אליפויות העולם הראשונות של מחזור, בדיוק הנקודה שבה אנחנו עומדים היום, לפני ארבע האולימפיאדות האחרונות: כל קטגוריות הג׳ודו, תרגיל קרקע, קירין וגלשנות. ואז בדקנו מי מהם עלה לפודיום האולימפי.",
   "how_card_n": "{0}",
-  "how_card": "כל ספורטאי ישראלי קיבל את הסיכוי של מי שהיו במצב שלו: אותו ענף, אותה מדליה הכי טובה. למשל, {0} ג׳ודוקאים זכו בכסף אחד בעולם, ו־{1} מהם זכו במדליה באולימפיאדה. זה הסיכוי של קרן פרימו. כשבענף עצמו יש פחות מ־15 ספורטאים כאלה, כמו בקרקע ובקירין, לקחנו את כל ארבעת הענפים יחד. בגלשנות רק אחת תיסע, אז שטיינברג וקנטור הן כרטיס אחד.",
+  "how_card": "כל ספורטאי ישראלי קיבל את הסיכוי של מי שהיו במצב שלו: אותו ענף, אותה מדליה הכי טובה. למשל, {0} ג׳ודוקאים זכו בכסף אחד בעולם, ו־{1} מהם זכו במדליה באולימפיאדה. זה הסיכוי של כרם פרימו. כשבענף עצמו יש פחות מ־15 ספורטאים כאלה, כמו בקרקע ובקירין, לקחנו את כל ארבעת הענפים יחד. בגלשנות רק אחת תיסע, אז שטיינברג וקנטור הן כרטיס אחד.",
   "how_nw": "אבל יש גם הפתעות. מאז 1992 ישראל זכתה ב־8 מדליות שלא היה להן שום סימן באליפויות העולם בשלב הזה, אחת מהן זהב: תום ראובני בפריז. זה בממוצע {0} מדליה לאולימפיאדה, אז הוספנו אותה.",
   "how_sum": "ככה מגיעים לתחזית: {0} מהכרטיסים, ועוד {1} משום מקום, יחד {2} מדליות. זה ממוצע, לא הבטחה. הסיכוי לפחות לזהב אחד ({3}) הוא הסיכוי שלא כולם יפספסו את הזהב."
  },
@@ -133,7 +133,7 @@
   "how_45": "We checked Israel alone first. In 45 cases an Israeli won a world medal before a Games, and 14 of them ended with an Olympic medal. That is a sign, but 45 cases are too few to tell how much a gold is worth against a bronze.",
   "how_461": "So we went to the whole world. We collected everyone who won a medal at the first two World Championships of a cycle, exactly where we stand today, before the last four Olympics: every judo weight class, men's floor, men's keirin and windsurfing. Then we checked who reached the Olympic podium.",
   "how_card_n": "{0}",
-  "how_card": "Each Israeli got the odds of the athletes who were in the same spot: same sport, same best medal. For example, {0} judoka won one world silver, and {1} of them won an Olympic medal. Those are Keren Primo's odds. Where a sport has fewer than 15 such athletes, like floor and keirin, all four sports are pooled. In windsurfing only one woman goes, so Steinberg and Kantor are one card.",
+  "how_card": "Each Israeli got the odds of the athletes who were in the same spot: same sport, same best medal. For example, {0} judoka won one world silver, and {1} of them won an Olympic medal. Those are Kerem Primo's odds. Where a sport has fewer than 15 such athletes, like floor and keirin, all four sports are pooled. In windsurfing only one woman goes, so Steinberg and Kantor are one card.",
   "how_nw": "But there are surprises too. Since 1992 Israel has won 8 Olympic medals with no world medal sign at this point, one of them gold: Tom Reuveny in Paris. That is {0} medals per Games on average, so we added it.",
   "how_sum": "That is how we get the forecast: {0} from the cards, plus {1} out of nowhere, {2} medals in all. It is an average, not a promise. The chance of at least one gold ({3}) is the chance that not every card misses gold."
  }
