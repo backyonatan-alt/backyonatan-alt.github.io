@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14181f;--sub:#5b6270;--mute:#8a909b;--grid:#e7e9ee;--soft:#f3f5f8;--line:#dfe3e9;--hi:#1d5fb4;--hi2:#c9daf2;--lo:#d3d7de;--head:"IBM Plex Sans Hebrew",Heebo,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Heebo,sans-serif;overflow-x:hidden}
+.back{display:inline-block;margin:18px 20px 0;font-size:14px;color:var(--sub);text-decoration:none}
+.lang{float:inline-end;margin:14px 20px 0;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:4px}
+.wrap{max-width:700px;margin:0 auto;padding:20px 18px 40px}
+.kicker{font-size:13px;letter-spacing:.06em;color:var(--hi);font-weight:700;margin-top:18px}
+h1{font:700 40px/1.12 var(--head);margin:6px 0 12px}
+html[lang=en] h1{font-family:Heebo,sans-serif;font-weight:800}
+.dek{font-size:19px;color:var(--sub);margin:0 0 8px}
+.brief{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px 6px;margin:22px 0 30px}
+.brief p{margin:0 0 12px;font-size:17px}.brief p:first-child{font-weight:700}
+h2{font:700 28px/1.2 var(--head);margin:40px 0 10px}html[lang=en] h2{font-family:Heebo,sans-serif;font-weight:800}
+h3{font:700 21px/1.3 Heebo,sans-serif;margin:30px 0 4px}
+.fdek{color:var(--sub);font-size:15px;margin:0 0 14px}
+.card{border-bottom:1px solid var(--grid)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:14px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}
+.head::-webkit-details-marker{display:none}
+.head:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:6px}
+.nm b{font-size:18px;display:block;line-height:1.25}.nm .ev{font-size:14px;color:var(--sub);line-height:1.4;display:block}
+.pills{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:700;border:1.5px solid var(--hi);color:var(--hi);white-space:nowrap}
+.pill.g{background:var(--hi);color:#fff}
+.more{font-size:13px;color:var(--hi);margin-top:6px;font-weight:500}details[open] .more{color:var(--sub)}
+.ringbox{text-align:center}.ringbox small{display:block;font-size:12px;color:var(--sub);line-height:1.2;margin-top:2px}
+.ring{width:72px;height:72px;display:block}.ring text{font:800 17px Heebo,sans-serif;fill:var(--ink)}
+.body{padding:0 0 18px}.body p{margin:0 0 10px;font-size:15px}.body p b{color:var(--hi)}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--lo);display:block;cursor:pointer}
+.dots i.m{background:var(--hi)}.dots i.gd{background:var(--hi);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.dkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--sub);margin-top:10px}
+.dkey span{display:flex;align-items:center;gap:5px}.dkey i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tip{font-size:13px;color:var(--sub);min-height:1.5em;margin-top:6px}
+.nowhere .ring circle+circle{stroke:var(--hi2)}
+.total{margin-top:22px;padding:18px;background:var(--soft);border-radius:12px}
+.total .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.total .big b{font:800 52px/1 Heebo,sans-serif;color:var(--hi)}
+.bar{height:14px;background:#fff;border-radius:7px;overflow:hidden;display:flex;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--hi)}.bar i+i{background:var(--hi2)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.gold{margin-top:10px;font-size:15px}
+p.t{margin:0 0 14px}
+.sig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;font-size:15px}
+.sig .lb{color:var(--ink);font-weight:500}
+.sig .tr{position:relative;height:26px;background:var(--soft);border-radius:4px}
+.sig .tr i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--lo);border-radius:4px}
+.sig .tr.on i{background:var(--hi)}
+.sig .tr span{position:absolute;inset-inline-start:8px;top:0;line-height:26px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
+.sig .tr span.out{color:var(--ink)}
+.isr{display:flex;flex-wrap:wrap;gap:10px 14px;direction:ltr;justify-content:flex-start;align-items:flex-end}
+.isr .yr{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.isr .yr div{display:flex;flex-direction:column-reverse;gap:4px}
+.isr i{width:16px;height:16px;border-radius:50%;display:block;background:var(--hi);cursor:pointer}
+.isr i.no{background:#fff;box-shadow:inset 0 0 0 2px var(--mute)}
+.isr i.gd{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.isr i.no.gd{box-shadow:inset 0 0 0 2px var(--mute),0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.method{margin-top:44px;border-top:1px solid var(--grid);padding-top:14px;font-size:14px;color:var(--sub)}
+.method h3{font-size:16px;margin:0 0 8px}.method p{margin:0 0 8px}
+.proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;z-index:9}
+@media(max-width:480px){h1{font-size:30px}h2{font-size:23px}.total .big b{font-size:42px}.dek{font-size:17px}}
+</style>
+</head>
+<body>
+<span class="proto">{{draft}}</span>
+<a class="back" href="{{home}}">{{back}}</a><a class="lang" href="{{other_href}}" lang="{{other}}" hreflang="{{other}}">{{other_label}}</a>
+<div class="wrap">
+<div class="kicker">{{kicker}}</div>
+<h1>{{title}}</h1>
+<p class="dek">{{dek1}}</p>
+<div class="brief"><p>{{brief1}}</p><p>{{brief2}}</p><p>{{brief3}}</p></div>
+
+<h3>{{fc_title}}</h3>
+<p class="fdek">{{fc_note}}</p>
+<div id="cards"></div>
+<div class="total"><div class="big"><b id="tot">–</b><span>{{tot_l}}</span></div>
+<div class="bar"><i id="barA"></i><i id="barB"></i></div><div class="scale"><span>0</span><span>{{scale7}}</span></div>
+<div class="gold" id="gold"></div></div>
+
+<h2>{{h_signal}}</h2>
+<p class="t">{{p_signal1}}</p>
+<h3>{{sig_title}}</h3>
+<p class="fdek">{{sig_dek}}</p>
+<div class="sig" id="sig"></div>
+<p class="t" style="margin-top:18px">{{p_signal2}}</p>
+
+<h2>{{h_israel}}</h2>
+<p class="t">{{p_israel}}</p>
+<h3>{{isr_title}}</h3>
+<p class="fdek">{{isr_dek}}</p>
+<div class="isr" id="isr"></div>
+<div class="dkey"><span><i style="background:var(--hi)"></i>{{isr_k1}}</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--mute)"></i>{{isr_k2}}</span><span><i style="background:var(--hi);box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--ink)"></i>{{isr_k3}}</span></div>
+<div class="tip" id="isrtip">{{tip}}</div>
+
+<div class="method"><h3>{{m_title}}</h3><p>{{m1}}</p><p>{{m2}}</p><p>{{m3}}</p><p>{{m4}}</p><p>{{m5}}</p></div>
+</div>
+<script>{
+const L_=/*STR*/, D=/*DATA*/, HE=L_.lang=='he';
+const pct=p=>Math.round(p*100)+'%';
+const TF=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ring=(p,lab)=>{const r=29,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="#e7e9ee" stroke-width="7"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="#1d5fb4" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 36 36)"/><text x="36" y="42" text-anchor="middle">${lab||pct(p)}</text></svg>`};
+const OM={G:L_.G,S:L_.S,B:L_.B,'-':L_.none};
+const yr=y=>y==2020?L_.tokyo:y;
+const cards=D.cards.map(c=>({...c,p:c.m/c.n,pg:c.g/c.n})).sort((a,b)=>b.p-a.p);
+const cap=s=>HE?s:s[0].toUpperCase()+s.slice(1);
+document.getElementById('cards').innerHTML=cards.map((c,i)=>{
+ const who=HE?c.who:c.who_en, ev=HE?c.ev:c.ev_en, sub=HE?c.sub:c.sub_en, grp=HE?c.grp_he:c.grp_en;
+ const pills=c.meds.map((m,j)=>`<span class="pill ${m[1]=='G'?'g':''}">${cap(OM[m[1]])} ${m[0]}${who.length>1?' · '+(HE?m[2]:c.meds_en[j]):''}</span>`).join('');
+ return `<details class="card"><summary class="head"><div class="nm"><b>${who.join(L_.or)}</b><span class="ev">${ev}. ${sub}</span><div class="pills">${pills}</div><div class="more">${L_.more}</div></div>
+<div class="ringbox">${ring(c.p)}<small>${L_.gold_l}: ${pct(c.pg)}</small></div></summary>
+<div class="body"><p>${TF(L_.grp,grp,c.m,c.n,c.g)}</p>
+<div class="dots">${c.dots.map(d=>`<i class="${d[1]=='G'?'gd':d[1]!='-'?'m':''}" data-n="${esc(d[0])}" data-y="${yr(d[2])}" data-o="${OM[d[1]]}"></i>`).join('')}</div>
+<div class="dkey"><span><i style="background:var(--hi)"></i>${L_.k_med}</span><span><i style="background:var(--hi);box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--ink)"></i>${L_.k_gold}</span><span><i style="background:var(--lo)"></i>${L_.k_none}</span></div>
+<div class="tip">${L_.tip}</div></div></details>`}).join('')
++`<div class="card nowhere"><div class="head" style="cursor:default"><div class="nm"><b>${L_.nowhere_t}</b><span class="ev">${L_.nowhere_s}</span><div class="more" style="color:var(--sub)">${TF(L_.nowhere_m,D.nowhere.lam.toFixed(1))}</div></div><div class="ringbox">${ring(Math.min(1,D.nowhere.lam),D.nowhere.lam.toFixed(1))}<small>${L_.nowhere_r}</small></div></div></div>`;
+document.querySelectorAll('.dots').forEach(d=>{const t=d.parentElement.querySelector('.tip');const show=e=>{const i=e.target.closest('i');if(i)t.innerHTML='<bdi>'+i.dataset.n+'</bdi> · '+L_.games+' '+i.dataset.y+': '+i.dataset.o};d.addEventListener('pointerover',show);d.addEventListener('click',show)});
+const ex=cards.reduce((s,c)=>s+c.p,0),nw=D.nowhere.lam;
+document.getElementById('tot').textContent=(ex+nw).toFixed(1);
+document.getElementById('barA').style.width=(ex/7*100)+'%';document.getElementById('barB').style.width=(nw/7*100)+'%';
+const pNoGold=cards.reduce((s,c)=>s*(1-c.pg),1)*Math.exp(-nw*D.nowhere.gold_share);
+document.getElementById('gold').innerHTML=TF(L_.tot_note,ex.toFixed(1),nw.toFixed(1),pct(1-pNoGold));
+// what predicts a medal
+const SG=[['gold',L_.sig_gold],['multi',L_.sig_multi],['single',L_.sig_single]];
+document.getElementById('sig').innerHTML=SG.map(([k,lab])=>{const r=D.sig[k],p=r.m/r.n;return `<div class="lb">${lab}</div><div class="tr ${k=='gold'?'on':''}"><i style="width:${p*100}%"></i><span class="${k=='gold'?'':'out'}" ${k=='gold'?'':`style="inset-inline-start:calc(${p*100}% + 8px)"`}>${pct(p)} · ${r.m}${L_.of}${r.n}</span></div>`}).join('');
+// Israel
+const Y={};D.isr.forEach(x=>(Y[x.y]=Y[x.y]||[]).push(x));
+document.getElementById('isr').innerHTML=Object.keys(Y).map(y=>`<div class="yr"><div>${Y[y].map(x=>`<i class="${x.w?'':'no'} ${x.m=='G'?'gd':''}" data-n="${esc(HE?x.he:x.en)}" data-y="${yr(+y)}" data-o="${OM[x.m]}" data-w="${x.w?L_.isr_k1:L_.isr_k2}"></i>`).join('')}</div>${yr(+y)}</div>`).join('');
+const it=document.getElementById('isrtip');
+const showI=e=>{const i=e.target.closest('i');if(i)it.innerHTML='<bdi>'+i.dataset.n+'</bdi> · '+i.dataset.y+', '+i.dataset.o+' · '+i.dataset.w};
+document.getElementById('isr').addEventListener('pointerover',showI);document.getElementById('isr').addEventListener('click',showI);
+}</script>
+</body>
+</html>
