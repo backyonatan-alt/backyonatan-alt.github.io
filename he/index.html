@@ -51,6 +51,8 @@ p{margin:0;max-width:60ch}
 [lang=he] .k,[lang=he] .card b,[lang=he] .li b,[lang=he] .card i,[lang=he] .tl:not([lang=en]){font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
 [lang=he] h1{font-family:Heebo,system-ui,sans-serif;font-weight:900;line-height:1}
 [lang=he] .card img{height:auto;align-self:center}
+/* a row image with text right up to its edges (the radar card) is shown whole, never cropped */
+.card img.whole{height:auto;align-self:center}
 [lang=he] .card h2{font:800 30px/1.15 Heebo,system-ui,sans-serif}
 [lang=he] .row .card h2{font-size:28px}
 [lang=en] .tl.lang{font-family:Heebo,system-ui,sans-serif;letter-spacing:0;font-size:14px}
@@ -102,7 +104,7 @@ p{margin:0;max-width:60ch}
   <p>דברים שרציתי לדעת, ובדקתי.</p>
   <div class="row">
     <a class="card" href="https://radar.yonatanback.com/?utm_source=yonatanback&amp;utm_medium=home">
-      <img src="https://radar.yonatanback.com/preview.png" alt="Title card: Olympic Radar. How many judo medals will Israel bring home from Los Angeles? A big blue number of expected medals" width="1200" height="630">
+      <img src="https://radar.yonatanback.com/preview.png" class="whole" alt="Title card: Olympic Radar. How many judo medals will Israel bring home from Los Angeles? A big blue number of expected medals" width="1200" height="630">
       <div><h2>רדאר אולימפי: כמה מדליות ג׳ודו ישראל תביא מלוס אנג׳לס?</h2><span>תחזית חיה. הסיכוי של כל ג׳ודוקא ישראלי למדליה בלוס אנג׳לס 2028, מחושב מכל קרב בינלאומי מאז 2012 ומתעדכן אחרי כל תחרות.</span><div class="meta"><b>לפתיחה &larr;</b></div></div>
     </a>
     <a class="card" href="../outside/">
