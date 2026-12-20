@@ -1,0 +1,342 @@
+{
+ "he": {
+  "brand": "רדאר אולימפי",
+  "ctx": "ג׳ודו · לוס אנג׳לס 2028",
+  "other": "English",
+  "title_home": "רדאר אולימפי: כמה מדליות ג׳ודו ישראל תביא מלוס אנג׳לס?",
+  "desc_home": "תחזית חיה למדליות הג׳ודו של ישראל בלוס אנג׳לס 2028. מתעדכנת אחרי כל תחרות, עם הסיכוי של כל ג׳ודוקא.",
+  "updated": "עודכן אחרי {ev} · {d}",
+  "h1": "כמה מדליות ג׳ודו ישראל תביא מלוס אנג׳לס?",
+  "exp_lab": "מדליות צפויות",
+  "one_lab": "{p} סיכוי למדליה אחת לפחות",
+  "lede": "זו תחזית חיה. המחשב משחק את אולימפיאדת 2028 עשרות אלפי פעמים, לפי כל קרב בוגרים בעולם מאז 2012. אחרי כל תחרות המספר מתעדכן.",
+  "meter_paris": "אחרי פריז {v}",
+  "trend_down": "התחזית ירדה מאז פריז",
+  "trend_up": "התחזית עלתה מאז פריז",
+  "trend_flat": "התחזית כמעט לא זזה מאז פריז",
+  "trend_sub": "מדליות ג׳ודו צפויות לישראל בלוס אנג׳לס, אחרי כל תחרות שישראלים התחרו בה",
+  "trend_label": "מדליות ג׳ודו צפויות לישראל מאז אולימפיאדת פריז",
+  "after_paris": "אחרי פריז",
+  "now": "היום",
+  "moved_h": "מה זז ב{ev}",
+  "moved_meter": "המד של ישראל",
+  "no_change": "ללא שינוי",
+  "place": "מקום {n}",
+  "all_fights": "לכל הקרבות של הישראלים בתחרות",
+  "list_h": "הסיכוי של כל ג׳ודוקא למדליה",
+  "list_sub": "כל הישראלים שבין 40 הראשונים בעולם במשקל שלהם, לפי הדירוג של המודל",
+  "rank": "מקום {n} בעולם",
+  "if_m": "מספר 2 בישראל במשקל. הסיכוי הוא אם ייבחר",
+  "if_f": "מספר 2 בישראל במשקל. הסיכוי הוא אם תיבחר",
+  "list_note": "באולימפיאדה מתחרה רק ג׳ודוקא אחד מכל מדינה בכל משקל. המד סופר את הישראלי שמדורג ראשון במשקל. הדירוג הוא של המודל, לא הדירוג הרשמי.",
+  "share": "שתפו בוואטסאפ",
+  "share_q": "אהבתם את התחזית?",
+  "share_s": "שלחו אותה למי שעוקב אחרי הג׳ודו",
+  "share_home": "רדאר אולימפי: ישראל צפויה ל-{v} מדליות ג׳ודו בלוס אנג׳לס 2028. {p} סיכוי למדליה אחת לפחות.",
+  "share_j": "{name}: {p} סיכוי למדליה בלוס אנג׳לס 2028. התחזית החיה ברדאר אולימפי.",
+  "share_jq": "עוקבים אחרי {name}?",
+  "events_h": "התחרויות האחרונות",
+  "events_sub": "איך כל תחרות הזיזה את המד",
+  "all_events": "לכל התחרויות מאז פריז",
+  "events_title": "כל התחרויות מאז פריז",
+  "events_h1": "כל תחרות מאז פריז, ומה היא הזיזה",
+  "events_lede": "כל תחרות בינלאומית שישראלים התחרו בה מאז אוגוסט 2024. המספר הוא המד של ישראל לפני התחרות ואחריה.",
+  "isr_n": "{n} ישראלים",
+  "isr_1": "ישראלי אחד",
+  "weights_h": "כל המשקלים",
+  "weights_sub": "מי בראש כל משקל, ואיפה הישראלים",
+  "lead": "בראש",
+  "how_h": "איך זה עובד",
+  "how_more": "להסבר המלא ולבדיקה מול טוקיו ופריז",
+  "footer": "רדאר אולימפי הוא פרויקט עצמאי מבית <a href=\"https://yonatanback.com/he/?utm_source=radar&utm_medium=footer\">Data Stories</a>. אין לו קשר לוועד האולימפי, לאיגוד הג׳ודו או להתאחדות הג׳ודו העולמית. התוצאות מאתר ה-IJF. התחזית היא מודל, לא הבטחה.",
+  "men": "גברים",
+  "women": "נשים",
+  "upto": "עד {n} ק״ג",
+  "over": "מעל {n} ק״ג",
+  "j_title": "{name}: הסיכוי למדליה בלוס אנג׳לס 2028",
+  "j_desc": "{name}, {w}: {p} סיכוי למדליה אולימפית לפי רדאר אולימפי. מתעדכן אחרי כל תחרות.",
+  "j_medal": "סיכוי למדליה בלוס אנג׳לס",
+  "j_gold": "{p} לזהב",
+  "j_record": "{w} ניצחונות ב-{n} קרבות מאז פריז",
+  "j_odds_down": "הסיכוי ירד מ-{a} ל-{b}",
+  "j_odds_up": "הסיכוי עלה מ-{a} ל-{b}",
+  "j_odds_flat": "הסיכוי נשאר סביב {b}",
+  "j_odds_sub": "הסיכוי למדליה אחרי כל תחרות, מאז {d}",
+  "j_odds_label": "הסיכוי של {name} למדליה לאורך זמן",
+  "j_last": "התחרות האחרונה: {ev}",
+  "j_rate_above": "הדירוג מעל הקו של המקום השמיני בעולם",
+  "j_rate_below": "הדירוג מתחת לקו של המקום השמיני בעולם",
+  "j_rate_sub": "שמונת הראשונים בעולם מוצבים בהגרלה כך שלא ייפגשו לפני רבע הגמר. מי שמתחת לקו מקבל הגרלה קשה יותר.",
+  "j_rate_label": "דירוג המודל של {name} מול המקום השמיני בעולם",
+  "seed8": "מקום 8 בעולם",
+  "riv_m": "המתחרים במשקל",
+  "riv_f": "המתחרות במשקל",
+  "riv_sub": "12 הראשונים במודל, אחד מכל מדינה",
+  "riv_sub_f": "12 הראשונות במודל, אחת מכל מדינה",
+  "c_name": "ג׳ודוקא",
+  "c_rating": "דירוג",
+  "c_medal": "מדליה",
+  "c_gold": "זהב",
+  "c_h2h_m": "מאזן מולו",
+  "c_h2h_f": "מאזן מולה",
+  "c_h2h": "ראש בראש",
+  "full_board": "לטבלת המשקל המלאה",
+  "res_h": "תוצאות",
+  "fights_h": "קרבות אחרונים",
+  "c_date": "תאריך",
+  "c_event": "תחרות",
+  "c_place": "מקום",
+  "c_round": "שלב",
+  "c_opp": "יריב",
+  "c_pts": "נק׳",
+  "win": "ניצחון",
+  "loss": "הפסד",
+  "pts": "נק׳ דירוג",
+  "w_title": "{w}: מי בדרך למדליה בלוס אנג׳לס 2028",
+  "w_h1": "{w}: מי בדרך למדליה",
+  "w_sub": "16 הראשונים בדירוג של המודל, אחד מכל מדינה. זו לא הרשימה הרשמית של לוס אנג׳לס. היא תיקבע רק ב-2028.",
+  "w_isr_none": "אין כרגע ישראלי בין 40 הראשונים בעולם במשקל הזה.",
+  "e_title": "{ev}: מה זז לישראלים",
+  "e_meter": "המד של ישראל",
+  "e_top": "ישראלים בין 40 הראשונים בעולם",
+  "e_rest": "עוד ישראלים שהתחרו",
+  "e_rest_note": "שמות כפי שהם רשומים ב-IJF.",
+  "e_odds": "סיכוי למדליה",
+  "e_rating": "דירוג",
+  "c_rec": "מאזן",
+  "back_events": "לכל התחרויות",
+  "back_home": "לתחזית המלאה",
+  "how_title": "איך רדאר אולימפי עובד",
+  "how_h1": "איך מחשבים סיכוי למדליה אולימפית",
+  "steps": [
+   [
+    "דירוג לכל ג׳ודוקא",
+    "דירוג אלו (Elo), כמו בשחמט, על כל קרב בוגרים של ה-IJF מאז 2012: {fights} אלף קרבות. אחרי כל קרב עוברות נקודות מהמפסיד למנצח."
+   ],
+   [
+    "פער הופך לסיכוי",
+    "מי שמוביל ב-100 נקודות מנצח בערך ב-64% מהקרבות. ב-200 נקודות, בערך ב-76%."
+   ],
+   [
+    "משחקים את האולימפיאדה 40 אלף פעם",
+    "המחשב מגריל טבלה כמו באולימפיאדה, משחק כל קרב לפי הסיכוי שלו וסופר מדליות."
+   ],
+   [
+    "נבדק על העבר",
+    "הקפאנו את הדירוג 19 חודשים לפני טוקיו ופריז. כשהמודל אמר 25%, 20% זכו במדליה. כשאמר 75%, 75% זכו."
+   ]
+  ],
+  "how": [
+   [
+    "דירוג לכל ג׳ודוקא",
+    [
+     "המודל משתמש בדירוג אלו (Elo), אותו דירוג של השחמט, על כל קרב בוגרים של ה-IJF מאז 2012: {fights} אלף קרבות ב-{events} תחרויות.",
+     "כולם מתחילים מ-1500. אחרי כל קרב עוברות נקודות מהמפסיד למנצח. הפתעה מזיזה הרבה, תוצאה צפויה כמעט לא מזיזה. אולימפיאדה ואליפות עולם שוקלות קצת יותר, תחרויות קטנות קצת פחות."
+    ]
+   ],
+   [
+    "פער הופך לסיכוי",
+    [
+     "מי שמוביל ב-100 נקודות מנצח בערך ב-64% מהקרבות, ב-200 נקודות בערך ב-76%.",
+     "דוגמה מהיום: {a} {ra}, {b} {rb}, פער של {gap}. הסיכוי של {a} לנצח בקרב כזה הוא {p}. ניצחון בגרנד סלאם יוסיף {g} נקודות. הפסד יוריד {l}."
+    ]
+   ],
+   [
+    "משחקים את האולימפיאדה 40 אלף פעם",
+    [
+     "מדליה דורשת 3 או 4 ניצחונות ברצף, מול מי שההגרלה מביאה. אז המחשב מגריל טבלה כמו ה-IJF: שמונה מוצבים, ארבעה בתים, בית ניחומים ושתי מדליות ארד. הוא משחק כל קרב לפי הסיכוי שלו וסופר מדליות.",
+     "{a}: פודיום ב-{k} אלף מתוך 40 אלף ריצות, כלומר {pm}."
+    ]
+   ],
+   [
+    "נבדק על העבר",
+    [
+     "הקפאנו את הדירוג 19 חודשים לפני טוקיו ולפני פריז, וחזינו לכל אחד מ-769 המתחרים. כשהמודל אמר 25%, 20% זכו במדליה. כשאמר 75%, 75% זכו.",
+     "ציון השגיאה (Brier, נמוך יותר טוב): המודל 0.087, תחזית לפי מדליות באליפות העולם 0.094, ניחוש שווה לכולם 0.124."
+    ]
+   ]
+  ],
+  "limits_h": "מה חשוב לדעת",
+  "limits": [
+   "זה מודל, לא הבטחה. 30% סיכוי למדליה הם גם 70% בלי מדליה.",
+   "עוד לא ידוע מי יתחרה בלוס אנג׳לס. עד אז המודל לוקח מכל מדינה את הג׳ודוקא הפעיל עם הדירוג הגבוה ביותר, ומספר המתחרים בכל משקל כמו בפריז.",
+   "ג׳ודוקא שלא התחרה 18 חודשים לא נכנס לתחזית.",
+   "רחוק מהאולימפיאדה הכושר משתנה. לכן בכל ריצה כל ג׳ודוקא מקבל באקראי יום טוב או יום רע. בלי זה המודל היה בטוח מדי.",
+   "המודל מציב בהגרלה את שמונת הראשונים לפי הדירוג שלו. באולימפיאדה ההצבה נקבעת לפי הדירוג הרשמי. מי שנמצא קרוב למקום השמיני יכול לזוז כמה אחוזים בלי להתחרות בכלל.",
+   "המד סופר ג׳ודוקא אחד בכל משקל, זה שמדורג ראשון בישראל. התחרות הקבוצתית המעורבת לא נספרת.",
+   "הדירוג הוא של המודל, לא דירוג העולם הרשמי. הוא בנוי רק מניצחונות והפסדים.",
+   "הנתונים מאתר התוצאות של ה-IJF. עדכון אחרון: {d}."
+  ],
+  "rec": "מאזן {r}"
+ },
+ "en": {
+  "brand": "Olympic Radar",
+  "ctx": "Judo · Los Angeles 2028",
+  "other": "עברית",
+  "title_home": "Olympic Radar: how many judo medals will Israel win in Los Angeles?",
+  "desc_home": "A live forecast of Israel's judo medals at Los Angeles 2028. It updates after every competition, with odds for every judoka.",
+  "updated": "Updated after {ev} · {d}",
+  "h1": "How many judo medals will Israel bring home from Los Angeles?",
+  "exp_lab": "expected medals",
+  "one_lab": "{p} chance of at least one medal",
+  "lede": "This is a live forecast. A computer plays the 2028 Olympics tens of thousands of times, using every senior fight in the world since 2012. The number moves after every competition.",
+  "meter_paris": "After Paris {v}",
+  "trend_down": "The forecast has dropped since Paris",
+  "trend_up": "The forecast has risen since Paris",
+  "trend_flat": "The forecast has barely moved since Paris",
+  "trend_sub": "Israel's expected judo medals in Los Angeles, after every competition with Israelis in it",
+  "trend_label": "Israel's expected judo medals since the Paris Olympics",
+  "after_paris": "After Paris",
+  "now": "Today",
+  "moved_h": "What moved at the {ev}",
+  "moved_meter": "Israel's meter",
+  "no_change": "no change",
+  "place": "{n} place",
+  "all_fights": "Every Israeli fight at this event",
+  "list_h": "Each judoka's chance of a medal",
+  "list_sub": "Every Israeli in the world top 40 of their weight, by the model's rating",
+  "rank": "No. {n} in the world",
+  "if_m": "Israel's no. 2 in the weight. The odds are if he is picked",
+  "if_f": "Israel's no. 2 in the weight. The odds are if she is picked",
+  "list_note": "Only one judoka per country fights in each Olympic weight. The meter counts the top-rated Israeli in each weight. The rank is the model's, not the official ranking.",
+  "share": "Share on WhatsApp",
+  "share_q": "Liked the forecast?",
+  "share_s": "Send it to someone who follows judo",
+  "share_home": "Olympic Radar: Israel is on course for {v} judo medals at Los Angeles 2028. {p} chance of at least one.",
+  "share_j": "{name}: {p} chance of a medal at Los Angeles 2028. The live forecast is on Olympic Radar.",
+  "share_jq": "Following {name}?",
+  "events_h": "Latest competitions",
+  "events_sub": "How each one moved the meter",
+  "all_events": "Every competition since Paris",
+  "events_title": "Every competition since Paris",
+  "events_h1": "Every competition since Paris, and what it moved",
+  "events_lede": "Every international competition with Israelis in it since August 2024. The number is Israel's meter before and after.",
+  "isr_n": "{n} Israelis",
+  "isr_1": "1 Israeli",
+  "weights_h": "Every weight",
+  "weights_sub": "Who leads each weight, and where the Israelis stand",
+  "lead": "Leader",
+  "how_h": "How it works",
+  "how_more": "The full method, and the test against Tokyo and Paris",
+  "footer": "Olympic Radar is an independent project from <a href=\"https://yonatanback.com/?utm_source=radar&utm_medium=footer\">Data Stories</a>. It is not affiliated with the Olympic Committee, the Israel Judo Association or the International Judo Federation. Results come from the IJF. The forecast is a model, not a promise.",
+  "men": "Men",
+  "women": "Women",
+  "upto": "-{n} kg",
+  "over": "+{n} kg",
+  "j_title": "{name}: chance of a medal at Los Angeles 2028",
+  "j_desc": "{name}, {w}: {p} chance of an Olympic medal on Olympic Radar. Updated after every competition.",
+  "j_medal": "chance of a medal in Los Angeles",
+  "j_gold": "{p} for gold",
+  "j_record": "{w} wins in {n} fights since Paris",
+  "j_odds_down": "The chance fell from {a} to {b}",
+  "j_odds_up": "The chance rose from {a} to {b}",
+  "j_odds_flat": "The chance has stayed around {b}",
+  "j_odds_sub": "Chance of a medal after every competition, since {d}",
+  "j_odds_label": "{name}'s chance of a medal over time",
+  "j_last": "Last competition: {ev}",
+  "j_rate_above": "The rating is above the line of the world's eighth best",
+  "j_rate_below": "The rating is below the line of the world's eighth best",
+  "j_rate_sub": "The top eight in the world are seeded so they cannot meet before the quarter-finals. Anyone below the line gets a harder draw.",
+  "j_rate_label": "{name}'s model rating against the world's eighth best",
+  "seed8": "World no. 8",
+  "riv_m": "The weight class",
+  "riv_f": "The weight class",
+  "riv_sub": "The model's top 12, one per country",
+  "riv_sub_f": "The model's top 12, one per country",
+  "c_name": "Judoka",
+  "c_rating": "Rating",
+  "c_medal": "Medal",
+  "c_gold": "Gold",
+  "c_h2h_m": "Head to head",
+  "c_h2h_f": "Head to head",
+  "c_h2h": "Head to head",
+  "full_board": "The full weight board",
+  "res_h": "Results",
+  "fights_h": "Recent fights",
+  "c_date": "Date",
+  "c_event": "Competition",
+  "c_place": "Place",
+  "c_round": "Round",
+  "c_opp": "Opponent",
+  "c_pts": "Pts",
+  "win": "Win",
+  "loss": "Loss",
+  "pts": "rating pts",
+  "w_title": "{w}: who is on course for a medal at Los Angeles 2028",
+  "w_h1": "{w}: who is on course for a medal",
+  "w_sub": "The model's top 16, one per country. This is not the official Los Angeles entry list. That is set only in 2028.",
+  "w_isr_none": "No Israeli is in the world top 40 of this weight right now.",
+  "e_title": "{ev}: what moved for Israel",
+  "e_meter": "Israel's meter",
+  "e_top": "Israelis in the world top 40",
+  "e_rest": "Other Israelis who fought",
+  "e_rest_note": "",
+  "e_odds": "Chance of a medal",
+  "e_rating": "Rating",
+  "c_rec": "Record",
+  "back_events": "Every competition",
+  "back_home": "The full forecast",
+  "how_title": "How Olympic Radar works",
+  "how_h1": "How to work out the odds of an Olympic medal",
+  "steps": [
+   [
+    "A rating for every judoka",
+    "Elo, the chess rating, on every senior IJF fight since 2012: {fights},000 fights. After each fight, points move from the loser to the winner."
+   ],
+   [
+    "A gap becomes fight odds",
+    "A judoka 100 points ahead wins about 64% of the time. 200 points ahead, about 76%."
+   ],
+   [
+    "Play the Olympics 40,000 times",
+    "The computer draws a bracket like the Olympic one, plays every fight by its odds and counts the medals."
+   ],
+   [
+    "Tested on the past",
+    "We froze the ratings 19 months before Tokyo and Paris. When the model said 25%, 20% won a medal. When it said 75%, 75% did."
+   ]
+  ],
+  "how": [
+   [
+    "A rating for every judoka",
+    [
+     "The model uses Elo, the chess rating, on every senior IJF fight since 2012: {fights},000 fights at {events} competitions.",
+     "Everyone starts at 1500. After each fight, points move from the loser to the winner. An upset moves a lot, an expected result barely moves anything. The Olympics and the Worlds count a bit more, small events a bit less."
+    ]
+   ],
+   [
+    "A gap becomes fight odds",
+    [
+     "A judoka 100 points ahead wins about 64% of the time, 200 points about 76%.",
+     "An example from today: {a} {ra}, {b} {rb}, a gap of {gap}. {a} would win that fight {p} of the time. A win at a Grand Slam would add {g} points. A loss would take {l}."
+    ]
+   ],
+   [
+    "Play the Olympics 40,000 times",
+    [
+     "A medal takes 3 or 4 wins in a row, against whoever the draw brings. So the computer draws the bracket like the IJF does: eight seeds, four pools, a repechage and two bronze medals. It plays every fight by its odds and counts the medals.",
+     "{a}: on the podium in {k},000 of 40,000 runs, which is {pm}."
+    ]
+   ],
+   [
+    "Tested on the past",
+    [
+     "We froze the ratings 19 months before Tokyo and before Paris and gave odds to each of the 769 entrants. When the model said 25%, 20% won a medal. When it said 75%, 75% did.",
+     "Error score (Brier, lower is better): the model 0.087, a forecast built on Worlds medals 0.094, an equal guess for everyone 0.124."
+    ]
+   ]
+  ],
+  "limits_h": "What to keep in mind",
+  "limits": [
+   "It is a model, not a promise. A 30% chance of a medal is also a 70% chance of none.",
+   "Nobody knows yet who will fight in Los Angeles. Until then the model takes each country's top-rated active judoka, with as many entrants per weight as in Paris.",
+   "A judoka who has not fought for 18 months is left out.",
+   "Form changes a long way from the Games. So in every run each judoka randomly gets a good day or a bad day. Without that the model would be too sure of itself.",
+   "The model seeds its own top eight. At the Games the seeds follow the official ranking. Someone close to eighth place can move a few points without fighting at all.",
+   "The meter counts one judoka per weight, Israel's top-rated one. The mixed team event is not counted.",
+   "The rating is the model's, not the official world ranking. It is built from wins and losses only.",
+   "The data comes from the IJF results site. Last update: {d}."
+  ],
+  "rec": "record {r}"
+ }
+}

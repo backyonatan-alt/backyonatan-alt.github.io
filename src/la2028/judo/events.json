@@ -5,7 +5,8 @@
 "name": "Masters Almaty 2012",
 "tier": "MS",
 "rank": "Masters",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Almaty"
 },
 {
 "id": "1052",
@@ -13,7 +14,8 @@
 "name": "World Cup Sofia 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1053",
@@ -21,7 +23,8 @@
 "name": "World Cup Tbilisi 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1054",
@@ -29,7 +32,8 @@
 "name": "Grand Slam Paris 2012",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1055",
@@ -37,7 +41,8 @@
 "name": "World Cup Oberwart 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1056",
@@ -45,7 +50,8 @@
 "name": "World Cup Budapest 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1057",
@@ -53,7 +59,8 @@
 "name": "Grand Prix Dusseldorf 2012",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1058",
@@ -61,7 +68,8 @@
 "name": "World Cup Prague 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1059",
@@ -69,7 +77,8 @@
 "name": "World Cup Warszaw 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "POL"
+"country": "POL",
+"city": "Warszaw"
 },
 {
 "id": "1085",
@@ -77,7 +86,8 @@
 "name": "European Championships Seniors 2012",
 "tier": "CC",
 "rank": "European Championships",
-"country": "RUS"
+"country": "RUS",
+"city": "Chelyabinsk"
 },
 {
 "id": "1086",
@@ -85,7 +95,8 @@
 "name": "Oceanian Championships Seniors 2012",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "AUS"
+"country": "AUS",
+"city": "Sydney"
 },
 {
 "id": "1082",
@@ -93,7 +104,8 @@
 "name": "Panamerican Championships Seniors 2012",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CAN"
+"country": "CAN",
+"city": "Montreal"
 },
 {
 "id": "1083",
@@ -101,7 +113,8 @@
 "name": "Asian Championships Seniors 2012",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1060",
@@ -109,7 +122,8 @@
 "name": "Grand Prix Baku 2012",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1061",
@@ -117,7 +131,8 @@
 "name": "World Cup Miami 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "USA"
+"country": "USA",
+"city": "Miami"
 },
 {
 "id": "1084",
@@ -125,7 +140,8 @@
 "name": "World Cup San Salvador 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "1062",
@@ -133,7 +149,8 @@
 "name": "Grand Slam Moscow 2012",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Moscow"
 },
 {
 "id": "1063",
@@ -141,7 +158,8 @@
 "name": "World Cup Madrid 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "1064",
@@ -149,7 +167,8 @@
 "name": "World Cup Bucharest 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "ROU"
+"country": "ROU",
+"city": "Bucharest"
 },
 {
 "id": "1065",
@@ -157,7 +176,8 @@
 "name": "World Cup Lisbon 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "POR"
+"country": "POR",
+"city": "Lisbon"
 },
 {
 "id": "1066",
@@ -165,7 +185,8 @@
 "name": "World Cup Tallin 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "EST"
+"country": "EST",
+"city": "Tallin"
 },
 {
 "id": "1067",
@@ -173,7 +194,8 @@
 "name": "Grand Slam Rio de Janeiro 2012",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "BRA"
+"country": "BRA",
+"city": "Rio de Janeiro"
 },
 {
 "id": "1068",
@@ -181,7 +203,8 @@
 "name": "World Cup Buenos Aires 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1089",
@@ -189,7 +212,8 @@
 "name": "Olympic Games London 2012",
 "tier": "OG",
 "rank": "Olympic Games",
-"country": "GBR"
+"country": "GBR",
+"city": "London"
 },
 {
 "id": "1069",
@@ -197,7 +221,8 @@
 "name": "World Cup Ulaanbatar 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbatar"
 },
 {
 "id": "1070",
@@ -205,7 +230,8 @@
 "name": "World Cup Tashkent 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1072",
@@ -213,7 +239,8 @@
 "name": "World Cup Rome 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1073",
@@ -221,7 +248,8 @@
 "name": "World Cup Istanbul 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "TUR"
+"country": "TUR",
+"city": "Istanbul"
 },
 {
 "id": "1074",
@@ -229,7 +257,8 @@
 "name": "World Cup Minsk 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "BLR"
+"country": "BLR",
+"city": "Minsk"
 },
 {
 "id": "1075",
@@ -237,7 +266,8 @@
 "name": "Grand Prix Abu Dhabi 2012",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1076",
@@ -245,7 +275,8 @@
 "name": "World Cup Apia 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "SAM"
+"country": "SAM",
+"city": "Apia"
 },
 {
 "id": "1079",
@@ -253,7 +284,8 @@
 "name": "Grand Prix Qingdao 2012",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "1078",
@@ -261,7 +293,8 @@
 "name": "Grand Slam Tokyo 2012",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1081",
@@ -269,7 +302,8 @@
 "name": "World Cup Jeju 2012",
 "tier": "CO",
 "rank": "World Cup",
-"country": "KOR"
+"country": "KOR",
+"city": "Jeju"
 },
 {
 "id": "1090",
@@ -277,7 +311,8 @@
 "name": "European Open Sofia 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1092",
@@ -285,7 +320,8 @@
 "name": "European Open Tbilisi 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1091",
@@ -293,7 +329,8 @@
 "name": "Grand Slam Paris 2013",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1093",
@@ -301,7 +338,8 @@
 "name": "European Open Oberwart 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1094",
@@ -309,7 +347,8 @@
 "name": "European Open Budapest 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1095",
@@ -317,7 +356,8 @@
 "name": "Grand Prix Dusseldorf 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1096",
@@ -325,7 +365,8 @@
 "name": "European Open Prague 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1097",
@@ -333,7 +374,8 @@
 "name": "European Open Warsaw 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1098",
@@ -341,7 +383,8 @@
 "name": "Panamerican Open Montevideo 2013",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "URU"
+"country": "URU",
+"city": "Montevideo"
 },
 {
 "id": "1099",
@@ -349,7 +392,8 @@
 "name": "Panamerican Open Buenos Aires 2013",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1100",
@@ -357,7 +401,8 @@
 "name": "Grand Prix Samsun 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Samsun"
 },
 {
 "id": "1102",
@@ -365,7 +410,8 @@
 "name": "Oceanian Championships Seniors 2013",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "AUS"
+"country": "AUS",
+"city": "Caims"
 },
 {
 "id": "1106",
@@ -373,7 +419,8 @@
 "name": "African Championships Seniors 2013",
 "tier": "CC",
 "rank": "African Championships",
-"country": "MOZ"
+"country": "MOZ",
+"city": "Maputo"
 },
 {
 "id": "1104",
@@ -381,7 +428,8 @@
 "name": "Panamerican Championships Seniors 2013",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CRC"
+"country": "CRC",
+"city": "San Jose"
 },
 {
 "id": "1107",
@@ -389,7 +437,8 @@
 "name": "Asian Championships Seniors 2013",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "THA"
+"country": "THA",
+"city": "Bangkok"
 },
 {
 "id": "1103",
@@ -397,7 +446,8 @@
 "name": "European Championships Seniors 2013",
 "tier": "CC",
 "rank": "European Championships",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1108",
@@ -405,7 +455,8 @@
 "name": "Grand Slam Baku 2013",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1101",
@@ -413,7 +464,8 @@
 "name": "Masters Tyumen 2013",
 "tier": "MS",
 "rank": "Masters",
-"country": "RUS"
+"country": "RUS",
+"city": "Tyumen"
 },
 {
 "id": "1109",
@@ -421,7 +473,8 @@
 "name": "European Open Madrid 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "1110",
@@ -429,7 +482,8 @@
 "name": "European Open Bucharest 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "ROU"
+"country": "ROU",
+"city": "Bucharest"
 },
 {
 "id": "1111",
@@ -437,7 +491,8 @@
 "name": "European Open Lisbon 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Lisbon"
 },
 {
 "id": "1112",
@@ -445,7 +500,8 @@
 "name": "European Open Tallin 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallin"
 },
 {
 "id": "1113",
@@ -453,7 +509,8 @@
 "name": "Grand Prix Miami 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "USA"
+"country": "USA",
+"city": "Miami"
 },
 {
 "id": "1114",
@@ -461,7 +518,8 @@
 "name": "Panamerican Open San Salvador 2013",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "1134",
@@ -469,7 +527,8 @@
 "name": "Grand Prix Ulaanbaatar 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "1115",
@@ -477,7 +536,8 @@
 "name": "Grand Slam Moscow 2013",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Moscow"
 },
 {
 "id": "1117",
@@ -485,7 +545,8 @@
 "name": "World Championships Rio de Janeiro 2013",
 "tier": "WC",
 "rank": "World Championships",
-"country": "BRA"
+"country": "BRA",
+"city": "Rio de Janeiro"
 },
 {
 "id": "1135",
@@ -493,7 +554,8 @@
 "name": "Asian Open Taipei 2013",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "1118",
@@ -501,7 +563,8 @@
 "name": "Grand Prix Rijeka 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Rijeka"
 },
 {
 "id": "1119",
@@ -509,7 +572,8 @@
 "name": "Grand Prix Almaty 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Almaty"
 },
 {
 "id": "1122",
@@ -517,7 +581,8 @@
 "name": "Grand Prix Tashkent 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1123",
@@ -525,7 +590,8 @@
 "name": "European Open Minsk 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "BLR"
+"country": "BLR",
+"city": "Minsk"
 },
 {
 "id": "1120",
@@ -533,7 +599,8 @@
 "name": "European Open Rome 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1121",
@@ -541,7 +608,8 @@
 "name": "European Open Glasgow 2013",
 "tier": "CO",
 "rank": "European Open",
-"country": "GBR"
+"country": "GBR",
+"city": "Glasgow"
 },
 {
 "id": "1126",
@@ -549,7 +617,8 @@
 "name": "Grand Prix Qingdao 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "1127",
@@ -557,7 +626,8 @@
 "name": "African Open Port Louis 2013",
 "tier": "CO",
 "rank": "African Open",
-"country": "MRI"
+"country": "MRI",
+"city": "Port Louis"
 },
 {
 "id": "1128",
@@ -565,7 +635,8 @@
 "name": "Oceanian Open Apia 2013",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "SAM"
+"country": "SAM",
+"city": "Apia"
 },
 {
 "id": "1129",
@@ -573,7 +644,8 @@
 "name": "Grand Prix Abu Dhabi 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1130",
@@ -581,7 +653,8 @@
 "name": "Grand Slam Tokyo 2013",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1131",
@@ -589,7 +662,8 @@
 "name": "Grand Prix Jeju 2013",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "KOR"
+"country": "KOR",
+"city": "Jeju"
 },
 {
 "id": "1139",
@@ -597,7 +671,8 @@
 "name": "African Open Casablanca 2014",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "1141",
@@ -605,7 +680,8 @@
 "name": "European Open Sofia 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1142",
@@ -613,7 +689,8 @@
 "name": "Grand Slam Paris 2014",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1143",
@@ -621,7 +698,8 @@
 "name": "European Open Oberwart 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1144",
@@ -629,7 +707,8 @@
 "name": "European Open Rome 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1145",
@@ -637,7 +716,8 @@
 "name": "Grand Prix Dusseldorf 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GER"
+"country": "GER",
+"city": "Duesseldorf"
 },
 {
 "id": "1146",
@@ -645,7 +725,8 @@
 "name": "European Open Prague 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1147",
@@ -653,7 +734,8 @@
 "name": "European Open Warsaw 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1148",
@@ -661,7 +743,8 @@
 "name": "Panamerican Open Montevideo 2014",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "URU"
+"country": "URU",
+"city": "Montevideo"
 },
 {
 "id": "1140",
@@ -669,7 +752,8 @@
 "name": "Grand Prix Tblisi 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GEO"
+"country": "GEO",
+"city": "Tblisi"
 },
 {
 "id": "1149",
@@ -677,7 +761,8 @@
 "name": "Panamerican Open Buenos Aires 2014",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1150",
@@ -685,7 +770,8 @@
 "name": "Grand Prix Samsun 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Samsun"
 },
 {
 "id": "1153",
@@ -693,7 +779,8 @@
 "name": "European Championships Seniors 2014",
 "tier": "CC",
 "rank": "European Championships",
-"country": "FRA"
+"country": "FRA",
+"city": "Montpellier"
 },
 {
 "id": "1155",
@@ -701,7 +788,8 @@
 "name": "Panamerican Championships Seniors 2014",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "ECU"
+"country": "ECU",
+"city": "Guayaquil"
 },
 {
 "id": "1154",
@@ -709,7 +797,8 @@
 "name": "Oceanian Championships Seniors 2014",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "NZL"
+"country": "NZL",
+"city": "Auckland"
 },
 {
 "id": "1156",
@@ -717,7 +806,8 @@
 "name": "Grand Slam Baku 2014",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1158",
@@ -725,7 +815,8 @@
 "name": "European Open Madrid 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "1159",
@@ -733,7 +824,8 @@
 "name": "Grand Prix Havana 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CUB"
+"country": "CUB",
+"city": "Havana"
 },
 {
 "id": "1160",
@@ -741,7 +833,8 @@
 "name": "Panamerican Open San Salvador 2014",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "1166",
@@ -749,7 +842,8 @@
 "name": "Grand Prix Budapest 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1165",
@@ -757,7 +851,8 @@
 "name": "Grand Prix Ulaanbaatar 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "1167",
@@ -765,7 +860,8 @@
 "name": "Grand Slam Tyumen 2014",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Tyumen"
 },
 {
 "id": "1168",
@@ -773,7 +869,8 @@
 "name": "Panamerican Open Santiago de Chile 2014",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago de Chile"
 },
 {
 "id": "1169",
@@ -781,7 +878,8 @@
 "name": "Asian Open Taipei City 2014",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei City"
 },
 {
 "id": "1170",
@@ -789,7 +887,8 @@
 "name": "Panamerican Open Miami 2014",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "USA"
+"country": "USA",
+"city": "Miami"
 },
 {
 "id": "1171",
@@ -797,7 +896,8 @@
 "name": "World Championships Chelyabinsk 2014",
 "tier": "WC",
 "rank": "World Championships",
-"country": "RUS"
+"country": "RUS",
+"city": "Chelyabinsk"
 },
 {
 "id": "1173",
@@ -805,7 +905,8 @@
 "name": "Grand Prix Zagreb 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "1174",
@@ -813,7 +914,8 @@
 "name": "Asian Games Incheon 2014",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "KOR"
+"country": "KOR",
+"city": "Incheon"
 },
 {
 "id": "1175",
@@ -821,7 +923,8 @@
 "name": "European Open Tallinn 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallinn"
 },
 {
 "id": "1176",
@@ -829,7 +932,8 @@
 "name": "European Open Lisbon 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Lisbon"
 },
 {
 "id": "1182",
@@ -837,7 +941,8 @@
 "name": "European Open Glasgow 2014",
 "tier": "CO",
 "rank": "European Open",
-"country": "GBR"
+"country": "GBR",
+"city": "Glasgow"
 },
 {
 "id": "1177",
@@ -845,7 +950,8 @@
 "name": "Grand Prix Astana 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Astana"
 },
 {
 "id": "1178",
@@ -853,7 +959,8 @@
 "name": "Grand Prix Tashkent 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1181",
@@ -861,7 +968,8 @@
 "name": "Grand Slam Abu Dhabi 2014",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1183",
@@ -869,7 +977,8 @@
 "name": "African Open Port Louis 2014",
 "tier": "CO",
 "rank": "African Open",
-"country": "MRI"
+"country": "MRI",
+"city": "Port Louis"
 },
 {
 "id": "1184",
@@ -877,7 +986,8 @@
 "name": "Oceanian Open Wollongong 2014",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Wollongong"
 },
 {
 "id": "1185",
@@ -885,7 +995,8 @@
 "name": "Grand Prix Qingdao 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "1186",
@@ -893,7 +1004,8 @@
 "name": "Grand Prix Jeju 2014",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "KOR"
+"country": "KOR",
+"city": "Jeju"
 },
 {
 "id": "1187",
@@ -901,7 +1013,8 @@
 "name": "Grand Slam Tokyo 2014",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1190",
@@ -909,7 +1022,8 @@
 "name": "African Open Tunis 2015",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "1191",
@@ -917,7 +1031,8 @@
 "name": "European Open Sofia 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1192",
@@ -925,7 +1040,8 @@
 "name": "European Open Rome 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1193",
@@ -933,7 +1049,8 @@
 "name": "European Open Oberwart 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1194",
@@ -941,7 +1058,8 @@
 "name": "Grand Prix Dusseldorf 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1195",
@@ -949,7 +1067,8 @@
 "name": "European Open Warsaw 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1196",
@@ -957,7 +1076,8 @@
 "name": "European Open Prague 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1197",
@@ -965,7 +1085,8 @@
 "name": "Pan American Open Santiago 2015",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago del Chile"
 },
 {
 "id": "1198",
@@ -973,7 +1094,8 @@
 "name": "African Open Casablanca 2015",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "1199",
@@ -981,7 +1103,8 @@
 "name": "Pan American Open Montevideo 2015",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "URU"
+"country": "URU",
+"city": "Montevideo"
 },
 {
 "id": "1201",
@@ -989,7 +1112,8 @@
 "name": "Grand Prix Tbilisi 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1200",
@@ -997,7 +1121,8 @@
 "name": "Pan American Open Buenos Aires 2015",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1202",
@@ -1005,7 +1130,8 @@
 "name": "Grand Prix Samsun 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Samsun"
 },
 {
 "id": "1216",
@@ -1013,7 +1139,8 @@
 "name": "Oceania Championships Seniors 2015",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "NCL"
+"country": "NCL",
+"city": "Paita"
 },
 {
 "id": "1218",
@@ -1021,7 +1148,8 @@
 "name": "African Championships Seniors 2015",
 "tier": "CC",
 "rank": "African Championships",
-"country": "GAB"
+"country": "GAB",
+"city": "Libreville"
 },
 {
 "id": "1217",
@@ -1029,7 +1157,8 @@
 "name": "Pan American Championships Seniors 2015",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CAN"
+"country": "CAN",
+"city": "Edmonton"
 },
 {
 "id": "1219",
@@ -1037,7 +1166,8 @@
 "name": "Grand Prix Zagreb 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "1220",
@@ -1045,7 +1175,8 @@
 "name": "Grand Slam Baku 2015",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1221",
@@ -1053,7 +1184,8 @@
 "name": "Asian Championships Seniors 2015",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "KUW"
+"country": "KUW",
+"city": "Kuwait City"
 },
 {
 "id": "1222",
@@ -1061,7 +1193,8 @@
 "name": "Masters Morocco 2015",
 "tier": "MS",
 "rank": "Masters",
-"country": "MAR"
+"country": "MAR",
+"city": "Rabat"
 },
 {
 "id": "1223",
@@ -1069,7 +1202,8 @@
 "name": "European Open Cluj Napoca 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "ROU"
+"country": "ROU",
+"city": "Cluj Napoca"
 },
 {
 "id": "1224",
@@ -1077,7 +1211,8 @@
 "name": "European Open Minsk 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "BLR"
+"country": "BLR",
+"city": "Minsk"
 },
 {
 "id": "1226",
@@ -1085,7 +1220,8 @@
 "name": "Grand Prix Budapest 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1215",
@@ -1093,7 +1229,8 @@
 "name": "European Championship Seniors 2015 / European Games 2015",
 "tier": "CC",
 "rank": "European Championships",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1227",
@@ -1101,7 +1238,8 @@
 "name": "Pan American Open San Salvador 2015",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "1228",
@@ -1109,7 +1247,8 @@
 "name": "Grand Prix Ulaanbaatar 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "1301",
@@ -1117,7 +1256,8 @@
 "name": "Pan American Games 2015",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CAN"
+"country": "CAN",
+"city": "Toronto"
 },
 {
 "id": "1229",
@@ -1125,7 +1265,8 @@
 "name": "Grand Slam Tyumen 2015",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Tyumen"
 },
 {
 "id": "1230",
@@ -1133,7 +1274,8 @@
 "name": "Asian Open Taipei 2015",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei City"
 },
 {
 "id": "1232",
@@ -1141,7 +1283,8 @@
 "name": "World Championships Seniors 2015",
 "tier": "WC",
 "rank": "World Championships",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Astana"
 },
 {
 "id": "1233",
@@ -1149,7 +1292,8 @@
 "name": "Grand Prix Tashkent 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1234",
@@ -1157,7 +1301,8 @@
 "name": "European Open Glasgow 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "GBR"
+"country": "GBR",
+"city": "Glasgow"
 },
 {
 "id": "1235",
@@ -1165,7 +1310,8 @@
 "name": "European Open Lisbon 2015",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Lisbon"
 },
 {
 "id": "1236",
@@ -1173,7 +1319,8 @@
 "name": "Grand Slam Paris 2015",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1238",
@@ -1181,7 +1328,8 @@
 "name": "Grand Slam Abu Dhabi 2015",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1239",
@@ -1189,7 +1337,8 @@
 "name": "African Open Port-Louis 2015",
 "tier": "CO",
 "rank": "African Open",
-"country": "MRI"
+"country": "MRI",
+"city": "Port-Louis"
 },
 {
 "id": "1240",
@@ -1197,7 +1346,8 @@
 "name": "Oceania Open Wollongong 2015",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Wollongong"
 },
 {
 "id": "1241",
@@ -1205,7 +1355,8 @@
 "name": "Grand Prix Qingdao 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "1242",
@@ -1213,7 +1364,8 @@
 "name": "Grand Prix Jeju 2015",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "KOR"
+"country": "KOR",
+"city": "Jeju"
 },
 {
 "id": "1243",
@@ -1221,7 +1373,8 @@
 "name": "Grand Slam Tokyo 2015",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1307",
@@ -1229,7 +1382,8 @@
 "name": "African Open Tunis 2016",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "1308",
@@ -1237,7 +1391,8 @@
 "name": "Grand Prix Havana 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CUB"
+"country": "CUB",
+"city": "Havana"
 },
 {
 "id": "1309",
@@ -1245,7 +1400,8 @@
 "name": "European Open Sofia 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1311",
@@ -1253,7 +1409,8 @@
 "name": "Grand Slam Paris 2016",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1313",
@@ -1261,7 +1418,8 @@
 "name": "European Open Oberwart 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1314",
@@ -1269,7 +1427,8 @@
 "name": "European Open Rome 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1315",
@@ -1277,7 +1436,8 @@
 "name": "Grand Prix Dusseldorf 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1316",
@@ -1285,7 +1445,8 @@
 "name": "European Open Prague 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1317",
@@ -1293,7 +1454,8 @@
 "name": "European Open Warsaw 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1318",
@@ -1301,7 +1463,8 @@
 "name": "Pan American Open Lima 2016",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "1320",
@@ -1309,7 +1472,8 @@
 "name": "African Open Casablanca 2016",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "1321",
@@ -1317,7 +1481,8 @@
 "name": "Pan American Open Buenos Aires 2016",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1322",
@@ -1325,7 +1490,8 @@
 "name": "Pan American Open Santiago de Chile 2016",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago de Chile"
 },
 {
 "id": "1323",
@@ -1333,7 +1499,8 @@
 "name": "Grand Prix Tbilisi 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1324",
@@ -1341,7 +1508,8 @@
 "name": "Grand Prix Samsun 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Samsun"
 },
 {
 "id": "1325",
@@ -1349,7 +1517,8 @@
 "name": "African Championships Seniors 2016",
 "tier": "CC",
 "rank": "African Championships",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "1326",
@@ -1357,7 +1526,8 @@
 "name": "Oceanian Championships Seniors 2016",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "AUS"
+"country": "AUS",
+"city": "Canberra"
 },
 {
 "id": "1327",
@@ -1365,7 +1535,8 @@
 "name": "Asian Championships Senior 2016",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1328",
@@ -1373,7 +1544,8 @@
 "name": "European Championships Seniors Kazan 2016",
 "tier": "CC",
 "rank": "European Championships",
-"country": "RUS"
+"country": "RUS",
+"city": "Kazan"
 },
 {
 "id": "1329",
@@ -1381,7 +1553,8 @@
 "name": "Pan American Championships Havana 2016",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CUB"
+"country": "CUB",
+"city": "Havana"
 },
 {
 "id": "1330",
@@ -1389,7 +1562,8 @@
 "name": "Grand Slam Baku 2016",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1331",
@@ -1397,7 +1571,8 @@
 "name": "Grand Prix Almaty 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Almaty"
 },
 {
 "id": "1332",
@@ -1405,7 +1580,8 @@
 "name": "Masters 2016",
 "tier": "MS",
 "rank": "Masters",
-"country": "MEX"
+"country": "MEX",
+"city": "Guadalajara"
 },
 {
 "id": "1333",
@@ -1413,7 +1589,8 @@
 "name": "European Open Madrid 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "1335",
@@ -1421,7 +1598,8 @@
 "name": "Grand Prix Budapest 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1336",
@@ -1429,7 +1607,8 @@
 "name": "Grand Prix Ulaanbaatar 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "1337",
@@ -1437,7 +1616,8 @@
 "name": "Pan American Open El Salvador 2016",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "1338",
@@ -1445,7 +1625,8 @@
 "name": "Grand Slam Tyumen 2016",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Tyumen"
 },
 {
 "id": "1339",
@@ -1453,7 +1634,8 @@
 "name": "Olympic Games Rio de Janeiro 2016",
 "tier": "OG",
 "rank": "Olympic Games",
-"country": "BRA"
+"country": "BRA",
+"city": "Rio de Janeiro"
 },
 {
 "id": "1340",
@@ -1461,7 +1643,8 @@
 "name": "Asian Open Taipei 2016",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "1334",
@@ -1469,7 +1652,8 @@
 "name": "European Open Tallinn 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallinn"
 },
 {
 "id": "1341",
@@ -1477,7 +1661,8 @@
 "name": "Grand Prix Zagreb 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "1342",
@@ -1485,7 +1670,8 @@
 "name": "Grand Prix Tashkent 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1343",
@@ -1493,7 +1679,8 @@
 "name": "European Open Glasgow 2016",
 "tier": "CO",
 "rank": "European Open",
-"country": "GBR"
+"country": "GBR",
+"city": "Glasgow"
 },
 {
 "id": "1347",
@@ -1501,7 +1688,8 @@
 "name": "Grand Slam Abu Dhabi 2016",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1349",
@@ -1509,7 +1697,8 @@
 "name": "Grand Prix Qingdao 2016",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "1351",
@@ -1517,7 +1706,8 @@
 "name": "Grand Slam Tokyo 2016",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1437",
@@ -1525,7 +1715,8 @@
 "name": "Tunis African Open 2017",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "1439",
@@ -1533,7 +1724,8 @@
 "name": "Odivelas European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Odivelas"
 },
 {
 "id": "1440",
@@ -1541,7 +1733,8 @@
 "name": "Sofia European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1441",
@@ -1549,7 +1742,8 @@
 "name": "Paris Grand Slam 2017",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1442",
@@ -1557,7 +1751,8 @@
 "name": "Rome European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1443",
@@ -1565,7 +1760,8 @@
 "name": "Oberwart European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1444",
@@ -1573,7 +1769,8 @@
 "name": "Dusseldorf Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1445",
@@ -1581,7 +1778,8 @@
 "name": "Prague European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1446",
@@ -1589,7 +1787,8 @@
 "name": "Katowice European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Katowice"
 },
 {
 "id": "1447",
@@ -1597,7 +1796,8 @@
 "name": "Baku Grand Slam 2017",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1448",
@@ -1605,7 +1805,8 @@
 "name": "Buenos Aires Pan American Open 2017",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1449",
@@ -1613,7 +1814,8 @@
 "name": "Santiago del Chile Pan American Open 2017",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago del Chile"
 },
 {
 "id": "1451",
@@ -1621,7 +1823,8 @@
 "name": "Casablanca African Open 2017",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "1450",
@@ -1629,7 +1832,8 @@
 "name": "Lima Pan American Open 2017",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "1452",
@@ -1637,7 +1841,8 @@
 "name": "Tbilisi Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1453",
@@ -1645,7 +1850,8 @@
 "name": "Antalya Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "1471",
@@ -1653,7 +1859,8 @@
 "name": "African Championships Seniors 2017",
 "tier": "CC",
 "rank": "African Championships",
-"country": "MAD"
+"country": "MAD",
+"city": "Antananarivo"
 },
 {
 "id": "1455",
@@ -1661,7 +1868,8 @@
 "name": "European Championships Seniors 2017",
 "tier": "CC",
 "rank": "European Championships",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1523",
@@ -1669,7 +1877,8 @@
 "name": "Oceania Championships Senior 2017",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "TGA"
+"country": "TGA",
+"city": "Nukuʻalofa"
 },
 {
 "id": "1535",
@@ -1677,7 +1886,8 @@
 "name": "Pan American Championships Senior 2017",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "PAN"
+"country": "PAN",
+"city": "Panama"
 },
 {
 "id": "1457",
@@ -1685,7 +1895,8 @@
 "name": "Ekaterinburg Grand Slam 2017",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Ekaterinburg"
 },
 {
 "id": "1454",
@@ -1693,7 +1904,8 @@
 "name": "Asian Championships Seniors 2017",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "1458",
@@ -1701,7 +1913,8 @@
 "name": "Bucharest European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "ROU"
+"country": "ROU",
+"city": "Bucharest"
 },
 {
 "id": "1540",
@@ -1709,7 +1922,8 @@
 "name": "Cancun Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MEX"
+"country": "MEX",
+"city": "Cancun"
 },
 {
 "id": "1460",
@@ -1717,7 +1931,8 @@
 "name": "Hohhot Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Hohhot"
 },
 {
 "id": "1461",
@@ -1725,7 +1940,8 @@
 "name": "Taipei Asia Open 2017",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "1459",
@@ -1733,7 +1949,8 @@
 "name": "Minsk European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "BLR"
+"country": "BLR",
+"city": "Minsk"
 },
 {
 "id": "1463",
@@ -1741,7 +1958,8 @@
 "name": "World Senior Championship Budapest 2017",
 "tier": "WC",
 "rank": "World Championships",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1467",
@@ -1749,7 +1967,8 @@
 "name": "Belgrade European Open 2017",
 "tier": "CO",
 "rank": "European Open",
-"country": "SRB"
+"country": "SRB",
+"city": "Belgrade"
 },
 {
 "id": "1465",
@@ -1757,7 +1976,8 @@
 "name": "Zagreb Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "1466",
@@ -1765,7 +1985,8 @@
 "name": "Tashkent Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1531",
@@ -1773,7 +1994,8 @@
 "name": "Santo Domingo Pan American Open 2017",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "1468",
@@ -1781,7 +2003,8 @@
 "name": "Abu Dhabi Grand Slam 2017",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1555",
@@ -1789,7 +2012,8 @@
 "name": "Vanuatu Oceania Open 2017",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "VAN"
+"country": "VAN",
+"city": "Port Villa"
 },
 {
 "id": "1536",
@@ -1797,7 +2021,8 @@
 "name": "The Hague Grand Prix 2017",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "NED"
+"country": "NED",
+"city": "The Hague"
 },
 {
 "id": "1527",
@@ -1805,7 +2030,8 @@
 "name": "Dakar African Open 2017",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "1528",
@@ -1813,7 +2039,8 @@
 "name": "Yaounde African Open 2017",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "1470",
@@ -1821,7 +2048,8 @@
 "name": "Tokyo Grand Slam 2017",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1524",
@@ -1829,7 +2057,8 @@
 "name": "Hong Kong Asian Open 2017",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "1653",
@@ -1837,7 +2066,8 @@
 "name": "Masters St Petersburg 2017",
 "tier": "MS",
 "rank": "Masters",
-"country": "RUS"
+"country": "RUS",
+"city": "St Petersburg"
 },
 {
 "id": "1560",
@@ -1845,7 +2075,8 @@
 "name": "Tunis Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "1562",
@@ -1853,7 +2084,8 @@
 "name": "Odivelas European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Odivelas"
 },
 {
 "id": "1563",
@@ -1861,7 +2093,8 @@
 "name": "Sofia European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1564",
@@ -1869,7 +2102,8 @@
 "name": "Paris Grand Slam 2018",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1565",
@@ -1877,7 +2111,8 @@
 "name": "Rome European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1566",
@@ -1885,7 +2120,8 @@
 "name": "Oberwart European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1567",
@@ -1893,7 +2129,8 @@
 "name": "Dusseldorf Grand Slam 2018",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1568",
@@ -1901,7 +2138,8 @@
 "name": "Warsaw European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1569",
@@ -1909,7 +2147,8 @@
 "name": "Prague European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1561",
@@ -1917,7 +2156,8 @@
 "name": "Agadir Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MAR"
+"country": "MAR",
+"city": "Agadir"
 },
 {
 "id": "1570",
@@ -1925,7 +2165,8 @@
 "name": "Santiago Panamerican Open 2018",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago de Chile"
 },
 {
 "id": "1571",
@@ -1933,7 +2174,8 @@
 "name": "Ekaterinburg Grand Slam 2018",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Ekaterinburg"
 },
 {
 "id": "1572",
@@ -1941,7 +2183,8 @@
 "name": "Lima Panamerican Open 2018",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "1573",
@@ -1949,7 +2192,8 @@
 "name": "Buenos Aires Panamerican Open 2018",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "1574",
@@ -1957,7 +2201,8 @@
 "name": "Tbilisi Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1575",
@@ -1965,7 +2210,8 @@
 "name": "Antalya Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "1577",
@@ -1973,7 +2219,8 @@
 "name": "Oceania Senior Championships 2018",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "NCL"
+"country": "NCL",
+"city": "Noumea"
 },
 {
 "id": "1576",
@@ -1981,7 +2228,8 @@
 "name": "African Senior Championships 2018",
 "tier": "CC",
 "rank": "African Championships",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "1578",
@@ -1989,7 +2237,8 @@
 "name": "Panamerican Senior Championships 2018",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CRC"
+"country": "CRC",
+"city": "San Jose"
 },
 {
 "id": "1579",
@@ -1997,7 +2246,8 @@
 "name": "European Senior Championships 2018",
 "tier": "CC",
 "rank": "European Championships",
-"country": "ISR"
+"country": "ISR",
+"city": "Tel Aviv"
 },
 {
 "id": "1581",
@@ -2005,7 +2255,8 @@
 "name": "Hohhot Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Hohhot"
 },
 {
 "id": "1582",
@@ -2013,7 +2264,8 @@
 "name": "Madrid European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "1585",
@@ -2021,7 +2273,8 @@
 "name": "Taipei Asian Open 2018",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "1587",
@@ -2029,7 +2282,8 @@
 "name": "Zagreb Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "1588",
@@ -2037,7 +2291,8 @@
 "name": "Budapest Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1583",
@@ -2045,7 +2300,8 @@
 "name": "Minsk European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "BLR"
+"country": "BLR",
+"city": "Minsk"
 },
 {
 "id": "1659",
@@ -2053,7 +2309,8 @@
 "name": "18th Asian Games Jakarta 2018",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "INA"
+"country": "INA",
+"city": "Jakarta"
 },
 {
 "id": "1589",
@@ -2061,7 +2318,8 @@
 "name": "Santo Domingo Panamerican Open 2018",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "1591",
@@ -2069,7 +2327,8 @@
 "name": "World Championships Seniors Baku 2018",
 "tier": "WC",
 "rank": "World Championships",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1592",
@@ -2077,7 +2336,8 @@
 "name": "Glasgow European Open 2018",
 "tier": "CO",
 "rank": "European Open",
-"country": "GBR"
+"country": "GBR",
+"city": "Glasgow"
 },
 {
 "id": "1584",
@@ -2085,7 +2345,8 @@
 "name": "Cancun Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MEX"
+"country": "MEX",
+"city": "Cancun"
 },
 {
 "id": "1695",
@@ -2093,7 +2354,8 @@
 "name": "Abu Dhabi Grand Slam 2018",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1688",
@@ -2101,7 +2363,8 @@
 "name": "Aktau Asian Open 2018",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "1594",
@@ -2109,7 +2372,8 @@
 "name": "Tashkent Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1598",
@@ -2117,7 +2381,8 @@
 "name": "The Hague Grand Prix 2018",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "NED"
+"country": "NED",
+"city": "The Hague"
 },
 {
 "id": "1597",
@@ -2125,7 +2390,8 @@
 "name": "Perth Oceania Open 2018",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Perth"
 },
 {
 "id": "1599",
@@ -2133,7 +2399,8 @@
 "name": "Dakar African Open 2018",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "1601",
@@ -2141,7 +2408,8 @@
 "name": "Osaka Grand Slam 2018",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Osaka"
 },
 {
 "id": "1600",
@@ -2149,7 +2417,8 @@
 "name": "Yaounde African Open 2018",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "1586",
@@ -2157,7 +2426,8 @@
 "name": "Hong Kong Asian Open 2018",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "1658",
@@ -2165,7 +2435,8 @@
 "name": "Guangzhou Masters 2018",
 "tier": "MS",
 "rank": "Masters",
-"country": "CHN"
+"country": "CHN",
+"city": "Guangzhou"
 },
 {
 "id": "1745",
@@ -2173,7 +2444,8 @@
 "name": "Tel Aviv Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "ISR"
+"country": "ISR",
+"city": "Tel Aviv"
 },
 {
 "id": "1704",
@@ -2181,7 +2453,8 @@
 "name": "Sofia European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "1706",
@@ -2189,7 +2462,8 @@
 "name": "Odivelas European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Odivelas"
 },
 {
 "id": "1707",
@@ -2197,7 +2471,8 @@
 "name": "Paris Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "1708",
@@ -2205,7 +2480,8 @@
 "name": "Rome European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "1709",
@@ -2213,7 +2489,8 @@
 "name": "Oberwart European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "1710",
@@ -2221,7 +2498,8 @@
 "name": "Düsseldorf Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "1713",
@@ -2229,7 +2507,8 @@
 "name": "Warsaw European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "1714",
@@ -2237,7 +2516,8 @@
 "name": "Prague European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "1702",
@@ -2245,7 +2525,8 @@
 "name": "Marrakech Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MAR"
+"country": "MAR",
+"city": "Marrakech"
 },
 {
 "id": "1715",
@@ -2253,7 +2534,8 @@
 "name": "Lima Panamerican Open 2019",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "1720",
@@ -2261,7 +2543,8 @@
 "name": "Ekaterinburg Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Ekaterinburg"
 },
 {
 "id": "1721",
@@ -2269,7 +2552,8 @@
 "name": "Cordoba Panamerican Open 2019",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Cordoba"
 },
 {
 "id": "1723",
@@ -2277,7 +2561,8 @@
 "name": "Santiago del Chile Panamerican Open 2019",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago del Chile"
 },
 {
 "id": "1724",
@@ -2285,7 +2570,8 @@
 "name": "Tbilisi Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "1725",
@@ -2293,7 +2579,8 @@
 "name": "Antalya Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "1727",
@@ -2301,7 +2588,8 @@
 "name": "African Championships Seniors 2019",
 "tier": "CC",
 "rank": "African Championships",
-"country": "RSA"
+"country": "RSA",
+"city": "Cape Town"
 },
 {
 "id": "1728",
@@ -2309,7 +2597,8 @@
 "name": "Panamerican Championships Seniors 2019",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "1732",
@@ -2317,7 +2606,8 @@
 "name": "Baku Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "1733",
@@ -2325,7 +2615,8 @@
 "name": "Hohhot Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Hohhot"
 },
 {
 "id": "1734",
@@ -2333,7 +2624,8 @@
 "name": "Cluj-Napoca European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "ROU"
+"country": "ROU",
+"city": "Cluj-Napoca"
 },
 {
 "id": "1828",
@@ -2341,7 +2633,8 @@
 "name": "Quito Panamerican Open 2019",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ECU"
+"country": "ECU",
+"city": "Quito"
 },
 {
 "id": "1735",
@@ -2349,7 +2642,8 @@
 "name": "European Games Minsk 2019",
 "tier": "CC",
 "rank": "European Championships",
-"country": "BLR"
+"country": "BLR",
+"city": "Minsk"
 },
 {
 "id": "1746",
@@ -2357,7 +2651,8 @@
 "name": "Montreal Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CAN"
+"country": "CAN",
+"city": "Montreal"
 },
 {
 "id": "1747",
@@ -2365,7 +2660,8 @@
 "name": "Budapest Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "1759",
@@ -2373,7 +2669,8 @@
 "name": "Aktau Asian Open 2019",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "1748",
@@ -2381,7 +2678,8 @@
 "name": "Zagreb Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "1736",
@@ -2389,7 +2687,8 @@
 "name": "Taipei Asian Open 2019",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "2006",
@@ -2397,7 +2696,8 @@
 "name": "12th African Games 2019",
 "tier": "CC",
 "rank": "African Championships",
-"country": "MAR"
+"country": "MAR",
+"city": "Rabat"
 },
 {
 "id": "1751",
@@ -2405,7 +2705,8 @@
 "name": "World Championships Senior 2019",
 "tier": "WC",
 "rank": "World Championships",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "1753",
@@ -2413,7 +2714,8 @@
 "name": "Santo Domingo Panamerican Open 2019",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "1760",
@@ -2421,7 +2723,8 @@
 "name": "Tashkent Grand Prix 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "1755",
@@ -2429,7 +2732,8 @@
 "name": "Luxembourg European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "LUX"
+"country": "LUX",
+"city": "Luxembourg"
 },
 {
 "id": "1837",
@@ -2437,7 +2741,8 @@
 "name": "Brasilia Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "BRA"
+"country": "BRA",
+"city": "Brasilia"
 },
 {
 "id": "1832",
@@ -2445,7 +2750,8 @@
 "name": "Tallinn European Open 2019",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallinn"
 },
 {
 "id": "1758",
@@ -2453,7 +2759,8 @@
 "name": "Abu Dhabi Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "1754",
@@ -2461,7 +2768,8 @@
 "name": "Perth Oceania Open 2019",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "AUS"
+"country": "AUS",
+"city": "Perth"
 },
 {
 "id": "1761",
@@ -2469,7 +2777,8 @@
 "name": "Yaounde African Open 2019",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "1763",
@@ -2477,7 +2786,8 @@
 "name": "Dakar African Open 2019",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "1764",
@@ -2485,7 +2795,8 @@
 "name": "Osaka Grand Slam 2019",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Osaka"
 },
 {
 "id": "2008",
@@ -2493,7 +2804,8 @@
 "name": "Hong Kong Asian Open 2019",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "1765",
@@ -2501,7 +2813,8 @@
 "name": "Qingdao Masters 2019",
 "tier": "MS",
 "rank": "Masters",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "2016",
@@ -2509,7 +2822,8 @@
 "name": "Tel Aviv Grand Prix 2020",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "ISR"
+"country": "ISR",
+"city": "Tel Aviv"
 },
 {
 "id": "2025",
@@ -2517,7 +2831,8 @@
 "name": "Odivelas European Open 2020",
 "tier": "CO",
 "rank": "European Open",
-"country": "POR"
+"country": "POR",
+"city": "Odivelas"
 },
 {
 "id": "2026",
@@ -2525,7 +2840,8 @@
 "name": "Sofia European Open 2020",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "2017",
@@ -2533,7 +2849,8 @@
 "name": "Paris Grand Slam 2020",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2027",
@@ -2541,7 +2858,8 @@
 "name": "Bratislava European Open 2020",
 "tier": "CO",
 "rank": "European Open",
-"country": "SVK"
+"country": "SVK",
+"city": "Bratislava"
 },
 {
 "id": "2028",
@@ -2549,7 +2867,8 @@
 "name": "Oberwart European Open 2020",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "2018",
@@ -2557,7 +2876,8 @@
 "name": "Dusseldorf Grand Slam 2020",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GER"
+"country": "GER",
+"city": "Dusseldorf"
 },
 {
 "id": "2029",
@@ -2565,7 +2885,8 @@
 "name": "Warsaw European Open 2020",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "2041",
@@ -2573,7 +2894,8 @@
 "name": "Bariloche Panamerican Open 2020",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Bariloche"
 },
 {
 "id": "2034",
@@ -2581,7 +2903,8 @@
 "name": "Grand Slam Hungary 2020",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "2060",
@@ -2589,7 +2912,8 @@
 "name": "Yaounde African Open 2020",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "2053",
@@ -2597,7 +2921,8 @@
 "name": "Dakar African Open 2020",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "2045",
@@ -2605,7 +2930,8 @@
 "name": "European Seniors Championships 2020",
 "tier": "CC",
 "rank": "European Championships",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "2052",
@@ -2613,7 +2939,8 @@
 "name": "Panamerican Senior Championships 2020",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "MEX"
+"country": "MEX",
+"city": "Guadalajara"
 },
 {
 "id": "2043",
@@ -2621,7 +2948,8 @@
 "name": "Lima Panamerican Open 2020",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2044",
@@ -2629,7 +2957,8 @@
 "name": "African Seniors Championships 2020",
 "tier": "CC",
 "rank": "African Championships",
-"country": "MAD"
+"country": "MAD",
+"city": "Antananarivo"
 },
 {
 "id": "2180",
@@ -2637,7 +2966,8 @@
 "name": "Doha Masters 2021",
 "tier": "MS",
 "rank": "Masters",
-"country": "QAT"
+"country": "QAT",
+"city": "Doha"
 },
 {
 "id": "2227",
@@ -2645,7 +2975,8 @@
 "name": "Tel Aviv Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "ISR"
+"country": "ISR",
+"city": "Tel Aviv"
 },
 {
 "id": "2199",
@@ -2653,7 +2984,8 @@
 "name": "Prague European Open 2021",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "2230",
@@ -2661,7 +2993,8 @@
 "name": "Tashkent Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "2240",
@@ -2669,7 +3002,8 @@
 "name": "Aktau Asian Open 2021",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "2233",
@@ -2677,7 +3011,8 @@
 "name": "Tbilisi Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "2234",
@@ -2685,7 +3020,8 @@
 "name": "Antalya Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "2235",
@@ -2693,7 +3029,8 @@
 "name": "Asia-Oceania Senior Championships 2021",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "KGZ"
+"country": "KGZ",
+"city": "Bishkek"
 },
 {
 "id": "2237",
@@ -2701,7 +3038,8 @@
 "name": "Panamerican Senior Championhips 2021 Individuals",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "MEX"
+"country": "MEX",
+"city": "Guadalajara"
 },
 {
 "id": "2200",
@@ -2709,7 +3047,8 @@
 "name": "European Seniors Championships 2021",
 "tier": "CC",
 "rank": "European Championships",
-"country": "POR"
+"country": "POR",
+"city": "Lisbon"
 },
 {
 "id": "2232",
@@ -2717,7 +3056,8 @@
 "name": "Guadalajara Panamerican Open 2021",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "MEX"
+"country": "MEX",
+"city": "Guadalajara"
 },
 {
 "id": "2241",
@@ -2725,7 +3065,8 @@
 "name": "Punta Cana Panamerican Open 2021",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Punta Cana"
 },
 {
 "id": "2251",
@@ -2733,7 +3074,8 @@
 "name": "European Judo Open 2021 Zagreb, Croatia",
 "tier": "CO",
 "rank": "European Open",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2238",
@@ -2741,7 +3083,8 @@
 "name": "Kazan Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "RUS"
+"country": "RUS",
+"city": "Kazan"
 },
 {
 "id": "2231",
@@ -2749,7 +3092,8 @@
 "name": "Lima Panamerican Open 2021",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2236",
@@ -2757,7 +3101,8 @@
 "name": "African Senior Championships 2021",
 "tier": "CC",
 "rank": "African Championships",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "2242",
@@ -2765,7 +3110,8 @@
 "name": "Guayaquil Panamerican Open 2021",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ECU"
+"country": "ECU",
+"city": "Guayaquil"
 },
 {
 "id": "2239",
@@ -2773,7 +3119,8 @@
 "name": "World Judo Championships Seniors Hungary 2021",
 "tier": "WC",
 "rank": "World Championships",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "2035",
@@ -2781,7 +3128,8 @@
 "name": "Olympic Games Tokyo 2020",
 "tier": "OG",
 "rank": "Olympic Games",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "2201",
@@ -2789,7 +3137,8 @@
 "name": "Sarajevo European Open 2021",
 "tier": "CO",
 "rank": "European Open",
-"country": "BIH"
+"country": "BIH",
+"city": "Sarajevo"
 },
 {
 "id": "2253",
@@ -2797,7 +3146,8 @@
 "name": "Zagreb Grand Prix 2021",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2260",
@@ -2805,7 +3155,8 @@
 "name": "Paris Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2263",
@@ -2813,7 +3164,8 @@
 "name": "Malaga European Open 2021",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Malaga"
 },
 {
 "id": "2267",
@@ -2821,7 +3173,8 @@
 "name": "Baku Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "2277",
@@ -2829,7 +3182,8 @@
 "name": "Yaounde African Open 2021",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "2276",
@@ -2837,7 +3191,8 @@
 "name": "Dakar African Open 2021",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "2317",
@@ -2845,7 +3200,8 @@
 "name": "Abu Dhabi Grand Slam 2021",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "2281",
@@ -2853,7 +3209,8 @@
 "name": "Grand Prix Portugal 2022",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "POR"
+"country": "POR",
+"city": "Almada"
 },
 {
 "id": "2282",
@@ -2861,7 +3218,8 @@
 "name": "Paris Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2283",
@@ -2869,7 +3227,8 @@
 "name": "Sarajevo European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "BIH"
+"country": "BIH",
+"city": "Sarajevo"
 },
 {
 "id": "2284",
@@ -2877,7 +3236,8 @@
 "name": "Tel Aviv Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "ISR"
+"country": "ISR",
+"city": "Tel Aviv"
 },
 {
 "id": "2286",
@@ -2885,7 +3245,8 @@
 "name": "Warsaw European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "2287",
@@ -2893,7 +3254,8 @@
 "name": "Prague European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "2359",
@@ -2901,7 +3263,8 @@
 "name": "Tunis African Open 2022",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "2360",
@@ -2909,7 +3272,8 @@
 "name": "Algiers African Open 2022",
 "tier": "CO",
 "rank": "African Open",
-"country": "ALG"
+"country": "ALG",
+"city": "Algiers"
 },
 {
 "id": "2289",
@@ -2917,7 +3281,8 @@
 "name": "Antalya Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "2292",
@@ -2925,7 +3290,8 @@
 "name": "Panamerican - Oceania Senior Championships 2022",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2293",
@@ -2933,7 +3299,8 @@
 "name": "European Judo Championships Seniors Sofia 2022",
 "tier": "CC",
 "rank": "European Championships",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "2290",
@@ -2941,7 +3308,8 @@
 "name": "African Senior Championships 2022",
 "tier": "CC",
 "rank": "African Championships",
-"country": "ALG"
+"country": "ALG",
+"city": "Oran"
 },
 {
 "id": "2288",
@@ -2949,7 +3317,8 @@
 "name": "Tbilisi Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "2362",
@@ -2957,7 +3326,8 @@
 "name": "Madrid European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "2364",
@@ -2965,7 +3335,8 @@
 "name": "Ulaanbaatar Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "2294",
@@ -2973,7 +3344,8 @@
 "name": "Cluj-Napoca European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "ROU"
+"country": "ROU",
+"city": "Cluj-Napoca"
 },
 {
 "id": "2296",
@@ -2981,7 +3353,8 @@
 "name": "Grand Slam Hungary 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "2365",
@@ -2989,7 +3362,8 @@
 "name": "Guayaquil Panamerican Open 2022",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ECU"
+"country": "ECU",
+"city": "Guayaquil"
 },
 {
 "id": "2306",
@@ -2997,7 +3371,8 @@
 "name": "Zagreb Grand Prix 2022",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2424",
@@ -3005,7 +3380,8 @@
 "name": "Aktau Asian Open 2022",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "2304",
@@ -3013,7 +3389,8 @@
 "name": "Oberwart European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "AUT"
+"country": "AUT",
+"city": "Oberwart"
 },
 {
 "id": "2356",
@@ -3021,7 +3398,8 @@
 "name": "Tahiti Oceania Open 2022",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "PYF"
+"country": "PYF",
+"city": "Tahiti"
 },
 {
 "id": "2307",
@@ -3029,7 +3407,8 @@
 "name": "Riccione European Open 2022",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Riccione"
 },
 {
 "id": "2398",
@@ -3037,7 +3416,8 @@
 "name": "Santo Domingo Panamerican Open 2022",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "2367",
@@ -3045,7 +3425,8 @@
 "name": "Lima Panamerican Open 2022",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2459",
@@ -3053,7 +3434,8 @@
 "name": "Bogota Panamerican Open 2022",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "COL"
+"country": "COL",
+"city": "Bogota"
 },
 {
 "id": "2298",
@@ -3061,7 +3443,8 @@
 "name": "Tashkent World  Championships Senior 2022",
 "tier": "WC",
 "rank": "World Championships",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "2309",
@@ -3069,7 +3452,8 @@
 "name": "Abu Dhabi Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "2310",
@@ -3077,7 +3461,8 @@
 "name": "Perth Oceania Open 2022",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Perth"
 },
 {
 "id": "2311",
@@ -3085,7 +3470,8 @@
 "name": "Baku Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "2460",
@@ -3093,7 +3479,8 @@
 "name": "Panamerican Open Cordoba 2022",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Cordoba"
 },
 {
 "id": "2314",
@@ -3101,7 +3488,8 @@
 "name": "Dakar African Open 2022",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "2313",
@@ -3109,7 +3497,8 @@
 "name": "Yaounde African Open 2022",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "2471",
@@ -3117,7 +3506,8 @@
 "name": "Zouk Mikhael Asian Open 2022",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "LBN"
+"country": "LBN",
+"city": "Zouk Mikhael"
 },
 {
 "id": "2315",
@@ -3125,7 +3515,8 @@
 "name": "Tokyo Grand Slam 2022",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "2316",
@@ -3133,7 +3524,8 @@
 "name": "Jerusalem Masters 2022",
 "tier": "MS",
 "rank": "Masters",
-"country": "ISR"
+"country": "ISR",
+"city": "Jerusalem"
 },
 {
 "id": "2437",
@@ -3141,7 +3533,8 @@
 "name": "Grand Prix Portugal 2023",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "POR"
+"country": "POR",
+"city": "Almada"
 },
 {
 "id": "2438",
@@ -3149,7 +3542,8 @@
 "name": "Paris Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2500",
@@ -3157,7 +3551,8 @@
 "name": "Sofia European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "2439",
@@ -3165,7 +3560,8 @@
 "name": "Tel Aviv Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "ISR"
+"country": "ISR",
+"city": "Tel Aviv"
 },
 {
 "id": "2501",
@@ -3173,7 +3569,8 @@
 "name": "Warsaw European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "2461",
@@ -3181,7 +3578,8 @@
 "name": "Tashkent Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "2468",
@@ -3189,7 +3587,8 @@
 "name": "Tunis African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "2503",
@@ -3197,7 +3596,8 @@
 "name": "Rome European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "2513",
@@ -3205,7 +3605,8 @@
 "name": "Algiers African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "ALG"
+"country": "ALG",
+"city": "Algiers"
 },
 {
 "id": "2514",
@@ -3213,7 +3614,8 @@
 "name": "Medellin Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "COL"
+"country": "COL",
+"city": "Medellin"
 },
 {
 "id": "2440",
@@ -3221,7 +3623,8 @@
 "name": "Tbilisi Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "2441",
@@ -3229,7 +3632,8 @@
 "name": "Antalya Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "2515",
@@ -3237,7 +3641,8 @@
 "name": "Varadero Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CUB"
+"country": "CUB",
+"city": "Varadero"
 },
 {
 "id": "2517",
@@ -3245,7 +3650,8 @@
 "name": "Luanda African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "ANG"
+"country": "ANG",
+"city": "Luanda"
 },
 {
 "id": "2516",
@@ -3253,7 +3659,8 @@
 "name": "Santo Domingo Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "2518",
@@ -3261,7 +3668,8 @@
 "name": "Kuwait City Asian Open 2023",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KUW"
+"country": "KUW",
+"city": "Kuwait City"
 },
 {
 "id": "2442",
@@ -3269,7 +3677,8 @@
 "name": "World Judo Championships - Doha 2023 Individuals",
 "tier": "WC",
 "rank": "World Championships",
-"country": "QAT"
+"country": "QAT",
+"city": "Doha"
 },
 {
 "id": "2564",
@@ -3277,7 +3686,8 @@
 "name": "Grand Prix Upper Austria 2023",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "AUT"
+"country": "AUT",
+"city": "Linz"
 },
 {
 "id": "2512",
@@ -3285,7 +3695,8 @@
 "name": "Dushanbe Grand Prix 2023",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "TJK"
+"country": "TJK",
+"city": "Dushanbe"
 },
 {
 "id": "2529",
@@ -3293,7 +3704,8 @@
 "name": "Santiago Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago de Chile"
 },
 {
 "id": "2520",
@@ -3301,7 +3713,8 @@
 "name": "Madrid European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "2521",
@@ -3309,7 +3722,8 @@
 "name": "Cordoba Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Cordoba"
 },
 {
 "id": "2609",
@@ -3317,7 +3731,8 @@
 "name": "Bishkek Asian Open 2023",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KGZ"
+"country": "KGZ",
+"city": "Bishkek"
 },
 {
 "id": "2615",
@@ -3325,7 +3740,8 @@
 "name": "Qazaqstan Barysy Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Astana"
 },
 {
 "id": "2522",
@@ -3333,7 +3749,8 @@
 "name": "Abidjan African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "CIV"
+"country": "CIV",
+"city": "Abidjan"
 },
 {
 "id": "2445",
@@ -3341,7 +3758,8 @@
 "name": "Ulaanbaatar Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "2524",
@@ -3349,7 +3767,8 @@
 "name": "Niamey African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "NIG"
+"country": "NIG",
+"city": "Niamey"
 },
 {
 "id": "2525",
@@ -3357,7 +3776,8 @@
 "name": "Guayaquil Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ECU"
+"country": "ECU",
+"city": "Guayaquil"
 },
 {
 "id": "2527",
@@ -3365,7 +3785,8 @@
 "name": "Taipei Asian Open 2023",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "2523",
@@ -3373,7 +3794,8 @@
 "name": "Bahia Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "BRA"
+"country": "BRA",
+"city": "Bahia"
 },
 {
 "id": "2526",
@@ -3381,7 +3803,8 @@
 "name": "Tallinn European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallinn"
 },
 {
 "id": "2528",
@@ -3389,7 +3812,8 @@
 "name": "Lima Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2447",
@@ -3397,7 +3821,8 @@
 "name": "Hungary Masters 2023",
 "tier": "MS",
 "rank": "Masters",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "2466",
@@ -3405,7 +3830,8 @@
 "name": "Zagreb Grand Prix 2023",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2474",
@@ -3413,7 +3839,8 @@
 "name": "African Senior Championships Individuals 2023",
 "tier": "CC",
 "rank": "African Championships",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "2475",
@@ -3421,7 +3848,8 @@
 "name": "Panamerican- Oceania Senior Championships Individuals 2023",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CAN"
+"country": "CAN",
+"city": "Calgary, Alberta"
 },
 {
 "id": "2530",
@@ -3429,7 +3857,8 @@
 "name": "Sarajevo European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "BIH"
+"country": "BIH",
+"city": "Sarajevo"
 },
 {
 "id": "2450",
@@ -3437,7 +3866,8 @@
 "name": "Heydar Aliyev Baku Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "2305",
@@ -3445,7 +3875,8 @@
 "name": "19th Asian Games Hangzhou 2022",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "CHN"
+"country": "CHN",
+"city": "Hangzhou"
 },
 {
 "id": "2565",
@@ -3453,7 +3884,8 @@
 "name": "Prague European Open 2023",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "2531",
@@ -3461,7 +3893,8 @@
 "name": "Aktau Asian Open 2023",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "2453",
@@ -3469,7 +3902,8 @@
 "name": "Abu Dhabi Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "2476",
@@ -3477,7 +3911,8 @@
 "name": "Panamerican Games 2023",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago"
 },
 {
 "id": "2454",
@@ -3485,7 +3920,8 @@
 "name": "European Championships Individuals 2023",
 "tier": "CC",
 "rank": "European Championships",
-"country": "FRA"
+"country": "FRA",
+"city": "Montpellier"
 },
 {
 "id": "2533",
@@ -3493,7 +3929,8 @@
 "name": "Perth Oceania Open 2023",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Perth"
 },
 {
 "id": "2534",
@@ -3501,7 +3938,8 @@
 "name": "Dakar African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "2535",
@@ -3509,7 +3947,8 @@
 "name": "Yaounde African Open 2023",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "2536",
@@ -3517,7 +3956,8 @@
 "name": "Montreal Panamerican Open 2023",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CAN"
+"country": "CAN",
+"city": "Montreal"
 },
 {
 "id": "2538",
@@ -3525,7 +3965,8 @@
 "name": "Hong Kong Asian Open 2023",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "2455",
@@ -3533,7 +3974,8 @@
 "name": "Tokyo Grand Slam 2023",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "2684",
@@ -3541,7 +3983,8 @@
 "name": "European Championships Open 2023",
 "tier": "CC",
 "rank": "European Championships",
-"country": "KOS"
+"country": "KOS",
+"city": "Pristina"
 },
 {
 "id": "2643",
@@ -3549,7 +3992,8 @@
 "name": "Grand Prix Portugal 2024",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "POR"
+"country": "POR",
+"city": "Odivelas"
 },
 {
 "id": "2644",
@@ -3557,7 +4001,8 @@
 "name": "Paris Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2659",
@@ -3565,7 +4010,8 @@
 "name": "Gyor European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "HUN"
+"country": "HUN",
+"city": "Gyor"
 },
 {
 "id": "2660",
@@ -3573,7 +4019,8 @@
 "name": "Tunis African Open 2024",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "2658",
@@ -3581,7 +4028,8 @@
 "name": "Baku Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "2661",
@@ -3589,7 +4037,8 @@
 "name": "Algiers African Open 2024",
 "tier": "CO",
 "rank": "African Open",
-"country": "ALG"
+"country": "ALG",
+"city": "Algiers"
 },
 {
 "id": "2662",
@@ -3597,7 +4046,8 @@
 "name": "Warsaw European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "2646",
@@ -3605,7 +4055,8 @@
 "name": "Tashkent Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "2647",
@@ -3613,7 +4064,8 @@
 "name": "Grand Prix Upper Austria 2024",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "AUT"
+"country": "AUT",
+"city": "Linz"
 },
 {
 "id": "2648",
@@ -3621,7 +4073,8 @@
 "name": "Tbilisi Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "2649",
@@ -3629,7 +4082,8 @@
 "name": "Antalya Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TUR"
+"country": "TUR",
+"city": "Antalya"
 },
 {
 "id": "2743",
@@ -3637,7 +4091,8 @@
 "name": "Varadero Panamerican Open 2024",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CUB"
+"country": "CUB",
+"city": "Varadero"
 },
 {
 "id": "2664",
@@ -3645,7 +4100,8 @@
 "name": "Luanda African Open 2024",
 "tier": "CO",
 "rank": "African Open",
-"country": "ANG"
+"country": "ANG",
+"city": "Luanda"
 },
 {
 "id": "2724",
@@ -3653,7 +4109,8 @@
 "name": "Asian Championships Individuals 2024",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "2673",
@@ -3661,7 +4118,8 @@
 "name": "European Judo Championships Seniors Individuals 2024",
 "tier": "CC",
 "rank": "European Championships",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2675",
@@ -3669,7 +4127,8 @@
 "name": "African Senior Championships Individuals 2024",
 "tier": "CC",
 "rank": "African Championships",
-"country": "EGY"
+"country": "EGY",
+"city": "Cairo"
 },
 {
 "id": "2677",
@@ -3677,7 +4136,8 @@
 "name": "Panamerican and Oceania Championships Seniors Individuals 2024",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "BRA"
+"country": "BRA",
+"city": "Rio de Janeiro"
 },
 {
 "id": "2650",
@@ -3685,7 +4145,8 @@
 "name": "Dushanbe Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TJK"
+"country": "TJK",
+"city": "Dushanbe"
 },
 {
 "id": "2744",
@@ -3693,7 +4154,8 @@
 "name": "Santiago Panamerican Open 2024",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago de Chile"
 },
 {
 "id": "2651",
@@ -3701,7 +4163,8 @@
 "name": "Qazaqstan Barysy Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Astana"
 },
 {
 "id": "2787",
@@ -3709,7 +4172,8 @@
 "name": "Abu Dhabi World Championships Seniors 2024 Individuals",
 "tier": "WC",
 "rank": "World Championships",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "2832",
@@ -3717,7 +4181,8 @@
 "name": "Marrakech African Open 2024",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Marrakech"
 },
 {
 "id": "2835",
@@ -3725,7 +4190,8 @@
 "name": "Tahiti Oceanian Open 2024",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "PYF"
+"country": "PYF",
+"city": "Tahiti"
 },
 {
 "id": "2665",
@@ -3733,7 +4199,8 @@
 "name": "Abidjan African Open 2024",
 "tier": "CO",
 "rank": "African Open",
-"country": "CIV"
+"country": "CIV",
+"city": "Abidjan"
 },
 {
 "id": "2667",
@@ -3741,7 +4208,8 @@
 "name": "Madrid European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Madrid"
 },
 {
 "id": "2729",
@@ -3749,7 +4217,8 @@
 "name": "Lima Panamerican Open 2024",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2668",
@@ -3757,7 +4226,8 @@
 "name": "Tallinn European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallinn"
 },
 {
 "id": "2747",
@@ -3765,7 +4235,8 @@
 "name": "Taipei Asian Open 2024",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "2653",
@@ -3773,7 +4244,8 @@
 "name": "Olympic Games Paris 2024",
 "tier": "OG",
 "rank": "Olympic Games",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2656",
@@ -3781,7 +4253,8 @@
 "name": "Zagreb Grand Prix 2024",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2748",
@@ -3789,7 +4262,8 @@
 "name": "Bogota Panamerican Open 2024",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "COL"
+"country": "COL",
+"city": "Bogotà"
 },
 {
 "id": "2670",
@@ -3797,7 +4271,8 @@
 "name": "Prague European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "2749",
@@ -3805,7 +4280,8 @@
 "name": "Santo Domingo Panamerican Open 2024",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "2657",
@@ -3813,7 +4289,8 @@
 "name": "Abu Dhabi Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "2750",
@@ -3821,7 +4298,8 @@
 "name": "Aktau Asian Open 2024",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "2669",
@@ -3829,7 +4307,8 @@
 "name": "Sarajevo European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "BIH"
+"country": "BIH",
+"city": "Sarajevo"
 },
 {
 "id": "2663",
@@ -3837,7 +4316,8 @@
 "name": "Rome European Open 2024",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "2867",
@@ -3845,7 +4325,8 @@
 "name": "Hong Kong Asian Open 2024",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "2730",
@@ -3853,7 +4334,8 @@
 "name": "Montreal Panamerican Open 2024",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CAN"
+"country": "CAN",
+"city": "Montreal"
 },
 {
 "id": "2671",
@@ -3861,7 +4343,8 @@
 "name": "Dakar African Open 2024",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "2857",
@@ -3869,7 +4352,8 @@
 "name": "Tokyo Grand Slam 2024",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "2921",
@@ -3877,7 +4361,8 @@
 "name": "Casablanca African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "2869",
@@ -3885,7 +4370,8 @@
 "name": "Paris Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "2922",
@@ -3893,7 +4379,8 @@
 "name": "Ljubljana European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "SLO"
+"country": "SLO",
+"city": "Ljubljana"
 },
 {
 "id": "2870",
@@ -3901,7 +4388,8 @@
 "name": "Baku Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "2923",
@@ -3909,7 +4397,8 @@
 "name": "Tunis African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "2924",
@@ -3917,7 +4406,8 @@
 "name": "Algiers African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "ALG"
+"country": "ALG",
+"city": "Algiers"
 },
 {
 "id": "2925",
@@ -3925,7 +4415,8 @@
 "name": "Warsaw European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "2871",
@@ -3933,7 +4424,8 @@
 "name": "OTP Group Tashkent Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "2872",
@@ -3941,7 +4433,8 @@
 "name": "Grand Prix Upper Austria 2025",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "AUT"
+"country": "AUT",
+"city": "Linz"
 },
 {
 "id": "3018",
@@ -3949,7 +4442,8 @@
 "name": "Rio de Janeiro Panamerican Open 2025",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "BRA"
+"country": "BRA",
+"city": "Rio de Janeiro"
 },
 {
 "id": "2874",
@@ -3957,7 +4451,8 @@
 "name": "Tbilisi Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "2926",
@@ -3965,7 +4460,8 @@
 "name": "European Judo Championships Senior Podgorica 2025 Individuals",
 "tier": "CC",
 "rank": "European Championships",
-"country": "MNE"
+"country": "MNE",
+"city": "Podgorica"
 },
 {
 "id": "2928",
@@ -3973,7 +4469,8 @@
 "name": "Panamerican and Oceania Senior Championships Santiago 2025 Individuals",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago"
 },
 {
 "id": "2930",
@@ -3981,7 +4478,8 @@
 "name": "African Senior Championships Abidjan 2025 Individuals",
 "tier": "CC",
 "rank": "African Championships",
-"country": "CIV"
+"country": "CIV",
+"city": "Abidjan"
 },
 {
 "id": "2946",
@@ -3989,7 +4487,8 @@
 "name": "Asian Senior Championships Bangkok 2025 Individuals",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "THA"
+"country": "THA",
+"city": "Bangkok"
 },
 {
 "id": "2873",
@@ -3997,7 +4496,8 @@
 "name": "Dushanbe Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TJK"
+"country": "TJK",
+"city": "Dushanbe"
 },
 {
 "id": "2974",
@@ -4005,7 +4505,8 @@
 "name": "Mandurah Oceania Open 2025",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Mandurah"
 },
 {
 "id": "2876",
@@ -4013,7 +4514,8 @@
 "name": "Qazaqstan Barysy Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Astana"
 },
 {
 "id": "2933",
@@ -4021,7 +4523,8 @@
 "name": "La Nucia European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Benidorm"
 },
 {
 "id": "2972",
@@ -4029,7 +4532,8 @@
 "name": "Tahiti Oceania Open 2025",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "PYF"
+"country": "PYF",
+"city": "Tahiti"
 },
 {
 "id": "2935",
@@ -4037,7 +4541,8 @@
 "name": "Guayaquil Panamerican Open 2025",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ECU"
+"country": "ECU",
+"city": "Guayaquil"
 },
 {
 "id": "2877",
@@ -4045,7 +4550,8 @@
 "name": "OTP Bank World Senior Championships 2025 Hungary Individuals",
 "tier": "WC",
 "rank": "World Championships",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "2938",
@@ -4053,7 +4559,8 @@
 "name": "Pretoria African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "RSA"
+"country": "RSA",
+"city": "Pretoria"
 },
 {
 "id": "2936",
@@ -4061,7 +4568,8 @@
 "name": "Santo Domingo Panamerican Open 2025",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "2939",
@@ -4069,7 +4577,8 @@
 "name": "Tallinn European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallinn"
 },
 {
 "id": "3079",
@@ -4077,7 +4586,8 @@
 "name": "Palau Mini Pacific Games 2025 Individuals",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "PLW"
+"country": "PLW",
+"city": "Ngerulmud"
 },
 {
 "id": "2949",
@@ -4085,7 +4595,8 @@
 "name": "Taipei Asian Open 2025",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei City"
 },
 {
 "id": "2879",
@@ -4093,7 +4604,8 @@
 "name": "Ulaanbaatar Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "3028",
@@ -4101,7 +4613,8 @@
 "name": "Amman Asian Open 2025",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "JOR"
+"country": "JOR",
+"city": "Amman"
 },
 {
 "id": "2948",
@@ -4109,7 +4622,8 @@
 "name": "Hangzhou Asian Open 2025",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "CHN"
+"country": "CHN",
+"city": "Hangzhou"
 },
 {
 "id": "3093",
@@ -4117,7 +4631,8 @@
 "name": "San Salvador Senior Central American and Caribbean Cup  2025",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "3068",
@@ -4125,7 +4640,8 @@
 "name": "Port Louis African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "MRI"
+"country": "MRI",
+"city": "Port Louis"
 },
 {
 "id": "3085",
@@ -4133,7 +4649,8 @@
 "name": "Qingdao Grand Prix 2025",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "2940",
@@ -4141,7 +4658,8 @@
 "name": "Prague European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "3029",
@@ -4149,7 +4667,8 @@
 "name": "Aktau Asian Open 2025",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "3086",
@@ -4157,7 +4676,8 @@
 "name": "Lima Grand Prix 2025",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "3021",
@@ -4165,7 +4685,8 @@
 "name": "Lima Panamerican Open 2025",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "3081",
@@ -4173,7 +4694,8 @@
 "name": "Guadalajara Grand Prix 2025",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "MEX"
+"country": "MEX",
+"city": "Guadalajara"
 },
 {
 "id": "2941",
@@ -4181,7 +4703,8 @@
 "name": "Sarajevo European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "BIH"
+"country": "BIH",
+"city": "Sarajevo"
 },
 {
 "id": "2973",
@@ -4189,7 +4712,8 @@
 "name": "Gold Coast Oceania Open 2025",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Gold Coast"
 },
 {
 "id": "2942",
@@ -4197,7 +4721,8 @@
 "name": "Conegliano European Open 2025",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Conegliano"
 },
 {
 "id": "2885",
@@ -4205,7 +4730,8 @@
 "name": "Zagreb Grand Prix 2025",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "2945",
@@ -4213,7 +4739,8 @@
 "name": "Montreal Panamerican Open 2025",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CAN"
+"country": "CAN",
+"city": "Montreal"
 },
 {
 "id": "2950",
@@ -4221,7 +4748,8 @@
 "name": "Hong Kong Asian Open 2025",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Kowloon"
 },
 {
 "id": "2944",
@@ -4229,7 +4757,8 @@
 "name": "Yaounde African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "2883",
@@ -4237,7 +4766,8 @@
 "name": "Abu Dhabi Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "2934",
@@ -4245,7 +4775,8 @@
 "name": "Abidjan African Open 2025",
 "tier": "CO",
 "rank": "African Open",
-"country": "CIV"
+"country": "CIV",
+"city": "Abidjan"
 },
 {
 "id": "3197",
@@ -4253,7 +4784,8 @@
 "name": "Bolivarian Games 2025 Individuals",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "2886",
@@ -4261,7 +4793,8 @@
 "name": "PARK24 Group presents Tokyo Grand Slam 2025",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "3215",
@@ -4269,7 +4802,8 @@
 "name": "33rd SEA Games Thailand 2025 Individuals",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "THA"
+"country": "THA",
+"city": "Songkhla"
 },
 {
 "id": "3136",
@@ -4277,7 +4811,8 @@
 "name": "Casablanca African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "MAR"
+"country": "MAR",
+"city": "Casablanca"
 },
 {
 "id": "3152",
@@ -4285,7 +4820,8 @@
 "name": "Sofia European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "BUL"
+"country": "BUL",
+"city": "Sofia"
 },
 {
 "id": "3131",
@@ -4293,7 +4829,8 @@
 "name": "Paris Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "FRA"
+"country": "FRA",
+"city": "Paris"
 },
 {
 "id": "3154",
@@ -4301,7 +4838,8 @@
 "name": "Ljubljana European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "SLO"
+"country": "SLO",
+"city": "Ljubljana"
 },
 {
 "id": "3223",
@@ -4309,7 +4847,8 @@
 "name": "Tunis African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "TUN"
+"country": "TUN",
+"city": "Tunis"
 },
 {
 "id": "3132",
@@ -4317,7 +4856,8 @@
 "name": "OTP Group Tashkent Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UZB"
+"country": "UZB",
+"city": "Tashkent"
 },
 {
 "id": "3135",
@@ -4325,7 +4865,8 @@
 "name": "Grand Prix Upper Austria 2026",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "AUT"
+"country": "AUT",
+"city": "Linz"
 },
 {
 "id": "3156",
@@ -4333,7 +4874,8 @@
 "name": "Warsaw European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "POL"
+"country": "POL",
+"city": "Warsaw"
 },
 {
 "id": "3134",
@@ -4341,7 +4883,8 @@
 "name": "Tbilisi Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "3286",
@@ -4349,7 +4892,8 @@
 "name": "Panama Senior Central American and Caribbean Cup 2026",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "PAN"
+"country": "PAN",
+"city": "Panama City"
 },
 {
 "id": "3287",
@@ -4357,7 +4901,8 @@
 "name": "Guatemala Senior Central American and Caribbean Cup 2026",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "GUA"
+"country": "GUA",
+"city": "Guatemala City"
 },
 {
 "id": "3142",
@@ -4365,7 +4910,8 @@
 "name": "Dakar African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "SEN"
+"country": "SEN",
+"city": "Dakar"
 },
 {
 "id": "3163",
@@ -4373,7 +4919,8 @@
 "name": "European Senior Championships 2026 Individuals",
 "tier": "CC",
 "rank": "European Championships",
-"country": "GEO"
+"country": "GEO",
+"city": "Tbilisi"
 },
 {
 "id": "3261",
@@ -4381,7 +4928,8 @@
 "name": "Asian Senior Championships 2026 Individuals",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "CHN"
+"country": "CHN",
+"city": "Ordos"
 },
 {
 "id": "3164",
@@ -4389,7 +4937,8 @@
 "name": "Panamerican Senior Championships 2026 Individuals",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "PAN"
+"country": "PAN",
+"city": "Panama City"
 },
 {
 "id": "3206",
@@ -4397,7 +4946,8 @@
 "name": "Oceania Senior Championships 2026 Individuals",
 "tier": "CC",
 "rank": "Oceanian Championships",
-"country": "AUS"
+"country": "AUS",
+"city": "Melbourne"
 },
 {
 "id": "3171",
@@ -4405,7 +4955,8 @@
 "name": "African Senior Championships 2026 Individuals",
 "tier": "CC",
 "rank": "African Championships",
-"country": "KEN"
+"country": "KEN",
+"city": "Nairobi"
 },
 {
 "id": "3138",
@@ -4413,7 +4964,8 @@
 "name": "Dushanbe Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "TJK"
+"country": "TJK",
+"city": "Dushanbe"
 },
 {
 "id": "3209",
@@ -4421,7 +4973,8 @@
 "name": "Mandurah Oceania Open 2026",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "AUS"
+"country": "AUS",
+"city": "Mandurah"
 },
 {
 "id": "3139",
@@ -4429,7 +4982,8 @@
 "name": "Qazaqstan Barysy Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Astana"
 },
 {
 "id": "3158",
@@ -4437,7 +4991,8 @@
 "name": "La Nucia/Benidorm European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "ESP"
+"country": "ESP",
+"city": "Benidorm"
 },
 {
 "id": "3224",
@@ -4445,7 +5000,8 @@
 "name": "Algiers African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "ALG"
+"country": "ALG",
+"city": "Algiers"
 },
 {
 "id": "3161",
@@ -4453,7 +5009,8 @@
 "name": "Tallinn European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "EST"
+"country": "EST",
+"city": "Tallin"
 },
 {
 "id": "3295",
@@ -4461,7 +5018,8 @@
 "name": "Tahiti Oceania Open 2026",
 "tier": "CO",
 "rank": "Oceanian Open",
-"country": "PYF"
+"country": "PYF",
+"city": "Tahiti"
 },
 {
 "id": "3149",
@@ -4469,7 +5027,8 @@
 "name": "Ulaanbaatar Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "MGL"
+"country": "MGL",
+"city": "Ulaanbaatar"
 },
 {
 "id": "3166",
@@ -4477,7 +5036,8 @@
 "name": "Buenos Aires Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ARG"
+"country": "ARG",
+"city": "Buenos Aires"
 },
 {
 "id": "3204",
@@ -4485,7 +5045,8 @@
 "name": "Qingdao Grand Prix 2026",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CHN"
+"country": "CHN",
+"city": "Qingdao"
 },
 {
 "id": "3263",
@@ -4493,7 +5054,8 @@
 "name": "Santiago Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago de Chile"
 },
 {
 "id": "3162",
@@ -4501,7 +5063,8 @@
 "name": "Prague European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "CZE"
+"country": "CZE",
+"city": "Prague"
 },
 {
 "id": "3143",
@@ -4509,7 +5072,8 @@
 "name": "Johannesburg African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "RSA"
+"country": "RSA",
+"city": "Johannesburg"
 },
 {
 "id": "3352",
@@ -4517,7 +5081,8 @@
 "name": "Senior South American Championships 2026 Santiago",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "CHI"
+"country": "CHI",
+"city": "Santiago del Chile"
 },
 {
 "id": "3173",
@@ -4525,7 +5090,8 @@
 "name": "Taipei Asian Open 2026",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "TPE"
+"country": "TPE",
+"city": "Taipei"
 },
 {
 "id": "3168",
@@ -4533,7 +5099,8 @@
 "name": "Sarajevo European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "BIH"
+"country": "BIH",
+"city": "Sarajevo"
 },
 {
 "id": "3205",
@@ -4541,7 +5108,8 @@
 "name": "Lima Grand Prix 2026",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "3335",
@@ -4549,7 +5117,8 @@
 "name": "Lima Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "PER"
+"country": "PER",
+"city": "Lima"
 },
 {
 "id": "3225",
@@ -4557,7 +5126,8 @@
 "name": "Ecole Mont-Olivet Lausanne Grand Slam 2026 - Switzerland",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "SUI"
+"country": "SUI",
+"city": "Lausanne"
 },
 {
 "id": "3364",
@@ -4565,7 +5135,8 @@
 "name": "Ne-Waza European Judo Championships 2026",
 "tier": "CC",
 "rank": "European Championships",
-"country": "LAT"
+"country": "LAT",
+"city": "Riga"
 },
 {
 "id": "3336",
@@ -4573,7 +5144,8 @@
 "name": "San Salvador Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "ESA"
+"country": "ESA",
+"city": "San Salvador"
 },
 {
 "id": "3155",
@@ -4581,7 +5153,8 @@
 "name": "Hungary Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "HUN"
+"country": "HUN",
+"city": "Budapest"
 },
 {
 "id": "3337",
@@ -4589,7 +5162,8 @@
 "name": "Santo Domingo Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "DOM"
+"country": "DOM",
+"city": "Santo Domingo"
 },
 {
 "id": "3372",
@@ -4597,7 +5171,8 @@
 "name": "XIII South American Games 2026 Individuals",
 "tier": "CC",
 "rank": "Panamerica Championships",
-"country": "ARG"
+"country": "ARG",
+"city": "Santa Fe"
 },
 {
 "id": "3267",
@@ -4605,7 +5180,8 @@
 "name": "20th Asian Games Aichi-Nagoya",
 "tier": "CC",
 "rank": "Asian Championships",
-"country": "JPN"
+"country": "JPN",
+"city": "Aichi-Nagoya"
 },
 {
 "id": "3151",
@@ -4613,7 +5189,8 @@
 "name": "Baku World Senior Championships 2026 Individuals",
 "tier": "WC",
 "rank": "World Championships",
-"country": "AZE"
+"country": "AZE",
+"city": "Baku"
 },
 {
 "id": "3264",
@@ -4621,7 +5198,8 @@
 "name": "Aktau Asian Open 2026",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "KAZ"
+"country": "KAZ",
+"city": "Aktau"
 },
 {
 "id": "3266",
@@ -4629,7 +5207,8 @@
 "name": "Amman Asian Open 2026",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "JOR"
+"country": "JOR",
+"city": "Amman"
 },
 {
 "id": "3157",
@@ -4637,7 +5216,8 @@
 "name": "Abu Dhabi Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "UAE"
+"country": "UAE",
+"city": "Abu Dhabi"
 },
 {
 "id": "3265",
@@ -4645,7 +5225,8 @@
 "name": "Florida Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "USA"
+"country": "USA",
+"city": "Gainesville-Florida"
 },
 {
 "id": "3169",
@@ -4653,7 +5234,8 @@
 "name": "Montreal Panamerican Open 2026",
 "tier": "CO",
 "rank": "Panamerica Open",
-"country": "CAN"
+"country": "CAN",
+"city": "Montreal"
 },
 {
 "id": "3146",
@@ -4661,7 +5243,8 @@
 "name": "Yaounde African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "CMR"
+"country": "CMR",
+"city": "Yaounde"
 },
 {
 "id": "3159",
@@ -4669,7 +5252,8 @@
 "name": "Zagreb Grand Prix 2026",
 "tier": "GP",
 "rank": "Grand Prix",
-"country": "CRO"
+"country": "CRO",
+"city": "Zagreb"
 },
 {
 "id": "3147",
@@ -4677,7 +5261,8 @@
 "name": "Abidjan African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "CIV"
+"country": "CIV",
+"city": "Abidjan"
 },
 {
 "id": "3167",
@@ -4685,7 +5270,8 @@
 "name": "Rome European Open 2026",
 "tier": "CO",
 "rank": "European Open",
-"country": "ITA"
+"country": "ITA",
+"city": "Rome"
 },
 {
 "id": "3174",
@@ -4693,7 +5279,8 @@
 "name": "Hong Kong Asian Open 2026",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "HKG"
+"country": "HKG",
+"city": "Hong Kong"
 },
 {
 "id": "3441",
@@ -4701,7 +5288,8 @@
 "name": "Si Hui Asian Open 2026",
 "tier": "CO",
 "rank": "Asian Open",
-"country": "CHN"
+"country": "CHN",
+"city": "Si Hui"
 },
 {
 "id": "3160",
@@ -4709,7 +5297,8 @@
 "name": "Tokyo Grand Slam 2026",
 "tier": "GS",
 "rank": "Grand Slam",
-"country": "JPN"
+"country": "JPN",
+"city": "Tokyo"
 },
 {
 "id": "3150",
@@ -4717,7 +5306,8 @@
 "name": "Sharm El Sheikh African Open 2026",
 "tier": "CO",
 "rank": "African Open",
-"country": "EGY"
+"country": "EGY",
+"city": "Sharm El Sheikh"
 },
 {
 "id": "3343",
@@ -4725,6 +5315,7 @@
 "name": "Dushanbe World Judo Masters 2026",
 "tier": "MS",
 "rank": "Masters",
-"country": "TJK"
+"country": "TJK",
+"city": "Dushanbe"
 }
 ]

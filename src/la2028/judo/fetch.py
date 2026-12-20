@@ -50,7 +50,7 @@ def events():
                     and c['has_results'] != '0' and not any(w in name for w in SKIP_WORDS)):
                 out.append(dict(id=c['id_competition'], date=c['date_from'].replace('/', '-'),
                                 name=c['name'].strip(), tier=TIERS[c['rank_name']], rank=c['rank_name'],
-                                country=c['country_short']))
+                                country=c['country_short'], city=(c.get('city') or '').strip()))
     return out
 
 
