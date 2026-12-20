@@ -245,7 +245,8 @@
   "c_day": "לאורך היום",
   "c_close": "סגירה",
   "tapme": "גללו כדי להתקרב, גררו כדי לזוז, לחצו על שכונה",
-  "c_mix": "מי מבין אלה שבחוץ"
+  "c_mix": "מי מבין אלה שבחוץ",
+  "legtap": "לחצו על גיל כדי להדגיש"
  },
  "en": {
   "title": "A Different City Every Hour",
@@ -493,6 +494,7 @@
   "c_day": "through the day",
   "c_close": "Close",
   "tapme": "Scroll to zoom in, drag to move, click a neighborhood",
-  "c_mix": "Who the people out are"
+  "c_mix": "Who the people out are",
+  "legtap": "Tap an age to highlight it"
  }
 }

@@ -65,6 +65,13 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 .hcard svg{display:block;width:100%;height:32px;margin-top:6px;direction:ltr}
 @media(max-width:900px){.zm{bottom:10px;inset-inline-end:8px}.zm button{width:34px;height:34px}.hcard{bottom:8px;inset-inline-start:8px;padding:8px 10px}.tapme{display:none}}
 .mleg{position:absolute;top:14px;inset-inline-end:14px;background:#0b0e12e6;border:1px solid var(--line);padding:10px 12px;font-size:13px;color:var(--ink);display:grid;gap:6px;min-width:190px;pointer-events:none}
+.hcard .sb{display:flex;height:10px;margin-top:7px;background:#ffffff14;direction:ltr}.hcard .sb b{display:block;height:100%}
+.hcard .sl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px;font:500 10px/1.3 'JetBrains Mono',monospace;direction:ltr}.hcard .sl span:nth-child(2){text-align:center}.hcard .sl span:nth-child(3){text-align:center}.hcard .sl span:last-child{text-align:end}.hcard .sl b{display:block;font-weight:700;font-size:12px}
+.mleg .r{background:none;border:0;color:inherit;font:inherit;padding:2px 4px;margin:0 -4px;text-align:start;cursor:pointer}.mleg .r[aria-pressed=true]{background:#ffffff1f}.mleg .r:hover{background:#ffffff12}
+.chip .pv{font:500 12px 'JetBrains Mono',monospace;margin-inline-start:6px;opacity:.8;direction:ltr}.chip .pv:empty{display:none}
+.lit{font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px}.lit i{width:9px;height:9px;background:#fff1d0;opacity:.6}
+[data-key=A] #ages{display:none}[data-key=A] .mleg{pointer-events:auto}
+[data-key=B] .mleg{display:none}[data-key=B] .mleg .tap{display:none}.mleg .tap{margin:4px 0 0}[data-key=A] .chip .pv{display:none}[data-key=A] .lit{display:none}
 .mleg .t{font-size:11px;color:var(--dim);margin-bottom:2px}
 .mleg .r{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
 .mleg .r i{width:12px;height:12px;border-radius:50%}
@@ -80,12 +87,12 @@ h1{font:800 clamp(34px,6vw,68px)/1 Heebo,sans-serif;margin:0;letter-spacing:-.01
 }
 /* wide: north-up map fills its whole column and runs taller than the screen; the panel stays put */
 @media(min-width:901px){
- .stage{display:grid;grid-template-columns:clamp(380px,32vw,500px) 1fr;align-items:start}
+ .stage{display:grid;grid-template-columns:clamp(320px,25vw,400px) 1fr;align-items:start}
  .panel{grid-column:1;grid-row:1;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:16px clamp(18px,2.2vw,32px);box-sizing:border-box;border-inline-end:1px solid var(--line);background:var(--bg);z-index:2}
  .cvwrap{grid-column:2;grid-row:1;height:calc(100svh - 92px)}
  .tlrow{grid-column:1/-1;grid-row:2;padding:10px clamp(18px,2.2vw,32px) 14px;border-top:1px solid var(--line);background:var(--bg)}
  .bot{margin-top:auto}
- h1{font-size:clamp(34px,3.6vw,54px)}
+ h1{font-size:clamp(30px,2.9vw,46px)}
  .ann{height:auto;min-height:136px;flex-direction:column;gap:6px}.clk{font-size:clamp(48px,4.6vw,72px)}
 }
 section{max-width:760px;margin:0 auto;padding:36px max(4vw,16px) 0}
@@ -183,11 +190,11 @@ const TF=(x,o)=>x.replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 const ANN=L_.ann.map(d=>d.map(e=>({t:e[0],h:e[1],x:st=>TF(e[2],{all:pc(st.all),g0:pc(st.g[0]),g4:pc(st.g[4]),y:pc(st.m[1]+st.m[2]),late2:late2})})));
 
 let day=0,t=7.4,playing=true,speed=.35,sel=-1;
-const MODE='calm';const SEL=3,SC='#ffffff';
+const MODE='calm';const SEL=3,SC='#ffffff';const KEY=new URLSearchParams(location.search).get('key')||'A';document.documentElement.dataset.key=KEY;
 const $=id=>document.getElementById(id);
 $('days').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${i===day}">${d}</button>`).join('');
-$('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<div class="r"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></div>`).join('')+`<div class="r"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></div><div class="r"><i style="background:#fff1d0;opacity:.6;border-radius:1px;width:9px;height:9px;margin:auto"></i><span>${L_.homelit}</span><b></b></div>`;
-$('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC4[i]}"></i>${a}</button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC4[4]}"></i>${L_.commuters}</button>`;
+$('mleg').innerHTML=`<div class="t">${L_.legend}</div>`+AGES.map((a,i)=>`<button class="r" data-g="${i}" aria-pressed="false"><i style="background:${GC4[i]}"></i><span>${a}</span><b id="lg${i}"></b></button>`).join('')+`<button class="r" data-g="6" aria-pressed="false"><i style="background:${GC4[4]}"></i><span>${L_.commuters}</span><b></b></button><div class="r"><i style="background:#fff1d0;opacity:.6;border-radius:1px;width:9px;height:9px;margin:auto"></i><span>${L_.homelit}</span><b></b></div><div class="t tap">${L_.legtap}</div>`;
+$('ages').innerHTML='<span class="lab">'+L_.hl+'</span>'+AGES.map((a,i)=>`<button class="chip" data-g="${i}" aria-pressed="false"><i class="dot" style="background:${GC4[i]}"></i>${a}<b class="pv" id="cg${i}"></b></button>`).join('')+`<button class="chip" data-g="6" aria-pressed="false"><i class="dot" style="background:${GC4[4]}"></i>${L_.commuters}</button><span class="lit"><i></i>${L_.homelit}</span>`;
 
 const isSel=a=>sel<0?false:(sel===6?a.g<0:a.g>=0&&VG[a.g]===sel);
 
@@ -286,7 +293,7 @@ function render(){
     cx.fillStyle=SC;cx.fillRect(X-tw/2,Y-12,tw,24);cx.beginPath();cx.moveTo(X-6,Y+12);cx.lineTo(X+6,Y+12);cx.lineTo(X,Y+18);cx.fill();cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#0b0e12';cx.fillText(t_,X,Y+1);cx.restore()}
   const st=stats();const hh=Math.floor(t)%24,mm=Math.floor((t%1)*60);
   $('clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
-  for(let m=0;m<4;m++){let u=0,v=0;VG.forEach((x,i)=>{if(x===m){u+=st.c[i];v+=tot[i]}});$('lg'+m).textContent=pc(v?u/v:0)}
+  for(let m=0;m<4;m++){let u=0,v=0;VG.forEach((x,i)=>{if(x===m){u+=st.c[i];v+=tot[i]}});$('lg'+m).textContent=pc(v?u/v:0);$('cg'+m).textContent=pc(v?u/v:0)}
   if(sel>=0&&sel<6){let u=0,v=0;VG.forEach((m,i)=>{if(m===sel){u+=st.c[i];v+=tot[i]}});$('pall').textContent=pc(v?u/v:0);$('nall').textContent=TF(L_.of_age,{a:AGES[sel]})}else{$('pall').textContent=pc(st.all);$('nall').textContent=TF(L_.approx,{n:fk(st.n),t:fk(NRES)})}
   $('nout').textContent=fk(st.o);
   const A=ANN[day].find(a=>t>=a.t-.1&&t<a.t+1.1);
@@ -316,7 +323,7 @@ tl.addEventListener('pointerdown',e=>{drag=true;tl.setPointerCapture(e.pointerId
 const PLAY='<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg>',PAUSE='<svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1h4v14H1zM9 1h4v14H9z" fill="currentColor"/></svg>';
 const setPlay=p=>{playing=p;$('play').innerHTML=p?PAUSE:PLAY};$('play').onclick=()=>setPlay(!playing);setPlay(true);
 document.querySelectorAll('#days .chip').forEach(b=>b.onclick=()=>{day=+b.dataset.d;document.querySelectorAll('#days .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
-document.querySelectorAll('#ages .chip').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;sel=sel===g?-1:g;document.querySelectorAll('#ages .chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.g===sel)));render()});
+const GB='#ages .chip,#mleg .r[data-g]';document.querySelectorAll(GB).forEach(b=>b.onclick=()=>{const g=+b.dataset.g;sel=sel===g?-1:g;document.querySelectorAll(GB).forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.g===sel)));render()});
 const q=new URLSearchParams(location.search);if(q.has('t'))t=+q.get('t');if(q.has('d')){day=+q.get('d');document.querySelectorAll('#days .chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.d===day)))}if(q.has('g')){sel=+q.get('g');document.querySelectorAll('#ages .chip').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.g===sel)))}if(q.has('still'))setPlay(false);
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlay(false);
 // ---------- time steps, speed, keys ----------
@@ -357,7 +364,7 @@ function drawHood(){if(!selH)return;cx.save();cx.setLineDash([]);cx.lineJoin='ro
   const R_=P.filter(a=>a.hood===selH),n=[0,0,0,0],o=[0,0,0,0];for(const a of R_){const m=VG[a.g];n[m]++;if(where(a,day,t))o[m]++}const all=o.reduce((x,y)=>x+y,0)/Math.max(1,R_.length);
   const O=o.reduce((x,y)=>x+y,0),sh=shares(o,O);const v=hoodCurve(),W=280,H=32,X=i=>i/95*W,Y=f=>H-2-f*(H-6);const k=Math.max(0,Math.min(95,Math.round((t-4)*4)));
   const html=`<button class="x" aria-label="${L_.c_close}">×</button><h4>${hname(selH)}</h4><div class="s">${Math.round(selH.pop).toLocaleString('en')} ${L_.c_res}</div><div class="big">${pc(all)}</div><div class="s">${L_.c_out}</div><div class="s mix">${L_.c_mix}</div>`+
-    AGES.map((a,i)=>`<div class="b"><span>${a}</span><i><b style="width:${sh[i]}%;background:${GC4[i]}"></b></i><span>${O?sh[i]+'%':'–'}</span></div>`).join('')+
+    `<div class="sb">${sh.map((x,i)=>`<b style="width:${x}%;background:${GC4[i]}"></b>`).join('')}</div><div class="sl">${AGES.map((a,i)=>`<span style="color:${GC4[i]}">${(a.match(/\+?\d+(-\d+|\+)?/)||[a])[0]} <b>${O?sh[i]+'%':'–'}</b></span>`).join('')}</div>`+
     `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${CY}" stroke-width="1.5" points="${v.map((f,i)=>X(i).toFixed(1)+','+Y(f).toFixed(1)).join(' ')}"/><line x1="${X(k)}" x2="${X(k)}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".6"/></svg><div class="s">${L_.c_day} · 04:00–04:00</div>`;
   if(html!==lastCard){lastCard=html;$('hcard').innerHTML=html}}
 let lastCard='';$('hcard').addEventListener('click',e=>{if(e.target.closest('.x')){selH=null;$('hcard').hidden=true;render()}});
