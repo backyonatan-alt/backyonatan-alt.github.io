@@ -207,7 +207,7 @@ def home(L):
     top = max(t[1] for t in tr)
     hi = max(2.0, -(-top // 0.5) * 0.5)
     chart = P.chart(dict(label=T['trend_label'], x1=D['as_of'], y=yaxis(0, hi, 0.5, 'num1'),
-                         s=[dict(p=tr, step=True)], ann=[dict(i=0, text=T['after_paris'], anchor='start', dx=-2)]))
+                         s=[dict(p=tr, smooth=True)], ann=[dict(i=0, text=T['after_paris'], anchor='start', dx=-2)]))
     moved = [p for p in last['people'] if p['m0'] is not None and p['m1'] is not None]
     moved.sort(key=lambda p: -abs(p['m1'] - p['m0']))
     mv = ''
@@ -225,14 +225,19 @@ def home(L):
         il = [j for j in D['judoka'] if j['w'] == w and j['no1']]
         ilt = f'<small class="il">{esc(P.name(il[0]))} {pct(il[0]["medal"])}</small>' if il else ''
         wg += (f'<a href="{P.href("w/" + wslug(w) + "/")}"><b>{P.weight(w)}</b><small>{T["lead"]}: {bdi(f[0]["name"])} {f[0]["nat"]}</small>{ilt}</a>')
-    ghost = min(100, paris['exp'] / 3 * 100)
+    ghost, fill = min(100, paris['exp'] / 3 * 100), min(100, now['exp'] / 3 * 100)
+    close = abs(ghost - fill) < 34      # labels would touch: push them apart
+    if close and fill > ghost:
+        close = False                   # rare: today above Paris, let them sit centred
     body = f'''<p class="kick">{T['updated'].format(ev=esc(P.ev(D['last_event'])), d=P.date(D['as_of']))}</p>
 <h1>{T['h1']}</h1>
 <div class="hero"><div class="big">{n1(now['exp'])}</div><div class="bigsub"><b>{T['exp_lab']}</b><span>{T['one_lab'].format(p=pct(now['one']))}</span></div></div>
-<div class="meter" role="img" aria-label="{T['exp_lab']}: {n1(now['exp'])}. {T['meter_paris'].format(v=n1(paris['exp']))}">
-<span class="glab" style="left:{ghost:.1f}%">{T['meter_paris'].format(v=n1(paris['exp']))}</span>
-<div class="track"><div class="fill" style="width:{min(100, now['exp'] / 3 * 100):.1f}%"></div><div class="ghost" style="left:{ghost:.1f}%"></div></div>
-<div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span></div></div>
+<div class="meter" role="img" aria-label="{T['meter_now'].format(v=n1(now['exp']))}. {T['meter_paris'].format(v=n1(paris['exp']))}">
+<span class="glab now{' cl' if close else ''}" style="left:{fill:.1f}%">{T['meter_now'].format(v=n1(now['exp']))}</span>
+<span class="glab{' cr' if close else ''}" style="left:{ghost:.1f}%">{T['meter_paris'].format(v=n1(paris['exp']))}</span>
+<div class="track"><div class="fill" style="width:{fill:.1f}%"></div><div class="ghost" style="left:{ghost:.1f}%"></div></div>
+<div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+<div class="axis">{T['meter_axis']}</div></div>
 <p class="lede">{T['lede']}</p>
 <section><h2>{T['trend_down'] if d < -0.1 else T['trend_up'] if d > 0.1 else T['trend_flat']}</h2><p class="sub">{T['trend_sub']}</p>{chart}</section>
 <section class="card"><h2>{T['moved_h'].format(ev=esc(P.ev(last)))}</h2>
@@ -259,7 +264,7 @@ def judoka(L, j):
     top = max(p[1] for p in pts)
     step = 0.1 if top <= 0.5 else 0.2
     c1 = P.chart(dict(label=T['j_odds_label'].format(name=nm), x1=D['as_of'], y=yaxis(0, max(0.2, -(-top // step) * step), step, 'pct'),
-                      s=[dict(p=pts, step=True)]))
+                      s=[dict(p=pts, smooth=True)]))
     # rating after each event against the 8th best in the weight
     ra = {}
     for x in j['fights']:
@@ -269,7 +274,7 @@ def judoka(L, j):
     vals = [p[1] for p in ra] + [p[1] for p in s8]
     lo, hi = min(vals) // 100 * 100, -(-max(vals) // 100) * 100
     c2 = P.chart(dict(label=T['j_rate_label'].format(name=nm), x1=D['as_of'], y=yaxis(lo, hi, 100 if hi - lo <= 500 else 200, 'int'),
-                      s=[dict(p=ra, step=True), dict(p=s8, c='ref', name=T['seed8'])]))
+                      s=[dict(p=ra, smooth=True), dict(p=s8, c='ref', smooth=True, name=T['seed8'])]))
     above = j['rating'] >= s8[-1][1]
     riv = ''
     for i, r in enumerate(j['rivals']):

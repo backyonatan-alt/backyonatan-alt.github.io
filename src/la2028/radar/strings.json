@@ -167,7 +167,9 @@
    "הדירוג הוא של המודל, לא דירוג העולם הרשמי. הוא בנוי רק מניצחונות והפסדים.",
    "הנתונים מאתר התוצאות של ה-IJF. עדכון אחרון: {d}."
   ],
-  "rec": "מאזן {r}"
+  "rec": "מאזן {r}",
+  "meter_now": "היום {v}",
+  "meter_axis": "מדליות ג׳ודו צפויות לישראל בלוס אנג׳לס"
  },
  "en": {
   "brand": "Olympic Radar",
@@ -337,6 +339,8 @@
    "The rating is the model's, not the official world ranking. It is built from wins and losses only.",
    "The data comes from the IJF results site. Last update: {d}."
   ],
-  "rec": "record {r}"
+  "rec": "record {r}",
+  "meter_now": "Today {v}",
+  "meter_axis": "Israel's expected judo medals in Los Angeles"
  }
 }
