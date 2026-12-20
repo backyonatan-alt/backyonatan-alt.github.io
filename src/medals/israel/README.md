@@ -9,3 +9,4 @@ sports (Semberg, taekwondo 2021, left out like the table).
 - Cycle = Worlds after the previous Games up to the Games. Olympic-year Worlds count as before the Games, except the 2024 track Worlds (Oct), which go to 2028.
 - Checked: Ze'evi's only Worlds medal (2001 silver) was open weight, Sasson has none. So both are real "no Worlds medal" cases under the table's rules.
 - `python3 analyze.py` prints everything; `report.txt` is the last run.
+- Draft charts (Hebrew): `charts.html` + `chart_data.json` (from `python3 chart_data.py`). Render: `node render.js <fontsource dir with heebo and ibm-plex-sans-hebrew packages> <outdir>`; PNGs in `charts/` (640 and 390 wide).
