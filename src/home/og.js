@@ -18,9 +18,9 @@ const LANGS={
 const page=L=>{
 const home=fs.readFileSync(path.join(ROOT,L.src),'utf8');
 const row=home.slice(home.indexOf('<div class="row">'));
-const imgs=[...row.matchAll(/<img src="([^"]+)"/g)].map(m=>path.join(path.dirname(path.join(ROOT,L.src)),m[1])).slice(0,9);
+const imgs=[...row.matchAll(/<img src="([^"]+)"/g)].map(m=>/^https:/.test(m[1])?m[1]:path.join(path.dirname(path.join(ROOT,L.src)),m[1])).slice(0,9);
 if(imgs.length<9)throw new Error('found only '+imgs.length+' home-row images in '+L.src);
-const uri=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
+const uri=f=>/^https:/.test(f)?f:'data:image/png;base64,'+fs.readFileSync(f).toString('base64');   // a story on its own site gives a full address, loaded live
 return `<!doctype html><html><head><meta charset="utf-8"><style>${FF}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#0e1730;color:#e9edf7;overflow:hidden;display:flex;align-items:center;gap:44px;padding:0 56px}
@@ -37,6 +37,6 @@ ${L.css}
 </body></html>`;};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});
 for(const L of Object.values(LANGS)){
-await p.setContent(page(L));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+await p.setContent(page(L));await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))));await p.waitForTimeout(300);
 await p.screenshot({path:path.join(ROOT,L.out)});console.log('ok',L.out);}
 await b.close()})();

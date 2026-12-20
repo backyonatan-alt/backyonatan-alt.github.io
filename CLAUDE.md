@@ -235,6 +235,11 @@ In both languages: outside, passes, rain, skyline, settlements, streams, forecas
 3. Add an entry at the top of `STORIES` in `src/home/build.py` (newest first, English and Hebrew, with `langs` and `paths`), put its slug in at least one `TOPICS` group there, run it (it also refreshes `/stories.json` for the More stories block), and a line to `README.md`. Re-render the home share images.
 4. Use `head()` from `src/i18n.py` for the page head, so the page gets GA, share tags and the More stories script. `src/home/build.py` warns if a story page has no block.
 
+## Olympic Radar notes
+
+- Olympic Radar (רדאר אולימפי, live judo medal forecast for Los Angeles 2028) is not a page of this site. It lives at https://radar.yonatanback.com (Hebrew `/`, English `/en/`), in its own repo `backyonatan-alt/olympic-radar`, and updates itself every night. `src/la2028/judo` and `src/la2028/radar` here are the working copy; port any fix to both.
+- It has a row on the home page and a card in the More stories block: the `radar` entry in `STORIES` in `src/home/build.py` has `url` (a full address per language) and full `https` image addresses instead of a folder on this site. `link()` and `pic()` there handle it and tag the link `utm_source=yonatanback`. The row image is the radar's own share image, loaded live, so its number stays current. `src/home/og.js` loads it over the network when it renders the home share images.
+
 ## Launch material
 
 `launch/posts.md` has draft posts (LinkedIn, Reddit, Hebrew). `launch/cousins-map.mp4` is a 33-second playback video to attach to posts.
