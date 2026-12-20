@@ -14,8 +14,18 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SITE = 'https://yonatanback.com/'
 
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
+# url: for a story that lives on its own site (Olympic Radar on radar.yonatanback.com): full address per language. Its images are
+# full addresses too, read live from that site, because the number on them changes with every update.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='radar', lang='he', langs=['he', 'en'],
+       url={'he': 'https://radar.yonatanback.com/', 'en': 'https://radar.yonatanback.com/en/'},
+       img_en='https://radar.yonatanback.com/en/preview.png', img_he='https://radar.yonatanback.com/preview.png',
+       alt='Title card: Olympic Radar. How many judo medals will Israel bring home from Los Angeles? A big blue number of expected medals',
+       t_en='Olympic Radar: How Many Judo Medals Will Israel Bring Home from Los Angeles?',
+       b_en="A live forecast. Every Israeli judoka's odds of a medal at Los Angeles 2028, worked out from every international fight since 2012 and updated after each competition.",
+       t_he='רדאר אולימפי: כמה מדליות ג׳ודו ישראל תביא מלוס אנג׳לס?',
+       b_he='תחזית חיה. הסיכוי של כל ג׳ודוקא ישראלי למדליה בלוס אנג׳לס 2028, מחושב מכל קרב בינלאומי מאז 2012 ומתעדכן אחרי כל תחרות.'),
   dict(slug='outside', lang='he', langs=['he', 'en'], paths={'en': 'outside/en/'}, img_en='outside/card.png', img_he='outside/preview.png',
        alt='Title card: A Different City Every Hour. A dark map of Tel Aviv with colored dots for people out of home, one color per age',
        t_en='A Different City Every Hour',
@@ -139,10 +149,22 @@ TOPICS = {
   'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['passes', 'streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
   'kids':    dict(en='Growing up', he='ילדים', slugs=['outside', 'minifigs', 'winter', 'ships', 'geddes']),
-  'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
+  'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['radar', 'windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
   'past':    dict(en='History', he='היסטוריה', slugs=['passes', 'cousins', 'settlements', 'ships']),
   'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),
 }
+
+
+def link(s, lang, base, medium):
+    """Where a story's row points: its page here, or its own site with a tag that says the visit came from this one."""
+    if 'url' in s:
+        return s['url'][lang] + '?utm_source=yonatanback&utm_medium=' + medium
+    return base + s.get('paths', {}).get(lang, s['slug'] + '/')
+
+
+def pic(s, lang, base):
+    f = s['img_he'] if lang == 'he' else s['img_en']
+    return f if f.startswith('https://') else base + f
 
 
 def stories_json():
@@ -153,8 +175,8 @@ def stories_json():
         out['stories'].append(dict(
             slug=s['slug'],
             topics=[k for k, v in TOPICS.items() if s['slug'] in v['slugs']],
-            href={l: '/' + s.get('paths', {}).get(l, s['slug'] + '/') for l in langs},
-            img={'en': '/' + s['img_en'], 'he': '/' + s['img_he']},
+            href={l: link(s, l, '/', 'more_stories') for l in langs},
+            img={l: pic(s, l, '/') for l in ('en', 'he')},
             t={'en': s['t_en'], 'he': s['t_he']},
         ))
     return json.dumps(out, ensure_ascii=False, separators=(',', ':'))
@@ -265,9 +287,9 @@ e = html.escape
 
 def card(s, lang):
     u = UI[lang]
-    href = u['base'] + s.get('paths', {}).get(lang, s['slug'] + '/')
+    href = e(link(s, lang, u['base'], 'home'))
     native = lang in s.get('langs', [s['lang']])
-    img = u['base'] + (s['img_he'] if lang == 'he' else s['img_en'])
+    img = pic(s, lang, u['base'])
     title, blurb = s['t_' + lang], s['b_' + lang]
     tag = '' if native else f'<i>{u["tag"]}</i>'
     hl = '' if native else f' hreflang="{s["lang"]}"'
