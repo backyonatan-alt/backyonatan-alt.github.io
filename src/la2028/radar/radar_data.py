@@ -34,7 +34,7 @@ HE = {'ASHPIZ Izhak': 'יצחק אשפיז', 'PRIMO Gefen': 'גפן פרימו',
       'MISHINER Yuli Alma': 'יולי עלמה מישינר', 'ELBAZ Yehonatan': 'יהונתן אלבז', 'SIMIN Iosif': 'יוסף סימין', 'PALTCHIK Peter': 'פיטר פלצ׳יק', 'SHMAILOV Baruch': 'ברוך שמאילוב',
       'BUTBUL Tohar': 'טוהר בוטבול', 'MUKI Sagi': 'שגיא מוקי', 'MALCA Tamar': 'תמר מלכה',
       'NELSON LEVY Timna': 'תמנע נלסון לוי', 'WOLCZAK Yam': 'ים וולצ׳ק', 'KOKOLAYEV Matan': 'מתן קוקולייב'}
-SLUG = {'PRIMO Kerem': 'kerem-primo', 'PRIMO Gefen': 'gefen-primo'}
+SLUG = {'PRIMO Kerem': 'kerem-primo', 'PRIMO Gefen': 'gefen-primo', 'NELSON LEVY Timna': 'nelson-levy'}
 
 
 def en_name(n):

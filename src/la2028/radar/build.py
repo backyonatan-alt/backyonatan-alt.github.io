@@ -304,10 +304,18 @@ def judoka(L, j):
                   + (f'<a href="{P.href("e/" + p[1] + "/")}">{esc(P.ev(ALL_EV[p[1]]))}</a>' if p[1] in EVENTS else esc(P.ev(ALL_EV[p[1]])) if p[1] in ALL_EV else '')
                   + f'</td><td class="num">{p[3]}</td></tr>' for p in j['placings'][:12])
     note = '' if j['no1'] else f'<p class="note">{T["if_f" if f else "if_m"]}.</p>'
+    # written by the build from the numbers, so it appears and goes away by itself: a note when the official
+    # ranking and the model disagree a lot, with the last ten fights as the reason
+    last = j['fights'][-10:]
+    w10 = sum(x['won'] for x in last)
+    if j['wrl'] and j['wrl'] <= 20 and j['frank'] >= j['wrl'] + 5 and len(last) - w10 >= 3:
+        note += f'<p class="gap">{T["gap_low"].format(o=j["wrl"], m=j["frank"], l=len(last) - w10, n=len(last))}</p>'
+    elif j['wrl'] and j['frank'] <= 12 and j['wrl'] >= j['frank'] + 8 and w10 >= 6:
+        note += f'<p class="gap">{T["gap_high"].format(o=j["wrl"], m=j["frank"], w=w10, n=len(last))}</p>'
     body = f'''<p class="kick"><a href="{P.href('w/' + wslug(j['w']) + '/')}">{P.weight(j['w'])}</a> · {P.rank(j)}</p>
 <h1>{esc(nm)}</h1>
 <div class="jh"><div class="big">{pct(j['medal'])}</div><div class="bigsub"><b>{T['j_medal']}</b><span>{T['j_gold'].format(p=pct(j['gold']))} · {T['j_record'].format(w=j['record'][0], n=j['record'][1])}</span></div></div>
-<p class="lede">{(T['j_two'].format(o=j['wrl'], m=j['frank']) if j['wrl'] else T['j_two_un'].format(m=j['frank']))}</p>{note}
+{'' if 'class="gap"' in note else '<p class="lede">' + (T['j_two'].format(o=j['wrl'], m=j['frank']) if j['wrl'] else T['j_two_un'].format(m=j['frank'])) + '</p>'}{note}
 <section><h2>{ot}</h2><p class="sub">{T['j_odds_sub'].format(d=P.month(oh[0]['d']))}</p>{c1}</section>
 {P.share(T['share_j'].format(name=nm, p=pct(j['medal'])), j['slug'], T['share_jq'].format(name=nm), T['share_s'])}
 <section><h2>{T['j_rate_above' if above else 'j_rate_below']}</h2><p class="sub">{T['j_rate_sub']}</p>
@@ -464,6 +472,13 @@ def main():
     for rel, b in keep.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
         open(os.path.join(OUT, rel), 'wb').write(b)
+    if not PREVIEW:
+        urls = sorted(os.path.relpath(r, OUT).replace('.', '').strip('/') for r, _, f in os.walk(OUT) if 'index.html' in f)
+        open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + ''.join(f'<url><loc>{BASE}/{u + "/" if u else ""}</loc><lastmod>{D["as_of"]}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+        open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+        open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     n = sum(len(f) for _, _, f in os.walk(OUT))
     print('wrote', n, 'files to', OUT, '(preview)' if PREVIEW else '')
 

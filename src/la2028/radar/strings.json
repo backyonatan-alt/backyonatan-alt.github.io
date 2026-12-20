@@ -9,7 +9,7 @@
   "h1": "כמה מדליות ג׳ודו ישראל תביא מלוס אנג׳לס?",
   "exp_lab": "מדליות צפויות",
   "one_lab": "{p} סיכוי למדליה אחת לפחות",
-  "lede": "זו תחזית חיה. המחשב משחק את אולימפיאדת 2028 עשרות אלפי פעמים, לפי כל קרב בוגרים בעולם מאז 2012. אחרי כל תחרות המספר מתעדכן.",
+  "lede": "זו תחזית חיה. המחשב משחק את אולימפיאדת 2028 עשרות אלפי פעמים, לפי כל קרב בוגרים בעולם מאז 2012. היא רגישה מאוד לתוצאות האחרונות: תחרות אחת טובה או רעה מזיזה אותה, והיא מתעדכנת אחרי כל תחרות.",
   "trend_down": "התחזית ירדה מאז פריז",
   "trend_up": "התחזית עלתה מאז פריז",
   "trend_flat": "התחזית כמעט לא זזה מאז פריז",
@@ -170,7 +170,9 @@
   "unranked": "לא בדירוג העולמי",
   "j_two": "בדירוג העולמי הרשמי: מקום {o}. בדירוג הכושר של המודל: מקום {m} בין המדינות. הדירוג הרשמי סופר נקודות על מקומות בתחרויות בשנתיים האחרונות. המודל מסתכל על מי ניצח את מי, והקרבות האחרונים שוקלים הכי הרבה.",
   "j_two_un": "לא בדירוג העולמי הרשמי במשקל הזה. בדירוג הכושר של המודל: מקום {m} בין המדינות.",
-  "c_wrl": "עולמי"
+  "c_wrl": "עולמי",
+  "gap_low": "למה הסיכוי נמוך מהדירוג העולמי? מקום {o} בעולם בדירוג הרשמי, אבל מקום {m} בין המדינות במודל. המודל נותן משקל רב לקרבות האחרונים: {l} הפסדים ב-{n} הקרבות האחרונים.",
+  "gap_high": "למה הסיכוי גבוה מהדירוג העולמי? מקום {o} בעולם בדירוג הרשמי, אבל מקום {m} בין המדינות במודל. המודל נותן משקל רב לקרבות האחרונים: {w} ניצחונות ב-{n} הקרבות האחרונים."
  },
  "en": {
   "brand": "Olympic Radar",
@@ -182,7 +184,7 @@
   "h1": "How many judo medals will Israel bring home from Los Angeles?",
   "exp_lab": "expected medals",
   "one_lab": "{p} chance of at least one medal",
-  "lede": "This is a live forecast. A computer plays the 2028 Olympics tens of thousands of times, using every senior fight in the world since 2012. The number moves after every competition.",
+  "lede": "This is a live forecast. A computer plays the 2028 Olympics tens of thousands of times, using every senior fight in the world since 2012. It reacts strongly to the latest results: one good or bad competition moves it, and it updates after every competition.",
   "trend_down": "The forecast has dropped since Paris",
   "trend_up": "The forecast has risen since Paris",
   "trend_flat": "The forecast has barely moved since Paris",
@@ -343,6 +345,8 @@
   "unranked": "not in the world ranking",
   "j_two": "Official world ranking: no. {o}. The model's form rating: no. {m} among the countries. The official ranking adds up points for places over the last two years. The model looks at who beat whom, and the latest fights count most.",
   "j_two_un": "Not on the official world ranking in this weight. The model's form rating: no. {m} among the countries.",
-  "c_wrl": "World"
+  "c_wrl": "World",
+  "gap_low": "Why are the odds lower than the world ranking? No. {o} in the world officially, but no. {m} among the countries in the model. The model weighs the latest fights most: {l} losses in the last {n} fights.",
+  "gap_high": "Why are the odds higher than the world ranking? No. {o} in the world officially, but no. {m} among the countries in the model. The model weighs the latest fights most: {w} wins in the last {n} fights."
  }
 }

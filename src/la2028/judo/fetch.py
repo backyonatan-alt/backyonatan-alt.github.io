@@ -36,6 +36,15 @@ def get(params):
     raise RuntimeError(params)
 
 
+def save(p, data):
+    """Writes a download gzipped, and only when it changed. No timestamp in the gzip, so the same content
+    is the same file and a nightly run that finds nothing new changes nothing."""
+    if os.path.exists(p) and gzip.open(p).read() == data:
+        return
+    with open(p, 'wb') as f, gzip.GzipFile(fileobj=f, mode='wb', mtime=0) as g:
+        g.write(data)
+
+
 def events():
     out = []
     for y in range(2012, 2027):
@@ -68,8 +77,7 @@ def main():
             continue
         data = get({'action': 'contest.find', 'id_competition': e['id'], 'id_weight': 0,
                     'order_by': 'cnum', 'limit': 0})
-        with gzip.open(p, 'wb') as f:
-            f.write(data)
+        save(p, data)
         print(i, e['date'], e['tier'], e['name'], len(data) // 1024, 'KB', flush=True)
         time.sleep(PAUSE)
     # final placings (top 8 per weight) for each event
@@ -78,8 +86,7 @@ def main():
         p = os.path.join(RAW, 'results', e['id'] + '.json.gz')
         if os.path.exists(p) and e['date'] < fresh:
             continue
-        with gzip.open(p, 'wb') as f:
-            f.write(get({'action': 'competition.results', 'id_competition': e['id']}))
+        save(p, get({'action': 'competition.results', 'id_competition': e['id']}))
         time.sleep(PAUSE)
     wrl()
 
