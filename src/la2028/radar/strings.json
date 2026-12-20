@@ -10,7 +10,6 @@
   "exp_lab": "מדליות צפויות",
   "one_lab": "{p} סיכוי למדליה אחת לפחות",
   "lede": "זו תחזית חיה. המחשב משחק את אולימפיאדת 2028 עשרות אלפי פעמים, לפי כל קרב בוגרים בעולם מאז 2012. אחרי כל תחרות המספר מתעדכן.",
-  "meter_paris": "אחרי פריז {v}",
   "trend_down": "התחזית ירדה מאז פריז",
   "trend_up": "התחזית עלתה מאז פריז",
   "trend_flat": "התחזית כמעט לא זזה מאז פריז",
@@ -167,9 +166,7 @@
    "הדירוג הוא של המודל, לא דירוג העולם הרשמי. הוא בנוי רק מניצחונות והפסדים.",
    "הנתונים מאתר התוצאות של ה-IJF. עדכון אחרון: {d}."
   ],
-  "rec": "מאזן {r}",
-  "meter_now": "היום {v}",
-  "meter_axis": "מדליות ג׳ודו צפויות לישראל בלוס אנג׳לס"
+  "rec": "מאזן {r}"
  },
  "en": {
   "brand": "Olympic Radar",
@@ -182,7 +179,6 @@
   "exp_lab": "expected medals",
   "one_lab": "{p} chance of at least one medal",
   "lede": "This is a live forecast. A computer plays the 2028 Olympics tens of thousands of times, using every senior fight in the world since 2012. The number moves after every competition.",
-  "meter_paris": "After Paris {v}",
   "trend_down": "The forecast has dropped since Paris",
   "trend_up": "The forecast has risen since Paris",
   "trend_flat": "The forecast has barely moved since Paris",
@@ -339,8 +335,6 @@
    "The rating is the model's, not the official world ranking. It is built from wins and losses only.",
    "The data comes from the IJF results site. Last update: {d}."
   ],
-  "rec": "record {r}",
-  "meter_now": "Today {v}",
-  "meter_axis": "Israel's expected judo medals in Los Angeles"
+  "rec": "record {r}"
  }
 }

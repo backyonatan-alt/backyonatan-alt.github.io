@@ -5,7 +5,7 @@ const D=JSON.parse(fs.readFileSync(path.join(__dirname,'data.json'))),S=JSON.par
 const OUT=path.join(__dirname,'out'),pct=x=>Math.round(x*100)+'%';
 function wname(T,L,w){const men=['-60','-66','-73','-81','-90','-100','+100'].includes(w);
   const t=T[w[0]==='+'?'over':'upto'].replace('{n}',w.slice(1)),g=T[men?'men':'women'];return L==='he'?g+', '+t:g+' '+t}
-function page(L,kick,h,big,lab,sub,fill,ghost){const T=S[L];return `<!doctype html><html lang="${L}" dir="${L==='he'?'rtl':'ltr'}"><head><meta charset="utf-8">
+function page(L,kick,h,big,lab,sub,fill){const T=S[L];return `<!doctype html><html lang="${L}" dir="${L==='he'?'rtl':'ltr'}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=IBM+Plex+Sans+Hebrew:wght@700&family=IBM+Plex+Sans:wght@700&display=swap">
 <style>body{margin:0;width:1200px;height:630px;background:#fff;color:#14181f;font-family:Heebo,sans-serif;overflow:hidden}
 .p{padding:54px 72px}.top{display:flex;align-items:center;gap:14px;font:700 30px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif}
@@ -15,14 +15,14 @@ h1{font:700 ${h.length>44?50:58}px/1.15 "IBM Plex Sans Hebrew","IBM Plex Sans",s
 .h{display:flex;align-items:flex-end;gap:30px;margin-top:38px}.b{font:800 190px/.8 Heebo;color:#1d5fb4;letter-spacing:-.03em;direction:ltr}
 .s b{display:block;font-size:40px;font-weight:800;line-height:1.2}.s span{font-size:30px;color:#5b6270}
 .m{direction:ltr;position:relative;height:22px;border-radius:11px;background:#f3f5f8;margin-top:52px}
-.m i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:#1d5fb4}.m u{position:absolute;top:-9px;bottom:-9px;width:3px;background:#5b6270}
+.m i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:#1d5fb4}
 </style></head><body><div class="p"><div class="top"><i></i>${T.brand}<span>${T.ctx}</span></div>
 ${kick?`<div class="k">${kick}</div>`:''}<h1>${h}</h1><div class="h"><div class="b">${big}</div><div class="s"><b>${lab}</b><span>${sub}</span></div></div>
-<div class="m"><i style="width:${fill}%"></i>${ghost==null?'':`<u style="left:${ghost}%"></u>`}</div></div></body></html>`}
+${fill==null?'':`<div class="m"><i style="width:${fill}%"></i></div>`}</div></body></html>`}
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});let n=0;
 async function shot(html,file){await p.setContent(html,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
   fs.mkdirSync(path.dirname(file),{recursive:true});await p.screenshot({path:file});n++}
 for(const L of ['he','en']){const T=S[L],pre=L==='he'?'':'en/';
-  await shot(page(L,'',T.h1,D.now.exp.toFixed(1),T.exp_lab,T.one_lab.replace('{p}',pct(D.now.one)),Math.min(100,D.now.exp/3*100),Math.min(100,D.paris.exp/3*100)),path.join(OUT,pre,'preview.png'));
-  for(const j of D.judoka)await shot(page(L,wname(T,L,j.w)+' · '+T.rank.replace('{n}',j.rank),L==='he'?j.he:j.en,pct(j.medal),T.j_medal,T.j_gold.replace('{p}',pct(j.gold)),Math.min(100,j.medal*100),null),path.join(OUT,pre,'j',j.slug,'preview.png'))}
+  await shot(page(L,'',T.h1,D.now.exp.toFixed(1),T.exp_lab,T.one_lab.replace('{p}',pct(D.now.one)),null),path.join(OUT,pre,'preview.png'));
+  for(const j of D.judoka)await shot(page(L,wname(T,L,j.w)+' · '+T.rank.replace('{n}',j.rank),L==='he'?j.he:j.en,pct(j.medal),T.j_medal,T.j_gold.replace('{p}',pct(j.gold)),Math.min(100,j.medal*100)),path.join(OUT,pre,'j',j.slug,'preview.png'))}
 console.log('share images:',n);await b.close()})()

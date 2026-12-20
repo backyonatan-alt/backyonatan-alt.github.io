@@ -225,19 +225,9 @@ def home(L):
         il = [j for j in D['judoka'] if j['w'] == w and j['no1']]
         ilt = f'<small class="il">{esc(P.name(il[0]))} {pct(il[0]["medal"])}</small>' if il else ''
         wg += (f'<a href="{P.href("w/" + wslug(w) + "/")}"><b>{P.weight(w)}</b><small>{T["lead"]}: {bdi(f[0]["name"])} {f[0]["nat"]}</small>{ilt}</a>')
-    ghost, fill = min(100, paris['exp'] / 3 * 100), min(100, now['exp'] / 3 * 100)
-    close = abs(ghost - fill) < 34      # labels would touch: push them apart
-    if close and fill > ghost:
-        close = False                   # rare: today above Paris, let them sit centred
     body = f'''<p class="kick">{T['updated'].format(ev=esc(P.ev(D['last_event'])), d=P.date(D['as_of']))}</p>
 <h1>{T['h1']}</h1>
 <div class="hero"><div class="big">{n1(now['exp'])}</div><div class="bigsub"><b>{T['exp_lab']}</b><span>{T['one_lab'].format(p=pct(now['one']))}</span></div></div>
-<div class="meter" role="img" aria-label="{T['meter_now'].format(v=n1(now['exp']))}. {T['meter_paris'].format(v=n1(paris['exp']))}">
-<span class="glab now{' cl' if close else ''}" style="left:{fill:.1f}%">{T['meter_now'].format(v=n1(now['exp']))}</span>
-<span class="glab{' cr' if close else ''}" style="left:{ghost:.1f}%">{T['meter_paris'].format(v=n1(paris['exp']))}</span>
-<div class="track"><div class="fill" style="width:{fill:.1f}%"></div><div class="ghost" style="left:{ghost:.1f}%"></div></div>
-<div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span></div>
-<div class="axis">{T['meter_axis']}</div></div>
 <p class="lede">{T['lede']}</p>
 <section><h2>{T['trend_down'] if d < -0.1 else T['trend_up'] if d > 0.1 else T['trend_flat']}</h2><p class="sub">{T['trend_sub']}</p>{chart}</section>
 <section class="card"><h2>{T['moved_h'].format(ev=esc(P.ev(last)))}</h2>
