@@ -30,6 +30,12 @@ h3{font:700 21px/1.3 Heebo,sans-serif;margin:30px 0 4px}
 .pills{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
 .pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:700;border:1.5px solid var(--hi);color:var(--hi);white-space:nowrap}
 .pill.g{background:var(--hi);color:#fff}
+.pill.old{border-color:var(--lo);color:var(--sub)}
+.rkey{font-size:13px;color:var(--sub);margin:-6px 0 6px}
+.steps{margin:6px 0 0}.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--grid)}
+.step b{font:800 30px/1.1 Heebo,sans-serif;color:var(--ink);white-space:nowrap}.step.last b{color:var(--hi)}
+.step p{margin:0;font-size:16px}
+@media(max-width:480px){.step{grid-template-columns:72px minmax(0,1fr);gap:12px}.step b{font-size:24px}}
 .more{font-size:13px;color:var(--hi);margin-top:6px;font-weight:500}details[open] .more{color:var(--sub)}
 .ringbox{text-align:center}.ringbox small{display:block;font-size:12px;color:var(--sub);line-height:1.2;margin-top:2px}
 .ring{width:72px;height:72px;display:block}.ring text{font:800 17px Heebo,sans-serif;fill:var(--ink)}
@@ -79,6 +85,7 @@ p.t{margin:0 0 14px}
 
 <h3>{{fc_title}}</h3>
 <p class="fdek">{{fc_note}}</p>
+<p class="rkey">{{road_key}}</p>
 <div id="cards"></div>
 <div class="total"><div class="big"><b id="tot">–</b><span>{{tot_l}}</span></div>
 <div class="bar"><i id="barA"></i><i id="barB"></i></div><div class="scale"><span>0</span><span>{{scale7}}</span></div>
@@ -99,7 +106,10 @@ p.t{margin:0 0 14px}
 <div class="dkey"><span><i style="background:var(--hi)"></i>{{isr_k1}}</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--mute)"></i>{{isr_k2}}</span><span><i style="background:var(--hi);box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--ink)"></i>{{isr_k3}}</span></div>
 <div class="tip" id="isrtip">{{tip}}</div>
 
-<div class="method"><h3>{{m_title}}</h3><p>{{m1}}</p><p>{{m2}}</p><p>{{m3}}</p><p>{{m4}}</p><p>{{m5}}</p></div>
+<h2>{{h_how}}</h2>
+<div class="steps" id="steps"></div>
+
+<div class="method"><h3>{{m_title}}</h3><p>{{m1}}</p><p>{{m4}}</p><p>{{m5}}</p></div>
 </div>
 <script>{
 const L_=/*STR*/, D=/*DATA*/, HE=L_.lang=='he';
@@ -113,7 +123,7 @@ const cards=D.cards.map(c=>({...c,p:c.m/c.n,pg:c.g/c.n})).sort((a,b)=>b.p-a.p);
 const cap=s=>HE?s:s[0].toUpperCase()+s.slice(1);
 document.getElementById('cards').innerHTML=cards.map((c,i)=>{
  const who=HE?c.who:c.who_en, ev=HE?c.ev:c.ev_en, sub=HE?c.sub:c.sub_en, grp=HE?c.grp_he:c.grp_en;
- const pills=c.meds.map((m,j)=>`<span class="pill ${m[1]=='G'?'g':''}">${cap(OM[m[1]])} ${m[0]}${who.length>1?' · '+(HE?m[2]:c.meds_en[j]):''}</span>`).join('');
+ const pills=c.road.map(r=>`<span class="pill ${r[5]?(r[2]=='G'?'g':''):'old'}">${r[1]=='O'?L_.O_city[r[0]]:L_.W_l+' '+r[0]}: ${OM[r[2]]}${who.length>1?' · '+(HE?r[4]:r[3]):''}</span>`).join('');
  return `<details class="card"><summary class="head"><div class="nm"><b>${who.join(L_.or)}</b><span class="ev">${ev}. ${sub}</span><div class="pills">${pills}</div><div class="more">${L_.more}</div></div>
 <div class="ringbox">${ring(c.p)}<small>${L_.gold_l}: ${pct(c.pg)}</small></div></summary>
 <div class="body"><p>${TF(L_.grp,grp,c.m,c.n,c.g)}</p>
@@ -127,6 +137,10 @@ document.getElementById('tot').textContent=(ex+nw).toFixed(1);
 document.getElementById('barA').style.width=(ex/7*100)+'%';document.getElementById('barB').style.width=(nw/7*100)+'%';
 const pNoGold=cards.reduce((s,c)=>s*(1-c.pg),1)*Math.exp(-nw*D.nowhere.gold_share);
 document.getElementById('gold').innerHTML=TF(L_.tot_note,ex.toFixed(1),nw.toFixed(1),pct(1-pNoGold));
+// how we built it
+const jw=D.cards.find(c=>c.id=='judoW63'),G1=pct(1-pNoGold);
+const ST=[['75',L_.how_75],[L_.how_45_n,L_.how_45],['461',L_.how_461],[pct(jw.m/jw.n),TF(L_.how_card,jw.n,jw.m)],[nw.toFixed(1),TF(L_.how_nw,nw.toFixed(1))],[(ex+nw).toFixed(1),TF(L_.how_sum,ex.toFixed(1),nw.toFixed(1),(ex+nw).toFixed(1),G1)]];
+document.getElementById('steps').innerHTML=ST.map((x,i)=>`<div class="step ${i==ST.length-1?'last':''}"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
 // what predicts a medal
 const SG=[['gold',L_.sig_gold],['multi',L_.sig_multi],['single',L_.sig_single]];
 document.getElementById('sig').innerHTML=SG.map(([k,lab])=>{const r=D.sig[k],p=r.m/r.n;return `<div class="lb">${lab}</div><div class="tr ${k=='gold'?'on':''}"><i style="width:${p*100}%"></i><span class="${k=='gold'?'':'out'}" ${k=='gold'?'':`style="inset-inline-start:calc(${p*100}% + 8px)"`}>${pct(p)} · ${r.m}${L_.of}${r.n}</span></div>`}).join('');

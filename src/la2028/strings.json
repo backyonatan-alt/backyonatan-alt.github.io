@@ -49,10 +49,24 @@
   "B": "ארד",
   "m_title": "איך עשינו את זה",
   "m1": "אליפויות העולם שנספרו לתחזית: ג׳ודו, התעמלות וגלשנות 2025 ו־2026, אופני מסלול מאוקטובר 2024 (אחרי פריז) עד 2026.",
-  "m2": "קבוצות ההשוואה: כל מי שזכה במדליה בשתי אליפויות העולם הראשונות של מחזור (בקירין שלוש) לפני אולימפיאדות 2012, 2016, טוקיו ופריז. בג׳ודו כל 14 הקטגוריות, בהתעמלות תרגיל קרקע לגברים, באופניים קירין לגברים, ובגלשנות גברים ונשים. סך הכל 461 ספורטאים. כשבענף עצמו יש פחות מ־15 ספורטאים במצב דומה, נלקחו ארבעת הענפים יחד.",
-  "m3": "מדליות משום מקום: מדליות אולימפיות של ישראל שלא היה להן סימן באליפויות העולם בשלב הזה של המחזור. 8 ב־9 אולימפיאדות מאז 1992, אחת מהן זהב.",
   "m4": "זו הערכה מתוך העבר, לא תחזית מדויקת. היא לא יודעת על פציעות, על מי ייבחר לייצג את ישראל או על אליפויות העולם של 2027.",
-  "m5": "מקורות: ויקיפדיה (תוצאות אליפויות העולם והמשחקים האולימפיים), Olympedia, טבלת מדליות ישראל באליפויות עולם במקצועות אולימפיים."
+  "m5": "מקורות: ויקיפדיה (תוצאות אליפויות העולם והמשחקים האולימפיים), Olympedia, טבלת מדליות ישראל באליפויות עולם במקצועות אולימפיים.",
+  "road_key": "מלא: מדליות מאז פריז, שעליהן נשענת התחזית. אפור: מדליות קודמות.",
+  "W_l": "עולם",
+  "O_city": {
+   "2021": "טוקיו",
+   "2024": "פריז",
+   "2016": "ריו"
+  },
+  "h_how": "איך בנינו את התחזית",
+  "how_75": "זה התחיל בטבלה של 75 מדליות שישראלים זכו בהן באליפויות העולם במקצועות אולימפיים, מ־1983 עד היום. השאלה הייתה פשוטה: האם מדליה בעולם מנבאת מדליה באולימפיאדה?",
+  "how_45_n": "31%",
+  "how_45": "בדקנו קודם את ישראל לבד. ב־45 מקרים ישראלי זכה במדליה בעולם לפני משחקים, ו־14 מהם נגמרו במדליה אולימפית. זה סימן, אבל 45 מקרים הם מעט מדי כדי לדעת כמה שווה זהב לעומת ארד.",
+  "how_461": "אז עברנו לעולם. אספנו את כל מי שזכה במדליה בשתי אליפויות העולם הראשונות של מחזור, בדיוק הנקודה שבה אנחנו עומדים היום, לפני ארבע האולימפיאדות האחרונות: כל קטגוריות הג׳ודו, תרגיל קרקע, קירין וגלשנות. ואז בדקנו מי מהם עלה לפודיום האולימפי.",
+  "how_card_n": "{0}",
+  "how_card": "כל ספורטאי ישראלי קיבל את הסיכוי של מי שהיו במצב שלו: אותו ענף, אותה מדליה הכי טובה. למשל, {0} ג׳ודוקאים זכו בכסף אחד בעולם, ו־{1} מהם זכו במדליה באולימפיאדה. זה הסיכוי של קרן פרימו. כשבענף עצמו יש פחות מ־15 ספורטאים כאלה, כמו בקרקע ובקירין, לקחנו את כל ארבעת הענפים יחד. בגלשנות רק אחת תיסע, אז שטיינברג וקנטור הן כרטיס אחד.",
+  "how_nw": "אבל יש גם הפתעות. מאז 1992 ישראל זכתה ב־8 מדליות שלא היה להן שום סימן באליפויות העולם בשלב הזה, אחת מהן זהב: תום ראובני בפריז. זה בממוצע {0} מדליה לאולימפיאדה, אז הוספנו אותה.",
+  "how_sum": "ככה מגיעים לתחזית: {0} מהכרטיסים, ועוד {1} משום מקום, יחד {2} מדליות. זה ממוצע, לא הבטחה. הסיכוי לפחות לזהב אחד ({3}) הוא הסיכוי שלא כולם יפספסו את הזהב."
  },
  "en": {
   "title": "How Many Medals Will Israel Bring Home from LA?",
@@ -104,9 +118,23 @@
   "B": "bronze",
   "m_title": "How we did it",
   "m1": "World Championships counted for the forecast: judo, gymnastics and windsurfing 2025 and 2026, track cycling from October 2024 (after Paris) to 2026.",
-  "m2": "Comparison groups: everyone who won a medal at the first two World Championships of a cycle (three in keirin) before the 2012, 2016, Tokyo and Paris Olympics. All 14 judo weight classes, men's floor, men's keirin, and men's and women's windsurfing: 461 athletes. Where a sport has fewer than 15 athletes in the same spot, all four sports are pooled.",
-  "m3": "Medals out of nowhere: Israeli Olympic medals with no world medal sign at this point of the cycle. 8 in 9 Olympics since 1992, one of them gold.",
   "m4": "This is an estimate from the past, not a precise forecast. It knows nothing about injuries, about who Israel will pick, or about the 2027 World Championships.",
-  "m5": "Sources: Wikipedia (World Championships and Olympic results), Olympedia, and a table of Israel's World Championships medals in Olympic events."
+  "m5": "Sources: Wikipedia (World Championships and Olympic results), Olympedia, and a table of Israel's World Championships medals in Olympic events.",
+  "road_key": "Solid: medals since Paris, which the forecast rests on. Gray: earlier medals.",
+  "W_l": "Worlds",
+  "O_city": {
+   "2021": "Tokyo",
+   "2024": "Paris",
+   "2016": "Rio"
+  },
+  "h_how": "How we built the forecast",
+  "how_75": "It started with a table of 75 medals Israelis have won at World Championships in Olympic events, from 1983 to today. The question was simple: does a world medal predict an Olympic medal?",
+  "how_45_n": "31%",
+  "how_45": "We checked Israel alone first. In 45 cases an Israeli won a world medal before a Games, and 14 of them ended with an Olympic medal. That is a sign, but 45 cases are too few to tell how much a gold is worth against a bronze.",
+  "how_461": "So we went to the whole world. We collected everyone who won a medal at the first two World Championships of a cycle, exactly where we stand today, before the last four Olympics: every judo weight class, men's floor, men's keirin and windsurfing. Then we checked who reached the Olympic podium.",
+  "how_card_n": "{0}",
+  "how_card": "Each Israeli got the odds of the athletes who were in the same spot: same sport, same best medal. For example, {0} judoka won one world silver, and {1} of them won an Olympic medal. Those are Keren Primo's odds. Where a sport has fewer than 15 such athletes, like floor and keirin, all four sports are pooled. In windsurfing only one woman goes, so Steinberg and Kantor are one card.",
+  "how_nw": "But there are surprises too. Since 1992 Israel has won 8 Olympic medals with no world medal sign at this point, one of them gold: Tom Reuveny in Paris. That is {0} medals per Games on average, so we added it.",
+  "how_sum": "That is how we get the forecast: {0} from the cards, plus {1} out of nowhere, {2} medals in all. It is an average, not a promise. The chance of at least one gold ({3}) is the chance that not every card misses gold."
  }
 }

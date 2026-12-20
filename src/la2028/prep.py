@@ -21,6 +21,21 @@ for r in csv.DictReader(open(M + 'olympics_isr.csv', encoding='utf8')):
     isr.append(dict(y=int(r['games']), en=en, he=he, m=r['medal'], w=(r['games'], r['slot']) not in MISS))
 miss = [x for x in isr if not x['w']]
 assert len(isr) == 19 and len(miss) == 5, (len(isr), [x['en'] for x in miss])
+# the road so far: every world and Olympic medal of the athletes on each card
+W = list(csv.DictReader(open(M + 'worlds_isr.csv', encoding='utf8')))
+O = list(csv.DictReader(open(M + 'olympics_isr.csv', encoding='utf8')))
+for c in cards['cards']:
+    road = []
+    for nm, sur in zip(c['who_en'], [w.split()[-1] for w in c['who']]):
+        for r in W:
+            if r['athlete'] == nm and r['slot'] == c['id']:
+                y = int(r['year']); road.append([y, 'W', r['medal'], nm.split()[-1], sur, y >= 2025 or r['n'] == '66'])
+        for r in O:
+            if r['athlete'] == nm and r['slot'] == c['id']:
+                road.append([int(r['games']), 'O', r['medal'], nm.split()[-1], sur, False])
+    road.sort(key=lambda x: (x[0], x[1] == 'O'))
+    c['road'] = road
+    assert sum(x[5] for x in road) == len(c['meds']), c['id']
 sig = {k: early[k] for k in ['gold', 'multi', 'single']}
 json.dump(dict(cards=cards['cards'], nowhere=cards['nowhere'], sig=sig, isr=isr), open('data.json', 'w', encoding='utf8'), ensure_ascii=False)
 print('cards', len(cards['cards']), 'isr', len(isr), sig)
