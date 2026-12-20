@@ -78,6 +78,13 @@ class Page:
         y, m, d = s.split('-')
         return f'{int(d)}.{int(m)}.{y}' if self.L == 'he' else f'{int(d)} {MON[int(m) - 1]} {y}'
 
+    def span(self, e):
+        """The days an event ran: 18-20.12.2026. One day, or two months, falls back to the last day."""
+        a, z = e.get('start') or e['d'], e['d']
+        if a == z or a[:7] != z[:7]:
+            return self.date(z)
+        return f'{int(a[8:])}-{self.date(z)}'
+
     def month(self, s):
         y, m, d = s.split('-')
         return f'{int(m)}.{y}' if self.L == 'he' else f'{MON[int(m) - 1]} {y}'
@@ -199,7 +206,7 @@ def judoka_row(P, j):
 
 def event_row(P, e):
     n = len(e['people'])
-    return (f'<a href="{P.href("e/" + e["id"] + "/")}"><span class="nm">{esc(P.ev(e))}<small>{P.date(e["d"])} · '
+    return (f'<a href="{P.href("e/" + e["id"] + "/")}"><span class="nm">{esc(P.ev(e))}<small>{P.span(e)} · '
             f'{P.T["isr_1"] if n == 1 else P.T["isr_n"].format(n=n)}</small></span>{P.change(e["exp0"], e["exp1"], "n2")}</a>')
 
 
@@ -262,7 +269,7 @@ def judoka(L, j):
     # rating after each event against the 8th best in the weight
     ra = {}
     for x in j['fights']:
-        ra[x['e']] = [x['d'], x['r1'], P.ev(ALL_EV[x['e']]) if x['e'] in ALL_EV else '']
+        ra[x['e']] = [ALL_EV[x['e']]['d'] if x['e'] in ALL_EV else x['d'], x['r1'], P.ev(ALL_EV[x['e']]) if x['e'] in ALL_EV else '']
     ra = sorted(ra.values())
     s8 = [[m + '-01', v] for m, v in j['seed8'] if m + '-01' >= ra[0][0][:8] + '01']
     vals = [p[1] for p in ra] + [p[1] for p in s8]
@@ -293,7 +300,7 @@ def judoka(L, j):
         if me and me['m0'] is not None and me['m1'] is not None:
             meta += f' · {T["e_odds"]} {P.change(me["m0"], me["m1"])}'
         blocks += f'<div class="person"><h3>{title}</h3><p class="meta">{meta}</p>{fights_table(P, by_e[eid])}</div>'
-    res = ''.join(f'<tr><td class="num" style="text-align:start">{P.date(p[0])}</td><td>'
+    res = ''.join(f'<tr><td class="num" style="text-align:start">{P.date(ALL_EV[p[1]]["d"] if p[1] in ALL_EV else p[0])}</td><td>'
                   + (f'<a href="{P.href("e/" + p[1] + "/")}">{esc(P.ev(ALL_EV[p[1]]))}</a>' if p[1] in EVENTS else esc(P.ev(ALL_EV[p[1]])) if p[1] in ALL_EV else '')
                   + f'</td><td class="num">{p[3]}</td></tr>' for p in j['placings'][:12])
     note = '' if j['no1'] else f'<p class="note">{T["if_f" if f else "if_m"]}.</p>'
@@ -369,7 +376,7 @@ def event(L, e):
               f'<th class="num">{T["c_rec"]}</th><th class="num">{T["c_pts"]}</th></tr>{rows}</table></section>')
     ids = [x['id'] for x in D['events']]; i = ids.index(e['id'])
     nav = ''.join(event_row(P, D['events'][k]) for k in (i + 1, i - 1) if 0 <= k < len(ids))
-    body = f'''<p class="kick">{P.date(e['d'])}</p>
+    body = f'''<p class="kick">{P.span(e)}</p>
 <h1>{esc(P.ev(e))}</h1>
 <div class="card" style="margin-top:20px"><div class="mv"><span class="n"><b>{T['e_meter']}</b><small>{T['exp_lab']}</small></span>{P.change(e['exp0'], e['exp1'], 'n2')}</div>
 <div class="mv"><span class="n"><small>{T['one_lab'].format(p='').strip()}</small></span>{P.change(e['one0'], e['one1'])}</div></div>

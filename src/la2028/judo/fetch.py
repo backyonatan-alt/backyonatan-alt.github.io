@@ -48,7 +48,7 @@ def events():
             name = c['name'].lower()
             if (c['rank_name'] in TIERS and c['is_teams'] == '0' and 'sen' in (c['ages'] or [])
                     and c['has_results'] != '0' and not any(w in name for w in SKIP_WORDS)):
-                out.append(dict(id=c['id_competition'], date=c['date_from'].replace('/', '-'),
+                out.append(dict(id=c['id_competition'], date=c['date_from'].replace('/', '-'), end=(c.get('date_to') or c['date_from']).replace('/', '-'),
                                 name=c['name'].strip(), tier=TIERS[c['rank_name']], rank=c['rank_name'],
                                 country=c['country_short'], city=(c.get('city') or '').strip()))
     return out

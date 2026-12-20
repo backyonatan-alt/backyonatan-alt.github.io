@@ -142,11 +142,11 @@ def main():
                                         won=int(s == 'winner'), r0=round(pre[s]), r1=round(R.r[(pid, w)])))
         if eid == PARIS:
             s = snap('paris', on, HIST_SIMS)
-            trend.append(dict(d=r['date'], e=eid, exp=s['exp'], one=s['one']))
+            trend.append(dict(d=EV[eid].get('end') or r['date'], e=eid, exp=s['exp'], one=s['one']))
         if track:
             after = snap('a' + eid + ('!' if bi == last_isr else ''), on, SIMS if bi == last_isr else HIST_SIMS)
             events.append(dict(id=eid, before=before, after=after))
-            trend.append(dict(d=rs[0]['date'], e=eid, exp=after['exp'], one=after['one']))
+            trend.append(dict(d=EV[eid].get('end') or rs[0]['date'], e=eid, exp=after['exp'], one=after['one']))
     json.dump(cache, open(cpath, 'w'))
 
     now = events[-1]['after']
@@ -160,7 +160,7 @@ def main():
 
     def ev_meta(eid):
         e = EV[eid]
-        return dict(id=eid, d=e['date'], name=e['name'], tier=e['tier'], rank=e['rank'], city=e.get('city', ''))
+        return dict(id=eid, d=e.get('end') or e['date'], start=e['date'], name=e['name'], tier=e['tier'], rank=e['rank'], city=e.get('city', ''))
 
     # judoka pages: everyone tracked now
     judoka = []
@@ -176,7 +176,7 @@ def main():
         for f in fl:
             h = h2h.setdefault(f['oid'], [0, 0]); h[0 if f['won'] else 1] += 1
         par = cache['snaps']['paris']['indiv'].get(pid)
-        oh = ([dict(d=trend[0]['d'], e=PARIS, medal=par['medal'], gold=par['gold'])] if par and par['w'] == w else []) + [dict(d=EV[e['id']]['date'], e=e['id'], medal=e['after']['indiv'][pid]['medal'], gold=e['after']['indiv'][pid]['gold'])
+        oh = ([dict(d=trend[0]['d'], e=PARIS, medal=par['medal'], gold=par['gold'])] if par and par['w'] == w else []) + [dict(d=EV[e['id']].get('end') or EV[e['id']]['date'], e=e['id'], medal=e['after']['indiv'][pid]['medal'], gold=e['after']['indiv'][pid]['gold'])
               for e in events if pid in e['after']['indiv'] and e['after']['indiv'][pid]['w'] == w]
         since = [f for f in fl if f['d'] >= '2024-08-15']
         off = OFF[w].get(pid)
@@ -215,7 +215,7 @@ def main():
     weights = {w: [dict(name=en_name(x['name']), nat=x['nat'], rating=x['rating'], medal=x['medal'], gold=x['gold'],
                         wrl=OFF[w].get(x['pid'], {}).get('place'), slug=slug(x['name']) if x['pid'] in tracked else None, he=HE.get(x['name']))
                    for x in odds['weights'][w][:16]] for w in WEIGHTS}
-    out = dict(as_of=str(today), wrl_date=WRL['fetched'], n_fights=len(rows), n_events=len(blocks), k=PARAMS['k'], sims=SIMS, last_event=ev_meta(events[-1]['id']),
+    out = dict(as_of=max(str(today), EV[events[-1]['id']].get('end') or ''), wrl_date=WRL['fetched'], n_fights=len(rows), n_events=len(blocks), k=PARAMS['k'], sims=SIMS, last_event=ev_meta(events[-1]['id']),
                now=dict(exp=now['exp'], one=now['one']), paris=dict(exp=trend[0]['exp'], one=trend[0]['one']),
                trend=trend, judoka=judoka, events=ev_out, weights=weights,
                event_names={e['id']: ev_meta(e['id']) for e in events} | {PARIS: ev_meta(PARIS)},
