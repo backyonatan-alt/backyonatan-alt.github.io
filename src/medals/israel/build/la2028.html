@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לוס אנג׳לס 2028: שלוש אפשרויות</title>
+<meta name="claude:search" content="Draft options for an interactive Hebrew data story section forecasting Israel's medals at the LA 2028 Olympics from World Championship results. Three prototypes: a simulator that plays the Games a thousand times into a histogram, a what-if panel for the 2027 Worlds, and lanes showing each athlete's road to LA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14181f;--sub:#5b6270;--mute:#8a909b;--grid:#e7e9ee;--soft:#f3f5f8;--hi:#1d5fb4;--hi2:#dbe7f7;--lo:#c3c8d1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 8px}header p{color:var(--sub);margin:6px 0 0}
+h1{font:700 34px/1.1 "IBM Plex Sans Hebrew",Heebo,sans-serif;margin:0}
+h2{font:700 26px/1.2 "IBM Plex Sans Hebrew",Heebo,sans-serif;margin:0 0 6px}
+.opt{padding:30px 0 34px;border-top:6px solid var(--ink);margin-top:34px}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:12px;margin-bottom:10px}
+.dek{color:var(--sub);margin:0 0 16px}
+.note{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.seg{display:inline-flex;background:var(--soft);border-radius:22px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:19px;min-height:40px;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0002}
+.go{border:0;background:var(--hi);color:#fff;font-weight:700;padding:10px 22px;border-radius:24px;min-height:44px;font-size:16px}
+.go:focus-visible,.seg button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+/* A */
+.sim{position:relative}
+#cv{width:100%;height:300px;display:block;direction:ltr}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--soft);border-radius:10px;padding:12px}
+.stat b{display:block;font:800 30px/1.1 Heebo;color:var(--hi)}.stat span{font-size:13px;color:var(--sub)}
+.last{margin-top:12px;font-size:14px;color:var(--sub);min-height:2.6em}
+.last b{color:var(--ink)}
+/* B */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--grid)}
+.ev .nm b{display:block}.ev .nm span{font-size:13px;color:var(--sub)}
+.ev .seg button{padding:6px 10px;font-size:13px;min-height:36px}
+.ring{width:60px;height:60px;direction:ltr}
+.ring text{font:700 15px Heebo;fill:var(--ink)}
+.total{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+.total b{font:800 54px/1 Heebo;color:var(--hi)}.total span{color:var(--sub)}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex;direction:rtl}
+.bar i{display:block;height:100%;background:var(--hi);transition:width .4s}.bar i+i{background:var(--hi2)}
+.paris{font-size:13px;color:var(--sub);margin-top:6px}
+/* C */
+.lanes{direction:ltr}
+.yrs,.lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 84px;align-items:center}
+.yrs div{font-size:13px;color:var(--mute);text-align:center}.yrs div:last-child{font-weight:700;color:var(--ink)}
+.lane{position:relative;padding:14px 0 26px;border-bottom:1px solid var(--grid)}
+.lane .lbl{position:absolute;top:4px;right:0;direction:rtl;font-size:14px}.lane .lbl span{color:var(--sub);font-size:13px}
+.lane .track{grid-column:1/5;grid-row:1;height:3px;background:var(--grid);margin:0 12%;position:relative;top:16px}
+.lane .fill{position:absolute;left:0;top:0;height:3px;background:var(--hi);width:0;transition:width 1.2s ease}
+.cell{grid-row:1;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:22px;z-index:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:700;border:2px solid var(--hi);color:var(--hi);background:#fff;opacity:0;transform:scale(.4);transition:all .4s}
+.pill.g{background:var(--hi);color:#fff}.pill.q{border-style:dashed;border-color:var(--lo);color:var(--mute)}
+.on .pill{opacity:1;transform:none}
+.who{font-size:11.5px;color:var(--sub);direction:rtl;text-align:center;line-height:1.2}
+.end{grid-row:1;grid-column:5;margin-top:22px;display:flex;justify-content:center}
+@media(max-width:560px){h1{font-size:28px}h2{font-size:22px}.stat b{font-size:24px}.ev{grid-template-columns:minmax(0,1fr) 56px}.ev .seg{grid-column:1/3;grid-row:2}.ev .ring{grid-row:1;grid-column:2;width:52px;height:52px}.yrs,.lane{grid-template-columns:repeat(4,minmax(0,1fr)) 64px}.who{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><h1>לוס אנג׳לס 2028: שלוש אפשרויות</h1><p>טיוטה לבחירה. כל השלוש עובדות על אותם נתונים: מי מהישראלים זכה במדליה באליפות העולם מאז פריז, ומה קרה בעבר למקצועות במצב דומה.</p></header>
+
+<section class="opt" id="a"><span class="tag">אפשרות א</span>
+<h2>שיחקנו את לוס אנג׳לס אלף פעמים</h2>
+<p class="dek">כל נקודה היא אולימפיאדה אחת שהוגרלה לפי הסיכויים של כל מקצוע, ועוד מדליות שמגיעות משום מקום כמו בעבר. הנקודות נערמות לפי כמה מדליות ישראל לקחה.</p>
+<div class="row"><button class="go" id="run">שחקו את המשחקים</button>
+<div class="seg" role="group" aria-label="לפי אילו שנים"><button data-era="all" aria-pressed="true">לפי כל השנים</button><button data-era="recent" aria-pressed="false">לפי 2016 ואילך</button></div></div>
+<div class="sim"><div style="font-size:13px;color:var(--sub);margin-bottom:4px">מספר המדליות של ישראל בכל הגרלה</div><canvas id="cv" aria-label="היסטוגרמה של מספר המדליות באלף הגרלות"></canvas></div>
+<div class="stats"><div class="stat"><b id="sMed">–</b><span>הכי נפוץ: מספר המדליות</span></div><div class="stat"><b id="sGold">–</b><span>לפחות זהב אחד</span></div><div class="stat"><b id="sParis">–</b><span>שבע מדליות או יותר, כמו בפריז</span></div></div>
+<div class="last" id="last"></div>
+</section>
+
+<section class="opt" id="b"><span class="tag">אפשרות ב</span>
+<h2>מה יקרה באליפויות העולם של 2027?</h2>
+<p class="dek">בחרו תוצאה לכל אחד, וראו איך הסיכוי שלו למדליה בלוס אנג׳לס זז. זהב בעולם הוא הקפיצה הגדולה.</p>
+<div class="seg" role="group" aria-label="לפי אילו שנים" style="margin-bottom:8px"><button data-era2="all" aria-pressed="true">לפי כל השנים</button><button data-era2="recent" aria-pressed="false">לפי 2016 ואילך</button></div>
+<div id="evs"></div>
+<div class="total"><b id="tot">–</b><span>מדליות צפויות בלוס אנג׳לס</span></div>
+<div class="bar"><i id="b1"></i><i id="b2"></i></div>
+<div class="paris">כחול כהה: מהמקצועות האלה. כחול בהיר: מדליות משום מקום, כמו הזהב של ראובני. הפס המלא הוא 7 מדליות, כמו בפריז.</div>
+</section>
+
+<section class="opt" id="c"><span class="tag">אפשרות ג</span>
+<h2>המסלול ללוס אנג׳לס</h2>
+<p class="dek">כל שורה היא מקצוע. המדליות שכבר נלקחו בדרך, התחנה של 2027 שעוד פתוחה, ובסוף הסיכוי למדליה לפי העבר.</p>
+<div class="lanes" id="lanes"></div>
+</section>
+<p class="note">הסיכויים: מקצועות שבהם ישראל זכתה במדליה באליפות העולם במחזור שלפני המשחקים, 1984 עד 2024. זהב בעולם הניב מדליה אולימפית ב־6 מ־11, כמה כסף וארד ב־2 מ־7, מדליה אחת ב־6 מ־27. מדליות משום מקום: 5 ב־9 אולימפיאדות, ו־3 ב־3 האחרונות. בערך אחת מכל חמש מדליות הייתה זהב. מעט מאוד מקרים, אז זו הערכה גסה. מקור: טבלת מדליות ישראל באליפויות עולם; Olympedia.</p>
+</div>
+<script>{
+const O={
+ "all": {
+  "b": {
+   "gold": {
+    "n": 11,
+    "m": 6,
+    "g": 1
+   },
+   "multi": {
+    "n": 7,
+    "m": 2,
+    "g": 2
+   },
+   "single": {
+    "n": 27,
+    "m": 6,
+    "g": 0
+   }
+  },
+  "nowhere": {
+   "medals": 5,
+   "golds": 1,
+   "games": 9
+  }
+ },
+ "recent": {
+  "b": {
+   "gold": {
+    "n": 7,
+    "m": 5,
+    "g": 0
+   },
+   "multi": {
+    "n": 3,
+    "m": 2,
+    "g": 2
+   },
+   "single": {
+    "n": 10,
+    "m": 2,
+    "g": 0
+   }
+  },
+  "nowhere": {
+   "medals": 3,
+   "golds": 1,
+   "games": 3
+  }
+ },
+ "la": [
+  {
+   "s": "floorM",
+   "yrs": [
+    [
+     2026,
+     "B",
+     "Artem Dolgopyat"
+    ]
+   ]
+  },
+  {
+   "s": "judoW63",
+   "yrs": [
+    [
+     2026,
+     "S",
+     "Keren Primo"
+    ]
+   ]
+  },
+  {
+   "s": "judoWp78",
+   "yrs": [
+    [
+     2026,
+     "B",
+     "Raz Hershko"
+    ]
+   ]
+  },
+  {
+   "s": "keirinM",
+   "yrs": [
+    [
+     2024,
+     "S",
+     "Mikhail Yakovlev"
+    ]
+   ]
+  },
+  {
+   "s": "windsurfW",
+   "yrs": [
+    [
+     2025,
+     "S",
+     "Tamar Steinberg"
+    ],
+    [
+     2026,
+     "G",
+     "Tamar Steinberg"
+    ],
+    [
+     2026,
+     "S",
+     "Sharon Kantor"
+    ]
+   ]
+  }
+ ]
+};
+const HE={'Sharon Kantor':'קנטור','Tamar Steinberg':'שטיינברג','Keren Primo':'כרם פרימו','Raz Hershko':'רז הרשקו','Artem Dolgopyat':'דולגופיאט','Mikhail Yakovlev':'יעקובלב'};
+const EV={windsurfW:['גלשנות, נשים','iQFOiL'],floorM:['התעמלות, קרקע','גברים'],judoW63:['ג׳ודו עד 63','נשים'],judoWp78:['ג׳ודו מעל 78','נשים'],keirinM:['קירין','אופני מסלול']};
+const MH={G:'זהב',S:'כסף',B:'ארד'},MS={G:'ז',S:'כ',B:'א'};
+const GOLDSHARE=.21;
+const bucket=yrs=>yrs.some(y=>y[1]=='G')?'gold':yrs.length>1?'multi':'single';
+const pOf=(yrs,era)=>{const b=O[era].b[bucket(yrs)];return b.m/b.n};
+const lam=era=>O[era].nowhere.medals/O[era].nowhere.games;
+const LA=O.la.slice().sort((a,b)=>pOf(b.yrs,'all')-pOf(a.yrs,'all'));
+const pct=p=>Math.round(p*100)+'%';
+const ring=(p)=>{const r=24,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="${r}" fill="none" stroke="#e7e9ee" stroke-width="6"/><circle cx="30" cy="30" r="${r}" fill="none" stroke="#1d5fb4" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 30 30)" style="transition:stroke-dasharray .4s"/><text x="30" y="35" text-anchor="middle">${pct(p)}</text></svg>`};
+const poisson=l=>{let k=0,p=Math.exp(-l),s=p,u=Math.random();while(u>s){k++;p*=l/k;s+=p}return k};
+const press=(btns,el)=>btns.forEach(b=>b.setAttribute('aria-pressed',b===el));
+
+/* A */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let era='all',runs=[],anim=null;
+function draw(n){const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.direction='ltr';
+ const K=10,L=10,R=w-10,B=h-26,cw=(R-L)/K,mx=new Array(K).fill(0);runs.forEach(r=>mx[Math.min(K-1,r.m)]++);const top=Math.max(...mx);
+ let dot=5,per;for(;dot>1.2;dot-=.25){per=Math.floor((cw-6)/(dot*2+1));if(per>0&&Math.ceil(top/per)*(dot*2+1)<=B-24)break}
+ ctx.font='13px Heebo';ctx.textAlign='center';ctx.fillStyle='#5b6270';
+ for(let k=0;k<K;k++){ctx.fillText(k==K-1?'9+':k,L+cw*(k+.5),h-8)}
+ ctx.strokeStyle='#c9cdd5';ctx.beginPath();ctx.moveTo(L,B+2);ctx.lineTo(R,B+2);ctx.stroke();
+ const cnt=new Array(K).fill(0);
+ for(let i=0;i<n;i++){const r=runs[i],k=Math.min(K-1,r.m),j=cnt[k]++;const col=j%per,row=Math.floor(j/per);
+  ctx.fillStyle=r.g?'#1d5fb4':'#9fb6d6';ctx.beginPath();ctx.arc(L+cw*k+3+dot+col*(dot*2+1),B-dot-row*(dot*2+1),dot,0,7);ctx.fill()}
+ // Paris marker
+ const px=L+cw*7-1;ctx.strokeStyle='#14181f';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(px,12);ctx.lineTo(px,B);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#14181f';ctx.textAlign='left';ctx.direction='rtl';ctx.textAlign='right';ctx.fillText('כמו בפריז',px+68,14);ctx.direction='ltr';
+}
+function sim(){runs=[];for(let i=0;i<1000;i++){let m=0,g=0,list=[];
+ LA.forEach(e=>{const p=pOf(e.yrs,era);if(Math.random()<p){m++;const gd=Math.random()<GOLDSHARE;g+=gd;list.push((gd?'זהב':'מדליה')+' ב'+EV[e.s][0])}});
+ const nw=poisson(lam(era));for(let j=0;j<nw;j++){m++;const gd=Math.random()<GOLDSHARE;g+=gd;list.push((gd?'זהב':'מדליה')+' משום מקום')}
+ runs.push({m,g:g>0,list})}}
+function stats(){const c=new Array(20).fill(0);runs.forEach(r=>c[r.m]++);const mode=c.indexOf(Math.max(...c));
+ document.getElementById('sMed').textContent=mode;document.getElementById('sGold').textContent=pct(runs.filter(r=>r.g).length/runs.length);
+ document.getElementById('sParis').textContent=pct(runs.filter(r=>r.m>=7).length/runs.length);
+ const r=runs[runs.length-1];document.getElementById('last').innerHTML='<b>האולימפיאדה האחרונה שהוגרלה:</b> '+(r.list.length?r.list.join(', '):'בלי מדליות בכלל')+'. נקודה כחולה כהה: היה בה לפחות זהב אחד.'}
+function play(){sim();cancelAnimationFrame(anim);const t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:2600;
+ const step=t=>{const n=Math.min(1000,Math.ceil(1000*((t-t0)/D)**1.6));draw(n);if(n<1000)anim=requestAnimationFrame(step);else stats()};anim=requestAnimationFrame(step)}
+document.getElementById('run').onclick=play;
+const eb=[...document.querySelectorAll('[data-era]')];eb.forEach(b=>b.onclick=()=>{era=b.dataset.era;press(eb,b);play()});
+const ro=new ResizeObserver(()=>runs.length&&draw(1000));ro.observe(cv);
+sim();draw(1000);stats();
+
+/* B */
+let era2='all';const pick={};LA.forEach(e=>pick[e.s]='none');
+const CH=[['none','עוד לא'],['SB','כסף/ארד'],['G','זהב']];
+function renderB(){let ex=0;document.getElementById('evs').innerHTML=LA.map(e=>{const yrs=e.yrs.slice();if(pick[e.s]=='SB')yrs.push([2027,'S','']);if(pick[e.s]=='G')yrs.push([2027,'G','']);
+ const p=pOf(yrs,era2);ex+=p;const names=[...new Set(e.yrs.map(y=>HE[y[2]]))].join(', ');
+ return `<div class="ev"><div class="nm"><b>${EV[e.s][0]} · ${names}</b><span>עד כה: ${e.yrs.map(y=>MH[y[1]]+' '+y[0]).join(', ')}</span></div><div class="seg" role="group" aria-label="תוצאה ב־2027">${CH.map(c=>`<button data-s="${e.s}" data-c="${c[0]}" aria-pressed="${pick[e.s]==c[0]}">${c[1]}</button>`).join('')}</div>${ring(p)}</div>`}).join('');
+ const nw=lam(era2);document.getElementById('tot').textContent=(ex+nw).toFixed(1);
+ document.getElementById('b1').style.width=Math.min(100,ex/7*100)+'%';document.getElementById('b2').style.width=Math.min(100,nw/7*100)+'%';}
+document.getElementById('evs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-s]');if(!b)return;pick[b.dataset.s]=b.dataset.c;renderB()});
+const eb2=[...document.querySelectorAll('[data-era2]')];eb2.forEach(b=>b.onclick=()=>{era2=b.dataset.era2;press(eb2,b);renderB()});
+renderB();
+
+/* C */
+const Y=[2024,2025,2026,2027];
+document.getElementById('lanes').innerHTML=`<div class="yrs">${['2024 אחרי פריז','2025','2026','2027','LA 2028'].map(t=>`<div>${t}</div>`).join('')}</div>`+LA.map(e=>{const p=pOf(e.yrs,'all');
+ const cells=Y.map((y,i)=>{const ms=e.yrs.filter(x=>x[0]==y);let inner=ms.map(x=>`<span class="pill ${x[1]=='G'?'g':''}" title="${MH[x[1]]}">${MS[x[1]]}</span><span class="who">${HE[x[2]]}</span>`).join('');
+  if(y==2027)inner=`<span class="pill q">?</span>`;return `<div class="cell" style="grid-column:${i+1};transition-delay:${i*.3}s">${inner}</div>`}).join('');
+ return `<div class="lane"><div class="lbl"><b>${EV[e.s][0]}</b> <span>${EV[e.s][1]}</span></div><div class="track"><div class="fill"></div></div>${cells}<div class="end">${ring(0).replace('class="ring"','class="ring" data-p="'+p+'"')}</div></div>`}).join('');
+const lanes=[...document.querySelectorAll('.lane')];
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const l=x.target;io.unobserve(l);l.classList.add('on');
+ [...l.querySelectorAll('.pill')].forEach((pp,i)=>pp.style.transitionDelay=(i*.25)+'s');l.querySelector('.fill').style.width='100%';
+ const svg=l.querySelector('.ring'),p=+svg.dataset.p;setTimeout(()=>{svg.outerHTML=ring(p)},1200)}),{threshold:.4});
+lanes.forEach(l=>io.observe(l));
+}</script></body></html>
