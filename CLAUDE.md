@@ -237,7 +237,7 @@ In both languages: outside, passes, rain, skyline, settlements, streams, forecas
 
 ## Olympic Radar notes
 
-- Olympic Radar (רדאר אולימפי, live judo medal forecast for Los Angeles 2028) is not a page of this site. It lives at https://radar.yonatanback.com (Hebrew `/`, English `/en/`), in its own repo `backyonatan-alt/olympic-radar`, and updates itself every night. `src/la2028/judo` and `src/la2028/radar` here are the working copy; port any fix to both.
+- Olympic Radar (רדאר אולימפי, live forecast of Israel's medals at Los Angeles 2028, seven sports since 22 Dec 2026) is not a page of this site. It lives at https://radar.yonatanback.com (Hebrew `/`, English `/en/`), in its own repo `backyonatan-alt/olympic-radar`, and updates itself every night. Work in that repo. `src/la2028/judo` and `src/la2028/radar` here are the old judo-only version, kept for history.
 - It has a row on the home page and a card in the More stories block: the `radar` entry in `STORIES` in `src/home/build.py` has `url` (a full address per language) and full `https` image addresses instead of a folder on this site. `link()` and `pic()` there handle it and tag the link `utm_source=yonatanback`. The row image is the radar's own share image, loaded live, so its number stays current. `src/home/og.js` loads it over the network when it renders the home share images.
 
 ## Launch material
