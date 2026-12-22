@@ -14,17 +14,17 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SITE = 'https://yonatanback.com/'
 
 # langs: languages the story exists in (default: its page language). paths: address per language if not slug/.
-# url: for a story that lives on its own site (Olympic Radar on radar.yonatanback.com): full address per language. Its images are
+# url: for a story that lives on its own site (Israel Olympics Radar on israelolympicsradar.yonatanback.com): full address per language. Its images are
 # full addresses too, read live from that site, because the number on them changes with every update.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
   dict(slug='radar', lang='he', langs=['he', 'en'], whole=True,
-       url={'he': 'https://radar.yonatanback.com/', 'en': 'https://radar.yonatanback.com/en/'},
-       img_en='https://radar.yonatanback.com/en/preview.png', img_he='https://radar.yonatanback.com/preview.png',
-       alt='Title card: Olympic Radar. How many medals will Israel win in Los Angeles? A big blue number of expected medals',
-       t_en='Olympic Radar: How Many Medals Will Israel Win in Los Angeles?',
+       url={'he': 'https://israelolympicsradar.yonatanback.com/', 'en': 'https://israelolympicsradar.yonatanback.com/en/'},
+       img_en='https://israelolympicsradar.yonatanback.com/en/preview.png', img_he='https://israelolympicsradar.yonatanback.com/preview.png',
+       alt='Title card: Israel Olympics Radar. How many medals will Israel win in Los Angeles? A big blue number of expected medals',
+       t_en='Israel Olympics Radar: How Many Medals Will Israel Win in Los Angeles?',
        b_en="A live forecast in seven sports, from judo and windsurfing to the marathon. Israel's medal odds for Los Angeles 2028, worked out from real results and updated after each competition.",
-       t_he='רדאר אולימפי: כמה מדליות ישראל תביא מלוס אנג׳לס?',
+       t_he='הרדאר האולימפי של ישראל: כמה מדליות ישראל תביא מלוס אנג׳לס?',
        b_he='תחזית חיה בשבעה ענפים, מג׳ודו וגלישת רוח ועד מרתון. הסיכוי של ישראל למדליות בלוס אנג׳לס 2028, מחושב מתוצאות אמת ומתעדכן אחרי כל תחרות.'),
   dict(slug='outside', lang='he', langs=['he', 'en'], paths={'en': 'outside/en/'}, img_en='outside/card.png', img_he='outside/preview.png',
        alt='Title card: A Different City Every Hour. A dark map of Tel Aviv with colored dots for people out of home, one color per age',
