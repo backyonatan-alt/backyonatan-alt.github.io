@@ -1,5 +1,5 @@
 // Olympic Radar reel: films the built radar site (served locally) frame by frame.
-// usage: node reel.js <base url of radar/out> <fonts base url> <outdir> [45]
+// Seven-sport home (22 Dec 2026). usage: node reel.js <base url of radar/out> <fonts base url> <outdir> [45]
 // 9:16 = 360x640 @3, 4:5 = 432x540 @2.5. Captions follow SC (retime to his voice).
 const {chromium}=require('playwright');
 const fs=require('fs');
@@ -8,23 +8,27 @@ const FEED=FMT==='45';
 const VW=FEED?432:360, VH=FEED?540:640, DSF=FEED?2.5:3, FPS=30;
 // [start,end,text] (Hebrew, <em> = blue highlight)
 const SC=[
- [0.3,4.6,'כמה מדליות בג׳ודו<br>ישראל תביא מלוס אנג׳לס?'],
- [4.6,11.5,'בניתי רדאר שמריץ את האולימפיאדה<br><em>אלפי פעמים</em>, לפי כל קרב מאז 2012'],
- [11.5,18.1,'אחרי פריז הוא אמר 1.5 מדליות.<br>היום: <em>0.9</em>'],
- [18.1,22.6,'כל ג׳ודוקא, והסיכוי שלה<br>או שלו למדליה'],
- [22.6,28.8,'רז הרשקו היא <em>מספר 1 בעולם</em>.<br>אבל הסיכוי שלה: 30%. למה?'],
- [28.8,36.2,'4 הפסדים ב-10 הקרבות האחרונים.<br>הרדאר <em>מתעדכן כל לילה</em>'],
+ [0.3,3.8,'כמה מדליות<br>ישראל תביא מלוס אנג׳לס?'],
+ [3.8,9.0,'בניתי רדאר שמריץ את האולימפיאדה<br><em>אלפי פעמים</em>, לפי תוצאות אמת בשבעה ענפים'],
+ [9.0,13.5,'אחרי פריז הוא אמר 4.2.<br>היום: <em>3</em>'],
+ [13.5,20.0,'הוועד האולימפי שם יעד של <em>8 מדליות</em>.<br>הסיכוי לזה בשבעת הענפים: פחות מ-1%'],
+ [20.0,25.0,'הכי קרובות: גלישת הרוח של הנשים, <em>66%</em>.<br>אחריהן דולגופיאט, 34%'],
+ [25.0,30.5,'אבל הפתעות קורות. לפני פריז המודל נתן<br>לענבר לניר <em>5%</em>, והיא לקחה מדליה'],
+ [30.5,34.0,'הרדאר מתעדכן אחרי כל תחרות.<br><em>מצאו את הספורטאי שלכם</em>'],
 ];
-const END=36.3, DUR=39.3;
+const END=34.0, DUR=37.0;
 // camera: [t, page, y-target selector or px]
 const CAM=[
- [0,'/', 'top'],[4.0,'/','top'],
- [5.2,'/','.big'],[11.0,'/','.big'],
- [11.8,'/','.chart'],[17.8,'/','.chart'],
- [18.4,'/','.rows'],[22.4,'/','.rows+520'],
- [22.6,'/j/hershko/','top'],[28.6,'/j/hershko/','top'],
- [29.4,'/j/hershko/','.chart'],[36.3,'/j/hershko/','.chart'],
+ [0,'/','top'],[3.4,'/','top'],
+ [4.4,'/','.sp'],[8.6,'/','.sp+260'],
+ [9.4,'/','.chart'],[13.2,'/','.chart'],
+ [14.0,'/','.cols'],[19.6,'/','.gap'],
+ [20.4,'/','.rows'],[24.6,'/','.rows+120'],
+ [25.4,'/','.gap'],[30.0,'/','.gap'],
+ [30.8,'/','top'],[34.0,'/','top'],
 ];
+// histogram bars grow in this window
+const GROW=[14.0,16.0];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const FONTCSS=`@font-face{font-family:Heebo;font-weight:400;src:url(${FONTS}/heebo/files/heebo-hebrew-400-normal.woff2)}
 @font-face{font-family:Heebo;font-weight:400;src:url(${FONTS}/heebo/files/heebo-latin-400-normal.woff2);unicode-range:U+0000-00FF}
@@ -50,18 +54,18 @@ const OVER=`
  await ctx.route(/googletagmanager|google-analytics/,r=>r.fulfill({body:''}));
  await ctx.route(/fonts\.googleapis\.com/,r=>r.fulfill({body:FONTCSS,contentType:'text/css'}));
  const pages={};
- for(const u of ['/','/j/hershko/']){
+ for(const u of ['/']){
   const p=await ctx.newPage(); await p.goto(BASE+u,{waitUntil:'networkidle'});
   await p.addStyleTag({content:OVER+'html{scroll-behavior:auto!important}'});
   await p.evaluate(()=>{const c=document.createElement('div');c.id='rc';c.innerHTML='<div></div>';document.body.append(c);
-   const e=document.createElement('div');e.id='end';e.innerHTML='<b>רדאר אולימפי</b><p>מצאו את הג׳ודוקא שלכם</p><i>radar.yonatanback.com</i>';document.body.append(e);
+   const e=document.createElement('div');e.id='end';e.innerHTML='<b>רדאר אולימפי</b><p>מצאו את הספורטאי שלכם</p><i>radar.yonatanback.com</i>';document.body.append(e);
    document.querySelectorAll('.chart path').forEach(p=>{if(p.getAttribute('stroke-width')==='2.5'){const L=p.getTotalLength();p.style.strokeDasharray=L;p.dataset.len=L;p.classList.add('rv')}});
-   window.__y=s=>{if(s==='top')return 0;const [sel,add]=s.split('+');const el=document.querySelector(sel.startsWith('#')?sel:sel)||document.getElementById(sel.slice(1));if(!el)return 0;const r=el.getBoundingClientRect();return Math.max(0,r.top+scrollY-innerHeight*0.12+(+add||0))};});
+   window.__y=s=>{if(s==='top')return 0;const [sel,add]=s.split('+');const el=document.querySelector(sel.startsWith('#')?sel:sel)||document.getElementById(sel.slice(1));if(!el)return 0;const r=el.getBoundingClientRect();return Math.max(0,r.top+scrollY-innerHeight*0.2+(+add||0))};});
   await p.evaluate(()=>document.fonts.ready);
   pages[u]=p;
  }
  // chart reveal windows per page: [page, t0, t1]
- const REV={'/':[11.8,15.4],'/j/hershko/':[29.4,33.0]};
+ const REV={'/':[9.4,12.6]};
  const N=Math.round(DUR*FPS);
  for(let f=0;f<N;f++){
   const t=f/FPS;
@@ -73,10 +77,12 @@ const OVER=`
   const sc=SC.find(s=>t>=s[0]&&t<s[1]);const cap=sc?sc[2]:'';
   const [r0,r1]=REV[pg]; const rk=t<r0?0:t>r1?1:ease((t-r0)/(r1-r0));
   const endO=t<END?0:Math.min(1,(t-END)/0.4);
-  await p.evaluate(([y,cap,rk,endO])=>{scrollTo(0,y);const d=document.querySelector('#rc div');d.innerHTML=cap||'';d.style.display=cap?'block':'none';
+  const gk=t<GROW[0]?0:t>GROW[1]?1:ease((t-GROW[0])/(GROW[1]-GROW[0]));
+  await p.evaluate(([y,cap,rk,endO,gk])=>{scrollTo(0,y);const d=document.querySelector('#rc div');d.innerHTML=cap||'';d.style.display=cap?'block':'none';
    document.querySelectorAll('path.rv').forEach(q=>{q.style.strokeDashoffset=q.dataset.len*(1-rk)});
    document.querySelectorAll('.chart circle').forEach(q=>{if(q.getAttribute('r')==='4.5')q.style.opacity=rk>.98?1:0});document.querySelectorAll('.chart text.v').forEach(q=>{q.style.opacity=rk>.98?1:0});
-   document.getElementById('end').style.opacity=endO;},[y,cap,rk,endO]);
+   document.getElementById('end').style.opacity=endO;document.querySelectorAll('.cols .c i').forEach(q=>{if(!q.dataset.h)q.dataset.h=parseFloat(q.style.height);q.style.height=(q.dataset.h*gk)+'px'});document.querySelectorAll('.cols .c b').forEach(q=>{q.style.opacity=gk>.98?1:0});
+   },[y,cap,rk,endO,gk]);
   await p.screenshot({path:`${OUT}/${String(f).padStart(4,'0')}.jpg`,type:'jpeg',quality:92});
  }
  await b.close();
