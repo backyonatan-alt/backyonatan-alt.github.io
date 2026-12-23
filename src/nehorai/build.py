@@ -8,6 +8,15 @@ import os, sys, json, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '..'); from i18n import head
 SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
+OPTIONS = len(sys.argv) > 1 and sys.argv[1] == 'options'   # writes opt-a/b/c.html (+ -en) to compare looks
+G = 'https://fonts.googleapis.com/css2?display=swap&family='
+THEMES = {  # look -> Google fonts; THEME is the one the draft and the site use
+ 'o': G + 'Rubik:wght@700;800&family=Heebo:wght@400;500;700',
+ 'a': G + 'Suez+One&family=Heebo:wght@400;500;700',
+ 'b': G + 'Frank+Ruhl+Libre:wght@500;900&family=Assistant:wght@400;600;800',
+ 'c': G + 'Secular+One&family=Assistant:wght@400;600;800',
+}
+THEME = 'o'
 tpl = open('page.html', encoding='utf8').read()
 STR = json.load(open('strings.json', encoding='utf8'))
 data = open('data.json', encoding='utf8').read(); json.loads(data)
@@ -17,12 +26,13 @@ DESC = {
  'en': 'In 2010, almost one in 80 Jewish boys born in Israel was named Nehorai. Today it is about one in 210. Fifty fashionable names show the same cycle: about 16 years up, half gone 10 years later.',
  'he': 'ב-2010 כמעט אחד מכל 80 בנים יהודים שנולדו בישראל נקרא נהוראי. היום בערך אחד מכל 210. חמישים שמות אופנתיים עוברים את אותו מחזור: כ-16 שנה עולים, ואחרי 10 שנים נשאר חצי.',
 }
-def render(lang):
+def render(lang, theme=THEME, files=None):
     s = dict(STR[lang]); other = 'he' if lang == 'en' else 'en'
     js = dict(s)
+    s.update(theme=theme, fonts=THEMES[theme].replace('&', '&amp;'))
     s.update(lang=lang, dir='rtl' if lang == 'he' else 'ltr', other=other, other_label='עברית' if other == 'he' else 'English')
     if SITE: s.update(home='../../' if lang == 'en' else '../he/', other_href='../' if lang == 'en' else 'en/')
-    else: s.update(home='/' if lang == 'en' else '/he/', other_href='draft.html' if lang == 'en' else 'draft-en.html')
+    else: s.update(home='/' if lang == 'en' else '/he/', other_href=(files or ('draft.html', 'draft-en.html'))[0 if lang == 'en' else 1])
     page = tpl
     assert page.count('/*STR*/') == 1; page = page.replace('/*STR*/', json.dumps(js, ensure_ascii=False), 1)
     missing = set(re.findall(r'\{\{(\w+)\}\}', page)) - set(s); assert not missing, missing
@@ -34,6 +44,12 @@ def render(lang):
         anchor = f'<title>{s["title"]}</title>\n'; assert anchor in page; page = page.replace(anchor, anchor + meta, 1)
         a = f'<span class="proto">{s["draft"]}</span>\n'; assert a in page; page = page.replace(a, '')
     return page
+if OPTIONS:
+    for t in 'abc':
+        f = (f'opt-{t}.html', f'opt-{t}-en.html')
+        for lang, path in (('he', f[0]), ('en', f[1])):
+            open(path, 'w', encoding='utf8').write(render(lang, t, f)); print('wrote', path)
+    sys.exit()
 OUT = {'he': '../../nehorai/index.html', 'en': '../../nehorai/en/index.html'} if SITE else {'he': 'draft.html', 'en': 'draft-en.html'}
 for lang, path in OUT.items():
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
