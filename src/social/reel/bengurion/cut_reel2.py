@@ -1,15 +1,17 @@
 """Ben Gurion reel 2 (Thu 24 Dec 2026): cuts his recordings to his voice memo.
+23 Dec: "in real time" dropped from line 2 (buses run a few minutes late): 8.56-9.18 s cut out of the memo first,
+ffmpeg -i reel2-22dec.m4a -filter_complex "[0]atrim=0:8.56,afade=t=out:st=8.535:d=0.025[a];[0]atrim=9.18,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];[a][b]concat=v=0:a=1" reel2-23dec-cut.m4a
 usage: python3 cut_reel2.py <voice.m4a> <work dir> <out prefix> [45]"""
 import subprocess as sp, sys, os, json
 V,W,OUT=sys.argv[1:4]; R45=len(sys.argv)>4
 R='/mnt/project-files/social/bengurion/'; HERE=os.path.dirname(os.path.abspath(__file__)); W=os.path.join(W,'45' if R45 else '916'); os.makedirs(W,exist_ok=True)
-H=1350 if R45 else 1920; CUT=0.2; F=0.3; END=22.3; TOT=24.8
+H=1350 if R45 else 1920; CUT=0.2; F=0.3; END=21.68; TOT=24.2
 lo='592:740:0:285' if R45 else '562:1000:15:158'; hi='1180:1475:0:570' if R45 else '1124:2000:28:316'
 A,B,D,T=(R+x for x in('raw3/a-1855.mp4','raw3/b-1856.mp4','raw3/d-1901-waves.mp4','raw2/r1-1845-ayalon-train.mov'))
 # source, start, length, crop
-SH=[(B,3.2,7.2,hi),(A,6.9,2.15,lo),(T,46.8,2.7,'635:794:50:0' if R45 else '446:794:150:0'),(A,0.3,4.15,lo),(A,14.3,2.0,lo),(D,2.8,1.7,hi),(A,11.0,2.4,lo)]
+SH=[(B,3.2,7.2,hi),(A,6.9,1.53,lo),(T,46.8,2.7,'635:794:50:0' if R45 else '446:794:150:0'),(A,0.3,4.15,lo),(A,14.3,2.0,lo),(D,2.8,1.7,hi),(A,11.0,2.4,lo)]
 # captions timed to the memo with its first 0.2 s cut
-C=[(0,5.0,'בניתי את נתב״ג ואת כל גוש דן<br>כמודל תלת ממדי. והוא חי'),(5.0,9.35,'המטוסים, הרכבות והאוטובוסים:<br>אמיתיים, בזמן אמת'),(9.35,12.05,'הרכבת עוברת את הפקק באיילון'),(12.05,16.2,'המפה מגיעה מהרצליה וכפר סבא<br>עד ראשון ולוד'),(16.2,19.9,'חופים, מרינות,<br>וגלים לפי תחזית הים'),(19.9,END,'חפשו את הרחוב שלכם')]
+C=[(0,5.0,'בניתי את נתב״ג ואת כל גוש דן<br>כמודל תלת ממדי. והוא חי'),(5.0,8.73,'המטוסים, הרכבות והאוטובוסים:<br>אמיתיים'),(8.73,11.43,'הרכבת עוברת את הפקק באיילון'),(11.43,15.58,'המפה מגיעה מהרצליה וכפר סבא<br>עד ראשון ולוד'),(15.58,19.28,'חופים, מרינות,<br>וגלים לפי תחזית הים'),(19.28,END,'חפשו את הרחוב שלכם')]
 json.dump({'c%d'%i:[c[2]] for i,c in enumerate(C)},open(W+'/tx.json','w'))
 sp.check_call(['node',HERE+'/overlays-reel2.js',W]+(['45'] if R45 else []),env={**os.environ,'TXJSON':W+'/tx.json'})
 cmd=['ffmpeg','-v','error','-y']; fc=''
