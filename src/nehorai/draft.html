@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-th="o">
+<html lang="he" dir="rtl" data-th="b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מה קרה לנהוראי?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Rubik:wght@700;800&amp;family=Heebo:wght@400;500;700" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Frank+Ruhl+Libre:wght@500;900&amp;family=Assistant:wght@400;600;800" rel="stylesheet">
 <style>
 :root{--bg:#f7f5f0;--surface:#ffffff;--ink:#1b1f27;--ink-2:#3d4450;--muted:#6c7380;--line:#dedad2;--hi:#e0701c;--gr:#c9c6bf;--gr2:#a9a6a0;--grid:#ebe8e1;--axis:#bdb9b0;
 --display:"Rubik",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
@@ -45,17 +45,17 @@ svg .h{fill:var(--hi);font-weight:700}
 footer{height:60px}
 /* ---------- A: notebook (מחברת) ---------- */
 [data-th=a]{--bg:#fbfaf6;--surface:#fff;--ink:#1d2650;--ink-2:#34407a;--muted:#6b7398;--line:#d5dbea;--hi:#e0263a;--gr:#c3c9dc;--gr2:#9aa2bf;--grid:#e3e8f2;--axis:#b4bcd4;
---display:"Playpen Sans Hebrew","Playpen Sans",Arial,sans-serif;--body:"Heebo",Arial,sans-serif}
+--display:"Suez One",Georgia,serif;--body:"Heebo",Arial,sans-serif}
 [data-th=a] body{background-color:var(--bg);background-image:linear-gradient(#e6ebf5 1px,transparent 1px),linear-gradient(90deg,#e6ebf5 1px,transparent 1px);background-size:26px 26px}
 [data-th=a] header{border-inline-start:3px solid #f2a7ae;padding-inline-start:16px;margin-top:20px}
 [data-th=a] .kicker{color:var(--hi);letter-spacing:0;font-size:15px}
-[data-th=a] h1{font-weight:800;font-size:clamp(44px,10vw,76px)}
+[data-th=a] h1{font-weight:400;font-size:clamp(44px,10vw,76px)}
 [data-th=a] h1::after{content:"";display:block;width:62%;height:6px;margin-top:6px;background:var(--hi);border-radius:6px;transform:rotate(-1deg)}
 [data-th=a] .brief{transform:rotate(-.6deg);box-shadow:0 6px 18px rgba(29,38,80,.10);border:0;border-top:10px solid #f7e27a}
-[data-th=a] .ftitle{font-size:22px}
+[data-th=a] .ftitle{font-family:var(--display);font-weight:400;font-size:23px}
 [data-th=a] .ages div{border:0;border-radius:10px;padding:0 0 10px;overflow:hidden;text-align:center;box-shadow:0 3px 10px rgba(29,38,80,.12)}
 [data-th=a] .ages div::before{content:"\05E9\05DE\05D9";display:block;background:var(--ink-2);color:#fff;font:700 12px var(--body);padding:4px 0;margin-bottom:6px}
-[data-th=a] html[lang=en] .ages div::before,[data-th=a][lang=en] .ages div::before{content:"NAME"}
+[data-th=a][lang=en] .ages div::before{content:"NAME"}
 [data-th=a] .ages .me::before{background:var(--hi)}
 [data-th=a] .ages b{color:var(--ink)}
 [data-th=a] .ages .me b{color:var(--hi)}
@@ -83,7 +83,7 @@ footer{height:60px}
 [data-th=c]{--bg:#fffaf0;--surface:#ffffff;--ink:#1b1a30;--ink-2:#3a3955;--muted:#77758c;--line:#ece3cf;--hi:#d98200;--gr:#d8d2c4;--gr2:#ada796;--grid:#f0e9da;--axis:#c9c0ab;
 --display:"Secular One",Arial,sans-serif;--body:"Assistant",Arial,sans-serif}
 [data-th=c] body{font-size:19px}
-[data-th=c] header{position:relative;color:#fff4dc;padding:54px 0 40px;margin-bottom:10px}
+[data-th=c] header{position:relative;isolation:isolate;color:#fff4dc;padding:54px 0 40px;margin-bottom:10px}
 [data-th=c] header::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:radial-gradient(ellipse 60% 90% at 50% 120%,#3a2f6b 0,#191d40 55%,#121531 100%)}
 [data-th=c] .back,[data-th=c] .lang{color:#fff4dc;border-color:#ffffff44}
 [data-th=c] body{position:relative}
@@ -182,7 +182,7 @@ function c1(){
   const ip=Y.indexOf(2010),il=Y.length-1;
   el('circle',{cx:x(2010),cy:yy(n[ip]),r:5,fill:'var(--hi)'},s);el('circle',{cx:x(2024),cy:yy(n[il]),r:5,fill:'var(--hi)'},s);
   tx(s,x(2010)-8,yy(n[ip])-4,L_.a_peak,'h','end');
-  tx(s,x(2024),yy(n[il])-12,L_.a_now,'b','end');
+  tx(s,x(2024)-4,yy(n[il])+26,L_.a_now,'b','end');
   const tp=tipper(box),hl=el('line',{y1:m.t,y2:H-m.b,stroke:'var(--muted)','stroke-dasharray':'2 3',opacity:0},s);
   el('rect',{x:m.l,y:0,width:W-m.l-m.r,height:H,fill:'transparent'},s).addEventListener('pointermove',e=>{
     const r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-m.l)/(W-m.l-m.r)*(Y.length-1));i=Math.max(0,Math.min(Y.length-1,i));

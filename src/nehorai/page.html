@@ -182,7 +182,7 @@ function c1(){
   const ip=Y.indexOf(2010),il=Y.length-1;
   el('circle',{cx:x(2010),cy:yy(n[ip]),r:5,fill:'var(--hi)'},s);el('circle',{cx:x(2024),cy:yy(n[il]),r:5,fill:'var(--hi)'},s);
   tx(s,x(2010)-8,yy(n[ip])-4,L_.a_peak,'h','end');
-  tx(s,x(2024),yy(n[il])-12,L_.a_now,'b','end');
+  tx(s,x(2024)-4,yy(n[il])+26,L_.a_now,'b','end');
   const tp=tipper(box),hl=el('line',{y1:m.t,y2:H-m.b,stroke:'var(--muted)','stroke-dasharray':'2 3',opacity:0},s);
   el('rect',{x:m.l,y:0,width:W-m.l-m.r,height:H,fill:'transparent'},s).addEventListener('pointermove',e=>{
     const r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-m.l)/(W-m.l-m.r)*(Y.length-1));i=Math.max(0,Math.min(Y.length-1,i));

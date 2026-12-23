@@ -16,7 +16,7 @@ THEMES = {  # look -> Google fonts; THEME is the one the draft and the site use
  'b': G + 'Frank+Ruhl+Libre:wght@500;900&family=Assistant:wght@400;600;800',
  'c': G + 'Secular+One&family=Assistant:wght@400;600;800',
 }
-THEME = 'o'
+THEME = 'b'
 tpl = open('page.html', encoding='utf8').read()
 STR = json.load(open('strings.json', encoding='utf8'))
 data = open('data.json', encoding='utf8').read(); json.loads(data)
