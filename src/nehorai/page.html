@@ -33,6 +33,11 @@ svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
 svg .b{fill:var(--ink);font-weight:700}
 svg .h{fill:var(--hi);font-weight:700}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:2}
+.ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.ages div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ages b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,7vw,44px);line-height:1.05;color:var(--ink-2)}
+.ages span{font-size:14px;color:var(--ink-2)}
+.ages .me{border-color:var(--hi)}.ages .me b,.ages .me span{color:var(--hi);font-weight:700}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
 .method h3{font-size:15px;color:var(--ink-2);margin:0 0 6px}
 .method ul{padding-inline-start:18px;margin:6px 0}
@@ -49,6 +54,12 @@ footer{height:60px}
 <h1>{{title}}</h1>
 <p class="dek">{{dek}}</p>
 </header>
+<figure>
+<div class="ftitle" id="t0"></div>
+<div class="key"><span>{{k_age}}</span></div>
+<div class="ages" id="c0"></div>
+</figure>
+<p id="p0"></p>
 <div class="brief"><p>{{brief1}}</p><p>{{brief2}}</p><p>{{brief3}}</p></div>
 
 <figure>
@@ -181,6 +192,15 @@ function c4(){
   el('line',{x1:m.l,x2:W-m.r,y1:yy(765),y2:yy(765),stroke:'var(--hi)','stroke-dasharray':'2 3',opacity:.7},s);
   tx(s,x(1991),yy(765)-6,L_.k_pk,'h','start');
 }
+/* Ages today */
+function c0(){
+  const g=D.ages,me=g[0];
+  document.getElementById('t0').textContent=TF(L_.h0c,Math.round(me.age));
+  document.getElementById('p0').textContent=TF(L_.p0,Math.round(me.share_30plus*100));
+  const box=document.getElementById('c0');box.innerHTML='';
+  g.forEach((a,i)=>{const d=document.createElement('div');if(!i)d.className='me';const b=document.createElement('b');b.textContent=TF(L_.age_u,Math.round(a.age));const s=document.createElement('span');s.textContent=NM(a.name);d.append(b,s);box.append(d)});
+}
+c0();
 function all(){for(const id of ['c1','c2','c3','c4'])document.getElementById(id).innerHTML='';c1();c2();c3();c4()}
 all();let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(all,150)});
 </script>

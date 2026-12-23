@@ -64,6 +64,19 @@ i10, i24 = Y[2010], Y[2024]
 top10 = sorted(P, key=lambda n: -P[n][i10])[:20]
 top = [{'name': n, 'r10': rank[n][i10], 'r24': rank[n][i24], 'n10': P[n][i10], 'n24': P[n][i24]} for n in top10]
 
+# Average age today: mean birth year from the yearly counts (born mid-year), age at the end of 2026.
+# Years shown as '..' count as zero, and births in 2025-2026 are not in the table yet.
+def age(n):
+    v = P[n]; t = sum(v); mb = sum(y * c for y, c in zip(years, v)) / t
+    c = 0
+    for y, k in zip(years, v):
+        c += k
+        if c >= t / 2: med_y = y; break
+    return {'name': n, 'age': round(2027 - (mb + 0.5), 1), 'mean_birth': round(mb, 2), 'median_birth': med_y, 'total': t,
+            'share_05_14': round(sum(k for y, k in zip(years, v) if 2005 <= y <= 2014) / t, 3),
+            'share_30plus': round(sum(k for y, k in zip(years, v) if y <= 1996) / t, 3)}
+AGES = [age(n) for n in ['נהוראי', 'דוד', 'נועם', 'לביא']]
+
 RISE = ['אימרי', 'ארי', 'לביא', 'רפאל']
 y0 = Y[1980]
 out = {
@@ -75,6 +88,7 @@ out = {
               'rise_med': med(c['rise'] for c in cyc), 'half_med': med(c['half'] for c in cyc)},
     'top2010': top,
     'rising': [{'name': n, 'n': P[n][y0:]} for n in RISE],
+    'ages': AGES,
 }
 json.dump(out, open(os.path.join(HERE, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 c = out['cycle']; nh = next(x for x in cyc if x['name'] == NAME)
@@ -82,3 +96,4 @@ print('names in cycle', c['n'], 'median rise', c['rise_med'], 'median half', c['
 print('nehorai 2010', P[NAME][i10], 'rank', rank[NAME][i10], 'share', round(share[NAME][i10] * 100, 2), '% | 2024', P[NAME][i24], rank[NAME][i24])
 print('top20 of 2010 still top20 in 2024:', sum(1 for t in top if t['r24'] and t['r24'] <= 20))
 for n in RISE: print(n, P[n][Y[2000]], P[n][i10], P[n][i24])
+for g in AGES: print('age', g)
