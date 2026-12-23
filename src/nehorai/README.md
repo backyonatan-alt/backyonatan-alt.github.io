@@ -27,3 +27,17 @@ The name-site figures hold up exactly against CBS:
 - The rise is the unusual part: from about 10 a year in 1980 to 765 in 2010.
 - Names that rose most since 2010 (300+ in 2024): אימרי 25 to 742, ארי 66 to 1,264, לביא 193 to 1,518, רפאל 300 to 1,352.
 - No breakdown of נהוראי by town in the CBS release: chart 3 lists only each town's top boys' name in 2024. A town angle would need a data request to CBS.
+
+## Angle (Yonatan, 23 Dec): the rise, then the fashion cycle
+
+Cycle facts (Jewish boys, share of all boys born that year; names that reached 0.5%+ and peaked 1985-2012, 50 names):
+- Median 16 years from 10% of peak to the peak, then 10 years to fall to half. נהוראי: 14 up, 9 to half. A textbook case.
+- Of the top 20 boys' names of 2010, 13 are still top 20 in 2024. The ones that stay are classics (דוד 1st, אריאל, אורי, יוסף, משה). The ones that fell are the fashion names: עידו 40th, נהוראי 56th, עמית 60th.
+
+Draft outline (not approved yet):
+1. Hook: in 2010 one in 80 Jewish boys born in Israel was named נהוראי. In 1980 it was about 10 a year.
+2. Chart: נהוראי 1980-2024, one line, peak marked.
+3. Chart: the cycle. About 50 fashion names lined up on their peak year, each as a share of its own peak; נהוראי highlighted. Finding in the title: up for about 16 years, half gone 10 years later.
+4. Chart: the top 20 of 2010, where each stands in 2024. Classics stay, fashion names drop.
+5. Chart: rising now (אימרי, ארי, לביא, רפאל), placed on the same cycle. Where they might be in ten years is not a forecast, only the past pattern.
+6. Method: CBS table, current names by birth year, Jewish boys, '..' under 5.
