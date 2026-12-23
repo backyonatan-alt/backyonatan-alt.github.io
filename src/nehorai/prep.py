@@ -1,35 +1,84 @@
-"""Pull one name's yearly series out of the CBS first-names table.
+"""Builds data.json for the נהוראי story from the CBS first-names table.
 
 Source: CBS media release 391/2025 (published 8 Dec 2025), table 1,
 https://www.cbs.gov.il/he/mediarelease/DocLib/2025/391/11_25_391t1.xlsx
 Counts are the CURRENT first names of people born in each year (1949-2024)
 who are in the population register, not names given at birth. '..' means
-fewer than 5 (suppressed by CBS) and is written as an empty cell.
+fewer than 5 (suppressed by CBS) and is read as 0 here.
+Only the sheet בנים יהודים (Jewish boys) is used.
 
-Usage: python3 src/nehorai/prep.py [name] [sheet]
+python3 src/nehorai/prep.py            -> data.json
+python3 src/nehorai/prep.py <name>     -> also data/series_<name>.csv
 """
-import csv, os, sys
+import csv, json, os, sys
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-name = sys.argv[1] if len(sys.argv) > 1 else 'נהוראי'
-sheet = sys.argv[2] if len(sys.argv) > 2 else 'בנים יהודים'
-ws = openpyxl.load_workbook(os.path.join(HERE, 'data', 'cbs_391_2025_t1.xlsx'), read_only=True)[sheet]
-rows = ws.iter_rows(values_only=True)
-years = None
-for r in rows:
+ws = openpyxl.load_workbook(os.path.join(HERE, 'data', 'cbs_391_2025_t1.xlsx'), read_only=True)['בנים יהודים']
+years, P = None, {}
+num = lambda v: 0 if v in (None, '..', '') else int(str(v).replace(',', ''))
+for r in ws.iter_rows(values_only=True):
     if r[0] == 'prati1':
-        years = r[2:]
-    elif years and str(r[0]).strip() == name:
-        out = os.path.join(HERE, 'data', f'series_{name}.csv')
-        with open(out, 'w', newline='', encoding='utf-8') as f:
-            w = csv.writer(f)
-            w.writerow(['year', 'n'])
-            for y, v in zip(years, r[2:]):
-                if y is None:
-                    continue
-                w.writerow([y, '' if v == '..' else v])
-        print('total', r[1], '->', out)
-        break
-else:
-    sys.exit(f'{name} not found in {sheet}')
+        years = [int(y) for y in r[2:] if y is not None]
+    elif years and r[0]:
+        P[str(r[0]).strip()] = [num(v) for v in r[2:2 + len(years)]]
+Y = {y: i for i, y in enumerate(years)}
+# Total Jewish boys per year = sum over the listed names (names given to 5+ only).
+TOT = [sum(v[i] for v in P.values()) for i in range(len(years))]
+share = {n: [v[i] / TOT[i] for i in range(len(years))] for n, v in P.items()}
+rank = {}
+for i, y in enumerate(years):
+    order = sorted(P, key=lambda n: -P[n][i])
+    k = 0; prev = None
+    for j, n in enumerate(order):
+        if P[n][i] != prev: k = j + 1; prev = P[n][i]
+        rank.setdefault(n, [None] * len(years))[i] = k if P[n][i] else None
+
+NAME = 'נהוראי'
+if len(sys.argv) > 1:
+    nm = sys.argv[1]
+    with open(os.path.join(HERE, 'data', f'series_{nm}.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f); w.writerow(['year', 'n'])
+        for y in years: w.writerow([y, P[nm][Y[y]]])
+
+# The cycle: every boys' name that reached 0.5% of all boys in a year and peaked 1985-2012.
+cyc = []
+for n, s in share.items():
+    mx = max(s)
+    if mx < 0.005: continue
+    pk = years[s.index(mx)]
+    if not 1985 <= pk <= 2012: continue
+    pre = [y for y in years if y < pk and s[Y[y]] < 0.1 * mx]
+    post = [y for y in years if y > pk and s[Y[y]] < 0.5 * mx]
+    rel = {y - pk: round(s[Y[y]] / mx, 3) for y in years if -30 <= y - pk <= 20}
+    cyc.append({'name': n, 'peak': pk, 'peak_share': round(mx, 4),
+                'rise': (pk - max(pre)) if pre else None, 'half': (min(post) - pk) if post else None,
+                'rel': [rel.get(d) for d in range(-30, 21)]})
+cyc.sort(key=lambda c: c['peak'])
+
+def med(xs):
+    xs = sorted(x for x in xs if x is not None); m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+i10, i24 = Y[2010], Y[2024]
+top10 = sorted(P, key=lambda n: -P[n][i10])[:20]
+top = [{'name': n, 'r10': rank[n][i10], 'r24': rank[n][i24], 'n10': P[n][i10], 'n24': P[n][i24]} for n in top10]
+
+RISE = ['אימרי', 'ארי', 'לביא', 'רפאל']
+y0 = Y[1980]
+out = {
+    'source': 'CBS release 391/2025, table 1 (Jewish boys)',
+    'years': years[y0:],
+    'nehorai': {'n': P[NAME][y0:], 'rank': rank[NAME][y0:], 'share': [round(x, 5) for x in share[NAME][y0:]]},
+    'total': TOT[y0:],
+    'cycle': {'from': -30, 'to': 20, 'names': cyc, 'n': len(cyc),
+              'rise_med': med(c['rise'] for c in cyc), 'half_med': med(c['half'] for c in cyc)},
+    'top2010': top,
+    'rising': [{'name': n, 'n': P[n][y0:]} for n in RISE],
+}
+json.dump(out, open(os.path.join(HERE, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+c = out['cycle']; nh = next(x for x in cyc if x['name'] == NAME)
+print('names in cycle', c['n'], 'median rise', c['rise_med'], 'median half', c['half_med'], '| nehorai', nh['rise'], nh['half'])
+print('nehorai 2010', P[NAME][i10], 'rank', rank[NAME][i10], 'share', round(share[NAME][i10] * 100, 2), '% | 2024', P[NAME][i24], rank[NAME][i24])
+print('top20 of 2010 still top20 in 2024:', sum(1 for t in top if t['r24'] and t['r24'] <= 20))
+for n in RISE: print(n, P[n][Y[2000]], P[n][i10], P[n][i24])
