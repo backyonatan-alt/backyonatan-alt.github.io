@@ -29,6 +29,7 @@ DESC = {
 def render(lang, theme=THEME, files=None):
     s = dict(STR[lang]); other = 'he' if lang == 'en' else 'en'
     js = dict(s)
+    s.update(names_url='../names.json' if (SITE and lang == 'en') else 'names.json')
     s.update(theme=theme, fonts=THEMES[theme].replace('&', '&amp;'))
     s.update(lang=lang, dir='rtl' if lang == 'he' else 'ltr', other=other, other_label='עברית' if other == 'he' else 'English')
     if SITE: s.update(home='../../' if lang == 'en' else '../he/', other_href='../' if lang == 'en' else 'en/')
@@ -50,6 +51,8 @@ if OPTIONS:
         for lang, path in (('he', f[0]), ('en', f[1])):
             open(path, 'w', encoding='utf8').write(render(lang, t, f)); print('wrote', path)
     sys.exit()
+import shutil
+if SITE: shutil.copy('names.json', '../../nehorai/names.json')
 OUT = {'he': '../../nehorai/index.html', 'en': '../../nehorai/en/index.html'} if SITE else {'he': 'draft.html', 'en': 'draft-en.html'}
 for lang, path in OUT.items():
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)

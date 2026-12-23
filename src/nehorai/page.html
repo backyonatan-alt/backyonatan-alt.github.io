@@ -45,6 +45,22 @@ svg .b,svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejo
 .ages b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,7vw,44px);line-height:1.05;color:var(--ink-2)}
 .ages span{font-size:14px;color:var(--ink-2)}
 .ages .me{border-color:var(--hi)}.ages .me b,.ages .me span{color:var(--hi);font-weight:700}
+.find{border-top:3px solid var(--ink);padding-top:10px;margin:30px 0}
+.find .fp{font-size:15px;color:var(--ink-2)}
+#sf{display:flex;gap:8px}
+#sq{flex:1;min-width:0;font:16px var(--body);border:2px solid var(--ink);border-radius:0;padding:10px 12px;background:var(--surface);color:var(--ink)}
+#sf button{font:800 16px var(--body);border:0;background:var(--ink);color:#fff;padding:0 18px;min-height:46px;cursor:pointer}
+#sr{margin-top:14px}
+#sr .msg{color:var(--ink-2);font-size:15px}
+.gt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gt button{font:600 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:34px;cursor:pointer}
+.gt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res .big{font-family:var(--display);font-weight:900;font-size:clamp(30px,8vw,46px);line-height:1.1;margin:0 0 8px}
+.res .big em{font-style:normal;color:var(--hi)}
+.res ul{list-style:none;padding:0;margin:0 0 10px;font-size:16px}
+.res li{padding:3px 0;border-bottom:1px solid var(--line)}
+.res .kk{font-size:13px;color:var(--muted);margin:6px 0 2px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font:800 16px var(--body);text-decoration:none;padding:11px 18px;border-radius:999px;margin-top:10px;min-height:44px}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
 .method h3{font-size:15px;color:var(--ink-2);margin:0 0 6px}
 .method ul{padding-inline-start:18px;margin:6px 0}
@@ -121,6 +137,12 @@ footer{height:60px}
 <div class="ages" id="c0"></div>
 </figure>
 <p id="p0"></p>
+<section class="find" id="find">
+<div class="ftitle">{{s_h}}</div>
+<p class="fp">{{s_p}}</p>
+<form id="sf" autocomplete="off"><input id="sq" type="search" placeholder="{{s_ph}}" aria-label="{{s_ph}}" list="sl" enterkeyhint="search"><datalist id="sl"></datalist><button type="submit">{{s_btn}}</button></form>
+<div id="sr" aria-live="polite"></div>
+</section>
 <div class="brief"><p>{{brief1}}</p><p>{{brief2}}</p><p>{{brief3}}</p></div>
 
 <figure>
@@ -162,6 +184,7 @@ footer{height:60px}
 <script>
 const D=/*DATA*/;
 const L_=/*STR*/;
+const NAMES_URL='{{names_url}}';
 const HE=document.documentElement.lang==='he', DIR=HE?'rtl':'ltr';
 const A=a=>HE?(a==='start'?'end':a==='end'?'start':a):a;
 const NM=n=>HE?n:(L_.names[n]||n);
@@ -285,6 +308,46 @@ function c0(){
   g.forEach((a,i)=>{const d=document.createElement('div');if(!i)d.className='me';const b=document.createElement('b');b.textContent=TF(L_.age_u,Math.round(a.age));const s=document.createElement('span');s.textContent=NM(a.name);d.append(b,s);box.append(d)});
 }
 c0();
+/* Find your name */
+let NAMES=null,NLOAD=null;
+const LATIN={};Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[e.toLowerCase()]=h);
+function loadNames(){if(!NLOAD)NLOAD=fetch(NAMES_URL).then(r=>r.json()).then(j=>{NAMES=j;const dl=document.getElementById('sl');
+  dl.innerHTML=Object.keys(j.n).sort((a,b)=>j.n[b].reduce((s,x)=>s+x[1],0)-j.n[a].reduce((s,x)=>s+x[1],0)).slice(0,400).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');return j});return NLOAD}
+const clean=s=>s.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
+function findName(q,gi){
+  const out=document.getElementById('sr');q=clean(q);if(!q){out.innerHTML='';return}
+  out.innerHTML=`<p class="msg">${L_.s_load}</p>`;
+  loadNames().then(J=>{
+    let key=J.n[q]?q:LATIN[q.toLowerCase()]||null;
+    if(!key||!J.n[key]){out.innerHTML='';const m=document.createElement('p');m.className='msg';m.textContent=TF(L_.s_none,q);out.appendChild(m);return}
+    const rows=J.n[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
+    out.innerHTML='';
+    if(rows.length>1){const gt=document.createElement('div');gt.className='gt';rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=L_.grp[x[0]];if(x===r)b.className='on';b.onclick=()=>findName(key,x[0]);gt.appendChild(b)});out.appendChild(gt)}
+    const [g,tot,age,py,pn,rk,n24,bins]=r,fem=g%2===0,disp=NM(key);
+    const res=document.createElement('div');res.className='res';
+    const big=document.createElement('p');big.className='big';
+    const parts=TF(fem?L_.r_age_f:L_.r_age_m,disp,'\u0001').split('\u0001');big.append(parts[0]);const em=document.createElement('em');em.textContent=age;big.append(em,parts[1]||'');
+    res.appendChild(big);
+    const ul=document.createElement('ul');
+    [TF(L_.r_tot,F(tot),disp),TF(L_.r_peak,py,F(pn)),n24?TF(L_.r_now,rk,F(n24)):L_.r_now0].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});res.appendChild(ul);
+    const kk=document.createElement('p');kk.className='kk';kk.textContent=L_.r_k;res.appendChild(kk);
+    const ch=document.createElement('div');ch.className='chart';res.appendChild(ch);
+    const W=360,H=90,mx=Math.max(...bins),bw=W/bins.length,s=el('svg',{viewBox:`0 0 ${W} ${H+16}`},ch),pkb=bins.indexOf(mx);
+    bins.forEach((v,i)=>el('rect',{x:i*bw+1,y:H-v/mx*H,width:bw-2,height:Math.max(v/mx*H,v?1:0),fill:i===pkb?'var(--hi)':'var(--gr2)'},s));
+    tx(s,0,H+14,J.from,'','start',1);tx(s,W,H+14,'2024','','end',1);
+    const url=location.origin+location.pathname+'?n='+encodeURIComponent(key)+'&g='+g;
+    const msg=TF(fem?L_.wa_f:L_.wa_m,disp,age,Math.round(D.ages[0].age))+' '+url+'&utm_source=whatsapp&utm_medium=share';
+    const a=document.createElement('a');a.className='wa';a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent=L_.wa_btn;
+    a.onclick=()=>{try{gtag('event','share',{method:'whatsapp',placement:'name_result',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}};
+    res.appendChild(a);out.appendChild(res);
+  }).catch(()=>{out.innerHTML=''});
+}
+{const f=document.getElementById('sf'),q=document.getElementById('sq');
+ q.addEventListener('focus',loadNames,{once:true});
+ f.addEventListener('submit',e=>{e.preventDefault();findName(q.value)});
+ const u=new URLSearchParams(location.search),n=u.get('n');
+ if(n){q.value=n;findName(n,u.get('g'));setTimeout(()=>document.getElementById('find').scrollIntoView({block:'start'}),300)}}
+
 function all(){for(const id of ['c1','c2','c3','c4'])document.getElementById(id).innerHTML='';c1();c2();c3();c4()}
 all();let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(all,150)});
 </script>
