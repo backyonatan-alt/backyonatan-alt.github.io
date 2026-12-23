@@ -28,11 +28,17 @@ figure{margin:26px 0 30px;padding:0}
 .key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:4px;margin-inline-end:6px}
 .key i.dot{width:10px;height:10px;border-radius:50%;vertical-align:-1px}
 .key i.ring{width:10px;height:10px;border-radius:50%;vertical-align:-1px;background:transparent!important;border:2px solid var(--ink-2)}
+.key i.dash{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;font-size:14px;color:var(--ink-2)}
+.pick button,.pick select{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick select{max-width:9.5em}
 .chart{direction:ltr;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
 svg .b{fill:var(--ink);font-weight:700}
 svg .h{fill:var(--hi);font-weight:700}
+svg .b,svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:2}
 .ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 12px}
 .ages div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -126,7 +132,8 @@ footer{height:60px}
 
 <figure>
 <div class="ftitle" id="t2"></div>
-<div class="key"><span><i style="background:var(--hi)"></i>{{k_me}}</span><span><i style="background:var(--ink)"></i>{{k_med}}</span><span><i style="background:var(--gr)"></i>{{k_all}}</span></div>
+<div class="key"><span><i style="background:var(--hi)"></i>{{k_me}}</span><span><i class="dash"></i>{{k_med}}</span><span id="ksel" hidden><i style="background:var(--ink);height:4px"></i>{{k_sel}}</span><span><i style="background:var(--gr)"></i>{{k_all}}</span></div>
+<div class="pick" id="pick"><span>{{k_pick}}</span></div>
 <div class="chart" id="c2"></div>
 </figure>
 <p id="p2a"></p>
@@ -191,8 +198,22 @@ function c1(){
   s.addEventListener('pointerleave',()=>{tp.hide();hl.setAttribute('opacity',0)});
 }
 
-/* Chart 2: the cycle, every name aligned on its peak year */
+/* Chart 2: the cycle, every name aligned on its peak year. Tap a name (button, list or line) to light it up. */
+let SEL=null;
+const CHIPS=['יואב','אופק','נועם','איתי','עידו','עומר','יובל','דניאל','אלירן'];
+function pickUI(){
+  const box=document.getElementById('pick');if(box.dataset.ok)return;box.dataset.ok=1;
+  CHIPS.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=NM(n);b.dataset.n=n;b.onclick=()=>choose(SEL===n?null:n);box.appendChild(b)});
+  const s=document.createElement('select');s.id='more';s.setAttribute('aria-label',L_.k_more);
+  const o0=document.createElement('option');o0.value='';o0.textContent=L_.k_more;s.appendChild(o0);
+  D.cycle.names.map(c=>c.name).filter(n=>n!=='נהוראי').sort((a,b)=>NM(a).localeCompare(NM(b),HE?'he':'en')).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=NM(n);s.appendChild(o)});
+  s.onchange=()=>choose(s.value||null);box.appendChild(s);
+}
+function choose(n){SEL=n;document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.n===n));
+  const s=document.getElementById('more');s.value=n&&!CHIPS.includes(n)?n:'';document.getElementById('ksel').hidden=!n;
+  document.getElementById('c2').innerHTML='';c2()}
 function c2(){
+  pickUI();
   const C=D.cycle,me=C.names.find(c=>c.name==='נהוראי');
   document.getElementById('t2').textContent=TF(L_.h2c,C.n,C.rise_med,C.half_med);
   document.getElementById('p2a').textContent=TF(L_.p2a,C.n);
@@ -204,15 +225,23 @@ function c2(){
   for(const d of [-30,-20,-10,0,10,20]) tx(s,x(d),H-m.b+16,d===0?L_.x_peak:(Math.abs(d)),d===0?'b':'','middle');
   tx(s,x(-15),H-6,'← '+L_.x_before,'','middle');tx(s,x(10),H-6,L_.x_after+' →','','middle');
   el('line',{x1:x(0),x2:x(0),y1:m.t,y2:H-m.b,stroke:'var(--axis)','stroke-dasharray':'3 3'},s);
-  const line=(rel,at)=>{let pts=[];rel.forEach((v,k)=>{if(v!=null)pts.push(`${x(d0+k)},${yy(v)}`)});return el('polyline',Object.assign({points:pts.join(' '),fill:'none','stroke-linejoin':'round'},at),s)};
-  const tp=tipper(box);
-  C.names.forEach(c=>{if(c===me)return;const l=line(c.rel,{stroke:'var(--gr)','stroke-width':1.2,opacity:.8});
-    if(HE){l.addEventListener('pointerenter',e=>{l.setAttribute('stroke','var(--muted)');l.setAttribute('stroke-width',2.2);const r=s.getBoundingClientRect();tp.show(`<b>${c.name}</b> · ${c.peak}`,(e.clientX-r.left),(e.clientY-r.top))});
-    l.addEventListener('pointerleave',()=>{l.setAttribute('stroke','var(--gr)');l.setAttribute('stroke-width',1.2);tp.hide()})}});
+  const pts=rel=>{let p=[];rel.forEach((v,k)=>{if(v!=null)p.push(`${x(d0+k)},${yy(v)}`)});return p.join(' ')};
+  const line=(rel,at)=>el('polyline',Object.assign({points:pts(rel),fill:'none','stroke-linejoin':'round'},at),s);
+  C.names.forEach(c=>{if(c===me||c.name===SEL)return;line(c.rel,{stroke:'var(--gr)','stroke-width':1.2,opacity:SEL?.55:.8})});
   const med=[];for(let k=0;k<=d1-d0;k++){const v=C.names.map(c=>c.rel[k]).filter(v=>v!=null).sort((a,b)=>a-b);med.push(v.length>=C.n/2?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null)}
-  line(med,{stroke:'var(--ink)','stroke-width':3});
+  line(med,{stroke:'var(--ink)','stroke-width':2.2,'stroke-dasharray':'5 4'});
   line(me.rel,{stroke:'var(--hi)','stroke-width':3.2});
   const k8=-8-d0;tx(s,x(-8)-8,yy(me.rel[k8])+4,NM('נהוראי'),'h','end');
+  const tp=tipper(box);
+  if(SEL){const c=C.names.find(c=>c.name===SEL);line(c.rel,{stroke:'var(--ink)','stroke-width':3.4});
+    let k=0;c.rel.forEach((v,i)=>{if(v!=null)k=i});const lx=x(d0+k),ly=yy(c.rel[k]);
+    el('circle',{cx:lx,cy:ly,r:4,fill:'var(--ink)'},s);
+    tx(s,Math.min(lx,W-60),ly-10,NM(c.name)+' · '+TF(L_.tt_pk,c.peak),'b',lx>W-140?'end':'middle');}
+  // tap or hover any grey line to pick it
+  C.names.forEach(c=>{if(c===me)return;const hit=line(c.rel,{stroke:'transparent','stroke-width':12,style:'cursor:pointer'});
+    hit.addEventListener('click',()=>choose(c.name));
+    hit.addEventListener('pointerenter',e=>{const r=s.getBoundingClientRect();tp.show(`<b>${NM(c.name)}</b> · ${TF(L_.tt_pk,c.peak)}`,e.clientX-r.left,e.clientY-r.top)});
+    hit.addEventListener('pointerleave',()=>tp.hide())});
 }
 
 /* Chart 3: top 20 of 2010, rank then and now */
