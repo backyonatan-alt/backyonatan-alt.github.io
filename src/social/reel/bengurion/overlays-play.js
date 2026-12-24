@@ -34,7 +34,7 @@ html,body{margin:0;background:transparent}body{width:${W}px;height:${H}px;font-f
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(out, k + '.png'), omitBackground: true });
   }
-  await p.setContent(`<style>${css}</style><div class=end><div class=h>את מי תזמינו<br>לתל אביב?</div><div class=u>bengurion.yonatanback.com</div><div class=f>בחינם, בלי הרשמה</div></div>`);
+  await p.setContent(`<style>${css}</style><div class=end><div class=h>${process.env.ENDCARD || 'את מי תזמינו<br>לתל אביב?'}</div><div class=u>bengurion.yonatanback.com</div><div class=f>בחינם, בלי הרשמה</div></div>`);
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: path.join(out, 'end.png') });
   await b.close();
