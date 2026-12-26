@@ -47,7 +47,7 @@ const HTML=`<!doctype html><meta charset=utf-8><style>${CSS}</style><body><div c
   const pi=Y.indexOf(2010),L=n.length-1;
   const oth=D.ages.filter(a=>a.name!=='נהוראי').slice(0,3);$('row').innerHTML=oth.map(a=>`<div><b>${Math.round(a.age)}</b><span>${a.name}</span></div>`).join('');
   window.draw=t=>{const show=(i,v)=>$(i).style.display=v?'':'none';show('a',t<T.age);show('b',t>=T.age&&t<T.chart);show('c',t>=T.chart&&t<T.find);show('d',t>=T.find&&t<T.end);
-   $('t1').textContent='נהוראי?';$('t1').style.transform=`scale(${1.35-.35*e(t/.5)})`;$('t1').style.transformOrigin='100% 50%';
+   $('t1').textContent='נהוראי?';$('t1').style.transform=`scale(${.88+.12*e(t/.5)})`;$('t1').style.transformOrigin='100% 50%';
    $('n').textContent=Math.round(40-(40-15)*e((t-T.age)/1.1));$('row').style.opacity=e((t-T.age-1.6)/.5);
    const k=t<T.peak?cl((t-T.chart-.2)/(T.peak-T.chart-.6))*pi:pi+cl((t-T.peak-.9)/(T.now-T.peak-1.1))*(L-pi);
    const i=Math.floor(k),fr=k-i,v=i<L?n[i]+(n[i+1]-n[i])*fr:n[L];const P=n.slice(0,i+1).map((q,j)=>[x(j),y(q)]);P.push([x(k),y(v)]);
