@@ -18,6 +18,12 @@ SITE = 'https://yonatanback.com/'
 # full addresses too, read live from that site, because the number on them changes with every update.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='nehorai', lang='he', langs=['he', 'en'], paths={'en': 'nehorai/en/'}, img_en='nehorai/card.png', img_he='nehorai/preview.png',
+       alt='Title card: Whatever Happened to Nehorai? A red line of boys named Nehorai born each year, rising to 765 in 2010 and falling to 309, and a big red 15, the average age',
+       t_en='Whatever Happened to Nehorai?',
+       b_en='In 2010 almost one in 80 Jewish boys born in Israel was named Nehorai. The average Nehorai is now 15. Fifty fashionable names show the same cycle: about 16 years up, then half gone ten years later.',
+       t_he='מה קרה לנהוראי?',
+       b_he='ב-2010 כמעט אחד מכל 80 בנים יהודים שנולדו בישראל נקרא נהוראי. היום הנהוראי הממוצע בן 15. חמישים שמות אופנתיים עוברים את אותו מחזור: כ-16 שנה עולים, ואחרי עשר שנים נשאר חצי.'),
   dict(slug='radar', lang='he', langs=['he', 'en'], whole=True,
        url={'he': 'https://israelolympicsradar.yonatanback.com/', 'en': 'https://israelolympicsradar.yonatanback.com/en/'},
        img_en='https://israelolympicsradar.yonatanback.com/en/preview.png', img_he='https://israelolympicsradar.yonatanback.com/preview.png',
@@ -148,7 +154,7 @@ TOPICS = {
   'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['outside', 'skyline', 'geddes', 'block']),
   'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['passes', 'streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
-  'kids':    dict(en='Growing up', he='ילדים', slugs=['outside', 'minifigs', 'winter', 'ships', 'geddes']),
+  'kids':    dict(en='Growing up', he='ילדים', slugs=['nehorai', 'outside', 'minifigs', 'winter', 'ships', 'geddes']),
   'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['radar', 'windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
   'past':    dict(en='History', he='היסטוריה', slugs=['passes', 'cousins', 'settlements', 'ships']),
   'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),
