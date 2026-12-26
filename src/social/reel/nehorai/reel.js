@@ -1,0 +1,67 @@
+// "Whatever happened to Nehorai" reel. Draws every frame from the article's own data.
+// usage: NODE_PATH=$(npm root -g) node reel.js <data.json> <@fontsource dir> <outdir> [45]
+// SHARD=i/n renders every n-th frame. ONLY=1.5,6 renders stills. Retime SC (and T0) to his voice.
+const {chromium}=require('playwright');const fs=require('fs');
+const [,,DATA,FONTS,OUT,FMT]=process.argv;const FEED=FMT==='45';const FPS=30;
+const D=JSON.parse(fs.readFileSync(DATA,'utf8'));
+// [start, end, subtitle]
+const SC=[
+ [0,2.4,'כולם מדברים על <em>נהוראי</em>'],
+ [2.4,4.6,'אז בדקתי מי זה בכלל'],
+ [4.6,8.4,'הנהוראי הממוצע? <em>בן 15</em>.<br>הוא בתיכון'],
+ [8.4,14.2,'ב-2010 כמעט אחד מכל 80 בנים יהודים<br>שנולדו פה <em>קיבל את השם</em>'],
+ [14.2,17.4,'היום, <em>אחד מ-210</em>'],
+ [17.4,20,'אז נהוראי כבר יוצא מהאופנה'],
+ [20,24.4,'<em>ומה עם השם שלכם?</em>'],
+];
+const T0={age:4.6,chart:8.4,peak:12.6,now:15.6,find:20,end:24.4},DUR=27;
+// other names in the search scene: [name, "average" line, age, peak], from names.json (CBS)
+const NAMES=[["נועה","הנועה הממוצעת בת",22],["יוסי","היוסי הממוצע בן",48],["לביא","הלביא הממוצע בן",9]];
+const f=(fam,w,file)=>['hebrew','latin'].map(s=>`@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`${FONTS}/${file}/files/${file}-${s}-${w}-normal.woff2`).toString('base64')});unicode-range:${s==='hebrew'?'U+0590-05FF,U+200F':'U+0000-024F,U+2000-200E,U+2010-206F'}}`).join('');
+const CSS=f('FR',900,'frank-ruhl-libre')+f('AS',600,'assistant')+f('AS',800,'assistant')+`
+*{box-sizing:border-box}body{margin:0;width:1080px;height:${FEED?1350:1920}px;background:#fff;color:#111;font-family:AS;direction:rtl;overflow:hidden;position:relative}
+.top{position:absolute;top:${FEED?46:150}px;left:64px;right:64px;border-top:16px solid #111;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font:600 30px AS;color:#6f6f6f}
+.top b{background:#e4002b;color:#fff;font:800 32px AS;padding:4px 18px}
+.s{position:absolute;left:64px;right:64px;top:${FEED?170:300}px;height:${FEED?860:1080}px}
+h1{font:900 ${FEED?250:264}px/.95 FR;margin:0;letter-spacing:-.01em}
+.mid{display:flex;flex-direction:column;justify-content:center;height:100%}
+#cap{position:absolute;left:50px;right:50px;top:${FEED?1085:1420}px;text-align:center}#cap div{display:inline-block;background:#111;color:#fff;font:800 ${FEED?50:54}px/1.28 AS;padding:16px 30px}#cap em{font-style:normal;color:#ff5c78}
+.big{font:900 ${FEED?560:680}px/.8 FR;color:#e4002b;direction:ltr;text-align:right}
+.lab{font:800 74px/1.15 AS;margin:0 0 30px}
+.row{display:flex;gap:0;margin-top:${FEED?70:110}px}.row div{flex:1;border-right:2px solid #d9d9d9;padding:0 26px}.row div:first-child{border:0;padding-right:0}.row b{display:block;font:900 120px/1 FR}.row span{font:600 40px AS;color:#2b2b2b}
+svg{display:block;width:100%;direction:ltr;overflow:visible}svg text{font-family:AS}
+.src{position:absolute;left:64px;right:64px;bottom:${FEED?40:350}px;font:600 26px AS;color:#6f6f6f;text-align:center}
+.box{border:6px solid #111;font:800 76px/1 AS;padding:30px 34px;height:142px}.box i{display:inline-block;width:5px;height:76px;background:#111;vertical-align:-14px;margin-right:6px}
+#end{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}#end h1{font-size:200px}#end p{font:800 60px AS;margin:50px 0 60px}#end i{font:800 50px AS;font-style:normal;background:#e4002b;color:#fff;padding:18px 34px;direction:ltr}`;
+const HTML=`<!doctype html><meta charset=utf-8><style>${CSS}</style><body><div class=top><b>שמות בישראל</b><span>נתונים: הלמ״ס, שמות יהודים, 1949 עד 2024</span></div>
+<div class=s id=a><div class=mid><h1 id=t1></h1></div></div>
+<div class=s id=b><div class=mid><p class=lab>הנהוראי הממוצע בן</p><div class=big id=n></div><div class=row id=row></div></div></div>
+<div class=s id=c><p class=lab style="margin:0 0 ${FEED?30:80}px" id=cl>בנים בשם נהוראי<br>שנולדו בכל שנה</p><svg id=g viewBox="0 0 952 ${FEED?600:740}"></svg></div>
+<div class=s id=d><div class=mid><div class=box><span id=q></span><i></i></div><p class=lab style="margin:90px 0 30px" id=l></p><div class=big id=m style="font-size:${FEED?440:560}px"></div></div></div>
+<div id=cap><div></div></div>
+<div id=end><h1>מה קרה<br>לנהוראי?</h1><p>חפשו את השם שלכם</p><i>yonatanback.com/nehorai</i></div>`;
+(async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:FEED?1350:1920}});
+ p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.setContent(HTML);await p.evaluate(()=>document.fonts.ready);
+ await p.evaluate(([D,SC,T,NAMES,FEED])=>{const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),e=k=>1-Math.pow(1-cl(k),3);
+  const n=D.nehorai.n,Y=D.years,W=952,H=FEED?600:740,B=60,x=i=>70+i/(n.length-1)*(W-90),y=v=>H-B-v/850*(H-B-20);
+  const pi=Y.indexOf(2010),L=n.length-1;
+  const oth=D.ages.filter(a=>a.name!=='נהוראי').slice(0,3);$('row').innerHTML=oth.map(a=>`<div><b>${Math.round(a.age)}</b><span>${a.name}</span></div>`).join('');
+  window.draw=t=>{const show=(i,v)=>$(i).style.display=v?'':'none';show('a',t<T.age);show('b',t>=T.age&&t<T.chart);show('c',t>=T.chart&&t<T.find);show('d',t>=T.find&&t<T.end);
+   $('t1').textContent='נהוראי?';$('t1').style.transform=`scale(${.88+.12*e(t/.5)})`;$('t1').style.transformOrigin='100% 50%';
+   $('n').textContent=Math.round(40-(40-15)*e((t-T.age)/1.1));$('row').style.opacity=e((t-T.age-1.6)/.5);
+   const k=t<T.peak?cl((t-T.chart-.2)/(T.peak-T.chart-.6))*pi:pi+cl((t-T.peak-.9)/(T.now-T.peak-1.1))*(L-pi);
+   const i=Math.floor(k),fr=k-i,v=i<L?n[i]+(n[i+1]-n[i])*fr:n[L];const P=n.slice(0,i+1).map((q,j)=>[x(j),y(q)]);P.push([x(k),y(v)]);
+   let s='';for(const g of [0,200,400,600,800])s+=`<line x1=70 x2=${W-20} y1=${y(g)} y2=${y(g)} stroke="${g?'#e4e4e4':'#9d9d9d'}" stroke-width=2 /><text x=56 y=${y(g)+10} font-size=30 text-anchor=end fill=#6f6f6f>${g}</text>`;
+   for(const q of [1980,1990,2000,2010,2020])s+=`<text x=${x(q-1980)} y=${H-14} font-size=30 text-anchor=middle fill=#6f6f6f>${q}</text>`;
+   s+=`<path d="M${P.map(q=>q.join()).join('L')}L${x(k)},${y(0)}L${x(0)},${y(0)}Z" fill=#e4002b22 /><path d="M${P.map(q=>q.join()).join('L')}" fill=none stroke=#e4002b stroke-width=9 stroke-linejoin=round /><circle cx=${x(k)} cy=${y(v)} r=15 fill=#e4002b />`;
+   if(k>=pi)s+=`<circle cx=${x(pi)} cy=${y(765)} r=15 fill=#e4002b /><text x=${x(pi)-30} y=${y(765)+22} text-anchor=end font-size=62 font-weight=800 fill=#e4002b>765</text><text x=${x(pi)-30} y=${y(765)+66} text-anchor=end font-size=36 font-weight=800 fill=#111 direction=ltr>2010</text>`;
+   if(k>=L)s+=`<text x=${W-20} y=${y(309)-170} text-anchor=end font-size=62 font-weight=800 fill=#e4002b>309</text><text x=${W-20} y=${y(309)-126} text-anchor=end font-size=36 font-weight=800 fill=#111>2024</text>`;
+   $('g').innerHTML=s;
+   const per=(T.end-T.find)/NAMES.length,z=cl(Math.floor((t-T.find)/per),0,NAMES.length-1),u=(t-T.find-z*per)/per,N=NAMES[z];$('q').textContent=N[0].slice(0,Math.ceil(cl(u/.3)*N[0].length));$('l').textContent=N[1];$('m').textContent=N[2];$('l').style.opacity=$('m').style.opacity=cl((u-.34)/.1);
+   const c=SC.find(q=>t>=q[0]&&t<q[1]);$('cap').style.display=c?'':'none';if(c)$('cap').firstChild.innerHTML=c[2];
+   $('end').style.display=t>=T.end?'':'none';$('end').style.opacity=cl((t-T.end)/.3)};
+ },[D,SC,T0,NAMES,FEED]);
+ const N=Math.round(DUR*FPS),[SI,SN]=(process.env.SHARD||'0/1').split('/').map(Number);
+ const fr=process.env.ONLY?process.env.ONLY.split(',').map(s=>Math.round(s*FPS)):Array.from({length:N},(_,i)=>i).filter(i=>i%SN===SI);
+ for(const q of fr){await p.evaluate(t=>draw(t),q/FPS);await p.screenshot({path:`${OUT}/${String(q).padStart(4,'0')}.jpg`,type:'jpeg',quality:94});}
+ await b.close()})();
