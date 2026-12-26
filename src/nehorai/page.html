@@ -33,6 +33,24 @@ figure{margin:26px 0 30px;padding:0}
 .pick button,.pick select{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
 .pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pick select{max-width:9.5em}
+.cyc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+figure.wide{width:min(1040px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
+.nl{font-size:13px;color:var(--ink-2)}
+.nl .srt{display:flex;gap:6px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+.nl .srt button{font:600 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}
+.nl .srt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+.nl .hd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;font-size:11px;color:var(--muted);margin:0 0 2px}
+.nl .hd div,.nl li button{display:grid;grid-template-columns:1fr 2.8em 3.8em;gap:4px;align-items:baseline}
+.nl .hd div{padding:0 7px}.nl .hd b{font-weight:500;text-align:end;white-space:nowrap}
+.nl li button{width:100%;font:500 13px var(--body);color:var(--ink);background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 6px;cursor:pointer;text-align:start;white-space:nowrap}
+.nl li button:hover{border-color:var(--line);background:var(--surface)}
+.nl li button small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:end}
+.nl li button span{overflow:hidden;text-overflow:ellipsis}
+.nl li button.me{color:var(--hi);font-weight:700}
+.nl li button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nl li button.on small{color:#ddd}
+@media (max-width:760px){figure.wide{width:auto;margin-left:0;transform:none}.cyc{grid-template-columns:1fr;gap:10px}}
 .chart{direction:ltr;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
@@ -152,11 +170,11 @@ footer{height:60px}
 </figure>
 <p>{{p1}}</p>
 
-<figure>
+<figure class="wide">
 <div class="ftitle" id="t2"></div>
 <div class="key"><span><i style="background:var(--hi)"></i>{{k_me}}</span><span><i class="dash"></i>{{k_med}}</span><span id="ksel" hidden><i style="background:var(--ink);height:4px"></i>{{k_sel}}</span><span><i style="background:var(--gr)"></i>{{k_all}}</span></div>
-<div class="pick" id="pick"><span>{{k_pick}}</span></div>
-<div class="chart" id="c2"></div>
+<div class="cyc"><div class="chart" id="c2"></div>
+<div class="nl" id="nl"><div class="srt"><span>{{k_sort}}</span><button type="button" data-s="peak" class="on">{{s_peak}}</button><button type="button" data-s="abc">{{s_abc}}</button></div><div class="hd"><div><span>{{l_name}}</span><b>{{l_peak}}</b><b>{{l_ago}}</b></div><div><span>{{l_name}}</span><b>{{l_peak}}</b><b>{{l_ago}}</b></div></div><ul id="nlist"></ul></div></div>
 </figure>
 <p id="p2a"></p>
 <p id="p2b"></p>
@@ -222,21 +240,18 @@ function c1(){
 }
 
 /* Chart 2: the cycle, every name aligned on its peak year. Tap a name (button, list or line) to light it up. */
-let SEL=null;
-const CHIPS=['יואב','אופק','נועם','איתי','עידו','עומר','יובל','דניאל','אלירן'];
-function pickUI(){
-  const box=document.getElementById('pick');if(box.dataset.ok)return;box.dataset.ok=1;
-  CHIPS.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=NM(n);b.dataset.n=n;b.onclick=()=>choose(SEL===n?null:n);box.appendChild(b)});
-  const s=document.createElement('select');s.id='more';s.setAttribute('aria-label',L_.k_more);
-  const o0=document.createElement('option');o0.value='';o0.textContent=L_.k_more;s.appendChild(o0);
-  D.cycle.names.map(c=>c.name).filter(n=>n!=='נהוראי').sort((a,b)=>NM(a).localeCompare(NM(b),HE?'he':'en')).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=NM(n);s.appendChild(o)});
-  s.onchange=()=>choose(s.value||null);box.appendChild(s);
-}
-function choose(n){SEL=n;document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.n===n));
-  const s=document.getElementById('more');s.value=n&&!CHIPS.includes(n)?n:'';document.getElementById('ksel').hidden=!n;
+let SEL=null,SORT='peak';
+function listUI(){
+  const ul=document.getElementById('nlist'),nl=document.getElementById('nl');
+  if(!nl.dataset.ok){nl.dataset.ok=1;nl.querySelectorAll('.srt button').forEach(b=>b.onclick=()=>{SORT=b.dataset.s;nl.querySelectorAll('.srt button').forEach(x=>x.classList.toggle('on',x===b));listUI()})}
+  const L=D.cycle.names.slice().sort(SORT==='peak'?(a,b)=>a.peak-b.peak||NM(a.name).localeCompare(NM(b.name),HE?'he':'en'):(a,b)=>NM(a.name).localeCompare(NM(b.name),HE?'he':'en'));
+  ul.innerHTML='';L.forEach(c=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
+    b.className=(c.name==='נהוראי'?'me':'')+(c.name===SEL?' on':'');b.innerHTML=`<span>${NM(c.name)}</span><small>${c.peak}</small><small>${2026-c.peak}</small>`;
+    if(c.name!=='נהוראי')b.onclick=()=>choose(SEL===c.name?null:c.name);li.appendChild(b);ul.appendChild(li)})}
+function choose(n){SEL=n;document.getElementById('ksel').hidden=!n;listUI();
   document.getElementById('c2').innerHTML='';c2()}
 function c2(){
-  pickUI();
+  if(!document.getElementById('nlist').children.length)listUI();
   const C=D.cycle,me=C.names.find(c=>c.name==='נהוראי');
   document.getElementById('t2').textContent=TF(L_.h2c,C.n,C.rise_med,C.half_med);
   document.getElementById('p2a').textContent=TF(L_.p2a,C.n);
@@ -245,8 +260,8 @@ function c2(){
   const [s,box]=svg('c2',W,H),d0=C.from,d1=C.to;
   const x=d=>m.l+(d-d0)/(d1-d0)*(W-m.l-m.r), yy=v=>H-m.b-v*(H-m.t-m.b);
   for(const v of [0,.25,.5,.75,1]){el('line',{x1:m.l,x2:W-m.r,y1:yy(v),y2:yy(v),stroke:v?'var(--grid)':'var(--axis)'},s);tx(s,m.l-6,yy(v)+4,Math.round(v*100)+'%','','end',1)}
-  for(const d of [-30,-20,-10,0,10,20]) tx(s,x(d),H-m.b+16,d===0?L_.x_peak:(Math.abs(d)),d===0?'b':'','middle');
-  tx(s,x(-15),H-6,'← '+L_.x_before,'','middle');tx(s,x(10),H-6,L_.x_after+' →','','middle');
+  for(const d of [-20,-10,0,10,20]) tx(s,x(d),H-m.b+16,d===0?L_.x_peak:(Math.abs(d)),d===0?'b':'','middle');
+  tx(s,x(-12),H-6,'← '+L_.x_before,'','middle');tx(s,x(12),H-6,L_.x_after+' →','','middle');
   el('line',{x1:x(0),x2:x(0),y1:m.t,y2:H-m.b,stroke:'var(--axis)','stroke-dasharray':'3 3'},s);
   const pts=rel=>{let p=[];rel.forEach((v,k)=>{if(v!=null)p.push(`${x(d0+k)},${yy(v)}`)});return p.join(' ')};
   const line=(rel,at)=>el('polyline',Object.assign({points:pts(rel),fill:'none','stroke-linejoin':'round'},at),s);

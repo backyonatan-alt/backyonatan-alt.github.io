@@ -75,7 +75,13 @@
    "בנים נוצרים-ערבים",
    "בנות דרוזיות",
    "בנים דרוזים"
-  ]
+  ],
+  "k_sort": "סדר:",
+  "s_peak": "לפי שנת שיא",
+  "s_abc": "לפי א-ב",
+  "l_name": "שם",
+  "l_peak": "שיא",
+  "l_ago": "שנים מאז"
  },
  "en": {
   "title": "Whatever Happened to Nehorai?",
@@ -218,6 +224,12 @@
    "Arab Christian boys",
    "Druze girls",
    "Druze boys"
-  ]
+  ],
+  "k_sort": "Sort:",
+  "s_peak": "By peak year",
+  "s_abc": "A to Z",
+  "l_name": "Name",
+  "l_peak": "Peak",
+  "l_ago": "Years ago"
  }
 }
