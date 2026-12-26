@@ -1,0 +1,97 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+:root{--ink:#14181f;--sub:#5b6270;--grid:#e7e9ee;--hi:#1d5fb4;--lo:#c3c8d1;--bg:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif}
+.fig{max-width:640px;padding:26px 24px 20px;box-sizing:border-box}
+h2{font-family:"IBM Plex Sans Hebrew",Heebo,sans-serif;font-weight:700;font-size:24px;line-height:1.25;margin:0 0 8px}
+.dek{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sub);margin-bottom:10px}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:12px;height:12px;display:inline-block;border-radius:3px}
+.src{font-size:12px;color:#8a909b;margin-top:10px;line-height:1.45}
+svg{display:block;width:100%;height:auto;direction:ltr}svg text{font-family:Heebo,sans-serif;fill:var(--ink)}
+.bars .row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin:10px 0}
+.bars .lab{font-size:14px;line-height:1.3}.bars .lab b{display:block;font-size:15px}
+.bars .track{position:relative;height:30px;background:#f2f3f6;border-radius:4px}
+.bars .fill{position:absolute;right:0;top:0;bottom:0;background:var(--hi);border-radius:4px}
+.bars .fill.lo{background:var(--lo)}
+.bars .val{position:absolute;top:50%;transform:translateY(-50%);font-size:15px;font-weight:700;white-space:nowrap}
+.la{width:100%;border-collapse:collapse;font-size:14px}
+.la th{font-weight:500;color:var(--sub);font-size:12.5px;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--grid)}
+.la td{padding:10px 0;border-bottom:1px solid var(--grid);vertical-align:middle}
+.la td.ev b{display:block;font-size:15px}.la td.ev span{color:var(--sub);font-size:13px}
+.med{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:22px;border-radius:11px;font-size:12px;font-weight:700;margin-left:4px;padding:0 6px;border:1.5px solid var(--hi);color:var(--hi)}
+.med.g{background:var(--hi);color:#fff}
+.pct{font-weight:700;font-size:16px}.pct.hi{color:var(--hi)}
+.sum{margin-top:12px;font-size:15px;line-height:1.5}
+@media(max-width:480px){h2{font-size:20px}.bars .row{grid-template-columns:110px 1fr}.fig{padding:20px 14px}}
+</style></head><body>
+
+<div class="fig" id="f1">
+<h2>זהב באליפות העולם הוא חצי מדליה אולימפית. מדליה בודדת, פחות מרבע</h2>
+<p class="dek">כמה פעמים מקצוע שבו ישראל זכתה במדליה באליפות העולם הניב גם מדליה באולימפיאדה שאחריה, לפי המדליה הטובה במחזור. 1984 עד 2024.</p>
+<div class="bars" id="c1"></div>
+<div class="src">בסוגריים: מקצועות שנכנסו לכל קבוצה. מחזור הוא ארבע השנים שבין אולימפיאדה לאולימפיאדה. מקור: טבלת מדליות ישראל באליפויות עולם במקצועות אולימפיים; Olympedia.</div>
+</div>
+
+<div class="fig" id="f2">
+<h2>14 מ־19 המדליות האולימפיות באו אחרי מדליה באליפות העולם. הזהב של ראובני הגיע משום מקום</h2>
+<p class="dek">כל מדליה אולימפית של ישראל באותם ענפים, 1992 עד 2024, ומה קדם לה באליפות העולם.</p>
+<div class="key"><span><i style="background:var(--hi)"></i>מדליה באליפות העולם במחזור שלפני</span><span><i style="border:2px solid var(--lo);box-sizing:border-box"></i>בלי מדליה בעולם</span><span><i style="border:2.5px solid var(--ink);box-sizing:border-box;border-radius:50%"></i>זהב אולימפי</span></div>
+<svg id="c2" viewBox="0 55 600 245"></svg>
+<div class="src">בלי טאקוונדו, משקל פתוח, מכשירים בודדים בהתעמלות אמנותית ובריכה קצרה, כמו בטבלה. אריק זאבי זכה בכסף עולמי ב־2001 בקטגוריה הפתוחה, שאינה אולימפית.</div>
+</div>
+
+<div class="fig" id="f3">
+<h2>עד 2016 רוב המדליות בעולם לא הפכו למדליה אולימפית. בפריז שש מעשר</h2>
+<p class="dek">כל מקצוע שבו ישראל זכתה במדליה באליפות העולם במחזור שלפני המשחקים. מקצוע צבוע אם הניב גם מדליה אולימפית.</p>
+<div class="key"><span><i style="background:var(--hi)"></i>הניב מדליה אולימפית</span><span><i style="background:var(--lo)"></i>לא הניב</span></div>
+<svg id="c3" viewBox="0 0 600 300"></svg>
+<div class="src">1988 ו־2012: אין מקצוע כזה או אין מדליה. מקור: טבלת המדליות; Olympedia.</div>
+</div>
+
+<div class="fig" id="f4">
+<h2>בדרך ללוס אנג׳לס 2028: חמישה מקצועות עם מדליה בעולם, והגלשניות בראש</h2>
+<p class="dek">מקצועות שבהם ישראלים זכו במדליה באליפות העולם מאז פריז, והסיכוי למדליה אולימפית לפי מה שקרה למקצועות דומים בעבר.</p>
+<table class="la" id="c4"><thead><tr><th>מקצוע</th><th>מדליות בעולם מאז פריז</th><th>סיכוי לפי העבר</th></tr></thead><tbody></tbody></table>
+<div class="sum" id="sum"></div>
+<div class="src">הערכה גסה מ־45 מקרים בלבד. אליפויות העולם של 2027 עוד לפנינו ויזיזו את התמונה. כסף בקירין 2024 נקבע אחרי פריז ונספר למחזור הבא.</div>
+</div>
+
+<script>
+const D=/*DATA*/;
+const HE={'Yael Arad':'יעל ארד','Oren Smadja':'אורן סמדג׳ה','Gal Fridman':'גל פרידמן','Michael Kolganov':'מיכאל קולגנוב','Arik Zeevi':'אריק זאבי','Shahar Tzuberi':'שחר צוברי','Yarden Gerbi':'ירדן ג׳רבי','Or Sasson':'אור ששון','Artem Dolgopyat':'ארטיום דולגופיאט','Linoy Ashram':'לינוי אשרם','Tom Reuveny':'תום ראובני','Inbar Lanir':'ענבר לניר','Peter Paltchik':'פיטר פלצ׳יק','Raz Hershko':'רז הרשקו','Sharon Kantor':'שרון קנטור','Tamar Steinberg':'תמר שטיינברג','Kerem Primo':'כרם פרימו','Mikhail Yakovlev':'מיכאל יעקובלב','Israel':'הנבחרת'};
+const pct=x=>Math.round(100*x.m/x.n)+'%';
+// 1
+const BL={gold:['זהב','לפחות אחת במחזור'],multi:['כמה כסף וארד','בלי זהב'],single:['כסף או ארד אחד','מדליה אחת במחזור']};
+document.getElementById('c1').innerHTML=D.buckets.map((b,i)=>{const w=100*b.m/b.n;return `<div class="row"><div class="lab"><b>${BL[b.k][0]}</b>${BL[b.k][1]}</div><div class="track"><div class="fill ${i?'lo':''}" style="width:${w}%"></div><div class="val" style="right:calc(${w}% + 8px)">${pct(b)} <span style="font-weight:400;color:var(--sub);font-size:13px">(${b.m} מ־${b.n})</span></div></div></div>`}).join('');
+// 2
+(function(){const G=[1992,1996,2000,2004,2008,2012,2016,2021,2024],L=40,R=585,B=250,x=g=>L+(R-L)*G.indexOf(g)/(G.length-1),r=11,s=[];
+s.push(`<line x1="${L-20}" x2="${R+15}" y1="${B+r+4}" y2="${B+r+4}" stroke="#c9cdd5"/>`);
+G.forEach(g=>s.push(`<text x="${x(g)}" y="${B+r+24}" text-anchor="middle" font-size="13" fill="#5b6270">${g}</text>`));
+const by={};D.olymp.forEach(o=>(by[o.g]=by[o.g]||[]).push(o));
+for(const g in by){by[g].sort((a,b)=>((a.m=='G')-(b.m=='G'))||(b.w-a.w));const golds=[];by[g].forEach((o,i)=>{const cx=x(+g),cy=B-i*(2*r+6);
+ s.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.w?'var(--hi)':'#fff'}" stroke="${o.w?'var(--hi)':'var(--lo)'}" stroke-width="2"/>`);
+ if(o.m=='G'){s.push(`<circle cx="${cx}" cy="${cy}" r="${r+4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`);golds.push([HE[o.a],cy])}});
+ if(golds.length){const cx=x(+g),top=golds[golds.length-1][1];
+  if(+g==2024)s.push(`<text x="${cx-r-10}" y="${top+4.5}" font-size="13" font-weight="500" text-anchor="end">${golds[0][0]}</text>`);
+  else golds.slice().reverse().forEach((n,j)=>s.push(`<text x="${cx}" y="${top-r-10-j*17}" font-size="13" font-weight="500" text-anchor="middle">${golds[golds.length-1-j][0]}</text>`))}}
+if(!by[2012])s.push(`<text x="${x(2012)}" y="${B+4}" text-anchor="middle" font-size="12" fill="#8a909b">אין</text>`);
+document.getElementById('c2').innerHTML=s.join('')})();
+// 3
+(function(){const G=[1984,1988,1992,1996,2000,2004,2008,2012,2016,2021,2024],L=30,R=585,B=245,x=g=>L+(R-L)*G.indexOf(g)/(G.length-1),sz=18,gap=4,s=[];
+s.push(`<line x1="${L-20}" x2="${R+15}" y1="${B+sz/2+4}" y2="${B+sz/2+4}" stroke="#c9cdd5"/>`);
+G.forEach(g=>s.push(`<text x="${x(g)}" y="${B+sz/2+24}" text-anchor="middle" font-size="12.5" fill="#5b6270">${g}</text>`));
+const by={};D.slots.filter(r=>r.g<=2024).forEach(r=>(by[r.g]=by[r.g]||[]).push(r));
+for(const g in by){const a=by[g].sort((p,q)=>(q.om!='-')-(p.om!='-'));a.forEach((r,i)=>{const yy=B-sz/2-i*(sz+gap);
+ s.push(`<rect x="${x(+g)-sz/2}" y="${yy}" width="${sz}" height="${sz}" rx="3" fill="${r.om!='-'?'var(--hi)':'var(--lo)'}"><title>${r.who}</title></rect>`)});
+ const m=a.filter(r=>r.om!='-').length;s.push(`<text x="${x(+g)}" y="${B-sz/2-a.length*(sz+gap)-4}" text-anchor="middle" font-size="12.5" font-weight="700">${m}/${a.length}</text>`)}
+document.getElementById('c3').innerHTML=s.join('')})();
+// 4
+(function(){const EV={windsurfW:['גלשנות, נשים','iQFOiL'],judoW63:['ג׳ודו, נשים','עד 63 ק״ג'],judoWp78:['ג׳ודו, נשים','מעל 78 ק״ג'],floorM:['התעמלות מכשירים','תרגיל קרקע, גברים'],keirinM:['אופני מסלול','קירין, גברים']};
+const MH={G:'זהב',S:'כסף',B:'ארד'},bk=Object.fromEntries(D.buckets.map(b=>[b.k,b]));
+const rows=D.la.map(r=>{const b=r.best=='G'?bk.gold:(r.n>1?bk.multi:bk.single);return {r,b,p:b.m/b.n}}).sort((a,b)=>b.p-a.p);
+document.querySelector('#c4 tbody').innerHTML=rows.map(({r,b,p})=>`<tr><td class="ev"><b>${EV[r.s][0]}</b><span>${EV[r.s][1]}</span></td><td>${r.yrs.map(y=>`<span class="med ${y[1]=='G'?'g':''}" title="${HE[y[2]]}">${MH[y[1]]} ${String(y[0]).slice(2)}׳</span>`).join('')}<div style="font-size:12.5px;color:var(--sub);margin-top:4px">${[...new Set(r.yrs.map(y=>HE[y[2]]))].join(', ')}</div></td><td class="pct ${p>.4?'hi':''}">${pct(b)}</td></tr>`).join('');
+const e=rows.reduce((s,x)=>s+x.p,0);
+document.getElementById('sum').innerHTML=`יחד זה בערך <b>${e.toFixed(1).replace('.0','')}</b> מדליות מהמקצועות האלה. בכל אולימפיאדה מאז 2016 הגיעה עוד מדליה אחת בערך משום מקום, כמו הזהב של ראובני. כלומר, כ־<b>3 מדליות</b>.`})();
+</script></body></html>

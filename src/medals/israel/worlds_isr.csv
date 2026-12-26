@@ -1,0 +1,76 @@
+n,year,sport,event,athlete,medal,slot
+1,1983,sailing,470 men,Shimshon Brokman / Eitan Friedlander,B,470M
+2,1991,judo,-61 women,Yael Arad,B,judoW61
+3,1992,sailing,Mistral men,Amit Inbar,S,windsurfM
+4,1993,judo,-61 women,Yael Arad,S,judoW61
+5,1995,judo,-78 men,Oren Smadja,S,judoM78
+6,1995,wrestling,GR -82,Gotcha Tsitsiashvili,S,grM82
+7,1996,sailing,Mistral men,Gal Fridman,S,windsurfM
+8,1997,sailing,Mistral men,Amit Inbar,S,windsurfM
+9,1998,wrestling,GR -130,Yuri Yevseychik,B,grM130
+10,1998,canoe,K1 500 men,Michael Kolganov,S,k1m500
+11,1998,sailing,Mistral men,Amit Inbar,S,windsurfM
+12,1999,athletics,pole vault men,Alex Averbukh,B,poleM
+13,1999,wrestling,GR -63,Michael Beilin,B,grM63
+14,2000,sailing,Mistral men,Amit Inbar,S,windsurfM
+15,2001,athletics,pole vault men,Alex Averbukh,S,poleM
+16,2001,wrestling,GR -63,Michael Beilin,B,grM63
+17,2002,figure skating,ice dance,Galit Chait / Sergei Sakhnovski,B,winter
+18,2002,sailing,Mistral men,Gal Fridman,G,windsurfM
+19,2003,wrestling,GR -84,Gotcha Tsitsiashvili,G,grM84
+20,2003,sailing,Mistral men,Gal Fridman,B,windsurfM
+21,2003,sailing,Mistral women,Lee Korzits,G,windsurfW
+22,2004,sailing,470 women,Vered Buskila / Nike Kornecki,B,470W
+23,2006,sailing,470 men,Gidi Kliger / Udi Gal,B,470M
+24,2007,sailing,470 men,Gidi Kliger / Udi Gal,B,470M
+25,2008,sailing,470 men,Gidi Kliger / Udi Gal,B,470M
+26,2008,sailing,RS:X men,Shahar Tzuberi,B,windsurfM
+27,2009,judo,-63 women,Alice Schlesinger,B,judoW63
+28,2009,gymnastics,floor men,Alex Shatilov,B,floorM
+29,2009,sailing,RS:X men,Nimrod Mashiah,S,windsurfM
+30,2010,sailing,470 men,Gidi Kliger / Eran Sela,B,470M
+31,2010,sailing,RS:X men,Nimrod Mashiah,B,windsurfM
+32,2011,gymnastics,floor men,Alex Shatilov,B,floorM
+33,2011,sailing,RS:X women,Lee Korzits,G,windsurfW
+34,2011,sailing,RS:X men,Nimrod Mashiah,B,windsurfM
+35,2012,sailing,RS:X women,Lee Korzits,G,windsurfW
+36,2013,judo,-63 women,Yarden Gerbi,G,judoW63
+37,2013,sailing,RS:X women,Lee Korzits,G,windsurfW
+38,2013,sailing,RS:X women,Maayan Davidovich,B,windsurfW
+39,2014,judo,-63 women,Yarden Gerbi,S,judoW63
+40,2014,sailing,RS:X women,Maayan Davidovich,B,windsurfW
+41,2015,athletics,triple jump women,Hanna Knyazyeva-Minenko,S,tripleW
+42,2015,judo,-66 men,Golan Pollack,B,judoM66
+43,2017,rhythmic,individual all-around,Linoy Ashram,B,rgAA
+44,2017,gymnastics,floor men,Artem Dolgopyat,S,floorM
+45,2017,judo,-66 men,Tal Flicker,B,judoM66
+46,2018,rhythmic,individual all-around,Linoy Ashram,S,rgAA
+47,2019,rhythmic,individual all-around,Linoy Ashram,B,rgAA
+48,2019,gymnastics,floor men,Artem Dolgopyat,S,floorM
+49,2019,judo,-81 men,Sagi Muki,G,judoM81
+50,2019,sailing,RS:X women,Katy Spychakov,S,windsurfW
+51,2021,judo,-52 women,Gefen Primo,B,judoW52
+52,2021,sailing,RS:X women,Katy Spychakov,S,windsurfW
+53,2022,athletics,marathon women,Lonah Chemtai Salpeter,B,marW
+54,2022,judo,mixed team,Israel,B,judoMix
+55,2022,rhythmic,group all-around,Israel,S,rgGroup
+56,2022,sailing,iQFOiL women,Daniela Peleg,S,windsurfW
+57,2022,sailing,iQFOiL women,Maya Morris,B,windsurfW
+58,2023,athletics,marathon men,Maru Teferi,S,marM
+59,2023,judo,-78 women,Inbar Lanir,G,judoW78
+60,2023,judo,-100 men,Peter Paltchik,B,judoM100
+61,2023,judo,+78 women,Raz Hershko,B,judoWp78
+62,2023,rhythmic,group all-around,Israel,G,rgGroup
+63,2023,gymnastics,floor men,Artem Dolgopyat,G,floorM
+64,2023,sailing,iQFOiL women,Shahar Tibi,G,windsurfW
+65,2023,sailing,iQFOiL women,Katy Spychakov,S,windsurfW
+66,2024,cycling,keirin men,Mikhail Yakovlev,S,keirinM
+67,2024,swimming,400 IM women,Anastasia Gorbenko,S,im400W
+68,2024,sailing,iQFOiL women,Sharon Kantor,G,windsurfW
+69,2024,sailing,iQFOiL women,Katy Spychakov,B,windsurfW
+70,2025,sailing,iQFOiL women,Tamar Steinberg,S,windsurfW
+71,2026,judo,-63 women,Kerem Primo,S,judoW63
+72,2026,judo,+78 women,Raz Hershko,B,judoWp78
+73,2026,sailing,iQFOiL women,Tamar Steinberg,G,windsurfW
+74,2026,sailing,iQFOiL women,Sharon Kantor,S,windsurfW
+75,2026,gymnastics,floor men,Artem Dolgopyat,B,floorM
