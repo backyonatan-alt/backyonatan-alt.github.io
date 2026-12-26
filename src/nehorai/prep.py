@@ -50,10 +50,10 @@ for n, s in share.items():
     if not 1985 <= pk <= 2012: continue
     pre = [y for y in years if y < pk and s[Y[y]] < 0.1 * mx]
     post = [y for y in years if y > pk and s[Y[y]] < 0.5 * mx]
-    rel = {y - pk: round(s[Y[y]] / mx, 3) for y in years if -30 <= y - pk <= 20}
+    rel = {y - pk: round(s[Y[y]] / mx, 3) for y in years if -25 <= y - pk <= 25}
     cyc.append({'name': n, 'peak': pk, 'peak_share': round(mx, 4),
                 'rise': (pk - max(pre)) if pre else None, 'half': (min(post) - pk) if post else None,
-                'rel': [rel.get(d) for d in range(-30, 21)]})
+                'rel': [rel.get(d) for d in range(-25, 26)]})
 cyc.sort(key=lambda c: c['peak'])
 
 def med(xs):
@@ -84,7 +84,7 @@ out = {
     'years': years[y0:],
     'nehorai': {'n': P[NAME][y0:], 'rank': rank[NAME][y0:], 'share': [round(x, 5) for x in share[NAME][y0:]]},
     'total': TOT[y0:],
-    'cycle': {'from': -30, 'to': 20, 'names': cyc, 'n': len(cyc),
+    'cycle': {'from': -25, 'to': 25, 'names': cyc, 'n': len(cyc),
               'rise_med': med(c['rise'] for c in cyc), 'half_med': med(c['half'] for c in cyc)},
     'top2010': top,
     'rising': [{'name': n, 'n': P[n][y0:]} for n in RISE],
