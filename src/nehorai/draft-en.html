@@ -34,7 +34,7 @@ figure{margin:26px 0 30px;padding:0}
 .pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pick select{max-width:9.5em}
 .cyc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
-figure.wide{width:min(1040px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
+figure.wide{--fw:min(1040px,calc(100vw - 40px));margin-left:calc((100% - var(--fw))/2);margin-right:calc((100% - var(--fw))/2)}
 .nl{font-size:13px;color:var(--ink-2)}
 .nl .srt{display:flex;gap:6px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
 .nl .srt button{font:600 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}
@@ -50,7 +50,7 @@ figure.wide{width:min(1040px,calc(100vw - 40px));margin-left:50%;transform:trans
 .nl li button.me{color:var(--hi);font-weight:700}
 .nl li button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nl li button.on small{color:#ddd}
-@media (max-width:760px){figure.wide{width:auto;margin-left:0;transform:none}.cyc{grid-template-columns:1fr;gap:10px}}
+@media (max-width:760px){figure.wide{margin-left:0;margin-right:0}.cyc{grid-template-columns:1fr;gap:10px}}
 .chart{direction:ltr;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
