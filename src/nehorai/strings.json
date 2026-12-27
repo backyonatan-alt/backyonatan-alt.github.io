@@ -62,7 +62,7 @@
   "r_peak": "שנת השיא: {0}, עם {1} תינוקות.",
   "r_now": "ב-2024: מקום {0}, עם {1} תינוקות.",
   "r_now0": "ב-2024: פחות מחמישה תינוקות.",
-  "r_k": "תינוקות בכל חמש שנים",
+  "r_k": "תינוקות בכל שנה. געו בעמודה כדי לראות את המספר",
   "wa_btn": "שתפו את התוצאה בוואטסאפ",
   "wa_m": "ה{0} הממוצע בישראל בן {1}. הנהוראי הממוצע בן {2}. בדקו את השם שלכם:",
   "wa_f": "ה{0} הממוצעת בישראל בת {1}. הנהוראי הממוצע בן {2}. בדקו את השם שלכם:",
@@ -81,7 +81,9 @@
   "s_abc": "לפי א-ב",
   "l_name": "שם",
   "l_peak": "שיא",
-  "l_ago": "שנים מאז"
+  "l_ago": "שנים מאז",
+  "r_yr": "{0} תינוקות",
+  "r_lt5": "פחות מ-5 (הלמ״ס לא מפרסמת מספר קטן יותר)"
  },
  "en": {
   "title": "Whatever Happened to Nehorai?",
@@ -211,7 +213,7 @@
   "r_peak": "Peak year: {0}, with {1} babies.",
   "r_now": "In 2024: rank {0}, with {1} babies.",
   "r_now0": "In 2024: fewer than five babies.",
-  "r_k": "Babies per five years",
+  "r_k": "Babies each year. Tap a bar to see the number",
   "wa_btn": "Share the result on WhatsApp",
   "wa_m": "The average {0} in Israel is {1}. The average Nehorai is {2}. Check your name:",
   "wa_f": "The average {0} in Israel is {1}. The average Nehorai is {2}. Check your name:",
@@ -230,6 +232,8 @@
   "s_abc": "A to Z",
   "l_name": "Name",
   "l_peak": "Peak",
-  "l_ago": "Years ago"
+  "l_ago": "Years ago",
+  "r_yr": "{0} babies",
+  "r_lt5": "fewer than 5 (CBS does not publish smaller counts)"
  }
 }
