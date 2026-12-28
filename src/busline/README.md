@@ -1,0 +1,24 @@
+# Your bus line: how often it comes in pairs (first look, 28 Dec 2026)
+Not on the site. A reader types a line number and gets their own answer. Idea: Yonatan, 28 Dec 2026.
+
+## Data
+- Ministry of Transport bus positions through Hasadna's Open Bus Stride API. No key. Reachable from the cloud workspace (28 Dec; another thread got a 403 the same day). Whole country. Past days can be fetched: tested back to 10 June 2026.
+- Each report carries the bus's own distance from the start of the route, about one report a minute. Terminal waiting shows as distance 0.
+- Ask by line and scheduled start time: 5 to 15 s per line direction and day. Asking by report time is about 20 times slower. 15,000 rows a call at most. 3 calls at a time; some 500 errors, a retry fixes them.
+- Test set (`lines.json`): 66 line directions. The 11 frequent Dan lines plus a random draw by how often lines run, all over Israel. Days: Sunday to Thursday, 22-26 Nov and 13-21 Dec 2026, no Hanukkah (4-12 Dec) or storm days. 8 or 9 days for the frequent lines, 4 for the rest.
+- Raw files are not in the repo. `fetch.py` gets them again.
+
+## Method
+Pair = 2 minutes or less after the previous bus of the same line and direction, 06:00 to 22:00. Main number = average over nine points, 10% to 90% of the route. Trip time = 2% to 98% of the route, medians, 16:30-18:00 against after 20:30, shown only with 15 trips or more in each.
+Check: line 4 on 15 Dec gives 18 to 27% near the end, by direction, the earlier separate count (other method) gave 23%.
+
+## How much data is enough (`python3 enough.py`)
+- One day can be off by 4 points either way for a typical frequent line, 7 for the worst. Ten days: about 1, 2 for the worst. So: ten regular weekdays.
+- A bus every 15 minutes or more often: a real number. Every 15 to 30 minutes: mostly "almost never", which is still an answer. Rarer than that: leave out.
+- Tue 15 Dec 2026 timetable, busiest direction: 248 lines with 65+ trips a day (about every 15 min), 834 with 32+ (about every 30), of 2,592.
+
+## Files
+fetch.py, prep.py (writes data.json), enough.py, page.html, strings.json (Hebrew only so far), build.py (draft.html), design-review.md, stops.json (stop names from the timetable).
+
+## Still to do before a site page
+All lines, ten days; one small data file per line instead of one big one; English (stop names have official English in the Ministry's timetable file); share tags, home row, intro text, link in the WhatsApp message.
