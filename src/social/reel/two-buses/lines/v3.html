@@ -1,0 +1,116 @@
+<!doctype html><meta charset=utf-8><style>FONTS html,body{margin:0;background:#141921}canvas{display:block}</style><canvas id=c></canvas><script>
+const R=ROUTE,FL=FLYDATA;const W=1080,H=+new URLSearchParams(location.search).get('h')||1350,c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');g.direction='rtl';
+const tall=H>1500,Y='#ffd91a';
+const load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});let B;
+const at=(tr,t)=>{if(tr.length<2||t<tr[0][0]||t>tr[tr.length-1][0])return null;let i=0;while(i<tr.length-2&&tr[i+1][0]<t)i++;const a=tr[i],b=tr[i+1];if(b[0]-a[0]>780)return null;return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(t-a[0])/((b[0]-a[0])||1)))};
+const pt=s=>{const k=Math.max(0,Math.min(R.route.length-1.001,s/40)),i=Math.floor(k),f=k-i,a=R.route[i],b=R.route[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+const T=(h,m,s=0)=>h*3600+m*60+s,ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mix=(a,b,f)=>a+(b-a)*f;
+const STOP=pt(16920);
+// video time -> [sim time, keyframes]
+const K=[[0,T(17,8,40)],[2.6,T(17,12,0)],[2.601,T(15,0,30)],[7.2,T(15,37)],[13.2,T(16,33)],[15,T(16,38,10)],[16.8,T(16,41,0)],[17.4,T(16,42,30)],[20.4,T(17,9,20)],[22.4,T(17,12,0)],[23.2,T(17,12,40)],[27.5,T(17,14,30)]];
+const sim=v=>{let i=0;while(i<K.length-2&&K[i+1][0]<=v)i++;const a=K[i],b=K[i+1];return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(v-a[0])/(b[0]-a[0])))};
+const fit=()=>{const top=tall?500:330,bot=tall?300:80;return{s:(H-top-bot)/12300,x:-9450,y:6950,cy:top+(H-top-bot)/2}};
+const near=()=>({s:tall?.36:.33,x:STOP[0],y:STOP[1]+(tall?0:0),cy:tall?1080:800});
+function cam(v){const a=fit(),b=near();let f=v<2.6?1:ease((v-13)/1.8);return{s:Math.exp(mix(Math.log(a.s),Math.log(b.s),f)),x:mix(a.x,b.x,f),y:mix(a.y,b.y,f),cy:mix(a.cy,b.cy,f),f}}
+function txt(s,x,y,size,w=800,col='#fff',al='center'){g.font=`${w} ${size}px Heebo`;g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)}
+function rr(x,y,w,h,r,f){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()}
+function bus(x,y,k,hero,z){g.save();g.translate(x,y);g.scale(z,z);if(!hero){g.globalAlpha=.75}
+ g.shadowColor='#000a';g.shadowBlur=10;rr(-27,-23,54,46,11,hero?Y:'#8b95a1');g.shadowBlur=0;g.lineWidth=3;g.strokeStyle='#141921';g.stroke();
+ g.font='800 31px Heebo';g.textAlign='center';g.fillStyle='#141921';g.fillText('25',0,11);g.restore()}
+const hhmm=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return h+':'+String(m).padStart(2,'0')};
+function cap(lines,a){g.globalAlpha=a;const y0=tall?250:92,L=tall?88:76;lines.forEach((l,i)=>{txt(l[0],W/2,y0+i*L+(l[2]&&i?(tall?36:30):0),l[2]||(tall?72:64),800,l[1]||'#fff')});g.globalAlpha=1}
+const old=v=>{const t=sim(v),C=cam(v),P=(e,n)=>[W/2+(e-C.x)*C.s,C.cy-(n-C.y)*C.s];
+ g.fillStyle='#141921';g.fillRect(0,0,W,H);const o=P(-20000,18000);g.imageSmoothingQuality='high';g.drawImage(B,o[0],o[1],19000*C.s,23000*C.s);
+ g.lineJoin=g.lineCap='round';g.beginPath();R.route.forEach((p,i)=>{const q=P(...p);i?g.lineTo(...q):g.moveTo(...q)});g.strokeStyle='#141921';g.lineWidth=mix(13,24,C.f);g.stroke();g.strokeStyle='#c9a90f';g.lineWidth=mix(6,13,C.f);g.stroke();
+ const z=mix(1,1.75,C.f),st=P(...STOP);
+ // stop pin
+ if(C.f<.5){txt('בת ים',st[0]-70,st[1]+12,34,700,'#fff','right')}
+ g.beginPath();g.arc(...st,mix(11,17,C.f),0,7);g.fillStyle='#fff';g.fill();g.lineWidth=6;g.strokeStyle='#ff5a3c';g.stroke();
+ for(const k in R.others){const s=at(R.others[k],t);if(s!=null&&s>200&&s<20100){const q=P(...pt(s));bus(...q,k,0,z*.8)}}
+ const L=[];R.N.forEach((k,i)=>{let s=at(R.tr[k],t);if(s!=null&&s<20100)L.push([s,k])});L.sort((a,b)=>a[0]-b[0]);
+ const Q=L.map(([s])=>P(...pt(s))),dx=Q.map(()=>0);for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const w=Math.max(0,1-Math.hypot(Q[i][0]-Q[j][0],Q[i][1]-Q[j][1])/(60*z));dx[i]-=w*29*z;dx[j]+=w*29*z}
+ Q.forEach((q,i)=>bus(q[0]+dx[i],q[1],0,1,z));
+ // shade behind text
+ const sh=tall?520:300,gr=g.createLinearGradient(0,0,0,sh+120);gr.addColorStop(0,'#141921');gr.addColorStop(.72,'#141921e6');gr.addColorStop(1,'#14192100');g.fillStyle=gr;g.fillRect(0,0,W,sh+120);
+ if(C.f<.5){const a=P(...R.route[0]);txt('האוניברסיטה',a[0]-34,a[1]-34,34,700,'#fff','center')}
+ // clock
+ if(v>2.6&&v<23.2){const w=190,x=W-230,y=H-(tall?340:150);rr(x,y,w,78,18,'#000000b0');g.direction='ltr';txt(hhmm(t),x+w/2,y+57,52,800,Y);g.direction='rtl'}
+ const A=(a,b)=>Math.min(ease((v-a)/.3),ease((b-v)/.25));
+ if(v<2.6)cap([['חיכיתם חצי שעה לאוטובוס.'],['ואז הגיעו שניים ביחד?',Y]],1);
+ if(v>=2.6&&v<7.3)cap([['קו 25, מהאוניברסיטה לבת ים'],['יוצא אוטובוס כל 8 דקות',Y]],A(2.6,7.3));
+ if(v>=7.3&&v<13.3)cap([['אבל בדרך'],['הרווחים ביניהם נעלמים',Y]],A(7.3,13.3));
+ if(v>=13.6&&v<17.5)cap([['בת ים:'],['שלושה אוטובוסים בשתי דקות',Y]],A(13.6,17.5));
+ if(v>=17.5&&v<20.6){cap([['ואז מחכים'],[Math.max(0,Math.min(31,Math.round((t-T(16,40,45))/60)))+' דקות',Y,tall?120:104]].map((l,i)=>l),A(17.5,20.7))}
+ if(v>=20.7&&v<23.3)cap([['והנה הם.'],['שניים, צמודים',Y]],A(20.7,23.3));
+ rr(70,H-(tall?238:48),W-140,40,10,'#141921d8');txt('מיקומים אמיתיים, יום שלישי 15.12. נתונים: משרד התחבורה, הסדנא לידע ציבורי. מפה: OpenStreetMap',W/2,H-(tall?210:20),21,500,'#aab3bd')};
+// ---- the numbers: pairs along the way, then by line (see pairs-by-line.md) ----
+const PROF=PROFILE,TOP=[['4',23],['172',21],['18',18],['25',17],['66',17],['5',16],['61',16]];
+// a small bus from the side, driving left; x,y = middle of the wheels line
+function sbus(x,y,w,col,num,a=1){const h=w*.46;g.save();g.translate(x,y);g.globalAlpha*=a;const u=w/100;
+ rr(-w/2,-h-7*u,w,h,9*u,col);g.fillStyle='#141921';for(let i=0;i<4;i++){g.beginPath();g.roundRect((-w/2)+(8+i*22.5)*u,-h+1*u,18*u,15*u,3*u);g.fill()}
+ for(const k of[-27,27]){g.beginPath();g.arc(k*u,-6*u,9.5*u,0,7);g.fillStyle='#141921';g.fill();g.beginPath();g.arc(k*u,-6*u,4.5*u,0,7);g.fillStyle='#aab3bd';g.fill()}g.restore()}
+const bg=a=>{g.globalAlpha=a;g.fillStyle='#141921';g.fillRect(0,0,W,H);const q=g.createRadialGradient(W/2,H*.55,80,W/2,H*.55,900);q.addColorStop(0,'#26303c');q.addColorStop(1,'#14192100');g.fillStyle=q;g.fillRect(0,0,W,H)};
+const road=(y,h)=>{g.fillStyle='#38424e';g.fillRect(0,y,W,h);g.fillStyle='#8d98a4';for(let x=-20;x<W;x+=74)g.fillRect(x,y+h/2-2,38,4)};
+function along(u,a){bg(a);const y0=tall?330:130;txt('זה לא רק נדמה לכם.',W/2,y0,70);txt('יוצאים בנפרד, נצמדים בדרך',W/2,y0+82,66,800,Y);
+ const base=H-(tall?560:290),X=i=>958-i*92,bw=68,st=bw*.46+5,run=ease((u-.1)/2.5)*10.6-.4;
+ road(base+3,54);
+ PROF.forEach((p,i)=>{const n=Math.round(p),k=Math.max(0,Math.min(1,run-i+.6)),hot=i>=7;for(let q=0;q<Math.ceil(n*k);q++)sbus(X(i),base-3-q*st,bw,hot?Y:'#97a3af',0)});
+ // the pair that drives the whole way
+ const px=Math.max(62,X(run-.25));{sbus(px,base+44,88,'#fff');sbus(px+96,base+44,88,Y)}
+ const f1=ease((u-.35)/.3),f2=ease((u-2.4)/.4);
+ g.globalAlpha=a*f1;const yl=base-Math.round(PROF[1])*st-26;txt('1 מכל 25',X(.5)+26,yl,50,800,'#fff');
+ g.globalAlpha=a*f2;const yr=base-Math.round(PROF[9])*st-34;txt('1 מכל 6',X(8),yr,84,800,Y);
+ g.globalAlpha=a;txt('תחילת המסלול',1010,base+108,34,700,'#fff','right');txt('לקראת הסוף',70,base+108,34,700,Y,'left');
+ txt('כל אוטובוס בציור = 1 מכל 100 שצמוד לקודם',W/2,base+172,34,700,'#d5dbe1');
+ txt('צמוד: עד 2 דקות אחרי הקודם. 11 קווים תדירים, יום שלישי 15.12, 6:00 עד 22:00',W/2,base+218,24,500,'#aab3bd');g.globalAlpha=1}
+function lines(u,a){bg(a);const y0=tall?330:120;txt('הקווים עם הכי הרבה צמודים',W/2,y0,64);txt('כמה מהאוטובוסים צמודים לקודם, בחלק האחרון של המסלול',W/2,y0+62,36,700,'#d5dbe1');
+ const r0=y0+(tall?190:172),dy=tall?138:124;
+ TOP.forEach(([l,p],i)=>{const y=r0+i*dy,k=ease((u-.15-i*.13)/.8),x0=838,L=p*28*k,c=i<2?Y:'#c3ccd5',w=118;g.globalAlpha=a;
+  g.fillStyle='#38424e';g.beginPath();g.roundRect(60,y,x0-60,18,9);g.fill();rr(x0-L,y,L,18,9,c);
+  if(k>.02){g.save();g.beginPath();g.rect(0,y-100,x0+4,130);g.clip();sbus(x0-L+w*1.5+6,y+3,w,c);sbus(x0-L+w/2,y+3,w,c);g.restore()}
+  g.globalAlpha=a*ease((u-.1-i*.13)/.3);txt('קו '+l,1020,y+10,50,800,c,'right');txt(p+'%',60,y-14,54,800,c,'left')});
+ g.globalAlpha=a*ease((u-1.5)/.4);txt('באיזה קו זה קורה לכם?',W/2,r0+7*dy+(tall?20:-6),60,800,Y);g.globalAlpha=1}
+// ---- flight over line 189 ----
+// new time -> old scene time
+const V=[[0,0],[2.4,2.6],[5.3,7.3],[8.5,13.3],[11.1,17.5],[13.1,20.6],[14.6,23.15]],F0=14.6,F1=F0+FL.T[5],E1=5,E2=5.2,DUR=F1+E1+E2;
+const oldv=v=>{let i=0;while(i<V.length-2&&V[i+1][0]<=v)i++;const a=V[i],b=V[i+1];return a[1]+(b[1]-a[1])*Math.min(1,(v-a[0])/(b[0]-a[0]))};
+const G=1.09,CY=tall?955.31:670.31,IM={},O=document.createElement('canvas'),TC=document.createElement('canvas');TC.width=W;TC.height=H;const TMP=TC.getContext('2d');TMP.imageSmoothingQuality='high';
+const img=async k=>IM[k]||(IM[k]=await load(`s${H}/${String(k+1).padStart(3,'0')}.jpg`));
+async function fly(u,a){
+ const idx=x=>FL.out[Math.max(0,Math.min(FL.out.length-1,x))];
+ const view=([j,f])=>{const A=FL.F[j],B2=FL.F[j+1],c={e:mix(A.e,B2.e,f),n:mix(A.n,B2.n,f),w:Math.exp(mix(Math.log(A.w),Math.log(B2.w),f)),km:mix(A.km,B2.km,f)},s=1080/c.w*G;return{j,f,A,c,W2:(e,n)=>[540+.7083*((e-c.e)-(n-c.n))*s,CY-.3527*((e-c.e)+(n-c.n))*s]}};
+ // the picture, with a little motion blur in the fast parts (7 moments inside one frame)
+ const k0=Math.round(u*600),{j,A,c,W2}=view(idx(k0));O.width=W;O.height=H;const og=O.getContext('2d');og.imageSmoothingQuality='high';
+ let n=0;for(const d of[-3,-2,-1,0,1,2,3]){const q=view(idx(k0+d));for(const kk of[q.f<.5?q.j+1:q.j,q.f<.5?q.j:q.j+1]){const z=FL.F[kk],r=z.w/q.c.w*G,o=q.W2(z.e,z.n),m=await img(kk);TMP.drawImage(m,o[0]-540*r,o[1]-CY*r,1080*r,H*r)}
+  n++;og.globalAlpha=1/n;og.drawImage(TC,0,0)}
+ for(const k in IM)if(Math.abs(k-j)>6)delete IM[k];
+ g.globalAlpha=a;g.drawImage(O,0,0);
+ const far=ease((c.w-1000)/900);
+ // the line's own way, only from far
+ if(far>0){g.lineJoin=g.lineCap='round';g.beginPath();FL.route.forEach((p,i)=>{const q=W2(...p);i?g.lineTo(...q):g.moveTo(...q)});g.globalAlpha=a*far*.55;g.strokeStyle='#141921';g.lineWidth=13;g.stroke();g.globalAlpha=a*far;g.strokeStyle=Y;g.lineWidth=6;g.stroke();g.globalAlpha=a}
+ // buses
+ const r=A.w/c.w*G,o=W2(A.e,A.n),z=mix(1,.72,far),bs=A.b.map(b=>({x:o[0]+(b[1]-540)*r,y:o[1]+(b[2]-(tall?0:285)-CY)*r})).filter(b=>b.x>-250&&b.x<1330&&b.y>-250&&b.y<H+250).sort((p,q)=>p.x-q.x);
+ const cw=124*z;bs.forEach(b=>b.cx=b.x);for(let k=0;k<60;k++)for(let i=1;i<bs.length;i++){const p=bs[i-1],q=bs[i];if(Math.abs(p.y-q.y)<120*z){const d=cw+10*z-(q.cx-p.cx);if(d>0){p.cx-=d/2;q.cx+=d/2}}}
+ for(const b of bs){g.beginPath();g.ellipse(b.x,b.y,34*z,21*z,0,0,7);g.strokeStyle='#141921';g.lineWidth=11*z;g.stroke();g.strokeStyle=Y;g.lineWidth=6*z;g.stroke();
+  const ty=b.y-104*z;g.beginPath();g.moveTo(b.x,b.y-22*z);g.lineTo(b.cx,ty+30*z);g.strokeStyle='#141921';g.lineWidth=11*z;g.stroke();g.strokeStyle=Y;g.lineWidth=6*z;g.stroke();b.ty=ty}
+ for(const b of bs){g.save();g.translate(b.cx,b.ty);g.scale(z,z);g.shadowColor='#0009';g.shadowBlur=14;rr(-62,-35,124,70,16,Y);g.shadowBlur=0;g.lineWidth=5;g.strokeStyle='#141921';g.stroke();g.direction='ltr';txt('189',0,18,50,800,'#141921');g.direction='rtl';g.restore()}
+ // shades
+ const sh=tall?540:330;let gr=g.createLinearGradient(0,0,0,sh);gr.addColorStop(0,'#141921');gr.addColorStop(.6,'#141921ee');gr.addColorStop(1,'#14192100');g.fillStyle=gr;g.fillRect(0,0,W,sh);
+ const bh=tall?560:300;gr=g.createLinearGradient(0,H-bh,0,H);gr.addColorStop(0,'#14192100');gr.addColorStop(.42,'#141921ee');gr.addColorStop(1,'#141921');g.fillStyle=gr;g.fillRect(0,H-bh,W,bh);
+ // strip: the whole line, right (Holon) to left (north Tel Aviv)
+ const by=H-(tall?350:116),X=k=>970-(k/22.1)*860;g.lineCap='round';g.strokeStyle='#6b7683';g.lineWidth=8;g.beginPath();g.moveTo(X(0),by);g.lineTo(X(22.1),by);g.stroke();
+ for(const[k,m]of[[1.08,1],[5.04,3],[12.5,3],[20.1,2]]){g.beginPath();g.arc(X(k),by,23,0,7);g.fillStyle=Y;g.fill();g.strokeStyle='#141921';g.lineWidth=4;g.stroke();txt(String(m),X(k),by+11,31,800,'#141921')}
+ const cx=X(c.km);g.beginPath();g.moveTo(cx,by-30);g.lineTo(cx-16,by-56);g.lineTo(cx+16,by-56);g.closePath();g.fillStyle='#fff';g.fill();
+ txt('חולון',X(0)+13,by+58,30,700,'#fff','right');txt('צפון תל אביב',X(22.1)-13,by+58,30,700,'#fff','left');
+ txt('השעון עצור על 7:30',W/2,by+58,30,700,Y);
+ txt('מיקומים אמיתיים, יום שלישי 15.12. נתונים: משרד התחבורה, הסדנא לידע ציבורי. מפה: OpenStreetMap',W/2,by+(tall?98:82),20,500,'#c2cad2');
+ g.direction='ltr';txt('Towers: Harel Kleiner, architecture-atlas.com',W/2,by+(tall?126:104),20,500,'#c2cad2');g.direction='rtl';
+ // captions
+ const S=FL.T,A2=(p,q)=>a*Math.min(ease((u-p)/.25),ease((q-u)/.2)),km=(p,q)=>Math.max(0,Math.min(q-p,c.km-p)).toFixed(1);
+ const L1=[['קו 189 צפונה, 7:30 בבוקר'],['3 אוטובוסים ב-400 מטר',Y]],LF=(p,q)=>[['ואז'],[km(p,q)+' ק״מ בלי אף 189',Y]];
+ const show=(l,p,q)=>{if(u>=p&&u<q)cap(l,A2(p,q))};
+ show(L1,-.3,S[1]+.45);show(LF(5.24,12.28),S[1]+.45,S[2]-.1);show([['עוד 3 ביחד.'],['הבא אחריהם: בעוד חצי שעה',Y]],S[2]-.1,S[3]+.4);show(LF(12.64,19.96),S[3]+.4,S[4]-.1);show([['ועוד 2.'],['8 מתוך 9 נוסעים בקבוצות',Y]],S[4]-.1,99);
+ g.globalAlpha=1}
+window.draw=async v=>{if(v<F0+.3)old(oldv(Math.min(v,F0-.01)));if(v>=F0)await fly(v-F0,ease((v-F0)/.3));if(v>=F1-.1&&v<F1+E1+.35)along(v-F1,ease((v-F1+.1)/.35));if(v>=F1+E1)lines(v-F1-E1,ease((v-F1-E1)/.3))};window.DUR=DUR;
+window.ready=(async()=>{B=await load('base.png');await document.fonts.ready;for(const w of[500,700,800]){await document.fonts.load(w+' 30px Heebo','אבג');await document.fonts.load(w+' 30px Heebo','123')}await draw(0)})();
+</script>
