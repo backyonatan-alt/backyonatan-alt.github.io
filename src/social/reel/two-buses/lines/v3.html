@@ -102,7 +102,7 @@ async function fly(u,a){
  for(const[k,m]of[[1.08,1],[5.04,3],[12.5,3],[20.1,2]]){g.beginPath();g.arc(X(k),by,23,0,7);g.fillStyle=Y;g.fill();g.strokeStyle='#141921';g.lineWidth=4;g.stroke();txt(String(m),X(k),by+11,31,800,'#141921')}
  const cx=X(c.km);g.beginPath();g.moveTo(cx,by-30);g.lineTo(cx-16,by-56);g.lineTo(cx+16,by-56);g.closePath();g.fillStyle='#fff';g.fill();
  txt('חולון',X(0)+13,by+58,30,700,'#fff','right');txt('צפון תל אביב',X(22.1)-13,by+58,30,700,'#fff','left');
- txt('השעון עצור על 7:30',W/2,by+58,30,700,Y);
+ txt('כך זה נראה ב-7:30 בבוקר',W/2,by+58,30,700,Y);
  txt('מיקומים אמיתיים, יום שלישי 15.12. נתונים: משרד התחבורה, הסדנא לידע ציבורי. מפה: OpenStreetMap',W/2,by+(tall?98:82),20,500,'#c2cad2');
  g.direction='ltr';txt('Towers: Harel Kleiner, architecture-atlas.com',W/2,by+(tall?126:104),20,500,'#c2cad2');g.direction='rtl';
  // captions
