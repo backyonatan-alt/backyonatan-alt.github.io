@@ -44,7 +44,7 @@ const old=v=>{const t=sim(v),C=cam(v),P=(e,n)=>[W/2+(e-C.x)*C.s,C.cy-(n-C.y)*C.s
  if(v>=20.7&&v<23.3)cap([['והנה הם.'],['שניים, צמודים',Y]],A(20.7,23.3));
  rr(70,H-(tall?238:48),W-140,40,10,'#141921d8');txt('מיקומים אמיתיים, יום שלישי 15.12. נתונים: משרד התחבורה, הסדנא לידע ציבורי. מפה: OpenStreetMap',W/2,H-(tall?210:20),21,500,'#aab3bd')};
 // ---- the numbers: pairs along the way, then by line (see pairs-by-line.md) ----
-const PROF=PROFILE,TOP=[['4',23],['172',21],['18',18],['25',17],['66',17],['5',16],['61',16]];
+const PROF=PROFILE,TOP=[['4', 23], ['66', 19], ['172', 18], ['5', 18], ['61', 17], ['25', 15], ['18', 15]];
 // a small bus from the side, driving left; x,y = middle of the wheels line
 function sbus(x,y,w,col,num,a=1){const h=w*.46;g.save();g.translate(x,y);g.globalAlpha*=a;const u=w/100;
  rr(-w/2,-h-7*u,w,h,9*u,col);g.fillStyle='#141921';for(let i=0;i<4;i++){g.beginPath();g.roundRect((-w/2)+(8+i*22.5)*u,-h+1*u,18*u,15*u,3*u);g.fill()}
@@ -58,14 +58,14 @@ function along(u,a){bg(a);const y0=tall?330:130;txt('זה לא רק נדמה ל�
  // the pair that drives the whole way
  const px=Math.max(62,X(run-.25));{sbus(px,base+44,88,'#fff');sbus(px+96,base+44,88,Y)}
  const f1=ease((u-.35)/.3),f2=ease((u-2.4)/.4);
- g.globalAlpha=a*f1;const yl=base-Math.round(PROF[1])*st-26;txt('1 מכל 25',X(.5)+26,yl,50,800,'#fff');
+ g.globalAlpha=a*f1;const yl=base-Math.round(PROF[1])*st-26;txt('1 מכל 35',X(0)-14,yl,50,800,'#fff');
  g.globalAlpha=a*f2;const yr=base-Math.round(PROF[9])*st-34;txt('1 מכל 6',X(8),yr,84,800,Y);
  g.globalAlpha=a;txt('תחילת המסלול',1010,base+108,34,700,'#fff','right');txt('לקראת הסוף',70,base+108,34,700,Y,'left');
  txt('כל אוטובוס בציור = 1 מכל 100 שצמוד לקודם',W/2,base+172,34,700,'#d5dbe1');
- txt('צמוד: עד 2 דקות אחרי הקודם. 11 קווים תדירים, יום שלישי 15.12, 6:00 עד 22:00',W/2,base+218,24,500,'#aab3bd');g.globalAlpha=1}
+ txt('צמוד: עד 2 דקות אחרי הקודם. 11 קווים תדירים, 9 ימי חול בנובמבר ודצמבר, 6:00 עד 22:00',W/2,base+218,24,500,'#aab3bd');g.globalAlpha=1}
 function lines(u,a){bg(a);const y0=tall?330:120;txt('הקווים עם הכי הרבה צמודים',W/2,y0,64);txt('כמה מהאוטובוסים צמודים לקודם, בחלק האחרון של המסלול',W/2,y0+62,36,700,'#d5dbe1');
  const r0=y0+(tall?190:172),dy=tall?138:124;
- TOP.forEach(([l,p],i)=>{const y=r0+i*dy,k=ease((u-.15-i*.13)/.8),x0=838,L=p*28*k,c=i<2?Y:'#c3ccd5',w=118;g.globalAlpha=a;
+ TOP.forEach(([l,p],i)=>{const y=r0+i*dy,k=ease((u-.15-i*.13)/.8),x0=838,L=p*28*k,c=i<1?Y:'#c3ccd5',w=118;g.globalAlpha=a;
   g.fillStyle='#38424e';g.beginPath();g.roundRect(60,y,x0-60,18,9);g.fill();rr(x0-L,y,L,18,9,c);
   if(k>.02){g.save();g.beginPath();g.rect(0,y-100,x0+4,130);g.clip();sbus(x0-L+w*1.5+6,y+3,w,c);sbus(x0-L+w/2,y+3,w,c);g.restore()}
   g.globalAlpha=a*ease((u-.1-i*.13)/.3);txt('קו '+l,1020,y+10,50,800,c,'right');txt(p+'%',60,y-14,54,800,c,'left')});

@@ -34,4 +34,4 @@ for w in (500,700,800):
   for s,r in (('hebrew','U+0590-05FF,U+200F'),('latin','U+0000-024F,U+2000-200E,U+2010-206F')):
     q=f'{FF}{s}-{w}-normal.woff2'
     if os.path.exists(q): ff+=f"@font-face{{font-family:Heebo;font-weight:{w};src:url(data:font/woff2;base64,{B(q)});unicode-range:{r}}}"
-open('v3b.html','w').write(open('v3.html').read().replace('FONTS',ff).replace('ROUTE',open('route.json').read()).replace('PROFILE','[3.4,4.8,6.8,8.6,10.7,10.9,13.1,14.6,16.6,18.3]').replace('FLYDATA',json.dumps(fly)))
+open('v3b.html','w').write(open('v3.html').read().replace('FONTS',ff).replace('ROUTE',open('route.json').read()).replace('PROFILE','[2.7,4.1,5.9,8.0,9.7,11.9,12.7,14.5,15.4,16.5]').replace('FLYDATA',json.dumps(fly)))
