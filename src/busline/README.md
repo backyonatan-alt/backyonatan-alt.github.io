@@ -5,7 +5,7 @@ Not on the site. A reader types a line number and gets their own answer. Idea: Y
 - Ministry of Transport bus positions through Hasadna's Open Bus Stride API. No key. Reachable from the cloud workspace (28 Dec; another thread got a 403 the same day). Whole country. Past days can be fetched: tested back to 10 June 2026.
 - Each report carries the bus's own distance from the start of the route, about one report a minute. Terminal waiting shows as distance 0.
 - Ask by line and scheduled start time: 5 to 15 s per line direction and day. Asking by report time is about 20 times slower. 15,000 rows a call at most. 3 calls at a time; some 500 errors, a retry fixes them.
-- Test set (`lines.json`): 66 line directions. The 11 frequent Dan lines plus a random draw by how often lines run, all over Israel. Days: Sunday to Thursday, 22-26 Nov and 13-21 Dec 2026, no Hanukkah (4-12 Dec) or storm days. 8 or 9 days for the frequent lines, 4 for the rest.
+- Test set (`lines.json`): 66 line directions. The 11 frequent Dan lines plus a random draw by how often lines run, all over Israel. Days: Sunday to Thursday, 22-23 Nov, 13-17 and 20-21 Dec 2026, no Hanukkah (4-12 Dec) or storm days. 8 or 9 days for the frequent lines, 4 for the rest.
 - Raw files are not in the repo. `fetch.py` gets them again.
 
 ## Method
