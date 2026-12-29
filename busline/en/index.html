@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Often Does Your Bus Come in Pairs?</title>
+<meta name="description" content="Type your bus line and see how often two of its buses come together, where on the route it happens, and how much longer the ride takes at 5 PM.">
+<link rel="canonical" href="https://yonatanback.com/busline/en/">
+<link rel="alternate" hreflang="he" href="https://yonatanback.com/busline/">
+<link rel="alternate" hreflang="en" href="https://yonatanback.com/busline/en/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yonatanback.com/busline/en/">
+<meta property="og:title" content="How Often Does Your Bus Come in Pairs?">
+<meta property="og:description" content="Type your bus line and see how often two of its buses come together, where on the route it happens, and how much longer the ride takes at 5 PM.">
+<meta property="og:image" content="https://yonatanback.com/busline/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Often Does Your Bus Come in Pairs?">
+<meta name="twitter:description" content="Type your bus line and see how often two of its buses come together, where on the route it happens, and how much longer the ride takes at 5 PM.">
+<meta name="twitter:image" content="https://yonatanback.com/busline/card.png">
+<meta name="theme-color" content="#ffd200">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHETPL7EV5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZHETPL7EV5');</script>
+<!-- More stories block (src/more/more.js, copied to /more.js) -->
+<script src="/more.js" defer></script>
+<!-- Site icon (favicon.svg, favicon.ico, apple-touch-icon.png at the site root) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#14161a;--ink2:#454a53;--mut:#6d737d;--line:#e2e4e8;--grey:#b9bec6;--plate:#ffd200;--hi:#d3202a;--d:"Rubik",Arial,sans-serif;--b:"Assistant",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--b);overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:14px;color:var(--mut)}.top a{color:inherit;text-decoration:none}
+h1{font:900 clamp(30px,8vw,48px)/1.1 var(--d);margin:6px 0 8px;text-wrap:balance}.dek{font-size:19px;color:var(--ink2);margin:0 0 18px;text-wrap:pretty}
+/* the search is the yellow plate of a bus stop */
+.plate{background:var(--plate);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 7.6em auto;gap:6px 12px;align-items:end}
+.plate label{font:700 17px/1.2 var(--d);display:grid;gap:6px;min-width:0}
+.plate select,.plate input{width:100%;height:60px;margin:0;border:3px solid var(--ink);border-radius:10px;background-color:#fff;color:var(--ink);font:700 20px/1 var(--d);padding:0 10px}
+.plate input{font-weight:900;font-size:32px;text-align:center}
+.plate button{font:700 18px var(--d);background:var(--ink);color:#fff;border:0;border-radius:10px;height:60px;padding:0 22px;cursor:pointer}
+.plate input:focus-visible,.plate select:focus-visible,button:focus-visible{outline:3px solid #2563c9;outline-offset:2px}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-size:15px;color:var(--ink2)}
+.chip{font:600 15px var(--b);background:#fff;border:1px solid var(--grey);border-radius:8px;min-height:40px;padding:4px 13px;cursor:pointer;color:var(--ink);text-align:start}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.msg{margin:22px 0 0;font-weight:600}.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.res{margin-top:26px;border-top:3px solid var(--ink);padding-top:18px}
+.dir{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;color:var(--ink2);line-height:1.3}.dir .chip{flex:none}.dir b{color:var(--ink);display:block;font-size:18px}
+.big{font:900 clamp(60px,18vw,104px)/1 var(--d);margin:16px 0 0;letter-spacing:-.02em}
+.bigt{font:700 clamp(22px,5.6vw,30px)/1.2 var(--d);margin:4px 0 14px}
+.road{direction:ltr;display:block;width:100%;height:auto;margin:0 0 12px}
+.def{font-size:15px;color:var(--mut);margin:0}.rank{font:700 19px/1.35 var(--d);margin:0 0 6px}.more{margin:0 0 6px}
+.wa{display:flex;justify-content:center;align-items:center;min-height:50px;margin:18px 0 0;background:#1fa855;background:#147a3d;color:#fff;font:700 18px var(--d);border-radius:10px;text-decoration:none}
+figure{margin:40px 0 0}figure h2{font:700 23px/1.25 var(--d);margin:0 0 4px;text-wrap:balance}.k{font-size:15px;color:var(--mut);margin:0 0 10px}
+.k i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-inline-end:6px;background:var(--grey)}.k i.r{background:var(--hi);height:4px}.k span{margin-inline-end:16px}
+.ch{direction:ltr;position:relative}.ch svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:var(--b);font-size:13px;fill:var(--mut)}svg .v{fill:var(--ink);font-weight:700;font-size:15px}
+.hl{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.read{min-height:1.5em;font-weight:600;font-size:16px;margin:4px 0 0}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:16px}.bars div{height:36px;border-radius:0 4px 4px 0;background:var(--grey);display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font:700 17px var(--d)}
+[dir=rtl] .bars div{border-radius:4px 0 0 4px}.bars .r{background:var(--ink);color:#fff}
+.eg{font-size:15px;color:var(--ink2);margin:20px 0 0}
+.play{direction:ltr;display:flex;align-items:center;gap:14px;margin:4px 0 0}.play button{flex:none;font:700 16px var(--d);background:var(--ink);color:#fff;border:0;border-radius:10px;min-height:46px;min-width:104px;cursor:pointer}.play input{flex:1;min-width:0;accent-color:var(--ink);height:32px}.play b{font:900 26px var(--d);min-width:3.1em;text-align:end;font-variant-numeric:tabular-nums}
+.k i.b{width:22px;height:13px;border-radius:3px;vertical-align:-1px;background:var(--ink)}.k i.b.r{height:13px;background:var(--hi)}
+.opts select,.msg+select{font:600 17px var(--b);min-height:48px;width:100%;margin-top:8px;padding:0 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.story{margin-top:56px;border-top:3px solid var(--ink);padding-top:28px}.story h2,.meth h2{font:700 28px/1.2 var(--d);margin:0 0 10px;text-wrap:balance}.story p{margin:0 0 14px;text-wrap:pretty}
+@media(max-width:560px){.plate{padding:14px;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px}.plate label:first-child{grid-column:1/-1}}
+.lst{list-style:none;margin:0;padding:0}.lst button{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:46px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;font:400 16px var(--b);color:var(--ink);text-align:start;cursor:pointer}
+.lst button:hover{background:#f5f6f8}.lst b{font:700 17px var(--d);background:var(--plate);border-radius:6px;text-align:center;padding:3px 0}.lst span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lst em{font:700 17px var(--d)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:230px;display:none;z-index:2}
+.k i.o{width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.meth{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;font-size:16px;color:var(--ink2)}.meth h2{font-size:21px;color:var(--ink)}.meth ul{padding-inline-start:20px;margin:0 0 14px}.meth li{margin:0 0 6px}
+.src{font-size:14px;color:var(--mut);margin:40px 0 0;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap">
+<div class="top"><a href="/" dir="ltr">← All stories</a><a href="../" lang="he" hreflang="he">עברית</a></div>
+<h1>How often does your bus come in pairs?</h1><p class="dek">You wait half an hour, and then two come at once. We counted how often it really happens, line by line, all over Israel.</p>
+<form class="plate" id="f"><label>1. Your city<select id="city"><option value="" disabled>Pick a city</option></select></label><label>2. Your line<input id="q" inputmode="numeric" autocomplete="off" maxlength="5"></label><button>Check</button></form>
+<div class="try" id="try"></div>
+<p class="eg" id="part" hidden></p>
+<div id="out" aria-live="polite"><p class="msg">Loading...</p></div>
+<section class="story"><h2>Why it happens</h2><p>One bus runs a little late. More people are waiting at the next stop, so it stands there longer and falls further behind. The bus after it finds almost empty stops, and catches up.</p><p>In 1964 two researchers, Gordon Newell and Renfrey Potts, described how one small delay is enough to set this off. We did not measure the cause on each line. We measured what happens along the way.</p><div id="all"></div></section>
+<section class="meth"><h2>How we counted</h2><p>Buses in Israel report where they are about once a minute. We took the reports of lines that run at least every half hour or so, and checked when each bus passed nine points along its route.</p><ul><li>Frequent lines were counted on ten weekdays, two of each: 22 to 26 November and 13 to 17 December 2026 (the Israeli work week is Sunday to Thursday). Lines that run less often than about every 15 minutes were counted on four of them.</li><li>One day can be off by a few percentage points. Over ten days the error is much smaller, but a gap of a point or two between lines means little.</li><li>When a line has several variants, we counted the most common one. A bus that did not report is not counted, so there may be slightly more pairs.</li><li>Trip time is the median, from 2% to 98% of the route.</li></ul><p>Bus positions and timetable: Israel Ministry of Transport. Archive of positions: Open Bus, The Public Knowledge Workshop (Hasadna).</p></section>
+</div>
+<script>
+const L_={"title": "How Often Does Your Bus Come in Pairs?", "h1": "How often does your bus come in pairs?", "dek": "You wait half an hour, and then two come at once. We counted how often it really happens, line by line, all over Israel.", "label": "2. Your line", "go": "Check", "eg": "An example: line 4 in Tel Aviv. Pick your own city and line above.", "draft": "Draft", "which": "There are several line {0}s in {1}. Which is yours?", "towards": "Towards", "swap": "Other direction", "line": "Line {0}", "big": "1 in {0}", "big_t": "line {0} buses comes right behind the one before", "never": "Almost never", "never_t": "Line {0} hardly ever comes in pairs", "def": "We counted buses of the same line, in the same direction, from 6:00 to 22:00, averaged along the route.", "freq": "The bus comes about every {0} minutes.", "freq_more": "On {0}% of the lines we checked it happens less.", "route_up": "At the start of the route, 1 in {0}. Near the end, 1 in {1}", "route_up0": "At the start of the route, hardly any. Near the end, 1 in {0}", "route_flat": "Even near the end of the route it is rare", "route_key": "Share of buses right behind the one before, by place on the route. Tap a bar", "first": "First stop", "last": "Last stop", "near": "Near {0}: {1}%", "mor": "One real morning of line {0}", "mor_key1": "A bus", "mor_key2": "Right behind the one ahead", "mor_how": "Every bus of the line on its route, Tuesday, 15 December 2026, from 7:00 to 10:00.", "five": "At 5 PM the ride takes {0} minutes longer than in the evening", "five_same": "At 5 PM the ride takes about as long as in the evening", "t5": "Around 17:00", "t9": "After 20:30", "min": "{0} min", "five_key": "Typical trip time, first stop to last", "wa": "Send it to whoever waits with you", "wa_msg": "On line {0}, 1 in {1} buses comes right behind the one before. What about your line?", "wa_msg0": "Line {0} hardly ever comes in pairs. What about your line?", "none": "We couldn't find line {0} in {1}. This page has only lines that run at least every half hour or so and report where they are.", "load": "Loading...", "fail": "The data didn't load. Try refreshing the page.", "n_src": "{0} buses on {1} weekdays.", "s1_h": "Why it happens", "s1_p1": "One bus runs a little late. More people are waiting at the next stop, so it stands there longer and falls further behind. The bus after it finds almost empty stops, and catches up.", "s1_p2": "In 1964 two researchers, Gordon Newell and Renfrey Potts, described how one small delay is enough to set this off. We did not measure the cause on each line. We measured what happens along the way.", "grow_h": "They leave alone and arrive together", "grow_k": "Share of buses right behind the one before, on {0} line directions with a bus at least every 10 minutes", "sc_h": "The more often a line runs, the more pairs. But not always", "sc_k1": "One direction of a line", "sc_k2": "The line you picked", "sc_x": "Minutes between buses", "sc_y": "Buses right behind another", "sc_tip": "Line {0}, {1}: {2}%, a bus every {3} minutes", "top_h": "The lines that come in pairs the most", "top_k": "Average of both directions. Tap a line to see it", "late_h": "The lines that slow down the most at 5 PM", "late_k": "Extra minutes on the ride around 17:00, compared with after 20:30", "plus": "+{0} min", "m_h": "How we counted", "m_p": "Buses in Israel report where they are about once a minute. We took the reports of lines that run at least every half hour or so, and checked when each bus passed nine points along its route.", "m_l1": "Frequent lines were counted on ten weekdays, two of each: 22 to 26 November and 13 to 17 December 2026 (the Israeli work week is Sunday to Thursday). Lines that run less often than about every 15 minutes were counted on four of them.", "m_l2": "One day can be off by a few percentage points. Over ten days the error is much smaller, but a gap of a point or two between lines means little.", "m_l3": "When a line has several variants, we counted the most common one. A bus that did not report is not counted, so there may be slightly more pairs.", "m_l4": "Trip time is the median, from 2% to 98% of the route.", "m_src": "Bus positions and timetable: Israel Ministry of Transport. Archive of positions: Open Bus, The Public Knowledge Workshop (Hasadna).", "label_c": "1. Your city", "pick_c": "Pick a city", "busy": "Busy lines in {0}:", "ask": "Which line? Type a number or pick one from the list.", "big_c": "Most buses", "all_c": "All the others", "else": "Line {0} runs in other places:", "mor_n": "Near the end of the route {0} buses went by, {1} of them right behind another", "mor_time": "Time", "play": "Play", "pause": "Pause", "again": "Again", "gap_p": "2 minutes or less", "gap_r": "about {0} minutes", "day": "At any one stop, that is about {0} times a day.", "day2": "At any one stop, that is about twice a day.", "day1": "At any one stop, that is about once a day.", "day0": "At any one stop, that is less than once a day.", "part": "There are {0} lines here so far. The others are still being counted and will be added soon, and the rankings below will still change."},BASE='../data/',HE=document.documentElement.lang==='he',li=HE?0:1;
+let D=[],TOWNS=[],AGG,town=-1,cur=null,onpick=()=>{};
+const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},T=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const NS='http://www.w3.org/2000/svg',S=(p,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
+const ev=(n,p)=>{try{gtag('event',n,{from_story:'busline',page_lang:document.documentElement.lang,...p})}catch(e){}};
+const n1=p=>Math.max(2,Math.round(100/p)),RARE=2.5,out=document.getElementById('out'),q=document.getElementById('q'),city=document.getElementById('city'),tr=document.getElementById('try'),all=document.getElementById('all');
+const nm=p=>{const s=p[li]||p[0];return (HE?s.replace(/\/(רציפים|הורדה|איסוף).*$/,'').replace(/''/g,'״').replace(/'/g,'׳'):s.replace(/\/(Platforms?|Alight|Boarding|Drop.?off|Pick.?up).*$/i,'')).trim()};
+const digits=s=>s.replace(/\D/g,'');
+// lines that carry this number in the picked town: same number, or the number plus a letter (6 also finds 6א)
+const GR=()=>{const g={};D.forEach(r=>(g[r.g]=g[r.g]||[]).push(r));return Object.values(g).map(x=>x.sort((a,b)=>a.dir-b.dir))};
+const inTown=(g,t)=>g.some(r=>r.t.includes(t));
+const groups=(n,t=town)=>ALL.filter(g=>(g[0].num===n||(/^\d+$/.test(n)&&digits(g[0].num)===n))&&(t<0||inTown(g,t))).sort((a,b)=>(b[0].num===n)-(a[0].num===n)||sum(b,'day')-sum(a,'day'));
+let ALL=[];const tn=t=>nm(TOWNS[t]);
+const sum=(g,k)=>g.reduce((s,r)=>s+(k==='day'?r.buses/r.days:r[k]),0),wavg=g=>g.reduce((s,r)=>s+r.avg*r.buses/r.days,0)/sum(g,'day');
+const place=r=>nm(r.ca)===nm(r.cb)?nm(r.ca):nm(r.ca)+' - '+nm(r.cb);
+// the chosen town: its busiest lines as quick picks
+function setTown(t){town=t;city.value=t;const seen=new Set(),top=ALL.filter(g=>inTown(g,t)).sort((a,b)=>sum(b,'day')/b.length-sum(a,'day')/a.length).filter(g=>!seen.has(g[0].num)&&seen.add(g[0].num)).slice(0,6);
+ tr.replaceChildren($('span',null,T(L_.busy,tn(t))),...top.map(g=>{const n=g[0].num,b=$('button','chip',n);b.type='button';b.dataset.n=n;b.onclick=()=>{find(n,g[0].ref);ev('line_search',{line:n,town:TOWNS[t][1],how:'chip'})};return b}))}
+function find(n,ref,eg){n=n.trim().replace(/\s/g,'');q.value=n;out.replaceChildren();if(!n){out.append($('p','msg',L_.ask));return}
+ if(ref){const g=ALL.find(g=>g.some(r=>r.ref===ref));if(g&&!inTown(g,town)){const r=g.find(r=>r.ref===ref);setTown(TOWNS.findIndex(t=>t[0]===r.ca[0]))}}
+ const G=groups(n);document.querySelectorAll('#try .chip').forEach(c=>c.classList.toggle('on',c.dataset.n===n));
+ if(!G.length){out.append($('p','msg',T(L_.none,n,tn(town))));const E=groups(n,-1).slice(0,6);if(E.length){const o=$('div','opts');E.forEach(g=>{const b=$('button','chip',place(g[0]));b.onclick=()=>find(n,g[0].ref);o.append(b)});out.append($('p','def',T(L_.else,n)),o)}return}
+ if(eg)out.append($('p','eg',L_.eg));let at=Math.max(0,G.findIndex(g=>g.some(r=>r.ref===ref)));
+ if(G.length>1){const base=G.map(g=>place(g[0])+(g[0].num===n?'':' ('+g[0].num+')')),lab=base.map((b,i)=>base.filter(x=>x===b).length>1?b+': '+nm(G[i][0].a)+' - '+nm(G[i][0].b):b);
+  const p=$(G.length>6?'label':'p','msg',T(L_.which,n,tn(town)));out.append(p);
+  if(G.length>6){p.htmlFor='sel';const s=$('select');s.id='sel';lab.forEach((t,i)=>{const o=$('option',null,t);o.value=i;s.append(o)});s.value=at;s.onchange=()=>show(G[s.value],0);out.append(s)}
+  else{const o=$('div','opts');lab.forEach((t,i)=>{const b=$('button','chip'+(i===at?' on':''),t);b.onclick=()=>{[...o.children].forEach(c=>c.classList.toggle('on',c===b));show(G[i],0)};o.append(b)});out.append(o)}}
+ const h=$('div');h.id='res';out.append(h);show(G[at],Math.max(0,G[at].findIndex(r=>r.ref===ref)),eg)}
+const cache={},detail=ref=>{const k=ref%60;return(cache[k]=cache[k]||fetch(BASE+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(o=>o[ref])};
+async function show(g,i,eg){const r=g[i],h=document.getElementById('res'),R=$('div','res');h.replaceChildren(R);cur=r;onpick();if(!eg)history.replaceState(null,'','#'+r.ref);
+ const dir=$('div','dir'),dd=$('div',null,L_.towards);dd.append($('b',null,nm(r.b)+(nm(r.b).includes(nm(r.cb))?'':', '+nm(r.cb))));dir.append(dd);
+ if(g.length>1){const b=$('button','chip',L_.swap);b.onclick=()=>show(g,(i+1)%g.length);dir.append(b)}R.append(dir);
+ const rare=r.avg<RARE;R.append($('div','big',rare?L_.never:T(L_.big,n1(r.avg))),$('div','bigt',T(rare?L_.never_t:L_.big_t,r.num)));road(R,r,rare);
+ // pairs a day at one stop: buses a day times the share that come right behind another
+ const day=r.buses/r.days*r.avg/100,pc=Math.floor(100*D.filter(x=>x.avg<r.avg).length/D.length);
+ R.append($('p','rank',day<.75?L_.day0:day<1.5?L_.day1:day<2.5?L_.day2:T(L_.day,Math.round(day))),$('p','more',T(L_.freq,Math.round(r.gap))+(pc>=60?' '+T(L_.freq_more,pc):'')),$('p','def',L_.def));
+ const u='https://yonatanback.com/busline/'+(HE?'':'en/')+'?utm_source=whatsapp&utm_medium=share&utm_campaign=busline#'+r.ref,a=$('a','wa',L_.wa);a.href='https://wa.me/?text='+encodeURIComponent((rare?T(L_.wa_msg0,r.num):T(L_.wa_msg,r.num,n1(r.avg)))+' '+u);a.target='_blank';a.rel='noopener';a.onclick=()=>ev('share',{method:'whatsapp',placement:'line_result'});R.append(a);
+ try{const x=await detail(r.ref);if(cur!==r)return;route(R,r,x);morning(R,r,x)}catch(e){if(cur===r)R.append($('p','msg',L_.fail))}
+ if(cur===r){five(R,r);R.append($('p','src',T(L_.n_src,r.buses.toLocaleString('en'),r.days)))}}
+// what counts as a pair, in one picture: two buses, a stop, and the minutes between them
+function road(R,r,rare){const w=R.clientWidth<500?430:640,s=S(R,'svg',{viewBox:`0 0 ${w} 112`,class:'road','aria-hidden':'true'}),bw=92,b2=w-190,b1=rare?Math.min(60,w/20):b2-bw-46,y=52;
+ S(s,'line',{x1:0,x2:w,y1:102,y2:102,stroke:'#e2e4e8','stroke-width':5});S(s,'line',{x1:w-40,x2:w-40,y1:34,y2:100,stroke:'#14161a','stroke-width':4});S(s,'rect',{x:w-62,y:8,width:44,height:34,rx:6,fill:'#ffd200',stroke:'#14161a','stroke-width':3});S(s,'text',{x:w-40,y:31,'text-anchor':'middle',style:'fill:#14161a;font:700 17px Rubik'},r.num);
+ bus(s,b2,y,bw,r.num,false,1.55);bus(s,b1,y,bw,r.num,!rare,1.55);const m=(b1+b2+bw)/2,a=b1+bw/2,e=b2+bw/2;
+ S(s,'path',{d:`M${a} 44V34H${e}V44`,fill:'none',stroke:rare?'#6d737d':'#d3202a','stroke-width':2.5});S(s,'text',{x:m,y:24,'text-anchor':'middle',style:`fill:${rare?'#454a53':'#d3202a'};font:700 21px Rubik;direction:${document.dir}`},rare?T(L_.gap_r,Math.round(r.gap)):L_.gap_p)}
+function bus(s,x,y,w,t,p,k=1){const c=p?'#d3202a':'#14161a';S(s,'rect',{x,y,width:w,height:28*k,rx:5*k,fill:c});S(s,'circle',{cx:x+w*.24,cy:y+29*k,r:5*k,fill:c,stroke:'#fff','stroke-width':2});S(s,'circle',{cx:x+w*.76,cy:y+29*k,r:5*k,fill:c,stroke:'#fff','stroke-width':2});
+ S(s,'text',{x:x+w/2,y:y+20*k,'text-anchor':'middle',style:`fill:#fff;font:700 ${16*k}px Rubik`},t)}
+function fig(R,h,k){const f=$('figure');f.append($('h2',null,h));if(k)f.append($('p','k',k));R.append(f);const c=$('div','ch');f.append(c);return[f,c]}
+function route(R,r,x){const p=x.pct,e=p[8],s0=p[0];const[f,c]=fig(R,e<4?L_.route_flat:s0<2.5?T(L_.route_up0,n1(e)):T(L_.route_up,n1(s0),n1(e)),L_.route_key);
+ const W=Math.min(640,c.clientWidth||640),H=170,m=26,s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),mx=Math.max(...p,10),bw=W/p.length;const rd=$('p','read');rd.style.direction=document.dir;f.append(rd);
+ S(s,'line',{x1:0,x2:W,y1:H-m,y2:H-m,stroke:'#b9bec6'});const B=p.map((v,i)=>{const h=Math.max(2,v/mx*(H-m-22));const b=S(s,'rect',{x:i*bw+2,y:H-m-h,width:bw-4,height:h,rx:3,fill:'#b9bec6'});
+  const lab=S(s,'text',{x:i*bw+bw/2,y:H-m-h-6,'text-anchor':'middle',class:'v'},Math.round(v)+'%');b.lab=lab;const hit=S(s,'rect',{x:i*bw,y:0,width:bw,height:H,fill:'transparent',style:'cursor:pointer'});hit.onpointerenter=hit.onclick=()=>pick(i);return b});
+ S(s,'text',{x:2,y:H-6,'text-anchor':'start'},L_.first);S(s,'text',{x:W-2,y:H-6,'text-anchor':'end'},L_.last);
+ function pick(i){B.forEach((b,j)=>{b.setAttribute('fill',j===i?'#d3202a':'#b9bec6');b.lab.style.display=j===i||(j===0&&i>1)?'':'none'});rd.textContent=T(L_.near,nm(x.stops[i]),Math.round(p[i]))}pick(8)}
+// one real morning, played: every bus drives along the route, red while it is within two minutes of the one ahead
+let stop=()=>{};
+function morning(R,r,x){stop();const M=x.mor,A=7*3600,Z=10*3600;if(M.length<6)return;const[f,c]=fig(R,T(L_.mor,r.num)),k=$('p','k');
+ k.innerHTML='<span><i class="b"></i></span><span><i class="b r"></i></span>';k.children[0].append(L_.mor_key1);k.children[1].append(L_.mor_key2);c.before($('p','k',L_.mor_how),k);
+ const W=Math.min(640,c.clientWidth||640),sm=W<500,row=sm?82:92,rad=row/2,bh=sm?18:22,m=rad+bh/2+6,top=44,H=top+3*row+34,s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':T(L_.mor,r.num)}),bw=sm?27:34;
+ // the route, folded into a winding road
+ const d=`M${bw} ${top}H${W-m}a${rad} ${rad} 0 0 1 0 ${row}H${m}a${rad} ${rad} 0 0 0 0 ${row}H${W-m}a${rad} ${rad} 0 0 1 0 ${row}H${bw}`;
+ S(s,'path',{d,fill:'none',stroke:'#e2e4e8','stroke-width':bh+10,'stroke-linecap':'round'});const path=S(s,'path',{d,fill:'none',stroke:'#fff','stroke-width':2,'stroke-dasharray':'7 8'}),L=path.getTotalLength();
+ S(s,'text',{x:0,y:14,'text-anchor':'start',class:'v'},L_.first);S(s,'text',{x:0,y:H-6,'text-anchor':'start',class:'v'},L_.last);
+ const mid=path.getPointAtLength(L/2);S(s,'circle',{cx:mid.x,cy:mid.y,r:4,fill:'#14161a'});S(s,'text',{x:mid.x+bh/2+16,y:mid.y+5,'text-anchor':'start'},nm(x.stops[5]));
+ // when each bus passes each of the 21 points, holes filled along a straight line between two known points
+ const Q=M.map(b=>{const a=b.slice();let l=-1;for(let i=0;i<21;i++)if(b[i]!=null){if(l>=0)for(let j=l+1;j<i;j++)a[j]=b[l]+(b[i]-b[l])*(j-l)/(i-l);l=i}return a});
+ const pos=(b,t)=>{for(let i=0;i<20;i++)if(b[i]!=null&&b[i+1]!=null&&t>=b[i]&&t<b[i+1])return i+(t-b[i])/(b[i+1]-b[i]);return null},when=(b,u)=>{const i=Math.min(19,Math.floor(u));return b[i]==null||b[i+1]==null?null:b[i]+(b[i+1]-b[i])*(u-i)};
+ const G=Q.map(()=>{const g=S(s,'g',{style:'display:none'});g.box=S(g,'rect',{x:-bw/2,y:-bh/2,width:bw,height:bh,rx:4,stroke:'#fff','stroke-width':1.5});S(g,'text',{x:0,y:sm?4.5:5.5,'text-anchor':'middle',style:`fill:#fff;font:700 ${(r.num.length>2?.8:1)*(sm?13:15)}px Rubik`},r.num);return g});
+ const pl=$('div','play'),bt=$('button'),sl=$('input'),ck=$('b'),rd=$('p','read');sl.type='range';sl.min=A;sl.max=Z;sl.step=15;sl.setAttribute('aria-label',L_.mor_time);pl.append(bt,sl,ck);f.append(pl,rd);
+ const end=Q.map((b,j)=>{const t=b[19];return t!=null&&t>=A&&t<=Z?[t,Q.some((o,i)=>i!==j&&o[19]!=null&&t-o[19]<=120&&(t>o[19]||(t===o[19]&&i<j)))]:null}).filter(Boolean);
+ let t=A,run=0,raf=0,last=0;
+ // two buses at the same spot are drawn nose to tail, not one on top of the other
+ const draw=()=>{const U=Q.map(b=>pos(b,t)),at=[];let front=1e9;U.map((u,j)=>[u,j]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0]).forEach(([u,j])=>front=at[j]=Math.max(0,Math.min(u/20*L,front-bw-2)));
+  Q.forEach((b,j)=>{const u=U[j],g=G[j];g.style.display=u==null?'none':'';if(u==null)return;const p=path.getPointAtLength(at[j]);g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+   const red=Q.some((o,i)=>{if(i===j)return false;const w=when(o,u);return w!=null&&t-w<=120&&(t>w||(t===w&&i<j))});g.box.setAttribute('fill',red?'#d3202a':'#14161a')});
+  sl.value=t;ck.textContent=Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0');const e=end.filter(x=>x[0]<=t);rd.textContent=T(L_.mor_n,e.length,e.filter(x=>x[1]).length)};
+ const lab=()=>bt.textContent=run?L_.pause:t>=Z?L_.again:L_.play,tick=n=>{if(!run)return;t=Math.min(Z,t+Math.min(100,n-last)/1000*240);last=n;draw();if(t>=Z)go(0);else raf=requestAnimationFrame(tick)};
+ const go=v=>{run=v;cancelAnimationFrame(raf);if(v){if(t>=Z)t=A;last=performance.now();raf=requestAnimationFrame(tick)}lab()};
+ bt.type='button';bt.onclick=()=>{go(!run);io.disconnect()};sl.oninput=()=>{io.disconnect();go(0);t=+sl.value;draw();lab()};
+ // starts when it is on screen, once, unless the reader prefers no motion
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go(1)}},{threshold:.6});t=A+3600;draw();t=A;lab();if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=8*3600;draw()}else{draw();io.observe(c)}
+ stop=()=>{io.disconnect();go(0)}}
+function five(R,r){if(!r.five||!r.eve)return;const d=r.five-r.eve,[f,c]=fig(R,d>=4?T(L_.five,d):L_.five_same,L_.five_key);c.remove();const b=$('div','bars');
+ [[L_.t5,r.five,'r'],[L_.t9,r.eve,'']].forEach(([l,v,k])=>{const x=$('div',k,T(L_.min,v));x.style.width=100*v/Math.max(r.five,r.eve)+'%';b.append($('span',null,l),x)});f.append(b)}
+
+// charts about all lines
+function bars(c,p,lab){const W=Math.min(640,c.clientWidth||640),H=200,m=26,s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),mx=Math.max(...p),bw=W/p.length;S(s,'line',{x1:0,x2:W,y1:H-m,y2:H-m,stroke:'#b9bec6'});
+ p.forEach((v,i)=>{const h=v/mx*(H-m-22),l=i===p.length-1;S(s,'rect',{x:i*bw+2,y:H-m-h,width:bw-4,height:h,rx:3,fill:l?'#d3202a':'#b9bec6'});if(!i||l)S(s,'text',{x:i*bw+bw/2,y:H-m-h-6,'text-anchor':'middle',class:'v'},Math.round(v)+'%')});
+ S(s,'text',{x:2,y:H-6,'text-anchor':'start'},L_.first);S(s,'text',{x:W-2,y:H-6,'text-anchor':'end'},L_.last)}
+function scatter(){const[f,c]=fig(all,L_.sc_h),k=$('p','k');k.innerHTML='<span><i class="o"></i></span><span><i class="o" style="background:#d3202a"></i></span>';k.children[0].append(L_.sc_k1);k.children[1].append(L_.sc_k2);c.before(k);
+ const W=Math.min(640,c.clientWidth||640),H=360,l=38,b=40,X0=4,X1=30,mx=Math.ceil(Math.max(...D.map(r=>r.avg))/5)*5,X=v=>l+(v-X0)/(X1-X0)*(W-l-10),Y=v=>H-b-v/mx*(H-b-24),s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),tip=$('div','tip');tip.style.direction=document.dir;c.append(tip);
+ for(let v=0;v<=mx;v+=5){S(s,'line',{x1:l,x2:W,y1:Y(v),y2:Y(v),stroke:v?'#e2e4e8':'#b9bec6'});S(s,'text',{x:l-6,y:Y(v)+4,'text-anchor':'end'},v+'%')}
+ for(const v of [5,10,15,20,25,30])S(s,'text',{x:X(v),y:H-b+17,'text-anchor':v===30?'end':'middle'},v);S(s,'text',{x:W,y:H-4,'text-anchor':'end'},L_.sc_x);S(s,'text',{x:l,y:12,'text-anchor':'start'},L_.sc_y);
+ const P=D.filter(r=>r.gap>=X0&&r.gap<=X1),g=S(s,'g',{});P.forEach(r=>S(g,'circle',{cx:X(r.gap).toFixed(1),cy:Y(r.avg).toFixed(1),r:3.5,fill:'#7d8590','fill-opacity':.45}));
+ const me=S(s,'circle',{r:7,fill:'#d3202a',stroke:'#fff','stroke-width':2}),ml=S(s,'text',{class:'v hl'});
+ onpick=()=>{const r=cur;if(!r)return;const on=r.gap>=X0&&r.gap<=X1;me.style.display=ml.style.display=on?'':'none';if(!on)return;const x=X(r.gap),e=x>W*.75;me.setAttribute('cx',x);me.setAttribute('cy',Y(r.avg));ml.setAttribute('x',x+(e?-12:12));ml.setAttribute('y',Y(r.avg)-6);ml.setAttribute('text-anchor',e?'end':'start');ml.textContent=T(L_.line,r.num);ml.style.direction='ltr'};onpick();
+ const near=e=>{const q=s.getBoundingClientRect(),x=(e.clientX-q.left)*W/q.width,y=(e.clientY-q.top)*H/q.height;let m=null,d=400;for(const r of P){const z=(X(r.gap)-x)**2+(Y(r.avg)-y)**2;if(z<d){d=z;m=r}}return m};
+ s.onpointermove=s.onpointerdown=e=>{const r=near(e);tip.style.display=r?'block':'none';if(!r)return;tip.textContent=T(L_.sc_tip,r.num,place(r),r.avg,Math.round(r.gap));tip.style.left=Math.max(0,Math.min(X(r.gap)*c.clientWidth/W-100,c.clientWidth-tip.offsetWidth))+'px';tip.style.top=Math.max(0,Y(r.avg)-tip.offsetHeight-14)+'px'};s.onpointerleave=()=>tip.style.display='none'}
+function list(h,k,rows,val){const[f,c]=fig(all,h,k),u=$('ul','lst');c.remove();rows.forEach(([g,v])=>{const l=$('li'),b=$('button');b.append($('b',null,g[0].num),$('span',null,place(g[0])),$('em',null,val(v)));b.onclick=()=>{find(digits(g[0].num)||g[0].num,g[0].ref);ev('line_search',{line:g[0].num,how:'list'});document.getElementById('f').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};l.append(b);u.append(l)});f.append(u)}
+function general(){const[f,c]=fig(all,L_.grow_h,T(L_.grow_k,AGG.frequent));bars(c,AGG.grow);scatter();
+ const G=ALL;
+ list(L_.top_h,L_.top_k,G.map(x=>[x,wavg(x)]).sort((a,b)=>b[1]-a[1]).slice(0,10),v=>T(L_.big,n1(v)));
+ list(L_.late_h,L_.late_k,G.filter(x=>x.every(r=>r.five)).map(x=>[x,sum(x.map(r=>({v:r.five-r.eve})),'v')/x.length]).sort((a,b)=>b[1]-a[1]).slice(0,10),v=>T(L_.plus,Math.round(v)))}
+city.onchange=()=>{setTown(+city.value);cur=null;stop();history.replaceState(null,'',location.pathname);find('');if(matchMedia('(hover:hover)').matches)q.focus()};
+q.onfocus=()=>q.select();
+document.getElementById('f').onsubmit=e=>{e.preventDefault();q.blur();find(q.value);ev('line_search',{line:q.value,town:TOWNS[town][1],how:'typed',found:document.getElementById('res')?1:0})};
+fetch(BASE+'index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{D=o.rows;AGG=o.agg;TOWNS=o.towns;ALL=GR();
+ const g1=$('optgroup'),g2=$('optgroup'),opt=t=>{const e=$('option',null,tn(t));e.value=t;return e},I=TOWNS.map((_,i)=>i);g1.label=L_.big_c;g2.label=L_.all_c;g1.append(...I.slice(0,12).map(opt));g2.append(...I.slice(12).sort((a,b)=>tn(a).localeCompare(tn(b),HE?'he':'en')).map(opt));city.append(g1,g2);if(AGG.lines<700){const e=document.getElementById('part');e.textContent=T(L_.part,AGG.lines);e.hidden=false}
+ 
+ const h=D.find(r=>'#'+r.ref===location.hash);h?find(digits(h.num)||h.num,h.ref):find('4',2256,true);general()}).catch(()=>out.replaceChildren($('p','msg',L_.fail)));
+</script></body></html>
