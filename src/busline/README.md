@@ -17,8 +17,13 @@ Check: line 4 on 15 Dec gives 18 to 27% near the end, by direction, the earlier 
 - A bus every 15 minutes or more often: a real number. Every 15 to 30 minutes: mostly "almost never", which is still an answer. Rarer than that: leave out.
 - Tue 15 Dec 2026 timetable, busiest direction: 248 lines with 65+ trips a day (about every 15 min), 834 with 32+ (about every 30), of 2,592.
 
+## The article (started 29 Dec 2026, Yonatan's pick: a Data Stories article)
+- `lines.json`: 1,626 directions of 873 lines with 30+ trips on Tue 15 Dec, the most common variant of each direction. 523 directions with 60+ trips get ten weekdays, the rest four.
+- The download runs as a one-off GitHub workflow, `.github/workflows/busline-fetch.yml`, started 29 Dec (run 52469243920). Ten parts, raw files as run artifacts `raw-0` to `raw-9`, kept 30 days. Remove the workflow before merging.
+- Then: unpack all parts into one folder, `python3 prep.py <raw>`, `python3 build.py` (draft/) or `build.py site`.
+- `names.py` makes `stops.json` (4 MB, not in the repo, copy in the project files under bus-line/) and `cities.json` from the timetable file.
+- Texts in `strings.json`, both languages. Check every title in the general section against the full data: they were written on the test set.
+
 ## Files
 fetch.py, prep.py (writes data.json), enough.py, page.html, strings.json (Hebrew only so far), build.py (draft.html), design-review.md, stops.json (stop names from the timetable).
 
-## Still to do before a site page
-All lines, ten days; one small data file per line instead of one big one; English (stop names have official English in the Ministry's timetable file); share tags, home row, intro text, link in the WhatsApp message.

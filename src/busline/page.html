@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="{{lang}}" dir="{{dir}}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
-<meta name="claude:search" content="Draft in Hebrew: type a bus line number and see how often its buses arrive right behind the previous one, where on the route it happens, one real morning as a chart, and the trip time at 5 PM.">
+{{meta}}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,33 +36,56 @@ figure{margin:40px 0 0}figure h2{font:700 23px/1.25 var(--d);margin:0 0 4px;text
 .hl{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.read{min-height:1.5em;font-weight:600;font-size:16px;margin:4px 0 0}
 .bars{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:16px}.bars div{height:36px;border-radius:0 4px 4px 0;background:var(--grey);display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font:700 17px var(--d)}
 [dir=rtl] .bars div{border-radius:4px 0 0 4px}.bars .r{background:var(--ink);color:#fff}
+.eg{font-size:15px;color:var(--ink2);margin:20px 0 0}
+select{font:600 17px var(--b);min-height:48px;width:100%;margin-top:8px;padding:0 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.story{margin-top:56px;border-top:3px solid var(--ink);padding-top:28px}.story h2,.meth h2{font:700 28px/1.2 var(--d);margin:0 0 10px;text-wrap:balance}.story p{margin:0 0 14px}
+.lst{list-style:none;margin:0;padding:0}.lst button{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:46px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;font:400 16px var(--b);color:var(--ink);text-align:start;cursor:pointer}
+.lst button:hover{background:#f5f6f8}.lst b{font:700 17px var(--d);background:var(--plate);border-radius:6px;text-align:center;padding:3px 0}.lst span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lst em{font:700 17px var(--d)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:230px;display:none;z-index:2}
+.k i.o{width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.meth{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;font-size:16px;color:var(--ink2)}.meth h2{font-size:21px;color:var(--ink)}.meth ul{padding-inline-start:20px;margin:0 0 14px}.meth li{margin:0 0 6px}
 .src{font-size:14px;color:var(--mut);margin:40px 0 0;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body><div class="wrap">
-<div class="top"><a href="/he/" dir="ltr">{{back}}</a><span>{{draft}}</span></div>
+<div class="top"><a href="{{home}}" dir="ltr">← All stories</a>{{proto}}<a href="{{alt_href}}" lang="{{alt_lang}}" hreflang="{{alt_lang}}">{{alt_label}}</a></div>
 <h1>{{h1}}</h1><p class="dek">{{dek}}</p>
-<form class="plate" id="f"><label for="q">{{label}}</label><input id="q" inputmode="text" autocomplete="off" maxlength="4"><button>{{go}}</button></form>
+<form class="plate" id="f"><label for="q">{{label}}</label><input id="q" inputmode="numeric" autocomplete="off" maxlength="5"><button>{{go}}</button></form>
 <div class="try" id="try"><span>{{try}}</span></div>
-<div id="out" aria-live="polite"></div>
+<div id="out" aria-live="polite"><p class="msg">{{load}}</p></div>
+<section class="story"><h2>{{s1_h}}</h2><p>{{s1_p1}}</p><p>{{s1_p2}}</p><div id="all"></div></section>
+<section class="meth"><h2>{{m_h}}</h2><p>{{m_p}}</p><ul><li>{{m_l1}}</li><li>{{m_l2}}</li><li>{{m_l3}}</li><li>{{m_l4}}</li></ul><p>{{m_src}}</p></section>
 </div>
 <script>
-const L_=/*STR*/null,D=/*DATA*/null;
+const L_=/*STR*/null,BASE='{{data}}',HE=document.documentElement.lang==='he',li=HE?0:1;
+let D=[],AGG,cur=null,onpick=()=>{};
 const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},T=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const NS='http://www.w3.org/2000/svg',S=(p,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
-const n1=p=>Math.max(2,Math.round(100/p)),clean=s=>s.replace(/\/(רציפים.*|הורדה.*|איסוף.*)$/,'').replace(/''/g,'״').replace(/'/g,'׳'),out=document.getElementById('out'),q=document.getElementById('q');
-const groups=n=>{const g={};D.filter(r=>r.num===n).forEach(r=>(g[r.op+r.mkt]=g[r.op+r.mkt]||[]).push(r));return Object.values(g)};
-const place=r=>r.ca===r.cb?r.ca:r.ca+' - '+r.cb;
-function find(n){n=n.trim();q.value=n;out.replaceChildren();if(!n)return;const g=groups(n);
+const ev=(n,p)=>{try{gtag('event',n,{from_story:'busline',page_lang:document.documentElement.lang,...p})}catch(e){}};
+const n1=p=>Math.max(2,Math.round(100/p)),RARE=2.5,out=document.getElementById('out'),q=document.getElementById('q'),all=document.getElementById('all');
+const nm=p=>{const s=p[li]||p[0];return (HE?s.replace(/\/(רציפים|הורדה|איסוף).*$/,'').replace(/''/g,'״').replace(/'/g,'׳'):s.replace(/\/(Platforms?|Alight|Boarding|Drop.?off|Pick.?up).*$/i,'')).trim()};
+const digits=s=>s.replace(/\D/g,'');
+// lines that carry this number: same number, or the number plus a letter (6 also finds 6א)
+const groups=n=>{const g={};D.filter(r=>r.num===n||(/^\d+$/.test(n)&&digits(r.num)===n)).forEach(r=>(g[r.g]=g[r.g]||[]).push(r));
+ return Object.values(g).map(x=>x.sort((a,b)=>a.dir-b.dir)).sort((a,b)=>(b[0].num===n)-(a[0].num===n)||sum(b,'day')-sum(a,'day'))};
+const sum=(g,k)=>g.reduce((s,r)=>s+(k==='day'?r.buses/r.days:r[k]),0),wavg=g=>g.reduce((s,r)=>s+r.avg*r.buses/r.days,0)/sum(g,'day');
+const place=r=>nm(r.ca)===nm(r.cb)?nm(r.ca):nm(r.ca)+' - '+nm(r.cb);
+function find(n,ref,eg){n=n.trim().replace(/\s/g,'');q.value=n;out.replaceChildren();if(!n)return;const G=groups(n);
  document.querySelectorAll('#try .chip').forEach(c=>c.classList.toggle('on',c.dataset.n===n));
- if(!g.length){out.append($('p','msg',T(L_.none,n)));return}
- if(g.length>1){out.append($('p','msg',T(L_.which,n)));const o=$('div','opts');g.forEach((x,i)=>{const b=$('button','chip',place(x[0]));b.onclick=()=>{[...o.children].forEach(c=>c.classList.toggle('on',c===b));show(x,0)};o.append(b)});out.append(o);o.children[0].classList.add('on')}
- const h=$('div');h.id='res';out.append(h);show(g[0],0)}
-function show(g,i){const r=g[i],h=document.getElementById('res'),R=$('div','res');h.replaceChildren(R);history.replaceState(null,'','#'+r.ref);
- const dir=$('div','dir'),dd=$('div',null,L_.towards);dd.append($('b',null,clean(r.b)+(r.cb&&!r.b.includes(r.cb)?', '+r.cb:'')));dir.append(dd);
- if(g.length>1){const b=$('button','chip',L_.swap);b.onclick=()=>show(g,1-i);dir.append(b)}R.append(dir);
- const rare=r.avg<2.5;R.append($('div','big',rare?L_.never:T(L_.big,n1(r.avg))),$('div','bigt',T(rare?L_.never_t:L_.big_t,r.num)));road(R,r,rare);
- R.append($('p','rank',T(L_.freq,Math.round(r.gap))),$('p','def',L_.def));
- const a=$('a','wa',L_.wa);a.href='https://wa.me/?text='+encodeURIComponent(rare?T(L_.wa_msg0,r.num):T(L_.wa_msg,r.num,n1(r.avg)));a.target='_blank';a.rel='noopener';R.append(a);
- route(R,r);morning(R,r);five(R,r);R.append($('p','src',T(L_.src,r.buses.toLocaleString('en'),r.days)))}
+ if(!G.length){out.append($('p','msg',T(L_.none,n)));return}
+ if(eg)out.append($('p','eg',L_.eg));let at=Math.max(0,G.findIndex(g=>g.some(r=>r.ref===ref)));
+ if(G.length>1){const base=G.map(g=>place(g[0])+(g[0].num===n?'':' ('+g[0].num+')')),lab=base.map((b,i)=>base.filter(x=>x===b).length>1?b+': '+nm(G[i][0].a)+' - '+nm(G[i][0].b):b);
+  const p=$(G.length>6?'label':'p','msg',T(L_.which,n));out.append(p);
+  if(G.length>6){p.htmlFor='sel';const s=$('select');s.id='sel';lab.forEach((t,i)=>{const o=$('option',null,t);o.value=i;s.append(o)});s.value=at;s.onchange=()=>show(G[s.value],0);out.append(s)}
+  else{const o=$('div','opts');lab.forEach((t,i)=>{const b=$('button','chip'+(i===at?' on':''),t);b.onclick=()=>{[...o.children].forEach(c=>c.classList.toggle('on',c===b));show(G[i],0)};o.append(b)});out.append(o)}}
+ const h=$('div');h.id='res';out.append(h);show(G[at],Math.max(0,G[at].findIndex(r=>r.ref===ref)),eg)}
+const cache={},detail=ref=>{const k=ref%60;return(cache[k]=cache[k]||fetch(BASE+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(o=>o[ref])};
+async function show(g,i,eg){const r=g[i],h=document.getElementById('res'),R=$('div','res');h.replaceChildren(R);cur=r;onpick();if(!eg)history.replaceState(null,'','#'+r.ref);
+ const dir=$('div','dir'),dd=$('div',null,L_.towards);dd.append($('b',null,nm(r.b)+(nm(r.b).includes(nm(r.cb))?'':', '+nm(r.cb))));dir.append(dd);
+ if(g.length>1){const b=$('button','chip',L_.swap);b.onclick=()=>show(g,(i+1)%g.length);dir.append(b)}R.append(dir);
+ const rare=r.avg<RARE;R.append($('div','big',rare?L_.never:T(L_.big,n1(r.avg))),$('div','bigt',T(rare?L_.never_t:L_.big_t,r.num)));road(R,r,rare);
+ const pc=Math.floor(100*D.filter(x=>x.avg<r.avg).length/D.length);R.append($('p','rank',T(pc>=60?L_.freq_more:L_.freq,Math.round(r.gap),pc)),$('p','def',L_.def));
+ const u='https://yonatanback.com/busline/'+(HE?'':'en/')+'?utm_source=whatsapp&utm_medium=share&utm_campaign=busline#'+r.ref,a=$('a','wa',L_.wa);a.href='https://wa.me/?text='+encodeURIComponent((rare?T(L_.wa_msg0,r.num):T(L_.wa_msg,r.num,n1(r.avg)))+' '+u);a.target='_blank';a.rel='noopener';a.onclick=()=>ev('share',{method:'whatsapp',placement:'line_result'});R.append(a);
+ try{const x=await detail(r.ref);if(cur!==r)return;route(R,r,x);morning(R,r,x)}catch(e){if(cur===r)R.append($('p','msg',L_.fail))}
+ if(cur===r){five(R,r);R.append($('p','src',T(L_.n_src,r.buses.toLocaleString('en'),r.days)))}}
 // N buses on a road, the last one right behind the one before it
 function road(R,r,rare){const n=rare?6:Math.min(n1(r.avg),14),w=640,rows=n>8?2:1,per=Math.ceil(n/rows),bw=rows>1||n>6?46:58,s=S(R,'svg',{viewBox:`0 0 ${w} ${rows*58}`,class:'road','aria-hidden':'true'});
  let k=0;for(let y=0;y<rows;y++){S(s,'line',{x1:0,x2:w,y1:y*58+48,y2:y*58+48,stroke:'#e2e4e8','stroke-width':4});
@@ -70,13 +94,13 @@ function road(R,r,rare){const n=rare?6:Math.min(n1(r.avg),14),w=640,rows=n>8?2:1
 function bus(s,x,y,w,t,p){const c=p?'#d3202a':'#14161a';S(s,'rect',{x,y,width:w,height:28,rx:5,fill:c});S(s,'circle',{cx:x+w*.24,cy:y+29,r:5,fill:c,stroke:'#fff','stroke-width':2});S(s,'circle',{cx:x+w*.76,cy:y+29,r:5,fill:c,stroke:'#fff','stroke-width':2});
  S(s,'text',{x:x+w/2,y:y+20,'text-anchor':'middle',style:'fill:#fff;font:700 16px Rubik'},t)}
 function fig(R,h,k){const f=$('figure');f.append($('h2',null,h));if(k)f.append($('p','k',k));R.append(f);const c=$('div','ch');f.append(c);return[f,c]}
-function route(R,r){const p=r.pct,e=p[8],s0=p[0];const[f,c]=fig(R,e<4?L_.route_flat:s0<2?T(L_.route_up0,n1(e)):T(L_.route_up,n1(s0),n1(e)),L_.route_key);
+function route(R,r,x){const p=x.pct,e=p[8],s0=p[0];const[f,c]=fig(R,e<4?L_.route_flat:s0<2.5?T(L_.route_up0,n1(e)):T(L_.route_up,n1(s0),n1(e)),L_.route_key);
  const W=Math.min(640,c.clientWidth||640),H=170,m=26,s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),mx=Math.max(...p,10),bw=W/p.length;const rd=$('p','read');rd.style.direction=document.dir;f.append(rd);
  S(s,'line',{x1:0,x2:W,y1:H-m,y2:H-m,stroke:'#b9bec6'});const B=p.map((v,i)=>{const h=Math.max(2,v/mx*(H-m-22));const b=S(s,'rect',{x:i*bw+2,y:H-m-h,width:bw-4,height:h,rx:3,fill:'#b9bec6'});
   const lab=S(s,'text',{x:i*bw+bw/2,y:H-m-h-6,'text-anchor':'middle',class:'v'},Math.round(v)+'%');b.lab=lab;const hit=S(s,'rect',{x:i*bw,y:0,width:bw,height:H,fill:'transparent',style:'cursor:pointer'});hit.onpointerenter=hit.onclick=()=>pick(i);return b});
  S(s,'text',{x:2,y:H-6,'text-anchor':'start'},L_.first);S(s,'text',{x:W-2,y:H-6,'text-anchor':'end'},L_.last);
- function pick(i){B.forEach((b,j)=>{b.setAttribute('fill',j===i?'#d3202a':'#b9bec6');b.lab.style.display=j===i||(j===0&&i>1)?'':'none'});rd.textContent=T(L_.near,clean(r.stops[i]||''),Math.round(p[i]))}pick(8)}
-function morning(R,r){const M=r.mor,A=7*3600,Z=10*3600;if(M.length<6)return;const[f,c]=fig(R,T(L_.mor,r.num));
+ function pick(i){B.forEach((b,j)=>{b.setAttribute('fill',j===i?'#d3202a':'#b9bec6');b.lab.style.display=j===i||(j===0&&i>1)?'':'none'});rd.textContent=T(L_.near,nm(x.stops[i]),Math.round(p[i]))}pick(8)}
+function morning(R,r,x){const M=x.mor,A=7*3600,Z=10*3600;if(M.length<6)return;const[f,c]=fig(R,T(L_.mor,r.num));
  const k=$('p','k');k.innerHTML='<span><i></i></span><span><i class="r"></i></span>';k.children[0].append(L_.mor_key1);k.children[1].append(L_.mor_key2);k.append($('span',null,L_.mor_date));c.before($('p','k',L_.mor_how),k);
  const W=Math.min(640,c.clientWidth||640),H=W<500?380:420,m=24,s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),X=t=>(t-A)/(Z-A)*W,Y=i=>6+i/20*(H-m-10),id='c'+r.ref;
  const cp=S(S(s,'defs',{}),'clipPath',{id});S(cp,'rect',{x:0,y:0,width:W,height:H-m});for(let h=7;h<=10;h++){S(s,'line',{x1:X(h*3600),x2:X(h*3600),y1:0,y2:H-m,stroke:'#e2e4e8'});S(s,'text',{x:X(h*3600),y:H-6,'text-anchor':h===7?'start':h===10?'end':'middle'},h+':00')}
@@ -89,8 +113,27 @@ function morning(R,r){const M=r.mor,A=7*3600,Z=10*3600;if(M.length<6)return;cons
  S(g,'path',{d:red.join(''),stroke:'#d3202a','stroke-width':3});S(s,'text',{x:4,y:16,'text-anchor':'start',class:'v hl'},L_.first);S(s,'text',{x:4,y:H-m-8,'text-anchor':'start',class:'v hl'},L_.last)}
 function five(R,r){if(!r.five||!r.eve)return;const d=r.five-r.eve,[f,c]=fig(R,d>=4?T(L_.five,d):L_.five_same,L_.five_key);c.remove();const b=$('div','bars');
  [[L_.t5,r.five,'r'],[L_.t9,r.eve,'']].forEach(([l,v,k])=>{const x=$('div',k,T(L_.min,v));x.style.width=100*v/Math.max(r.five,r.eve)+'%';b.append($('span',null,l),x)});f.append(b)}
-for(const n of ['4','25','66','19','2']){const b=$('button','chip',n);b.dataset.n=n;b.onclick=()=>find(n);document.getElementById('try').append(b)}
+
+// charts about all lines
+function bars(c,p,lab){const W=Math.min(640,c.clientWidth||640),H=200,m=26,s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),mx=Math.max(...p),bw=W/p.length;S(s,'line',{x1:0,x2:W,y1:H-m,y2:H-m,stroke:'#b9bec6'});
+ p.forEach((v,i)=>{const h=v/mx*(H-m-22),l=i===p.length-1;S(s,'rect',{x:i*bw+2,y:H-m-h,width:bw-4,height:h,rx:3,fill:l?'#d3202a':'#b9bec6'});if(!i||l)S(s,'text',{x:i*bw+bw/2,y:H-m-h-6,'text-anchor':'middle',class:'v'},Math.round(v)+'%')});
+ S(s,'text',{x:2,y:H-6,'text-anchor':'start'},L_.first);S(s,'text',{x:W-2,y:H-6,'text-anchor':'end'},L_.last)}
+function scatter(){const[f,c]=fig(all,L_.sc_h),k=$('p','k');k.innerHTML='<span><i class="o"></i></span><span><i class="o" style="background:#d3202a"></i></span>';k.children[0].append(L_.sc_k1);k.children[1].append(L_.sc_k2);c.before(k);
+ const W=Math.min(640,c.clientWidth||640),H=360,l=38,b=40,X0=4,X1=30,mx=Math.ceil(Math.max(...D.map(r=>r.avg))/5)*5,X=v=>l+(v-X0)/(X1-X0)*(W-l-10),Y=v=>H-b-v/mx*(H-b-24),s=S(c,'svg',{viewBox:`0 0 ${W} ${H}`}),tip=$('div','tip');tip.style.direction=document.dir;c.append(tip);
+ for(let v=0;v<=mx;v+=5){S(s,'line',{x1:l,x2:W,y1:Y(v),y2:Y(v),stroke:v?'#e2e4e8':'#b9bec6'});S(s,'text',{x:l-6,y:Y(v)+4,'text-anchor':'end'},v+'%')}
+ for(const v of [5,10,15,20,25,30])S(s,'text',{x:X(v),y:H-b+17,'text-anchor':v===30?'end':'middle'},v);S(s,'text',{x:W,y:H-4,'text-anchor':'end'},L_.sc_x);S(s,'text',{x:l,y:12,'text-anchor':'start'},L_.sc_y);
+ const P=D.filter(r=>r.gap>=X0&&r.gap<=X1),g=S(s,'g',{});P.forEach(r=>S(g,'circle',{cx:X(r.gap).toFixed(1),cy:Y(r.avg).toFixed(1),r:3.5,fill:'#7d8590','fill-opacity':.45}));
+ const me=S(s,'circle',{r:7,fill:'#d3202a',stroke:'#fff','stroke-width':2}),ml=S(s,'text',{class:'v hl'});
+ onpick=()=>{const r=cur;if(!r)return;const on=r.gap>=X0&&r.gap<=X1;me.style.display=ml.style.display=on?'':'none';if(!on)return;const x=X(r.gap),e=x>W*.75;me.setAttribute('cx',x);me.setAttribute('cy',Y(r.avg));ml.setAttribute('x',x+(e?-12:12));ml.setAttribute('y',Y(r.avg)-6);ml.setAttribute('text-anchor',e?'end':'start');ml.textContent=T(L_.line,r.num);ml.style.direction='ltr'};onpick();
+ const near=e=>{const q=s.getBoundingClientRect(),x=(e.clientX-q.left)*W/q.width,y=(e.clientY-q.top)*H/q.height;let m=null,d=400;for(const r of P){const z=(X(r.gap)-x)**2+(Y(r.avg)-y)**2;if(z<d){d=z;m=r}}return m};
+ s.onpointermove=s.onpointerdown=e=>{const r=near(e);tip.style.display=r?'block':'none';if(!r)return;tip.textContent=T(L_.sc_tip,r.num,place(r),r.avg,Math.round(r.gap));tip.style.left=Math.max(0,Math.min(X(r.gap)*c.clientWidth/W-100,c.clientWidth-tip.offsetWidth))+'px';tip.style.top=Math.max(0,Y(r.avg)-tip.offsetHeight-14)+'px'};s.onpointerleave=()=>tip.style.display='none'}
+function list(h,k,rows,val){const[f,c]=fig(all,h,k),u=$('ul','lst');c.remove();rows.forEach(([g,v])=>{const l=$('li'),b=$('button');b.append($('b',null,g[0].num),$('span',null,place(g[0])),$('em',null,val(v)));b.onclick=()=>{find(digits(g[0].num)||g[0].num,g[0].ref);ev('line_search',{line:g[0].num,how:'list'});document.getElementById('f').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};l.append(b);u.append(l)});f.append(u)}
+function general(){const[f,c]=fig(all,L_.grow_h,T(L_.grow_k,AGG.frequent));bars(c,AGG.grow);scatter();
+ const g={};D.forEach(r=>(g[r.g]=g[r.g]||[]).push(r));const G=Object.values(g).map(x=>x.sort((a,b)=>a.dir-b.dir));
+ list(L_.top_h,L_.top_k,G.map(x=>[x,wavg(x)]).sort((a,b)=>b[1]-a[1]).slice(0,10),v=>T(L_.big,n1(v)));
+ list(L_.late_h,L_.late_k,G.filter(x=>x.every(r=>r.five)).map(x=>[x,sum(x.map(r=>({v:r.five-r.eve})),'v')/x.length]).sort((a,b)=>b[1]-a[1]).slice(0,10),v=>T(L_.plus,Math.round(v)))}
+for(const n of ['4','25','66','19','2']){const b=$('button','chip',n);b.type='button';b.dataset.n=n;b.onclick=()=>{find(n);ev('line_search',{line:n,how:'chip'})};document.getElementById('try').append(b)}
 q.onfocus=()=>q.select();
-document.getElementById('f').onsubmit=e=>{e.preventDefault();q.blur();find(q.value)};
-const h0=D.find(r=>'#'+r.ref===location.hash);find(h0?h0.num:'4');
+document.getElementById('f').onsubmit=e=>{e.preventDefault();q.blur();find(q.value);ev('line_search',{line:q.value,how:'typed',found:document.getElementById('res')?1:0})};
+fetch(BASE+'index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{D=o.rows;AGG=o.agg;const h=D.find(r=>'#'+r.ref===location.hash);h?find(digits(h.num)||h.num,h.ref):find('4',2256,true);general()}).catch(()=>out.replaceChildren($('p','msg',L_.fail)));
 </script></body></html>
