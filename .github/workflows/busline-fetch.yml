@@ -1,0 +1,29 @@
+# One-off download for the "your bus line" story (src/busline): bus positions for ten weekdays, kept 30 days as run artifacts.
+# Runs only when src/busline/lines.json or this file changes on the working branch. Reads the repo, writes nothing to it.
+# One part at a time, 3 calls at a time: the source is a volunteer service. Remove this file before the story is merged.
+name: Bus line download
+on:
+  push:
+    branches: [claude/project-thread-ruq40q]
+    paths: [.github/workflows/busline-fetch.yml, src/busline/lines.json]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 src/busline/fetch.py raw ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-${{ matrix.part }}
+          path: raw/*.json.gz
+          compression-level: 0
+          retention-days: 30
