@@ -1,6 +1,6 @@
 # Stops and city names per line direction, Hebrew and English, from the Ministry of Transport timetable (GTFS).
 # python3 names.py <folder with routes, trips, stops, translations .txt> <sel.csv: stop_times rows of one trip per line> <trip2line.json>
-# Writes stops.json {line_ref: [[hebrew, english, metres from the start], ...]} and cities.json {line_ref: [[from he, from en], [to he, to en]]}.
+# Writes stops.json {line_ref: [[hebrew, english, metres from the start], ...]} and cities.json {line_ref: [[from he, from en], [to he, to en], [[town he, en, stops], ...]]}.
 # English is the timetable's own translation, lightly cleaned. Missing ones are printed.
 import csv,json,sys,re,collections,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -31,5 +31,6 @@ S,C={},{}
 for l,v in by.items():
     v.sort(); S[l]=[[ST[s][0],en(ST[s][0]),round(d)] for _,s,d in v]
     C[l]=[[ST[v[i][1]][1],en(ST[v[i][1]][1])] for i in (0,-1)]
+    n=collections.Counter(ST[x][1] for _,x,_ in v); C[l].append([[c,en(c),k] for c,k in n.items() if c])     # every town it stops in, with the number of stops
 json.dump(S,open('stops.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(C,open('cities.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(S),'lines, no English for',len(miss),miss.most_common(12))

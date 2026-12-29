@@ -71,6 +71,12 @@ if __name__=='__main__':
     sh=collections.defaultdict(dict)
     for r in R: r.pop('_c'); sh[r['ref']%SHARDS][r['ref']]=r.pop('x')
     w=lambda f,o:open(OUT+f,'w',encoding='utf8').write(json.dumps(o,ensure_ascii=False,separators=(',',':')))
-    w('index.json',dict(agg=agg,rows=R))
+    # towns each line stops in, busiest first: the reader picks a town, then a line
+    n=collections.Counter()
+    for r in R:
+        for h,e,_ in CT[str(r['ref'])][2]: n[h,e]+=r['buses']/r['days']
+    towns=[list(t) for t,_ in n.most_common()]; at={t[0]:i for i,t in enumerate(towns)}
+    for r in R: r['t']=[at[h] for h,_,_ in CT[str(r['ref'])][2]]
+    w('index.json',dict(agg=agg,towns=towns,rows=R))
     for k in range(SHARDS): w(f'{k}.json',sh[k])
     print(agg)
