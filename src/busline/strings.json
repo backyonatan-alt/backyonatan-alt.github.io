@@ -36,7 +36,7 @@
 "freq":"A bus about every {0} minutes","freq_more":"A bus about every {0} minutes. More pairs than {1}% of the lines we checked",
 "route_up":"At the start of the route, 1 in\u00a0{0}. Near the end, 1 in\u00a0{1}","route_up0":"At the start of the route, hardly any. Near the end, 1 in\u00a0{0}","route_flat":"Even near the end of the route it is rare",
 "route_key":"Share of buses right behind the one before, by place on the route. Tap a bar","first":"First stop","last":"Last stop","near":"Near {0}: {1}%",
-"mor":"One real morning of line {0}","mor_key1":"A bus","mor_key2":"Right behind another","mor_how":"Each line in the chart is one bus. Lines that meet are buses that arrive together.","mor_date":"Tue, 15 Dec 2026",
+"mor":"One real morning of line {0}","mor_key1":"A bus","mor_key2":"Right behind another","mor_how":"Each line in the chart is one bus. Lines that meet are buses that arrive together.","mor_date":"15 Dec 2026",
 "five":"At 5 PM the ride takes {0} minutes longer than in the evening","five_same":"At 5 PM the ride takes about as long as in the evening","t5":"Around 17:00","t9":"After 20:30","min":"{0} min","five_key":"Typical trip time, first stop to last",
 "wa":"Send it to whoever waits with you","wa_msg":"On line {0}, 1 in {1} buses comes right behind the one before. What about your line?","wa_msg0":"Line {0} hardly ever comes in pairs. What about your line?",
 "none":"We couldn't find line {0}. This page has only lines that run at least every half hour or so and report where they are.","load":"Loading...","fail":"The data didn't load. Try refreshing the page.",
