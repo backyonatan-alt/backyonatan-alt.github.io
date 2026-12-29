@@ -82,8 +82,7 @@
 "day":"בתחנה אחת זה קורה בערך {0} פעמים ביום.",
 "day2":"בתחנה אחת זה קורה בערך פעמיים ביום.",
 "day1":"בתחנה אחת זה קורה בערך פעם ביום.",
-"day0":"בתחנה אחת זה קורה פחות מפעם ביום.",
-"part":"כרגע יש כאן {0} קווים. שאר הקווים עוד נספרים ויתווספו בקרוב, והדירוגים למטה עוד ישתנו."
+"day0":"בתחנה אחת זה קורה פחות מפעם ביום."
 },
 "en":{
 "title":"How Often Does Your Bus Come in Pairs?",
@@ -168,7 +167,6 @@
 "day":"At any one stop, that is about {0} times a day.",
 "day2":"At any one stop, that is about twice a day.",
 "day1":"At any one stop, that is about once a day.",
-"day0":"At any one stop, that is less than once a day.",
-"part":"There are {0} lines here so far. The others are still being counted and will be added soon, and the rankings below will still change."
+"day0":"At any one stop, that is less than once a day."
 }
 }
