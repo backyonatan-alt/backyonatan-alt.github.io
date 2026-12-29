@@ -4,6 +4,7 @@ Hebrew and English, 390 and 1280, first as a ruthless designer, then as someone 
 ## From Yonatan, 29 Dec
 - [fixed] Line 4 is a different line in every city, so the city comes first and the line second. Towns are all the towns a line stops in.
 - [fixed] The chart of slanted lines (time against route) was "really really not clear". Replaced by the same buses driving along the route, red when right behind the one ahead.
+- [fixed] The row of 6 to 14 small buses under "1 in N" explained nothing. Now one picture of what a pair is (two buses, a stop, 2 minutes or less) and how many times a day it happens at a stop.
 
 ## Critical
 - [fixed] English, phone: the "Check" button stuck out of the yellow plate.

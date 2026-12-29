@@ -15,9 +15,9 @@
 "big_t":"אוטובוסים של קו {0} מגיע צמוד לקודם",
 "never":"כמעט אף פעם",
 "never_t":"קו {0} כמעט לא מגיע בזוגות",
-"def":"צמוד = עד שתי דקות אחרי האוטובוס הקודם באותו קו ובאותו כיוון. ממוצע לאורך המסלול, 6:00 עד 22:00.",
-"freq":"אוטובוס בערך כל {0} דקות",
-"freq_more":"אוטובוס בערך כל {0} דקות. יותר זוגות מ-{1}% מהקווים שבדקנו",
+"def":"ספרנו אוטובוסים של אותו קו ובאותו כיוון, מ-6:00 עד 22:00, בממוצע לאורך המסלול.",
+"freq":"האוטובוס עובר בערך כל {0} דקות.",
+"freq_more":"ב-{0}% מהקווים שבדקנו זה קורה פחות.",
 "route_up":"בתחילת המסלול 1 מכל {0}. לקראת הסוף 1 מכל {1}",
 "route_up0":"בתחילת המסלול כמעט אף אחד. לקראת הסוף 1 מכל {0}",
 "route_flat":"גם לקראת סוף המסלול זה נדיר",
@@ -76,7 +76,13 @@
 "mor_time":"שעה",
 "play":"הפעילו",
 "pause":"עצרו",
-"again":"שוב"
+"again":"שוב",
+"gap_p":"עד 2 דקות",
+"gap_r":"בערך {0} דקות",
+"day":"בתחנה אחת זה קורה בערך {0} פעמים ביום.",
+"day2":"בתחנה אחת זה קורה בערך פעמיים ביום.",
+"day1":"בתחנה אחת זה קורה בערך פעם ביום.",
+"day0":"בתחנה אחת זה קורה פחות מפעם ביום."
 },
 "en":{
 "title":"How Often Does Your Bus Come in Pairs?",
@@ -94,9 +100,9 @@
 "big_t":"line {0} buses comes right behind the one before",
 "never":"Almost never",
 "never_t":"Line {0} hardly ever comes in pairs",
-"def":"Right behind = two minutes or less after the previous bus of the same line, in the same direction. Average along the route, 6:00 to 22:00.",
-"freq":"A bus about every {0} minutes",
-"freq_more":"A bus about every {0} minutes. More pairs than {1}% of the lines we checked",
+"def":"We counted buses of the same line, in the same direction, from 6:00 to 22:00, averaged along the route.",
+"freq":"The bus comes about every {0} minutes.",
+"freq_more":"On {0}% of the lines we checked it happens less.",
 "route_up":"At the start of the route, 1 in {0}. Near the end, 1 in {1}",
 "route_up0":"At the start of the route, hardly any. Near the end, 1 in {0}",
 "route_flat":"Even near the end of the route it is rare",
@@ -155,6 +161,12 @@
 "mor_time":"Time",
 "play":"Play",
 "pause":"Pause",
-"again":"Again"
+"again":"Again",
+"gap_p":"2 minutes or less",
+"gap_r":"about {0} minutes",
+"day":"At any one stop, that is about {0} times a day.",
+"day2":"At any one stop, that is about twice a day.",
+"day1":"At any one stop, that is about once a day.",
+"day0":"At any one stop, that is less than once a day."
 }
 }
