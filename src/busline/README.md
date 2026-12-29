@@ -12,7 +12,9 @@ Not on the site. A reader types a line number and gets their own answer. Idea: Y
 Pair = 2 minutes or less after the previous bus of the same line and direction, 06:00 to 22:00. Main number = average over nine points, 10% to 90% of the route. Trip time = 2% to 98% of the route, medians, 16:30-18:00 against after 20:30, shown only with 15 trips or more in each.
 Check: line 4 on 15 Dec gives 18 to 27% near the end, by direction, the earlier separate count (other method) gave 23%.
 
-## How much data is enough (`python3 enough.py`)
+A day counts only if most of the timetable is seen. Dropped for that: shuttles 813, 814, 862 to 864 (they report nothing between the two ends), Extra Jerusalem 55 and a few small lines.
+
+## How much data is enough (from the test set)
 - One day can be off by 4 points either way for a typical frequent line, 7 for the worst. Ten days: about 1, 2 for the worst. So: ten regular weekdays.
 - A bus every 15 minutes or more often: a real number. Every 15 to 30 minutes: mostly "almost never", which is still an answer. Rarer than that: leave out.
 - Tue 15 Dec 2026 timetable, busiest direction: 248 lines with 65+ trips a day (about every 15 min), 834 with 32+ (about every 30), of 2,592.
@@ -25,5 +27,5 @@ Check: line 4 on 15 Dec gives 18 to 27% near the end, by direction, the earlier 
 - Texts in `strings.json`, both languages. Check every title in the general section against the full data: they were written on the test set.
 
 ## Files
-fetch.py, prep.py (writes data.json), enough.py, page.html, strings.json (Hebrew only so far), build.py (draft.html), design-review.md, stops.json (stop names from the timetable).
+fetch.py, prep.py (writes busline/data), page.html, strings.json, build.py, og.js (share images), design-review.md, stops.json (stop names from the timetable).
 

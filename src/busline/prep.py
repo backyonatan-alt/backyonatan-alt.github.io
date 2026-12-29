@@ -42,7 +42,7 @@ def one(l):
                 if sum(x is not None for x in g)>=15 and any(x and 6.5*3600<=x-m0<=10.5*3600 for x in g): mo.append([None if x is None else round(x-m0) for x in g])
         x=[]
         for k,p in enumerate(P):
-            p=sorted(v for v in p if 6*3600<=v[0]<22*3600); g=[b[0]-a[0] for a,b in zip(p,p[1:]) if a[1]!=b[1]]
+            p=sorted(v for v in p if 6*3600<=v[0]<22*3600); g=[b[0]-a[0] for a,b in zip(p,p[1:]) if a[1]!=b[1] or b[0]-a[0]>120]   # the same bus twice in 2 minutes is a double record, not a pair
             x.append((sum(v<=120 for v in g),len(g),g))
         b=sum(v[1] for v in x[1:10])
         # a day counts only if most of the timetable is seen, so a hole in the source can't pass for a gap

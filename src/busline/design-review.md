@@ -1,3 +1,20 @@
+# Design review, full page (29 Dec 2026)
+Hebrew and English, 390 and 1280, first as a ruthless designer, then as someone who only knows their line number.
+
+## Critical
+- [fixed] English, phone: the "Check" button stuck out of the yellow plate.
+- [fixed] Haifa 9, Jerusalem 82 and similar lines run by one bus were dropped as "no data". They have an answer: almost never.
+
+## High impact
+- [fixed] The example line reads as the visitor's own. A line above the result now says it is an example and to type your own.
+- [fixed] "Every 15 minutes or less often" could be read both ways.
+- [fixed] A line that is missing now says why (runs too rarely, or does not report where it is).
+- Watch: most lines give "almost never". True, and it is an answer, but the page is strongest for busy lines, so the quick picks are busy lines.
+
+## Nice to have
+- [fixed] One word alone on the last line of the opening text. The date wrapped in the English chart key on phones.
+- Open: "find my stop" instead of tapping bars.
+
 # Design review, first look at the result screen (28 Dec 2026)
 Looked at on a phone (390) and a computer (1280) as a ruthless designer, then as someone who only knows their line number.
 

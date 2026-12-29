@@ -18,6 +18,12 @@ SITE = 'https://yonatanback.com/'
 # full addresses too, read live from that site, because the number on them changes with every update.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='busline', lang='he', langs=['he', 'en'], paths={'en': 'busline/en/'}, img_en='busline/card.png', img_he='busline/preview.png',
+       alt='Title card: How often does your bus come in pairs? A yellow bus plate with a question mark, and one real morning of line 4 in Tel Aviv with the buses that run together in red',
+       t_en='How Often Does Your Bus Come in Pairs?',
+       b_en='Type your bus line and see how often two of its buses come together, where on the route it happens, and how much longer the ride takes at 5 PM.',
+       t_he='כמה פעמים הקו שלכם מגיע בזוגות?',
+       b_he='הקלידו את מספר הקו שלכם וגלו כמה פעמים שניים מגיעים יחד, איפה במסלול זה קורה, וכמה הנסיעה מתארכת ב-5 אחר הצהריים.'),
   dict(slug='nehorai', lang='he', langs=['he', 'en'], paths={'en': 'nehorai/en/'}, img_en='nehorai/card.png', img_he='nehorai/preview.png',
        alt='Title card: Whatever Happened to Nehorai? A red line of boys named Nehorai born each year, rising to 765 in 2010 and falling to 309, and a big red 15, the average age',
        t_en='Whatever Happened to Nehorai?',
@@ -151,6 +157,7 @@ STORIES = [
 # Topics for the "More stories" block at the end of every article (src/more/more.js).
 # Every story should sit in at least one topic: the block shows stories that share a topic first, then the newest.
 TOPICS = {
+  'move':    dict(en='Getting around', he='בדרכים', slugs=['busline', 'block', 'flyers']),
   'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['outside', 'skyline', 'geddes', 'block']),
   'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['passes', 'streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
