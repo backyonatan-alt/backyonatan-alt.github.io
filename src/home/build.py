@@ -19,7 +19,7 @@ SITE = 'https://yonatanback.com/'
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
   dict(slug='busline', lang='he', langs=['he', 'en'], paths={'en': 'busline/en/'}, img_en='busline/card.png', img_he='busline/preview.png',
-       alt='Title card: How often does your bus come in pairs? A yellow bus plate with a question mark, and one real morning of line 4 in Tel Aviv with the buses that run together in red',
+       alt='Title card: How often does your bus come in pairs? A bus stop with two line 4 buses, one right behind the other, two minutes or less apart',
        t_en='How Often Does Your Bus Come in Pairs?',
        b_en='Type your bus line and see how often two of its buses come together, where on the route it happens, and how much longer the ride takes at 5 PM.',
        t_he='כמה פעמים הקו שלכם מגיע בזוגות?',
