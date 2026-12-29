@@ -21,7 +21,7 @@ A day counts only if most of the timetable is seen. Dropped for that: shuttles 8
 
 ## The article (started 29 Dec 2026, Yonatan's pick: a Data Stories article)
 - `lines.json`: 1,626 directions of 873 lines with 30+ trips on Tue 15 Dec, the most common variant of each direction. 523 directions with 60+ trips get ten weekdays, the rest four.
-- The download runs as a one-off GitHub workflow, `.github/workflows/busline-fetch.yml`, started 29 Dec (run 52469243920). Ten parts, raw files as run artifacts `raw-0` to `raw-9`, kept 30 days. The workflow file was removed before the merge; it is in the history of PR 31. The page went live 29 Dec at Yonatan's go with the first 313 lines (`part` text shows while under 700 lines).
+- The download runs as a one-off GitHub workflow, `.github/workflows/busline-fetch.yml`, started 29 Dec (run 52469243920). Ten parts, raw files as run artifacts `raw-0` to `raw-9`, kept 30 days. The workflow file was removed before the merge; it is in the history of PR 31. The page went live 29 Dec at Yonatan's go with the first 313 lines (`part` text shows while under 800 lines).
 - Then: unpack all parts into one folder, `python3 prep.py <raw>`, `python3 build.py` (draft/) or `build.py site`.
 - `names.py` makes `stops.json` (4 MB, not in the repo, copy in the project files under bus-line/) and `cities.json` from the timetable file.
 - Texts in `strings.json`, both languages. Check every title in the general section against the full data: they were written on the test set.
