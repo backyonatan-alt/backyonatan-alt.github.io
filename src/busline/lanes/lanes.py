@@ -25,7 +25,7 @@ for a in A:
         elif f>t: H[int(f):]=True;H[:int(np.ceil(t))]=True
     if not a['FRHR_WK'] and not H.any(): H[:]=True
     SEG.append((a['LON_START'],a['LAT_START'],a['LON_END'],a['LAT_END'],a['LENGT'],H[6:22].sum(),a['PTLTYPE'],when(a['STARTDATE']),a['_id'],BR))
-MET={x[2] for x in json.load(open('/home/user/backyonatan-alt.github.io/src/busline/lines.json')) if x[4]=='סופרבוס' and x[3] in('1','2','3','4','5') and 'חיפה' in x[5]}
+MET={x[2] for x in json.load(open('/home/user/backyonatan-alt.github.io/src/busline/lines.json')) if x[4]=='סופרבוס' and x[2] in(11685,11689,11693,11695,32346,32348,29919,34095)}
 SX=np.array([s[:5] for s in SEG],float)
 def shape(r):
     X=np.array([T.transform(x,y) for y,x in S[str(r)]]);dl=np.hypot(*np.diff(X,axis=0).T);k=np.r_[True,dl>0];X=X[k];c=np.r_[0,np.cumsum(np.hypot(*np.diff(X,axis=0).T))]
