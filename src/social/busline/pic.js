@@ -1,9 +1,10 @@
-// X picture 1080x1350 for the "find your line" post. Numbers come from the page's own data, busiest direction of each line.
+// X picture 1080x1350 for the "find your line" post. Numbers come from the page's own data, both directions averaged.
 // usage: NODE_PATH=$(npm root -g) node src/social/busline/pic.js <index.json> <node_modules with @fontsource/rubik> <out.png>
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),[,,IDX,NM,OUT]=process.argv;
-const PICK=[['תל אביב','תל אביב יפו','4'],['ירושלים','ירושלים','19'],['באר שבע','באר שבע','25'],['חיפה','חיפה','3']];
+const PICK=[['תל אביב','תל אביב יפו','4'],['ביתר עילית','ביתר עילית','1'],['קרית מוצקין','קרית מוצקין','3'],['ירושלים','ירושלים','18']];
 const D=JSON.parse(fs.readFileSync(IDX)).rows;
-const rows=PICK.map(([lab,c,n])=>{const r=D.filter(x=>x.num===n&&x.ca[0]===c&&x.cb[0]===c).sort((a,b)=>b.buses-a.buses||b.avg-a.avg)[0];if(!r)throw Error('missing '+c+n);console.log(lab,n,r.avg,r.days,r.a[0],'>',r.b[0]);return{lab,n,k:Math.round(100/r.avg)}});
+// average of the line's directions, like the page's ranking; a line with several routes (v) is refused
+const rows=PICK.map(([lab,c,n])=>{const g=D.find(x=>x.num===n&&x.ca[0]===c&&x.cb[0]===c).g,r=D.filter(x=>x.g===g&&x.num===n);if(r.some(x=>x.v))throw Error('several routes '+c+n);const a=r.reduce((t,x)=>t+x.avg,0)/r.length;console.log(lab,n,r.map(x=>x.avg+'/'+x.days+'d'),a);return{lab,n,k:Math.round(100/a)}});
 const ff=(s,w)=>`@font-face{font-family:R;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(NM,'@fontsource/rubik/files',`rubik-${s}-${w}-normal.woff2`)).toString('base64')});unicode-range:${s==='hebrew'?'U+0590-05FF':'U+0000-00FF'}}`;
 let F='';for(const s of ['hebrew','latin'])for(const w of [500,700,900])F+=ff(s,w);
 const bus=(x,c,n)=>`<g transform="translate(${x} 0)"><rect width="96" height="58" rx="10" fill="${c}"/><text x="48" y="40" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">${n}</text><circle cx="24" cy="60" r="10" fill="${c}" stroke="#fff" stroke-width="4"/><circle cx="72" cy="60" r="10" fill="${c}" stroke="#fff" stroke-width="4"/></g>`;
