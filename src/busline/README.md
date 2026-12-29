@@ -41,3 +41,9 @@ Do lines with more of their route in bus lanes come in pairs less often? Ordinar
 - Metronit, corrected 29 Dec (the first count missed lines 3 and 5): five lines, 52% to 94% in lanes. Pairs by line: 1 9.0%, 2 2.8%, 3 13.7%, 4 4.6%, 5 0.6%, average 6.1% against 10.9% expected from the 44 other lines with a bus every 11 minutes or better (linear on log frequency; 10.0% from the six nearest lines). Line 3 is like an ordinary line. Line 1 reaches 17 to 20% near the end of its route. English Wikipedia: 40 of 60 km dedicated, long buses on some routes; priority at lights not confirmed, so not claimed.
 - Chart: `metronit()` in `page.html`, strings `mt_*`. Live since 29 Dec at Yonatan's go.
 - Limits: lanes are put where traffic is worst, so a comparison can hide a real gain. The fair test is the same street before and after a lane opened.
+
+## One minute instead of two (29 Dec 2026, two readers on X, check only)
+`lanes/one_minute.py`. Pairs at the start (3% of the route), one third, two thirds, and 90%:
+- Hours with 10+ departures (20 directions, as the reader suggested): 2 min 2.7, 8.7, 18.1, 21.3%. 1 min 1.2, 3.9, 9.6, 11.6%.
+- Line 4 in Tel Aviv, both directions, all day: 2 min 5.8, 13.5, 19.0, 23.7%. 1 min 3.0, 6.7, 10.1, 13.6%. No line averages 10 an hour over the whole day; line 4 has 10+ departures in four hours one way (6, 7, 8, 14) and one the other (12).
+- Trust: reports are about a minute apart (line 4 median 73 s). Dropping a report and guessing it from its neighbours misses by 11 to 12 s at the median, 32 to 36 s for one in ten. Adding that error again moves the one-minute shares by 0.3 points at most, so the shares hold; a single pair near 60 s can fall on either side.
