@@ -31,3 +31,12 @@ A day counts only if most of the timetable is seen. Dropped for that: shuttles 8
 ## Files
 fetch.py, prep.py (writes busline/data), page.html, strings.json, build.py, og.js (share images), design-review.md, stops.json (stop names from the timetable).
 
+
+## Bus lanes check (29 Dec 2026, Yonatan's question, not on the page)
+Do lines with more of their route in bus lanes come in pairs less often? Ordinary lanes: no difference found. Haifa's Metronit: yes, clearly.
+- Lanes: Ministry of Transport layer "נתיבי העדפה קיימים" (data.gov.il, updated 7 Dec 2026). The file download is blocked from the cloud, the table API works: `datastore_search?resource_id=a853e465-b435-445c-b38b-26fadd795df5`. Start, end, length, hours and type per segment, not the full shape. Cancelled segments, junction priority, carpool lanes and lanes opening after Nov 2026 are out. 964 segments, 601 km. A segment counts for a line if its start and end sit within 25 m of the route in the right order and the distance between them fits. Lane streets in Tel Aviv's own city layer (78 km) are in the Ministry list for 93% of the length, by street name.
+- `lanes/`: `shapes.py` (routes from the timetable), `lanes.py` (match), `cells.py` (500 m stretches), `stretches.py` and `lines.py` (results). Paths point at a scratch folder (`/tmp/w`), change them to re-run.
+- Lines: at a bus every 15 minutes or better, without the Metronit, 10 points more of the route in a lane goes with -0.04 points of pairs (-0.26 to 0.19), same frequency, length and stop density. 24 lines with 30%+ of the route in a lane: 5.7% pairs, against 5.4% on lines of like frequency and length with almost none.
+- Same line, stretch with a lane against stretch without: no difference in new pairs, median time or spread of times (10th to 90th percentile within the hour), also 15:00 to 19:00. Same road, lane one way only (275 places): no difference either.
+- Metronit (lines 1, 2, 4, 51% to 95% in lanes): 6.8% pairs at a bus every 6 to 7 minutes, against 15.6% on the four other directions that frequent; line 2, 2.8% against 11.9% on nine. Three lines, and it also has its own stops, long buses and priority at lights, so the lane alone can't get the credit.
+- Limits: lanes are put where traffic is worst, so a comparison can hide a real gain. The fair test is the same street before and after a lane opened.
