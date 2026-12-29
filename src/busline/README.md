@@ -1,0 +1,31 @@
+# Your bus line: how often it comes in pairs (first look, 28 Dec 2026)
+Not on the site. A reader types a line number and gets their own answer. Idea: Yonatan, 28 Dec 2026.
+
+## Data
+- Ministry of Transport bus positions through Hasadna's Open Bus Stride API. No key. Reachable from the cloud workspace (28 Dec; another thread got a 403 the same day). Whole country. Past days can be fetched: tested back to 10 June 2026.
+- Each report carries the bus's own distance from the start of the route, about one report a minute. Terminal waiting shows as distance 0.
+- Ask by line and scheduled start time: 5 to 15 s per line direction and day. Asking by report time is about 20 times slower. 15,000 rows a call at most. 3 calls at a time; some 500 errors, a retry fixes them.
+- Test set (`lines.json`): 66 line directions. The 11 frequent Dan lines plus a random draw by how often lines run, all over Israel. Days: Sunday to Thursday, 22-23 Nov, 13-17 and 20-21 Dec 2026, no Hanukkah (4-12 Dec) or storm days. 8 or 9 days for the frequent lines, 4 for the rest.
+- Raw files are not in the repo. `fetch.py` gets them again.
+
+## Method
+Pair = 2 minutes or less after the previous bus of the same line and direction, 06:00 to 22:00. Main number = average over nine points, 10% to 90% of the route. Trip time = 2% to 98% of the route, medians, 16:30-18:00 against after 20:30, shown only with 15 trips or more in each.
+Check: line 4 on 15 Dec gives 18 to 27% near the end, by direction, the earlier separate count (other method) gave 23%.
+
+A day counts only if most of the timetable is seen. Dropped for that: shuttles 813, 814, 862 to 864 (they report nothing between the two ends), Extra Jerusalem 55 and a few small lines.
+
+## How much data is enough (from the test set)
+- One day can be off by 4 points either way for a typical frequent line, 7 for the worst. Ten days: about 1, 2 for the worst. So: ten regular weekdays.
+- A bus every 15 minutes or more often: a real number. Every 15 to 30 minutes: mostly "almost never", which is still an answer. Rarer than that: leave out.
+- Tue 15 Dec 2026 timetable, busiest direction: 248 lines with 65+ trips a day (about every 15 min), 834 with 32+ (about every 30), of 2,592.
+
+## The article (started 29 Dec 2026, Yonatan's pick: a Data Stories article)
+- `lines.json`: 1,626 directions of 873 lines with 30+ trips on Tue 15 Dec, the most common variant of each direction. 523 directions with 60+ trips get ten weekdays, the rest four.
+- The download runs as a one-off GitHub workflow, `.github/workflows/busline-fetch.yml`, started 29 Dec (run 52469243920). Ten parts, raw files as run artifacts `raw-0` to `raw-9`, kept 30 days. Remove the workflow before merging.
+- Then: unpack all parts into one folder, `python3 prep.py <raw>`, `python3 build.py` (draft/) or `build.py site`.
+- `names.py` makes `stops.json` (4 MB, not in the repo, copy in the project files under bus-line/) and `cities.json` from the timetable file.
+- Texts in `strings.json`, both languages. Check every title in the general section against the full data: they were written on the test set.
+
+## Files
+fetch.py, prep.py (writes busline/data), page.html, strings.json, build.py, og.js (share images), design-review.md, stops.json (stop names from the timetable).
+
