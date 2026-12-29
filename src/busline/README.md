@@ -26,6 +26,8 @@ A day counts only if most of the timetable is seen. Dropped for that: shuttles 8
 - `names.py` makes `stops.json` (4 MB, not in the repo, copy in the project files under bus-line/) and `cities.json` from the timetable file.
 - Texts in `strings.json`, both languages. Check every title in the general section against the full data: they were written on the test set.
 
+- Several routes under one line number: only the most common one is counted. `variants.py` finds the directions where it is under 80% of the trips (92 on the page, such as Jerusalem 19 towards Mount Scopus, 59%), and the page says so on the result (`v` in `index.json`, `variant` in `strings.json`).
+
 ## Files
 fetch.py, prep.py (writes busline/data), page.html, strings.json, build.py, og.js (share images), design-review.md, stops.json (stop names from the timetable).
 
