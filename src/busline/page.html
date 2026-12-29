@@ -29,7 +29,7 @@ h1{font:900 clamp(30px,8vw,48px)/1.1 var(--d);margin:6px 0 8px;text-wrap:balance
 .big{font:900 clamp(60px,18vw,104px)/1 var(--d);margin:16px 0 0;letter-spacing:-.02em}
 .bigt{font:700 clamp(22px,5.6vw,30px)/1.2 var(--d);margin:4px 0 14px}
 .road{direction:ltr;display:block;width:100%;height:auto;margin:0 0 12px}
-.def{font-size:15px;color:var(--mut);margin:0}.rank{font:700 19px/1.35 var(--d);margin:0 0 6px}.more{margin:0 0 6px}
+.def{font-size:15px;color:var(--mut);margin:0}.vr{color:var(--ink);margin-top:8px}.rank{font:700 19px/1.35 var(--d);margin:0 0 6px}.more{margin:0 0 6px}
 .wa{display:flex;justify-content:center;align-items:center;min-height:50px;margin:18px 0 0;background:#1fa855;background:#147a3d;color:#fff;font:700 18px var(--d);border-radius:10px;text-decoration:none}
 figure{margin:40px 0 0}figure h2{font:700 23px/1.25 var(--d);margin:0 0 4px;text-wrap:balance}.k{font-size:15px;color:var(--mut);margin:0 0 10px}
 .k i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-inline-end:6px;background:var(--grey)}.k i.r{background:var(--hi);height:4px}.k span{margin-inline-end:16px}
@@ -94,7 +94,7 @@ async function show(g,i,eg){const r=g[i],h=document.getElementById('res'),R=$('d
  const rare=r.avg<RARE;R.append($('div','big',rare?L_.never:T(L_.big,n1(r.avg))),$('div','bigt',T(rare?L_.never_t:L_.big_t,r.num)));road(R,r,rare);
  // pairs a day at one stop: buses a day times the share that come right behind another
  const day=r.buses/r.days*r.avg/100,pc=Math.floor(100*D.filter(x=>x.avg<r.avg).length/D.length);
- R.append($('p','rank',day<.75?L_.day0:day<1.5?L_.day1:day<2.5?L_.day2:T(L_.day,Math.round(day))),$('p','more',T(L_.freq,Math.round(r.gap))+(pc>=60?' '+T(L_.freq_more,pc):'')),$('p','def',L_.def));
+ R.append($('p','rank',day<.75?L_.day0:day<1.5?L_.day1:day<2.5?L_.day2:T(L_.day,Math.round(day))),$('p','more',T(L_.freq,Math.round(r.gap))+(pc>=60?' '+T(L_.freq_more,pc):'')),$('p','def',L_.def)); if(r.v)R.append($('p','def vr',T(L_.variant,r.v)));
  const u='https://yonatanback.com/busline/'+(HE?'':'en/')+'?utm_source=whatsapp&utm_medium=share&utm_campaign=busline#'+r.ref,a=$('a','wa',L_.wa);a.href='https://wa.me/?text='+encodeURIComponent((rare?T(L_.wa_msg0,r.num):T(L_.wa_msg,r.num,n1(r.avg)))+' '+u);a.target='_blank';a.rel='noopener';a.onclick=()=>ev('share',{method:'whatsapp',placement:'line_result'});R.append(a);
  try{const x=await detail(r.ref);if(cur!==r)return;route(R,r,x);morning(R,r,x)}catch(e){if(cur===r)R.append($('p','msg',L_.fail))}
  if(cur===r){five(R,r);R.append($('p','src',T(L_.n_src,r.buses.toLocaleString('en'),r.days)))}}

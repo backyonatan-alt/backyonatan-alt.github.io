@@ -76,7 +76,10 @@ if __name__=='__main__':
     for r in R:
         for h,e,_ in CT[str(r['ref'])][2]: n[h,e]+=r['buses']/r['days']
     towns=[list(t) for t,_ in n.most_common()]; at={t[0]:i for i,t in enumerate(towns)}
-    for r in R: r['t']=[at[h] for h,_,_ in CT[str(r['ref'])][2]]
+    VA=json.load(open('variants.json'))      # share of the direction's trips on the variant counted, when under 80%
+    for r in R:
+        r['t']=[at[h] for h,_,_ in CT[str(r['ref'])][2]]
+        if str(r['ref']) in VA: r['v']=VA[str(r['ref'])]
     w('index.json',dict(agg=agg,towns=towns,rows=R))
     for k in range(SHARDS): w(f'{k}.json',sh[k])
     print(agg)
