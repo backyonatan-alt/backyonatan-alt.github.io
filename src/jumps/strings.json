@@ -27,7 +27,7 @@
   "again": "עוד 8 שמות",
   "bg_h": "שם רגיל לא מתנהג ככה",
   "bg1": "בדרך כלל שם נכנס לאופנה לאט, מטפס כמה שנים ואז יורד. אבל יש שמות שכמעט לא היו קיימים, ושנה אחר כך יש מהם מאות.",
-  "bg2": "חיפשתי את הקפיצות האלה בכל השמות של מי שנולדו בארץ מאז 1949, ואז בדקתי מה קרה באותה שנה. לפעמים זה שיר, לפעמים סדרה, ולפעמים מלחמה.",
+  "bg2": "חיפשתי את הקפיצות האלה בכל השמות בישראל, של מי שנולדו מאז 1949, ואז בדקתי מה קרה באותה שנה. לפעמים זה שיר, לפעמים סדרה, ולפעמים מלחמה.",
   "q_h": "ואת אלה לא הצלחתי לפענח",
   "q_p": "משהו קרה בשנים האלה, ואני לא יודע מה. יודעים?",
   "q_a": "כתבו לי ב-X",
@@ -45,13 +45,18 @@
   "c_song": "שירים וזמרים",
   "c_tv": "טלוויזיה ומפורסמים",
   "c_state": "מלחמות ומדינה",
-  "c_rabbi": "רבנים",
+  "c_rabbi": "רבנים וקדושים",
   "c_mem": "לזכרם",
   "dec": "שנות ה-{0}",
   "from_to": "מ-{0} ל-{1}",
   "tag_src": "יש מקור",
   "tag_tim": "תזמון בלבד",
-  "all_k": "״תזמון בלבד״: השנה מתאימה, אבל לא מצאתי מי שאומר שזאת הסיבה."
+  "all_k": "״תזמון בלבד״: השנה מתאימה, אבל לא מצאתי מי שאומר שזאת הסיבה.",
+  "mb": "בנים מוסלמים",
+  "cg": "בנות נוצריות",
+  "cb": "בנים נוצרים",
+  "dg": "בנות דרוזיות",
+  "db": "בנים דרוזים"
  },
  "en": {
   "title": "What Happened That Year?",
@@ -81,7 +86,7 @@
   "again": "8 more names",
   "bg_h": "A normal name doesn't do this",
   "bg1": "Most names come into fashion slowly. They climb for some years, then fall. But some names barely existed, and a year later there were hundreds.",
-  "bg2": "I looked for these jumps in all the names of people born in Israel since 1949, then checked what happened that year. Sometimes it was a song, sometimes a TV series, and sometimes a war.",
+  "bg2": "I looked for these jumps in all the names in Israel, of people born since 1949, then checked what happened that year. Sometimes it was a song, sometimes a TV series, and sometimes a war.",
   "q_h": "And these I couldn't solve",
   "q_p": "Something happened in these years, and I don't know what. Do you?",
   "q_a": "Tell me on X",
@@ -99,12 +104,17 @@
   "c_song": "Songs and singers",
   "c_tv": "TV and famous people",
   "c_state": "Wars and state",
-  "c_rabbi": "Rabbis",
+  "c_rabbi": "Rabbis and saints",
   "c_mem": "In memory",
   "dec": "The {0}s",
   "from_to": "{0} to {1}",
   "tag_src": "Source",
   "tag_tim": "Timing only",
-  "all_k": "\"Timing only\": the year fits, but I found no one who says it's the reason."
+  "all_k": "\"Timing only\": the year fits, but I found no one who says it's the reason.",
+  "mb": "Muslim boys",
+  "cg": "Christian girls",
+  "cb": "Christian boys",
+  "dg": "Druze girls",
+  "db": "Druze boys"
  }
 }

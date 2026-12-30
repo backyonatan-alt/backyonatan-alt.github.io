@@ -27,3 +27,12 @@ High impact, fixed
 Nice to have, open
 - The full list is long on a phone (48 cards). The filters cut it to 6 to 13.
 - A share image per language and a card with the score.
+
+# Third round, 30 Dec 2026: 63 questions, all communities
+
+Critical, fixed
+- Cards for Muslim boys, Christians and Druze had no group label. Added.
+- The intro said "born in Israel", but the counts include people who moved here later (Olesya, Valentina). Reworded.
+
+High impact, fixed
+- 17 of the questions are about rabbis. One per round at most, so a round never turns into a rabbi quiz.

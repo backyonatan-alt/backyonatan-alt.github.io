@@ -22,6 +22,7 @@ p{margin:0 0 12px;max-width:38em}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 [hidden]{display:none!important}
+#game svg text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .tb{display:flex;gap:0;border-bottom:3px solid var(--ink);margin-bottom:12px}
 .tb a{flex:0 1 200px;text-align:center;text-decoration:none;font-weight:800;padding:10px 14px;min-height:48px;border:2px solid transparent;border-bottom:0}
 .tb a[aria-current]{background:var(--ink);color:#fff}.tb a:not([aria-current]){border-color:var(--line)}
@@ -82,14 +83,14 @@ footer{height:60px}
 const L=/*STR*/null,ALL=/*DATA*/null,EN=document.documentElement.lang==='en',DIR=EN?'ltr':'rtl';
 const $=s=>document.querySelector(s),TF=(t,...a)=>t.replace(/\{(\d)\}/g,(m,i)=>a[i]),num=v=>v<0?L.few:v.toLocaleString('en-US'),val=v=>v<0?2.5:v;
 const ev=(n,o)=>{try{gtag('event',n,{from_story:'jumps',page_lang:document.documentElement.lang,...o})}catch(e){}};
-const grp=g=>[L.jg,L.jb,L.mg][g];
-const GAME=ALL.filter(d=>d.q),SRC=u=>/ynet/.test(u)?'ynet':/srugim/.test(u)?(EN?'Srugim':'סרוגים'):(EN?'Wikipedia':'ויקיפדיה');
+const grp=g=>[L.jg,L.jb,L.mg,L.mb,L.cg,L.cb,L.dg,L.db][g];
+const GAME=ALL.filter(d=>d.q),SRC=u=>/ynet/.test(u)?'ynet':/forward/.test(u)?'Forward':/aif\.ru/.test(u)?(EN?'AiF (Russian)':'AiF, ברוסית'):/srugim/.test(u)?(EN?'Srugim':'סרוגים'):(EN?'Wikipedia':'ויקיפדיה');
 let i=0,score=0,log=[],W=0,Q=[],seen=new Set(),view='',cat='all';
 const shuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
-// A round: 3 songs, 2 TV, 2 state, 1 rabbi. Names not seen yet come first. The very first question is always Sivan.
+// A round: 2 songs, 3 TV, 2 state, 1 rabbi. Names not seen yet come first. The very first question is always Sivan.
 function deal(){
  const first=!seen.size,take=(c,n)=>shuf(GAME.filter(d=>d.cat===c&&!(first&&d.h==='סיון'))).sort((a,b)=>seen.has(a.h)-seen.has(b.h)).slice(0,n);
- Q=shuf([...take('song',first?2:3),...take('tv',2),...take('state',2),...take('rabbi',1)]);if(first)Q.unshift(GAME.find(d=>d.h==='סיון'));
+ Q=shuf([...take('song',first?1:2),...take('tv',3),...take('state',2),...take('rabbi',1)]);if(first)Q.unshift(GAME.find(d=>d.h==='סיון'));
  Q.forEach(d=>seen.add(d.h));i=score=0;log=[];ask();
 }
 // The line runs up to the jump before the answer. The years after it appear with the event.
@@ -103,7 +104,7 @@ function chart(el,d,open){
  s+=`<path d="${path(y0,d.y-1)}" fill="none" stroke="#111" stroke-width="3"/><path class="${open?'':'dr'}" pathLength="1" d="${path(d.y-1,d.y)}" fill="none" stroke="#e4002b" stroke-width="4"/>`;
  if(open&&y1>d.y)s+=`<path class="dr" pathLength="1" d="${path(d.y,y1)}" fill="none" stroke="#111" stroke-width="3"/>`;
  const lab=(y,cls,dx,dy,an)=>`<text class="${cls}" x="${x(y)+dx}" y="${Y(at(y))+dy}" text-anchor="${an}" direction="ltr">${at(y)<0?'‎<5':num(at(y))}</text>`;
- s+=`<circle cx="${x(d.y)}" cy="${Y(at(d.y))}" r="6" fill="#e4002b"/>`+lab(d.y-1,'b',-8,-9,'end')+(x(d.y)>w-60||open&&val(at(d.y+1))>val(at(d.y))?lab(d.y,'r',-11,5,'end'):lab(d.y,'r',11,open?-5:5,'start'));
+ s+=`<circle cx="${x(d.y)}" cy="${Y(at(d.y))}" r="6" fill="#e4002b"/>`+lab(d.y-1,'b',-8,open&&d.y>d.ev-1&&Math.abs(Y(at(d.y-1))-Y(at(d.y)))<34&&at(d.y)>at(d.y-1)?22:-9,'end')+(x(d.y)>w-60||open&&val(at(d.y+1))>val(at(d.y))?lab(d.y,'r',-11,open&&Y(at(d.y))<42?16:5,'end'):lab(d.y,'r',11,open?-5:5,'start'));
  if(open&&y1-d.y>1)s+=`<g class="fd">${lab(y1,'b',0,y1-d.y<4?18:Math.min(...[0,1,2,3].map(k=>Y(at(y1-k))))-Y(at(y1))-9,'end')}</g>`;
  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${d.n}: ${num(at(d.y-1))} (${d.y-1}), ${num(at(d.y))} (${d.y})">${s}</svg>`;
  el.querySelectorAll('[data-e]').forEach(e=>e.setAttribute('text-anchor','start'));

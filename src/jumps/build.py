@@ -13,7 +13,7 @@ assert set(S['he']) == set(S['en'])
 def render(lang, hrefs):
     s = dict(S[lang]); en = lang == 'en'
     k = int(en)
-    data = [dict(n=q['en'] if en else q['n'], h=q['n'], g=q['g'], y=q['y'], ev=q['ev'], cat=q['cat'], src=q['src'], l=q['l'][k], r=q['r'][k], q=q['q'][k], o=q['o'][k], v=ser(q['n'], q['g'])) for q in ST]
+    data = [dict(n=q['en'] if en else q['n'].replace("'", '׳'), h=q['n'].replace("'", '׳'), g=q['g'], y=q['y'], ev=q['ev'], cat=q['cat'], src=q['src'], l=q['l'][k], r=q['r'][k], q=q['q'][k], o=q['o'][k], v=ser(q['n'], q['g'])) for q in ST]
     p = tpl.replace('/*STR*/null', json.dumps(s, ensure_ascii=False)).replace('/*DATA*/null', json.dumps(data, ensure_ascii=False))
     s.update(lang=lang, dir='ltr' if en else 'rtl', home='https://yonatanback.com/' + ('' if en else 'he/'), other='he' if en else 'en', other_label='עברית' if en else 'English', other_href=hrefs['he' if en else 'en'])
     p = re.sub(r'\{\{(\w+)\}\}', lambda m: s[m.group(1)], p)
