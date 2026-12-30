@@ -1,10 +1,12 @@
-# "יום שלם בגוש דן" reel, 3D to 2D Glow (asked 30 Dec 2026). Script approved by him 30 Dec 11:07 ("מצוין"). Date and voice still open.
+# "יום שלם בגוש דן" reel, 3D to 2D Glow (asked 30 Dec 2026). Script approved by him 30 Dec 11:07 ("מצוין"). His voice came 30 Dec 11:24. Cut: base.py, g.js, audio.sh. Date still open.
 Replaces bengurion-day-*.mp4. No hexagon towers. Proposed Tue 5 Jan 2027, 10:00, Instagram + Facebook + X. He has not answered on the date.
 
 Counts: buses reporting in each 5-minute window, Tue 15 Dec 2026, day runs 04:00 to 04:00 (count_day.py, day.json; trains and shared taxis out).
 04:00 5 | 06:15 1,565 | 08:15 2,891 (peak) | quietest midday 11:50 2,173 (75% of the peak) | afternoon peak 16:25 2,801 | 00:00 669 | 01:00 186 | 03:00 9
 
 His brief, 30 Dec 11:05: say you can run a whole day, and focus on chosen areas and times. Only the day replay. Nothing about the map rotating.
+
+Final timing with his voice, 26.9 s: 0-3.7 04:00, 3.7-8.5 waking up, 8.5-12.7 switch to Glow, 12.7-19.7 07:00 to 04:00 (one second of quiet added after "almost 2,900"), 19.7-23.2 pick a time and an area, 23.2 end card.
 
 | Sec | Picture | On screen | Voice (draft) |
 |---|---|---|---|
@@ -31,9 +33,21 @@ Instagram and Facebook:
 
 מגדלים בתלת ממד: Harel Kleiner, architecture-atlas.com
 ```
-Facebook: last line "לינק בתגובה הראשונה".
-X: the same without the towers line in the post (credit goes in the link reply).
+Facebook: last line "ומה קורה ברחוב שלכם ב-8 בבוקר? לינק בתגובה הראשונה."
+First comment (Facebook) and reply (X), utm_source=facebook or x:
+```
+הנה המפה ב-8 בבוקר. מתקרבים לרחוב שלכם ורואים מה נוסע:
+https://bengurion.yonatanback.com/?day=2026-12-15&at=08:00&look=glow&spot=32.0733,34.7915,1500&side=4&utm_source=facebook&utm_medium=social&utm_campaign=dayreplay
+```
+X (under 80 words):
+```
+4 לפנות בוקר. בכל גוש דן נוסעים 5 אוטובוסים. ארבע שעות אחרי זה כבר כמעט 2,900.
 
-## Check before the kit
-- Is the 2D view public? If not, no "open it in 2D".
-- Try the task on the live site: open the replay, search a street, go to 08:00. If it doesn't work, change the closing question.
+עכשיו אפשר להריץ במפה יום שלם ולראות את זה קורה, לקפוץ לכל שעה ולהתקרב לכל אזור.
+
+מה קורה ברחוב שלכם ב-8 בבוקר?
+```
+
+## Checked
+- 2D and Glow are public, timed links work on phone and computer (filming thread, 30 Dec). Street search inside the replay works on a computer only, so never promise it: say zoom in.
+- Before the kit: open the timed link with the utm part once on a phone size.

@@ -1,0 +1,2 @@
+# audio.sh <memo wav> <out wav>: trims the start, adds 1 s after "almost 2,900" so the day can run to night
+ffmpeg -v error -y -i $1 -filter_complex "[0]atrim=1.10:17.70,asetpts=N/SR/TB,highpass=f=70,afade=in:d=0.05,apad=pad_dur=1.0[a];[0]atrim=17.70:25.75,asetpts=N/SR/TB,highpass=f=70,afade=in:d=0.05,afade=out:st=7.8:d=0.25[b];[a][b]concat=n=2:v=0:a=1,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,apad=whole_dur=26.9[o]" -map "[o]" -ac 2 $2

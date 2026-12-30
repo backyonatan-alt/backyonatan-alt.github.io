@@ -8,7 +8,7 @@ module.exports=async(ctx,root,fonts)=>{
  await ctx.route('**/*',r=>{const u=new URL(r.request().url());
   if(u.hostname==='site.local'){let p=path.join(root,u.pathname);if(p.endsWith('/'))p+='index.html';if(!fs.existsSync(p))return r.fulfill({status:404,body:''});
    if(p.endsWith('.html')){let h=fs.readFileSync(p,'utf8');const k='let last=performance.now();';if(!h.includes(k))throw Error('hook point not found');
-    h=h.replace(k,HOOK+k).replace('requestAnimationFrame(loop)}','}').replace('Math.min(2,window.devicePixelRatio||1)','(window.devicePixelRatio||1)').replace('Math.max(1.3,S0*32','Math.max(2.1,S0*32').replace(/<script src="\/more\.js"[^>]*><\/script>/,'');return r.fulfill({body:h,contentType:'text/html; charset=utf-8'})}
+    h=h.replace(k,HOOK+k).replace('requestAnimationFrame(loop)}','}').replace('Math.min(2,window.devicePixelRatio||1)','(window.devicePixelRatio||1)').replace('const L=1000*S,x0=16','const L=1000*S,x0=-9999').replace('Math.max(1.3,S0*32','Math.max(2.9,S0*32').replace(/<script src="\/more\.js"[^>]*><\/script>/,'');return r.fulfill({body:h,contentType:'text/html; charset=utf-8'})}
    return r.fulfill({path:p})}
   if(u.hostname==='fonts.googleapis.com'){const f=(fam,dir,w,sub,rg)=>`@font-face{font-family:'${fam}';font-weight:${w};src:url(https://site.fonts/${dir}/files/${dir}-${sub}-${w}-normal.woff2)${rg?';unicode-range:'+rg:''}}`;let c='';
    for(const w of [300,400,500,700,800])c+=f('Heebo','heebo',w,'latin','U+0000-00FF')+f('Heebo','heebo',w,'hebrew','U+0590-05FF,U+20AA,U+200C-2010,U+25CC,U+FB1D-FB4F');
