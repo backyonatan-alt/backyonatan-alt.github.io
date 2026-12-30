@@ -11,4 +11,19 @@ High impact, fixed
 
 Nice to have, open
 - A share image per language and a card with the score.
-- Two or three more questions, picked at random, so a second game differs.
+
+# Second round, 30 Dec 2026: 30 questions and the "All the names" view
+
+Critical, fixed
+- Some lines on timing-only names still claimed a cause ("the series that sent Lamis up", "who brought it back"). Reworded to say what happened, not why.
+- Moments of grief must not sit in a quiz. Dakar, Be'eri and the fallen are in the list only, under "In memory".
+
+High impact, fixed
+- "Timing only" on a card meant nothing to a newcomer. One line above the list explains it.
+- The way to skip the game was a scroll away. It is now a tab right under the title, and #names opens it directly.
+- A second round repeated names. Names not seen yet come first, and each round mixes songs, TV, state and one rabbi.
+- Golan's question was about a year and gave itself away on the chart. Out of the game, still in the list.
+
+Nice to have, open
+- The full list is long on a phone (48 cards). The filters cut it to 6 to 13.
+- A share image per language and a card with the score.

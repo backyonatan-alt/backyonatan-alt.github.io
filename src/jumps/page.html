@@ -21,7 +21,16 @@ h2{font:900 clamp(26px,5vw,36px)/1.12 var(--disp);margin:0 0 8px;text-wrap:balan
 p{margin:0 0 12px;max-width:38em}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-#game{border-top:3px solid var(--ink);padding-top:10px}
+[hidden]{display:none!important}
+.tb{display:flex;gap:0;border-bottom:3px solid var(--ink);margin-bottom:12px}
+.tb a{flex:0 1 200px;text-align:center;text-decoration:none;font-weight:800;padding:10px 14px;min-height:48px;border:2px solid transparent;border-bottom:0}
+.tb a[aria-current]{background:var(--ink);color:#fff}.tb a:not([aria-current]){border-color:var(--line)}
+.cs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:2}
+.cs button{background:#fff;border:1.5px solid var(--ink);padding:6px 13px;min-height:42px;font-weight:600;font-size:16px}.cs [aria-pressed=true]{background:var(--ink);color:#fff}
+.dc{font:900 24px var(--disp);color:var(--mut);margin:26px 0 12px}
+article{border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-content:start}
+article .st,article .tg{grid-column:1/-1}article h3 small{font:400 16px var(--body);color:var(--mut)}
+.gr article p{margin:0}.gr .ft{font-size:17px}.gr .ft b{color:var(--hi)}.gr .gp,.gr .tg{font-size:14px;color:var(--mut)}.gr .st{font-size:16px;line-height:1.45;margin:4px 0 2px!important}
 .bar{display:flex;align-items:center;gap:4px}
 .bar i{flex:1;height:6px;background:var(--line)}.bar i.ok{background:var(--ink)}.bar i.no{background:#fff;border:1.5px solid var(--ink)}.bar i.now{background:var(--hi)}
 .bar span{font-size:14px;color:var(--mut);margin-inline-start:8px;white-space:nowrap}
@@ -46,12 +55,12 @@ svg .b,svg .r{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:ro
 .ag{background:none;border:2px solid var(--ink);font-weight:800;padding:10px 20px;min-height:48px}
 section{border-top:3px solid var(--ink);padding:14px 0 0;margin-top:44px}
 .k{font-size:15px;color:var(--mut);margin-bottom:14px}
-.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}.gr.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.gr h3{font:900 25px/1.1 var(--disp);margin:0}.gr div>p{font-size:15px;line-height:1.3;color:var(--ink2);margin:2px 0 4px;min-height:1.3em}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}
+.gr h3{font:900 25px/1.1 var(--disp);margin:0}
 .cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;margin-top:20px}
 .m{font-size:15px;color:var(--mut)}.m h2{font:800 17px var(--body);color:var(--ink)}.m ul{margin:0;padding-inline-start:18px;max-width:46em}.m li{margin:0 0 6px}
 footer{height:60px}
-@media(max-width:760px){body{font-size:17px}.g{grid-template-columns:minmax(0,1fr)}.gr,.gr.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.dek{font-size:18px;margin-bottom:12px}.q{font-size:19px;margin-top:4px}header{padding-top:10px}.top{padding:4px 0}}
+@media(max-width:760px){body{font-size:17px}.g{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr);gap:18px}.tb a{flex:1}.cs{position:static}.dek{font-size:18px;margin-bottom:12px}.q{font-size:19px;margin-top:4px}header{padding-top:10px}.top{padding:4px 0}}
 @media(prefers-reduced-motion:no-preference){.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:d .9s ease-out forwards}.fd{opacity:0;animation:f .3s .75s forwards}@keyframes d{to{stroke-dashoffset:0}}@keyframes f{to{opacity:1}}}
 </style>
 </head>
@@ -60,21 +69,29 @@ footer{height:60px}
 <div class="top"><a href="{{home}}">{{back}}</a><span>{{draft}}</span><a href="{{other_href}}" lang="{{other}}">{{other_label}}</a></div>
 <header><h1>{{title}}</h1><p class="dek">{{dek}}</p></header>
 <main>
-<div id="game" aria-live="polite"></div>
+<nav class="tb"><a href="#play">{{t_play}}</a><a href="#names">{{t_all}}</a></nav>
+<div id="game"></div>
+<div id="names" hidden></div>
 <section><h2>{{bg_h}}</h2><p>{{bg1}}</p><p>{{bg2}}</p></section>
-<section><h2>{{rab_h}}</h2><p class="k">{{rab_k}}</p><div class="gr" id="rab"></div></section>
-<section><h2>{{st_h}}</h2><p class="k">{{st_k}}</p><div class="gr four" id="st"></div></section>
-<section><h2>{{q_h}}</h2><p>{{q_p}}</p><p class="k">{{q_k}}</p><div class="gr" id="q"></div><a class="cta" href="https://x.com/backyonatan">{{q_a}}</a></section>
+<section><h2>{{q_h}}</h2><p>{{q_p}}</p><div class="gr" id="q"></div><a class="cta" href="https://x.com/backyonatan">{{q_a}}</a></section>
 <section class="m"><h2>{{m_h}}</h2><ul><li>{{m1}}</li><li>{{m2}}</li><li>{{m3}}</li><li>{{m4}}</li></ul></section>
 </main><footer></footer>
 </div>
 <script>
 {
-const L=/*STR*/null,Q=/*GAME*/null,GR=/*GRID*/null,EN=document.documentElement.lang==='en',DIR=EN?'ltr':'rtl';
+const L=/*STR*/null,ALL=/*DATA*/null,EN=document.documentElement.lang==='en',DIR=EN?'ltr':'rtl';
 const $=s=>document.querySelector(s),TF=(t,...a)=>t.replace(/\{(\d)\}/g,(m,i)=>a[i]),num=v=>v<0?L.few:v.toLocaleString('en-US'),val=v=>v<0?2.5:v;
 const ev=(n,o)=>{try{gtag('event',n,{from_story:'jumps',page_lang:document.documentElement.lang,...o})}catch(e){}};
 const grp=g=>[L.jg,L.jb,L.mg][g];
-let i=0,score=0,log=[],W=0;
+const GAME=ALL.filter(d=>d.q),SRC=u=>/ynet/.test(u)?'ynet':/srugim/.test(u)?(EN?'Srugim':'סרוגים'):(EN?'Wikipedia':'ויקיפדיה');
+let i=0,score=0,log=[],W=0,Q=[],seen=new Set(),view='',cat='all';
+const shuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+// A round: 3 songs, 2 TV, 2 state, 1 rabbi. Names not seen yet come first. The very first question is always Sivan.
+function deal(){
+ const first=!seen.size,take=(c,n)=>shuf(GAME.filter(d=>d.cat===c&&!(first&&d.h==='סיון'))).sort((a,b)=>seen.has(a.h)-seen.has(b.h)).slice(0,n);
+ Q=shuf([...take('song',first?2:3),...take('tv',2),...take('state',2),...take('rabbi',1)]);if(first)Q.unshift(GAME.find(d=>d.h==='סיון'));
+ Q.forEach(d=>seen.add(d.h));i=score=0;log=[];ask();
+}
 // The line runs up to the jump before the answer. The years after it appear with the event.
 function chart(el,d,open){
  const w=el.clientWidth||340,h=w<420?178:290,l=6,r=14,t=34,b=24,y0=Math.max(1949,d.y-10),y1=Math.min(2024,d.y+10);
@@ -92,14 +109,13 @@ function chart(el,d,open){
  el.querySelectorAll('[data-e]').forEach(e=>e.setAttribute('text-anchor','start'));
 }
 function small(el,d){
- const w=el.clientWidth||150,h=96,y0=Math.max(1949,d.ev-8),y1=d.to||Math.min(2024,d.ev+8),v=d.v.slice(y0-1949,y1-1948).map(val),mx=Math.max(...v),pk=val(d.v[d.ev+1-1949]||0)>val(d.v[d.ev-1949])?d.ev+1:d.ev,pv=val(d.v[pk-1949]);
- const x=y=>4+(y-y0)/(y1-y0)*(w-12),Y=n=>h-20-n/mx*(h-42);
- el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${d.n}, ${pk}: ${pv}"><line x1="4" x2="${w-8}" y1="${h-20}" y2="${h-20}" stroke="#bbb"/><line x1="${x(d.ev)}" x2="${x(d.ev)}" y1="6" y2="${h-20}" stroke="#e4002b" stroke-width="2"/><path d="${v.map((n,j)=>(j?'L':'M')+x(y0+j).toFixed(1)+' '+Y(n).toFixed(1)).join('')}" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="${x(pk)}" cy="${Y(pv)}" r="3.5"/><text class="b" x="${x(pk)+(x(pk)>w-45?-7:7)}" y="${Y(pv)-(d.v[pk+1-1949]>pv?9:3)}" text-anchor="${x(pk)>w-45?'end':'start'}">${num(pv)}</text><text x="${x(d.ev)}" y="${h-4}" text-anchor="${x(d.ev)>w-22?'end':'middle'}">${d.ev}</text></svg>`;
+ const w=el.clientWidth||150,h=84,y0=Math.max(1949,d.y-9),y1=Math.min(2024,d.y+9),v=d.v.slice(y0-1949,y1-1948).map(val),mx=Math.max(...v),x=y=>4+(y-y0)/(y1-y0)*(w-12),Y=n=>h-18-n/mx*(h-30);
+ const P=(a,z)=>{let s='';for(let y=a;y<=z;y++)s+=(y>a?'L':'M')+x(y).toFixed(1)+' '+Y(v[y-y0]).toFixed(1);return s};
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="4" x2="${w-8}" y1="${h-18}" y2="${h-18}" stroke="#bbb"/><path d="${P(y0,d.y-1)}${P(d.y,y1)}" fill="none" stroke="#111" stroke-width="2"/><path d="${P(d.y-1,d.y)}" fill="none" stroke="#e4002b" stroke-width="3"/><circle cx="${x(d.y)}" cy="${Y(v[d.y-y0])}" r="4" fill="#e4002b"/><text x="${x(d.y)}" y="${h-3}" text-anchor="${x(d.y)>w-24?'end':'middle'}">${d.y}</text></svg>`;
 }
 const bar=()=>`<div class="bar">${Q.map((_,k)=>`<i class="${k<log.length?(log[k]?'ok':'no'):k===i?'now':''}"></i>`).join('')}<span>${TF(L.of,Math.min(i+1,Q.length),Q.length)}</span></div>`;
 function ask(){
- const d=Q[i],c=d.o[d.a];
- for(let k=d.o.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[d.o[k],d.o[j]]=[d.o[j],d.o[k]]}d.a=d.o.indexOf(c); // answers in a new order every game
+ const d=Q[i],c=d.o0||(d.o0=d.o[0]);shuf(d.o);d.a=d.o.indexOf(c); // answers in a new order every game
  $('#game').innerHTML=bar()+`<div class="g"><div><div class="nm"><b>${d.n}</b><small>${EN?d.h+' · ':''}${grp(d.g)}, ${L.per}</small></div><div class="ch" id="c"></div></div><div><p class="q" tabindex="-1">${d.q}</p><div class="o">${d.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="rv"></div></div></div>`;
  chart($('#c'),d,false);
  document.querySelectorAll('.o button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
@@ -108,18 +124,34 @@ function pick(k){
  const d=Q[i],ok=k===d.a;if(log.length>i)return;if(!i)ev('quiz_start');log.push(ok);if(ok)score++;ev('quiz_answer',{name:d.h,correct:ok});
  document.querySelectorAll('.o button').forEach((b,j)=>{b.disabled=true;if(j===d.a){b.className='ok';b.insertAdjacentHTML('beforeend','<span>✓</span>')}else if(j===k)b.className='no'});
  $('.bar').outerHTML=bar();chart($('#c'),d,true);
- $('.rv').innerHTML=`<p><b>${ok?L.right:L.wrong}</b> ${d.r}</p><p class="s">${d.src?`${L.src} <a href="${d.src}">${d.sn}</a>`:L.tim}</p><button class="go">${i<Q.length-1?L.next:L.finish}</button>`;
+ $('.rv').innerHTML=`<p><b>${ok?L.right:L.wrong}</b> ${d.r}</p><p class="s">${d.src?`${L.src} <a href="${d.src}">${SRC(d.src)}</a>`:L.tim}</p><button class="go">${i<Q.length-1?L.next:L.finish}</button>`;
  const g=$('.go');g.onclick=()=>{i++;i<Q.length?ask():end();if($('#game').getBoundingClientRect().top<0)$('#game').scrollIntoView();const f=$('.q')||$('.big');f&&f.focus({preventScroll:true})};
  g.focus({preventScroll:true});const q=g.getBoundingClientRect();if(q.bottom>innerHeight)scrollBy({top:q.bottom-innerHeight+14,behavior:'smooth'});
 }
 function end(){
  const n=Q.length,u='https://yonatanback.com/jumps/'+(EN?'en/':'')+'?utm_source=whatsapp&utm_medium=share&utm_campaign=jumps_score';ev('quiz_done',{score});
- $('#game').innerHTML=`<div class="bar">${log.map(o=>`<i class="${o?'ok':'no'}"></i>`).join('')}</div><div class="end"><p class="big" tabindex="-1">${TF(L.res,score,n)}</p><p>${score<3?L.res_lo:score<7?L.res_mid:L.res_hi}</p><div class="row"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(TF(L.wa_t,score,n)+'\n'+u)}">${L.wa}</a><button class="ag">${L.again}</button></div></div>`;
- $('.wa').onclick=()=>ev('share',{method:'whatsapp',placement:'quiz_result',score});$('.ag').onclick=()=>{i=score=0;log=[];ask()};
+ $('#game').innerHTML=`<div class="bar">${log.map(o=>`<i class="${o?'ok':'no'}"></i>`).join('')}</div><div class="end"><p class="big" tabindex="-1">${TF(L.res,score,n)}</p><p>${score<3?L.res_lo:score<7?L.res_mid:L.res_hi}</p><div class="row"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(TF(L.wa_t,score,n)+'\n'+u)}">${L.wa}</a><button class="ag">${L.again}</button><button class="ag al">${L.all_btn}</button></div></div>`;
+ $('.wa').onclick=()=>ev('share',{method:'whatsapp',placement:'quiz_result',score});$('.ag').onclick=()=>{ev('quiz_again');deal()};$('.al').onclick=()=>show('names',1);
 }
-function grids(){for(const k in GR){$('#'+k).innerHTML=GR[k].map(d=>`<div><h3>${d.n}</h3><p>${d.t||grp(d.g)}</p><div class="ch"></div></div>`).join('');$('#'+k).querySelectorAll('.ch').forEach((e,j)=>small(e,GR[k][j]))}}
-ask();grids();W=innerWidth;
-addEventListener('resize',()=>{if(innerWidth===W)return;W=innerWidth;grids();if(i<Q.length)chart($('#c'),Q[i],log.length>i)});
+const card=d=>{const a=d.v[d.y-1950],b=d.v[d.y-1949];return `<article><div class="ct"><h3>${d.n}${EN&&d.h!==d.n?` <small lang="he">${d.h}</small>`:''}</h3><p class="ft">${TF(L.from_to,`<bdi>${num(a)}</bdi>`,`<b><bdi>${num(b)}</bdi></b>`).replace('מ-<bdi>פחות','<bdi>מפחות')}</p><p class="gp">${grp(d.g)}</p></div><div class="ch"></div>${d.r?`<p class="st">${d.r}</p>`:''}${d.cat==='open'?'':`<p class="tg">${d.src?`<a href="${d.src}">${L.tag_src}: ${SRC(d.src)}</a>`:L.tag_tim}</p>`}</article>`};
+const fill=(el,A)=>el.querySelectorAll('.ch').forEach((e,j)=>small(e,A[j]));
+function list(){
+ const T=ALL.filter(d=>d.cat!=='open').sort((a,b)=>a.y-b.y),A=T.filter(d=>cat==='all'||d.cat===cat);let s='',dc=0;
+ for(const d of A){const c=Math.floor(d.y/10)*10;if(c!==dc){s+=(dc?'</div>':'')+`<h3 class="dc">${TF(L.dec,EN?c:c<2000?String(c).slice(2):c)}</h3><div class="gr">`;dc=c}s+=card(d)}
+ $('#names').innerHTML=`<h2>${TF(L.all_h,T.length)}</h2><p class="k">${L.all_k}</p><div class="cs">${['all','song','tv','state','rabbi','mem'].map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${L['c_'+c]}</button>`).join('')}</div>${s}</div>`;
+ fill($('#names'),A);document.querySelectorAll('.cs button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;ev('names_filter',{cat});list();$(`.cs [data-c="${cat}"]`).focus({preventScroll:true})});
+}
+function show(v,go){
+ const ch=v!==view;view=v;$('#game').hidden=v!=='play';$('#names').hidden=v==='play';document.querySelectorAll('.tb a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
+ if(!ch)return;if(v==='names')list();else if(!Q.length)deal();else if(i<Q.length)chart($('#c'),Q[i],log.length>i);
+ if(go){ev('view_switch',{view:v});try{history.replaceState(null,'','#'+v)}catch(e){}$('.tb').scrollIntoView()}
+}
+const O=ALL.filter(d=>d.cat==='open');$('#q').innerHTML=O.map(card).join('');fill($('#q'),O);
+document.querySelectorAll('.tb a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.hash.slice(1),1)});
+document.querySelector('.top a:last-child').addEventListener('click',e=>{if(!/claude\.ai/.test(e.currentTarget.href))e.currentTarget.hash=view});
+W=innerWidth;show(location.hash==='#names'?'names':'play');
+addEventListener('hashchange',()=>show(location.hash==='#names'?'names':'play'));
+addEventListener('resize',()=>{if(innerWidth===W)return;W=innerWidth;fill($('#q'),O);if(view==='names')list();else if(i<Q.length)chart($('#c'),Q[i],log.length>i)});
 }
 </script>
 </body>
