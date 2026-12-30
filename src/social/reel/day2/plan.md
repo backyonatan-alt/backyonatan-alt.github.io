@@ -1,4 +1,4 @@
-# "יום שלם בגוש דן" reel, 3D to 2D Glow (asked 30 Dec 2026). DRAFT
+# "יום שלם בגוש דן" reel, 3D to 2D Glow (asked 30 Dec 2026). Script approved by him 30 Dec 11:07 ("מצוין"). Date and voice still open.
 Replaces bengurion-day-*.mp4. No hexagon towers. Proposed Tue 5 Jan 2027, 10:00, Instagram + Facebook + X. He has not answered on the date.
 
 Counts: buses reporting in each 5-minute window, Tue 15 Dec 2026, day runs 04:00 to 04:00 (count_day.py, day.json; trains and shared taxis out).
