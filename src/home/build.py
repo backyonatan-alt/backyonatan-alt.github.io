@@ -18,6 +18,12 @@ SITE = 'https://yonatanback.com/'
 # full addresses too, read live from that site, because the number on them changes with every update.
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
+  dict(slug='jumps', lang='he', langs=['he', 'en'], paths={'en': 'jumps/en/'}, img_en='jumps/card.png', img_he='jumps/preview.png',
+       alt='Title card: What Happened That Year? A line of girls named Sivan, flat for years, then a red jump from 109 to 973 in 1981',
+       t_en='What Happened That Year?',
+       b_en='In 1980 there were 109 girls named Sivan in Israel. A year later, 973. Guess what was behind 63 names that jumped, from pop songs to Turkish soaps, or just read the stories.',
+       t_he='מה קרה באותה שנה?',
+       b_he='ב-1980 נולדו 109 סיון, ושנה אחר כך 973. נחשו מה עמד מאחורי 63 שמות שקפצו בבת אחת, משירים ועד סדרות טורקיות, או פשוט תקראו את הסיפורים.'),
   dict(slug='busline', lang='he', langs=['he', 'en'], paths={'en': 'busline/en/'}, img_en='busline/card.png', img_he='busline/preview.png',
        alt='Title card: How often does your bus come in pairs? A bus stop with two line 4 buses, one right behind the other, two minutes or less apart',
        t_en='How Often Does Your Bus Come in Pairs?',
@@ -161,9 +167,9 @@ TOPICS = {
   'tlv':     dict(en='Tel Aviv up close', he='תל אביב מקרוב', slugs=['outside', 'skyline', 'geddes', 'block']),
   'map':     dict(en='Israel on a map', he='ישראל על המפה', slugs=['passes', 'streams', 'settlements', 'forecast', 'ships']),
   'weather': dict(en='Weather', he='מזג אוויר', slugs=['rain', 'forecast', 'streams']),
-  'kids':    dict(en='Growing up', he='ילדים', slugs=['nehorai', 'outside', 'minifigs', 'winter', 'ships', 'geddes']),
+  'kids':    dict(en='Growing up', he='ילדים', slugs=['jumps', 'nehorai', 'outside', 'minifigs', 'winter', 'ships', 'geddes']),
   'sport':   dict(en='Sports by the numbers', he='ספורט במספרים', slugs=['radar', 'windsurf', 'flyers', 'expected-goals', 'moreyball', 'moneyball']),
-  'past':    dict(en='History', he='היסטוריה', slugs=['passes', 'cousins', 'settlements', 'ships']),
+  'past':    dict(en='History', he='היסטוריה', slugs=['jumps', 'passes', 'cousins', 'settlements', 'ships']),
   'sky':     dict(en='In the air', he='באוויר', slugs=['dogfight', 'flyers', 'forecast']),
 }
 

@@ -56,7 +56,8 @@
   "cg": "בנות נוצריות",
   "cb": "בנים נוצרים",
   "dg": "בנות דרוזיות",
-  "db": "בנים דרוזים"
+  "db": "בנים דרוזים",
+  "neh": "רוצים לדעת בן כמה השם שלכם? חפשו אותו כאן"
  },
  "en": {
   "title": "What Happened That Year?",
@@ -115,6 +116,7 @@
   "cg": "Christian girls",
   "cb": "Christian boys",
   "dg": "Druze girls",
-  "db": "Druze boys"
+  "db": "Druze boys",
+  "neh": "How old is your name? Look it up here"
  }
 }
