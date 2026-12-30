@@ -49,5 +49,6 @@ X (under 80 words):
 ```
 
 ## Checked
+- 30 Dec 11:48: the 2D button now shows on phones in the replay for first-time visitors too (live, both languages), so texts may say "tap 2D". Street search in the replay is still computers only.
 - 2D and Glow are public, timed links work on phone and computer (filming thread, 30 Dec). Street search inside the replay works on a computer only, so never promise it: say zoom in.
 - Before the kit: open the timed link with the utm part once on a phone size.
