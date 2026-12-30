@@ -1,0 +1,19 @@
+// "How old is your name" picture for X (30 Dec 2026). node age.js <names.json> <out.jpg> [wide]. wide = 1568x763, fills the Chrome window for the screenshot upload to X
+// Names with 1,000+ people born 1949-2024 (CBS): the oldest and youngest average age, women and men.
+const {chromium}=require('playwright'),fs=require('fs');const [,,J,OUT,WD]=process.argv,N=JSON.parse(fs.readFileSync(J)).n;
+const FD='/home/claude/fonts/node_modules/@fontsource/';
+const f=(fam,d,w)=>['hebrew','latin'].map(s=>`@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`${FD}${d}/files/${d}-${s}-${w}-normal.woff2`).toString('base64')});unicode-range:${s==='hebrew'?'U+0590-05FF,U+200F':'U+0000-024F,U+2000-200E,U+2010-206F'}}`).join('');
+const row=(n,g,lab)=>{const r=N[n].find(r=>r[0]===g),c=r[7].map(v=>Math.max(0,v)),m=Math.max(...c),pi=c.indexOf(m),W=560,H=WD?245:150,x=i=>i/75*W,y=v=>H-v/m*(H-34);
+ const p=c.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '),a=pi<8?'start':pi>66?'end':'middle';
+ return `<div class=r><div class=n><b>${n}</b><span>${lab}</span></div><div class=a>${r[2]}</div><svg viewBox="-8 -6 ${W+16} ${H+34}"><polygon points="0,${H} ${p} ${W},${H}" fill="#e4002b1f"/><polyline points="${p}" fill="none" stroke="#e4002b" stroke-width="5" stroke-linejoin="round"/><line x1=0 x2=${W} y1=${H} y2=${H} stroke="#8d8d8d" stroke-width=6 /><circle cx="${x(pi)}" cy="${y(m)}" r=8 fill="#e4002b"/><text x="${x(pi)+(a==='start'?18:a==='end'?-18:0)}" y="${y(m)+8}" text-anchor="${a==='start'?'end':a==='end'?'start':a}" direction="rtl" font-size=25 font-weight=700 fill="#111">${m} נולדו ב-${1949+pi}</text><text x=0 y="${H+27}" font-size=22 fill="#6b6b6b">1949</text><text x=${W} y="${H+27}" text-anchor=end font-size=22 fill="#6b6b6b">2024</text></svg></div>`};
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:WD?{width:1568,height:763}:{width:1080,height:1350},deviceScaleFactor:WD?1:2});
+await p.setContent(`<!doctype html><meta charset=utf-8><style>${f('Fr','frank-ruhl-libre',900)}${f('As','assistant',400)}${f('As','assistant',700)}
+body{margin:0;width:1080px;height:1350px;background:#fff;color:#111;font-family:As;direction:rtl;box-sizing:border-box;padding:48px 60px 0}
+.bar{height:12px;background:#111}h1{font:900 122px/1 Fr;margin:34px 0 10px}h2{font:700 38px/1.25 As;margin:0;color:#444}
+h3{font:700 31px/1 As;color:#fff;background:#e4002b;display:inline-block;padding:9px 16px 10px;margin:30px 0 0}
+.r{display:grid;grid-template-columns:215px 165px 1fr;align-items:center;column-gap:18px;border-bottom:2px solid #ececec;padding:12px 0 8px}
+.n b{display:block;font:900 66px/1 Fr}.n span{font:400 27px/1.2 As;color:#555}.a{font:900 124px/1 Fr;color:#e4002b;text-align:center}svg{width:100%;direction:ltr;font-family:As;display:block}
+.f{font:400 25px/1.35 As;color:#555;margin-top:20px}${WD?'body{width:1568px;height:763px;padding:26px 50px 0}h1{font-size:122px;margin:18px 0 4px}h2{font-size:36px}.g{display:grid;grid-template-columns:1fr 1fr;gap:56px}h3{margin-top:18px}.r{grid-template-columns:172px 150px 1fr;column-gap:12px;padding:9px 0 4px}.n b{font-size:58px}.a{font-size:120px}.f{margin-top:12px}svg text{font-size:32px}':''}</style><div class=bar></div><h1>בן כמה השם שלכם?</h1><h2>הגיל הממוצע היום, וכמה נולדו בכל שנה</h2>
+<div class=g><section><h3>השמות הכי מבוגרים</h3>${row('כרמלה',0,'נשים')}${row('הרצל',1,'גברים')}</section><section><h3>השמות הכי צעירים</h3>${row('אריאה',0,'בנות')}${row('ריי',1,'בנים')}</section></div>
+<div class=f>נתוני הלמ״ס. שמות עם 1,000 אנשים ומעלה, ילידי 1949 עד 2024.</div>`);
+await p.evaluate(()=>document.fonts.ready);console.log(await p.evaluate(()=>document.querySelector('.f').getBoundingClientRect().bottom));await p.screenshot({path:OUT,type:'jpeg',quality:93});await b.close()})();
