@@ -1,4 +1,5 @@
 // "What happened that year" picture for X, Sivan 1981 (Fri 1 Jan 2027). node sivan.js <names.json> <out.jpg>
+// sivan-wide.js is the 1568x763 version, for posting from his Chrome.
 // The four answers are the ones in the game (src/jumps/stories.py). The picture never gives the answer away.
 const {chromium}=require('playwright'),fs=require('fs');const [,,J,OUT]=process.argv,N=JSON.parse(fs.readFileSync(J)).n;
 const FD='/home/claude/fonts/node_modules/@fontsource/';
