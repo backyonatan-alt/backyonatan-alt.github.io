@@ -39,7 +39,7 @@
   "m1": "המקור: הלשכה המרכזית לסטטיסטיקה, הודעה לתקשורת 391/2025 (8 בדצמבר 2025), לוח 1: שמות פרטיים לפי מין, קבוצת אוכלוסייה ושנת לידה, 1949 עד 2024. השתמשתי בבנים יהודים בלבד.",
   "m2": "הלמ״ס סופרת את השם שיש לאנשים היום, לפי השנה שבה נולדו. מי שנולד ב-1960 ושינה את שמו לנהוראי נספר ב-1960. לכן המספרים קרובים, אבל לא זהים, לשמות שניתנו בלידה.",
   "m3": "שם שניתן לפחות מחמישה ילדים בשנה מופיע בלוח כשתי נקודות. ספרתי אותו כאפס. נהוראי לבנות ניתן ל-17 בסך הכל, ולא נכלל כאן.",
-  "m4": "החלק מכל הבנים מחושב מסכום כל השמות בלוח באותה שנה. השיא, שנות העלייה (מ-10% מהשיא עד השיא) ושנות הירידה (עד מתחת ל-50%) מחושבים לכל שם בדף עצמו. הגיל הממוצע מחושב משנות הלידה, כאילו כולם נולדו באמצע השנה, נכון לסוף 2026. הלוח מתחיל ב-1949, ולכן לשמות ותיקים כמו דוד הגיל האמיתי גבוה יותר. מי שנולד ב-2025 וב-2026 עוד לא בלוח. בחיפוש השמות: כל שם שניתן לפחות ל-20 אנשים בקבוצה, מכל שמונת הגיליונות של הלוח.",
+  "m4": "החלק מכל הבנים מחושב מסכום כל השמות בלוח באותה שנה. השיא, שנות העלייה (מ-10% מהשיא עד השיא) ושנות הירידה (עד מתחת ל-50%) מחושבים לכל שם בדף עצמו. הגיל הממוצע מחושב משנות הלידה, כאילו כולם נולדו באמצע השנה, נכון לסוף 2026. הלוח מתחיל ב-1949, ולכן לשמות ותיקים כמו דוד הגיל האמיתי גבוה יותר. מי שנולד ב-2025 וב-2026 עוד לא בלוח. בחיפוש השמות: כל שם שניתן לפחות ל-20 אנשים בקבוצה, מכל שמונת הגיליונות של הלוח. כשבחלק מהשנים נולדו פחות מ-5, הגיל בחיפוש מוצג כטווח.",
   "names": {},
   "k_pk": "השיא של נהוראי, 765",
   "h0c": "הנהוראי הממוצע בן {0}",
@@ -83,7 +83,13 @@
   "l_peak": "שיא",
   "l_ago": "שנים מאז",
   "r_yr": "{0} תינוקות",
-  "r_lt5": "פחות מ-5 (הלמ״ס לא מפרסמת מספר קטן יותר)"
+  "r_lt5": "פחות מ-5 (הלמ״ס לא מפרסמת מספר קטן יותר)",
+  "r_rng": "{0} עד {1}",
+  "r_rngn": "הגיל הוא טווח, כי בחלק מהשנים נולדו פחות מ-5 והלמ״ס לא מפרסמת את המספר.",
+  "r_noage": "ברוב השנים נולדו פחות מ-5 והלמ״ס לא מפרסמת את המספר, ולכן אין כאן גיל ממוצע.",
+  "r_peak0": "אין שנת שיא ברורה: ברוב השנים המספר מוסתר או שווה.",
+  "r_now00": "ב-2024: אף תינוק.",
+  "wa_n": "{1} אנשים בישראל נקראים {0}. בדקו את השם שלכם:"
  },
  "en": {
   "title": "Whatever Happened to Nehorai?",
@@ -125,7 +131,7 @@
   "m1": "Source: Israel Central Bureau of Statistics (CBS), media release 391/2025 (8 December 2025), table 1: first names by sex, population group and year of birth, 1949 to 2024. Only Jewish boys are used.",
   "m2": "CBS counts the name people have today, by the year they were born. Someone born in 1960 who changed their name to Nehorai is counted in 1960. So the numbers are close to, but not the same as, the names given at birth.",
   "m3": "A name given to fewer than five children in a year shows as \"..\" in the table. I counted it as zero. Nehorai for girls was given to 17 in total and is not included.",
-  "m4": "The share of all boys is computed from the sum of all names in the table that year. The peak, the years up (from 10% of the peak to the peak) and the years down (to below 50%) are computed for each name on the page. The average age is computed from the birth years, as if everyone was born mid-year, as of the end of 2026. The table starts in 1949, so for old names like David the true average is higher. Babies born in 2025 and 2026 are not in the table yet. In the name search: every name given to at least 20 people in a group, from all eight sheets of the table.",
+  "m4": "The share of all boys is computed from the sum of all names in the table that year. The peak, the years up (from 10% of the peak to the peak) and the years down (to below 50%) are computed for each name on the page. The average age is computed from the birth years, as if everyone was born mid-year, as of the end of 2026. The table starts in 1949, so for old names like David the true average is higher. Babies born in 2025 and 2026 are not in the table yet. In the name search: every name given to at least 20 people in a group, from all eight sheets of the table. Where some years have fewer than 5, the search shows the age as a range.",
   "names": {
    "נהוראי": "Nehorai",
    "נועם": "Noam",
@@ -234,6 +240,12 @@
   "l_peak": "Peak",
   "l_ago": "Years ago",
   "r_yr": "{0} babies",
-  "r_lt5": "fewer than 5 (CBS does not publish smaller counts)"
+  "r_lt5": "fewer than 5 (CBS does not publish smaller counts)",
+  "r_rng": "{0} to {1}",
+  "r_rngn": "The age is a range: in some years fewer than 5 were born, and CBS does not publish those counts.",
+  "r_noage": "In most years fewer than 5 were born, and CBS does not publish those counts, so there is no average age here.",
+  "r_peak0": "No clear peak year: most years are hidden or tied.",
+  "r_now00": "In 2024: no babies.",
+  "wa_n": "{1} people in Israel are named {0}. Check your name:"
  }
 }

@@ -325,27 +325,31 @@ function c0(){
 }
 c0();
 /* Find your name */
-let NAMES=null,NLOAD=null;
+let NIDX=null,SHARD={};
 const LATIN={};Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[e.toLowerCase()]=h);
-function loadNames(){if(!NLOAD)NLOAD=fetch(NAMES_URL).then(r=>r.json()).then(j=>{NAMES=j;const dl=document.getElementById('sl');
-  dl.innerHTML=Object.keys(j.n).sort((a,b)=>j.n[b].reduce((s,x)=>s+x[1],0)-j.n[a].reduce((s,x)=>s+x[1],0)).slice(0,400).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');return j});return NLOAD}
+function loadNames(){if(!NIDX)NIDX=fetch(NAMES_URL+'index.json').then(r=>r.json()).then(j=>{document.getElementById('sl').innerHTML=j.top.map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');return j});return NIDX}
+function loadShard(k){const cp=k.codePointAt(0);if(!SHARD[cp])SHARD[cp]=fetch(NAMES_URL+cp+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));return SHARD[cp]}
 const clean=s=>s.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
 function findName(q,gi){
   const out=document.getElementById('sr');q=clean(q);if(!q){out.innerHTML='';return}
   out.innerHTML=`<p class="msg">${L_.s_load}</p>`;
-  loadNames().then(J=>{
-    let key=J.n[q]?q:LATIN[q.toLowerCase()]||null;
-    if(!key||!J.n[key]){out.innerHTML='';const m=document.createElement('p');m.className='msg';m.textContent=TF(L_.s_none,q);out.appendChild(m);return}
-    const rows=J.n[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
+  const key0=LATIN[q.toLowerCase()]||q;
+  Promise.all([loadNames(),loadShard(key0)]).then(([J,S])=>{
+    const key=S[key0]?key0:null;
+    if(!key){out.innerHTML='';const m=document.createElement('p');m.className='msg';m.textContent=TF(L_.s_none,q);out.appendChild(m);return}
+    const rows=S[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
     out.innerHTML='';
     if(rows.length>1){const gt=document.createElement('div');gt.className='gt';rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=L_.grp[x[0]];if(x===r)b.className='on';b.onclick=()=>findName(key,x[0]);gt.appendChild(b)});out.appendChild(gt)}
-    const [g,tot,age,py,pn,rk,n24,bins]=r,fem=g%2===0,disp=NM(key);
+    const [g,tot,lo,hi,py,pn,rk,n24,ser]=r,fem=g%2===0,disp=NM(key);
+    const bins=ser.split(',').map(x=>x===''?-1:+x),hid24=bins[bins.length-1]<0;
+    const age=lo==null||hi-lo>20?null:lo===hi?String(lo):TF(L_.r_rng,lo,hi);
     const res=document.createElement('div');res.className='res';
     const big=document.createElement('p');big.className='big';
-    const parts=TF(fem?L_.r_age_f:L_.r_age_m,disp,'\u0001').split('\u0001');big.append(parts[0]);const em=document.createElement('em');em.textContent=age;big.append(em,parts[1]||'');
+    if(age!=null){const parts=TF(fem?L_.r_age_f:L_.r_age_m,disp,'\u0001').split('\u0001');big.append(parts[0]);const em=document.createElement('em');em.textContent=age;big.append(em,parts[1]||'')}else big.textContent=disp;
     res.appendChild(big);
     const ul=document.createElement('ul');
-    [TF(L_.r_tot,F(tot),disp),TF(L_.r_peak,py,F(pn)),n24?TF(L_.r_now,rk,F(n24)):L_.r_now0].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});res.appendChild(ul);
+    [TF(L_.r_tot,F(tot),disp),py?TF(L_.r_peak,py,F(pn)):L_.r_peak0,n24?TF(L_.r_now,rk,F(n24)):hid24?L_.r_now0:L_.r_now00].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});res.appendChild(ul);
+    if(age==null||lo!==hi){const nt=document.createElement('p');nt.className='kk';nt.textContent=age==null?L_.r_noage:L_.r_rngn;res.appendChild(nt)}
     const kk=document.createElement('p');kk.className='kk';kk.textContent=L_.r_k;res.appendChild(kk);
     const ch=document.createElement('div');ch.className='chart';res.appendChild(ch);
     const rd=document.createElement('p');rd.className='rd';
@@ -360,7 +364,7 @@ function findName(q,gi){
     s.addEventListener('pointerdown',at);s.addEventListener('pointermove',at);
     res.appendChild(rd);pick(pki);
     const url=location.origin+location.pathname+'?n='+encodeURIComponent(key)+'&g='+g;
-    const msg=TF(fem?L_.wa_f:L_.wa_m,disp,age,Math.round(D.ages[0].age))+' '+url+'&utm_source=whatsapp&utm_medium=share';
+    const msg=age==null?TF(L_.wa_n,disp,F(tot)):TF(fem?L_.wa_f:L_.wa_m,disp,age,Math.round(D.ages[0].age))+' '+url+'&utm_source=whatsapp&utm_medium=share';
     const a=document.createElement('a');a.className='wa';a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent=L_.wa_btn;
     a.onclick=()=>{try{gtag('event','share',{method:'whatsapp',placement:'name_result',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}};
     res.appendChild(a);out.appendChild(res);
