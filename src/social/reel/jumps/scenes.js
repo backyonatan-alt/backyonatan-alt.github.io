@@ -111,6 +111,7 @@ function song(t){const s=T.eliran,u=t-s.ans,v=t-s.all,g=c;
   for(let i=0;i<9;i++){const k=(u*.42+i/9)%1,nx=rx+(rnd(i)-.5)*700+Math.sin(k*8+i)*40,ny=ry-120-k*(F?620:860);g.globalAlpha=Math.sin(k*Math.PI);tx(i%2?'♪':'♫',nx,ny,`800 ${90+50*rnd(i+5)}px "DejaVu Sans"`,i%3?'#fff':RED)}g.globalAlpha=1;
   // father and baby on the rim when he sings about his son
   const k=back((t-s.song)/.4);if(k>0){const bx=250,by=y0+hh+(F?110:170);g.save();g.translate(W/2,by);g.scale(k,k);singer(g,u);g.restore()}
+  {const ty=y0+hh+(F?265:440);g.fillStyle='#6b3416';g.fillRect(0,ty,W,H-ty);g.fillStyle='#8f4e27';g.fillRect(0,ty,W,22);g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=4;for(let i=1;i<5;i++){g.beginPath();g.moveTo(0,ty+22+i*70);g.lineTo(W,ty+22+i*70);g.stroke()}}
  }else{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#bfe3ea');gr.addColorStop(1,'#8fc6d3');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.4)';for(let i=0;i<60;i++){EL(rnd(i)*W,rnd(i+70)*H,7,7);g.fill()}
   const rows=F?4:5,cols=3,cw=330,ch=F?270:290,y0=F?240:470;for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const i=r*cols+q,k=back((v-.04-i*.055)/.28);if(k<=0)continue;const x=W/2+(1-q)*cw,y=y0+r*ch+(F?70:80);g.save();g.translate(x,y);g.scale(k,k);crib(g,i,t);g.restore()}
  }}
