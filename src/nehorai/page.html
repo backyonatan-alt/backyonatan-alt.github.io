@@ -80,6 +80,7 @@ svg .b,svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejo
 .res .kk{font-size:13px;color:var(--muted);margin:6px 0 2px}
 .res .why{border:1px solid var(--line);border-inline-start:3px solid var(--hi);background:var(--surface);padding:10px 12px;margin:8px 0 12px;font-size:15px;line-height:1.5}.res .why b{display:block;margin-bottom:4px}.res .why p{margin:0}
 .res .rd{font-size:15px;margin:4px 0 10px;min-height:1.6em}.res .rd b{font-variant-numeric:tabular-nums}
+.res .jl{margin:14px 0 0;font-size:16px;line-height:1.5}.res .jl a{color:var(--hi);font-weight:800;white-space:nowrap}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font:800 16px var(--body);text-decoration:none;padding:11px 18px;border-radius:999px;margin-top:10px;min-height:44px}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
 .method h3{font-size:15px;color:var(--ink-2);margin:0 0 6px}
@@ -204,7 +205,7 @@ footer{height:60px}
 <script>
 const D=/*DATA*/;
 const L_=/*STR*/;
-const NAMES_URL='{{names_url}}';
+const NAMES_URL='{{names_url}}',JUMPS_URL='{{jumps_url}}';
 const HE=document.documentElement.lang==='he', DIR=HE?'rtl':'ltr';
 const A=a=>HE?(a==='start'?'end':a==='end'?'start':a):a;
 const NM=n=>HE?n:(L_.names[n]||n);
@@ -371,7 +372,9 @@ function findName(q,gi,track){
     const msg=age==null?TF(L_.wa_n,disp,F(tot)):TF(fem?L_.wa_f:L_.wa_m,disp,age,Math.round(D.ages[0].age))+' '+url+'&utm_source=whatsapp&utm_medium=share';
     const a=document.createElement('a');a.className='wa';a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent=L_.wa_btn;
     a.onclick=()=>{try{gtag('event','share',{method:'whatsapp',placement:'name_result',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}};
-    res.appendChild(a);out.appendChild(res);
+    const jp=document.createElement('p');jp.className='jl';const ja=document.createElement('a');ja.href=JUMPS_URL+'?utm_source=nehorai&utm_medium=name_result';ja.textContent=L_.jl_a;jp.append(L_.jl_t+' ',ja);
+    ja.onclick=()=>{try{gtag('event','jumps_click',{placement:'name_result',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}};
+    res.appendChild(a);res.appendChild(jp);out.appendChild(res);
   }).catch(()=>{out.innerHTML=''});
 }
 {const f=document.getElementById('sf'),q=document.getElementById('sq');
