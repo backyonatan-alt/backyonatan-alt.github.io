@@ -331,12 +331,13 @@ const LATIN={};Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[e.toLowerCase
 function loadNames(){if(!NIDX)NIDX=fetch(NAMES_URL+'index.json').then(r=>r.json());return NIDX}
 function loadShard(k){const cp=k.codePointAt(0);if(!SHARD[cp])SHARD[cp]=fetch(NAMES_URL+cp+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));return SHARD[cp]}
 const clean=s=>s.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
-function findName(q,gi){
+function findName(q,gi,track){
   const out=document.getElementById('sr');q=clean(q);if(!q){out.innerHTML='';return}
   out.innerHTML=`<p class="msg">${L_.s_load}</p>`;
   const key0=LATIN[q.toLowerCase()]||q;
   Promise.all([loadNames(),loadShard(key0)]).then(([J,S])=>{
     const key=S[key0]?key0:null;
+    if(track)try{gtag('event','name_search',{found:key?'yes':'no',searched_name:key||'',name_group:key?L_.grp[(S[key].find(x=>x[0]===+gi)||S[key].slice().sort((a,b)=>b[1]-a[1])[0])[0]]:'',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}
     if(!key){out.innerHTML='';const m=document.createElement('p');m.className='msg';m.textContent=TF(L_.s_none,q);out.appendChild(m);return}
     const rows=S[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
     out.innerHTML='';
@@ -382,7 +383,7 @@ function findName(q,gi){
   if(k===sug)return;sug=k;
   loadShard(k).then(S=>{if(sug!==k)return;const tot=n=>S[n].reduce((s,x)=>s+x[1],0);
    dl.innerHTML=Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>tot(b)-tot(a)).slice(0,150).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})});
- f.addEventListener('submit',e=>{e.preventDefault();findName(q.value)});
+ f.addEventListener('submit',e=>{e.preventDefault();findName(q.value,null,true)});
  const u=new URLSearchParams(location.search),n=u.get('n');
  if(n){q.value=n;findName(n,u.get('g'));setTimeout(()=>document.getElementById('find').scrollIntoView({block:'start'}),300)}}
 
