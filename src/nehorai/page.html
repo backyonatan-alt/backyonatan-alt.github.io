@@ -78,6 +78,7 @@ svg .b,svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejo
 .res ul{list-style:none;padding:0;margin:0 0 10px;font-size:16px}
 .res li{padding:3px 0;border-bottom:1px solid var(--line)}
 .res .kk{font-size:13px;color:var(--muted);margin:6px 0 2px}
+.res .why{border:1px solid var(--line);border-inline-start:3px solid var(--hi);background:var(--surface);padding:10px 12px;margin:8px 0 12px;font-size:15px;line-height:1.5}.res .why b{display:block;margin-bottom:4px}.res .why p{margin:0}
 .res .rd{font-size:15px;margin:4px 0 10px;min-height:1.6em}.res .rd b{font-variant-numeric:tabular-nums}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font:800 16px var(--body);text-decoration:none;padding:11px 18px;border-radius:999px;margin-top:10px;min-height:44px}
 .method{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:48px;padding-top:14px}
@@ -325,31 +326,37 @@ function c0(){
 }
 c0();
 /* Find your name */
-let NAMES=null,NLOAD=null;
+let NIDX=null,SHARD={};
 const LATIN={};Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[e.toLowerCase()]=h);
-function loadNames(){if(!NLOAD)NLOAD=fetch(NAMES_URL).then(r=>r.json()).then(j=>{NAMES=j;const dl=document.getElementById('sl');
-  dl.innerHTML=Object.keys(j.n).sort((a,b)=>j.n[b].reduce((s,x)=>s+x[1],0)-j.n[a].reduce((s,x)=>s+x[1],0)).slice(0,400).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');return j});return NLOAD}
+function loadNames(){if(!NIDX)NIDX=fetch(NAMES_URL+'index.json').then(r=>r.json());return NIDX}
+function loadShard(k){const cp=k.codePointAt(0);if(!SHARD[cp])SHARD[cp]=fetch(NAMES_URL+cp+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));return SHARD[cp]}
 const clean=s=>s.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
 function findName(q,gi){
   const out=document.getElementById('sr');q=clean(q);if(!q){out.innerHTML='';return}
   out.innerHTML=`<p class="msg">${L_.s_load}</p>`;
-  loadNames().then(J=>{
-    let key=J.n[q]?q:LATIN[q.toLowerCase()]||null;
-    if(!key||!J.n[key]){out.innerHTML='';const m=document.createElement('p');m.className='msg';m.textContent=TF(L_.s_none,q);out.appendChild(m);return}
-    const rows=J.n[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
+  const key0=LATIN[q.toLowerCase()]||q;
+  Promise.all([loadNames(),loadShard(key0)]).then(([J,S])=>{
+    const key=S[key0]?key0:null;
+    if(!key){out.innerHTML='';const m=document.createElement('p');m.className='msg';m.textContent=TF(L_.s_none,q);out.appendChild(m);return}
+    const rows=S[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
     out.innerHTML='';
     if(rows.length>1){const gt=document.createElement('div');gt.className='gt';rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=L_.grp[x[0]];if(x===r)b.className='on';b.onclick=()=>findName(key,x[0]);gt.appendChild(b)});out.appendChild(gt)}
-    const [g,tot,age,py,pn,rk,n24,bins]=r,fem=g%2===0,disp=NM(key);
+    const [g,tot,lo,hi,py,pn,rk,n24,ser]=r,fem=g%2===0,disp=NM(key);
+    const bins=ser.split(',').map(x=>x===''?-1:+x),hid24=bins[bins.length-1]<0;
+    const age=lo==null||hi-lo>20?null:lo===hi?String(lo):TF(L_.r_rng,lo,hi);
     const res=document.createElement('div');res.className='res';
     const big=document.createElement('p');big.className='big';
-    const parts=TF(fem?L_.r_age_f:L_.r_age_m,disp,'\u0001').split('\u0001');big.append(parts[0]);const em=document.createElement('em');em.textContent=age;big.append(em,parts[1]||'');
+    if(age!=null){const parts=TF(fem?L_.r_age_f:L_.r_age_m,disp,'\u0001').split('\u0001');big.append(parts[0]);const em=document.createElement('em');em.textContent=age;big.append(em,parts[1]||'')}else big.textContent=disp;
     res.appendChild(big);
+    if(age==null||lo!==hi){const nh=bins.filter(v=>v<0).length,vis=bins.reduce((s,v)=>s+(v>0?v:0),0),hp=Math.max(0,tot-vis);
+      const nb=document.createElement('div');nb.className='why';const hh=document.createElement('b');hh.textContent=age==null?L_.w_h0:L_.w_h;
+      const pp=document.createElement('p');pp.textContent=TF(age==null?L_.w_p0:L_.w_p,disp,nh,bins.length,F(hp));nb.append(hh,pp);res.appendChild(nb)}
     const ul=document.createElement('ul');
-    [TF(L_.r_tot,F(tot),disp),TF(L_.r_peak,py,F(pn)),n24?TF(L_.r_now,rk,F(n24)):L_.r_now0].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});res.appendChild(ul);
+    [TF(L_.r_tot,F(tot),disp),py?TF(L_.r_peak,py,F(pn)):L_.r_peak0,n24?TF(L_.r_now,rk,F(n24)):hid24?L_.r_now0:L_.r_now00].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});res.appendChild(ul);
     const kk=document.createElement('p');kk.className='kk';kk.textContent=L_.r_k;res.appendChild(kk);
     const ch=document.createElement('div');ch.className='chart';res.appendChild(ch);
     const rd=document.createElement('p');rd.className='rd';
-    const W=360,H=100,n=bins.length,y0=J.from,mx=Math.max(...bins),bw=W/n,pki=bins.indexOf(mx),s=el('svg',{viewBox:`0 0 ${W} ${H+18}`,style:'touch-action:pan-y;cursor:pointer'},ch);
+    const W=360,H=100,n=bins.length,y0=J.from,mx=Math.max(...bins),bw=W/n,pki=py?py-y0:-1,s=el('svg',{viewBox:`0 0 ${W} ${H+18}`,style:'touch-action:pan-y;cursor:pointer'},ch);
     const bars=bins.map((v,i)=>el('rect',{x:i*bw+.4,y:v>0?H-v/mx*H:H-2,width:bw-.8,height:v>0?Math.max(v/mx*H,1):2,fill:v<0?'var(--grid)':i===pki?'var(--hi)':'var(--gr2)'},s));
     el('line',{x1:0,x2:W,y1:H,y2:H,stroke:'var(--axis)'},s);
     tx(s,0,H+15,1950,'','start',1);for(const y of [1970,1990,2010]) tx(s,(y-y0+.5)*bw,H+15,y,'','middle',1);
@@ -358,9 +365,9 @@ function findName(q,gi){
       const v=bins[i];rd.innerHTML='';const bb=document.createElement('b');bb.textContent=(y0+i)+':';rd.append(bb,' '+(v<0?L_.r_lt5:TF(L_.r_yr,F(v))))};
     const at=e=>{const r=s.getBoundingClientRect();pick(Math.floor((e.clientX-r.left)/r.width*n))};
     s.addEventListener('pointerdown',at);s.addEventListener('pointermove',at);
-    res.appendChild(rd);pick(pki);
+    res.appendChild(rd);pick(pki>=0?pki:n-1);
     const url=location.origin+location.pathname+'?n='+encodeURIComponent(key)+'&g='+g;
-    const msg=TF(fem?L_.wa_f:L_.wa_m,disp,age,Math.round(D.ages[0].age))+' '+url+'&utm_source=whatsapp&utm_medium=share';
+    const msg=age==null?TF(L_.wa_n,disp,F(tot)):TF(fem?L_.wa_f:L_.wa_m,disp,age,Math.round(D.ages[0].age))+' '+url+'&utm_source=whatsapp&utm_medium=share';
     const a=document.createElement('a');a.className='wa';a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.textContent=L_.wa_btn;
     a.onclick=()=>{try{gtag('event','share',{method:'whatsapp',placement:'name_result',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}};
     res.appendChild(a);out.appendChild(res);
@@ -368,6 +375,13 @@ function findName(q,gi){
 }
 {const f=document.getElementById('sf'),q=document.getElementById('sq');
  q.addEventListener('focus',loadNames,{once:true});
+ // Suggestions: nothing before two letters; then every name starting with those two letters, biggest first.
+ // The list changes only when the first two letters change, so the menu does not jump while typing.
+ let sug='';q.addEventListener('input',()=>{const v=clean(q.value),k=v.slice(0,2),dl=document.getElementById('sl');
+  if(v.length<2||!/^[\u05d0-\u05ea]/.test(v)){if(sug){sug='';dl.innerHTML=''}return}
+  if(k===sug)return;sug=k;
+  loadShard(k).then(S=>{if(sug!==k)return;const tot=n=>S[n].reduce((s,x)=>s+x[1],0);
+   dl.innerHTML=Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>tot(b)-tot(a)).slice(0,150).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})});
  f.addEventListener('submit',e=>{e.preventDefault();findName(q.value)});
  const u=new URLSearchParams(location.search),n=u.get('n');
  if(n){q.value=n;findName(n,u.get('g'));setTimeout(()=>document.getElementById('find').scrollIntoView({block:'start'}),300)}}
