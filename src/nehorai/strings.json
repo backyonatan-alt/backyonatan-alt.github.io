@@ -85,11 +85,13 @@
   "r_yr": "{0} תינוקות",
   "r_lt5": "פחות מ-5 (הלמ״ס לא מפרסמת מספר קטן יותר)",
   "r_rng": "{0} עד {1}",
-  "r_rngn": "הגיל הוא טווח, כי בחלק מהשנים נולדו פחות מ-5 והלמ״ס לא מפרסמת את המספר.",
-  "r_noage": "ברוב השנים נולדו פחות מ-5 והלמ״ס לא מפרסמת את המספר, ולכן אין כאן גיל ממוצע.",
   "r_peak0": "אין שנת שיא ברורה: ברוב השנים המספר מוסתר או שווה.",
   "r_now00": "ב-2024: אף תינוק.",
-  "wa_n": "{1} אנשים בישראל נקראים {0}. בדקו את השם שלכם:"
+  "wa_n": "{1} אנשים בישראל נקראים {0}. בדקו את השם שלכם:",
+  "w_h": "למה טווח ולא מספר אחד?",
+  "w_h0": "למה אין כאן גיל ממוצע?",
+  "w_p": "כשבשנה מסוימת נולדו פחות מ-5 אנשים עם שם מסוים, הלמ״ס לא מפרסמת את המספר, כדי שאי אפשר יהיה לזהות אותם. אצל {0} זה קרה ב-{1} מתוך {2} השנים, ולכן לא ידוע בדיוק מתי נולדו {3} מהם. הטווח הוא הגיל הממוצע הצעיר ביותר והמבוגר ביותר שאפשרי. בגרף, השנים האלה הן פס אפור נמוך.",
+  "w_p0": "כשבשנה מסוימת נולדו פחות מ-5 אנשים עם שם מסוים, הלמ״ס לא מפרסמת את המספר, כדי שאי אפשר יהיה לזהות אותם. אצל {0} זה קרה ב-{1} מתוך {2} השנים, ולכן לא ידוע מתי נולדו {3} מהם. זה יותר מדי כדי לחשב גיל ממוצע. בגרף, השנים האלה הן פס אפור נמוך."
  },
  "en": {
   "title": "Whatever Happened to Nehorai?",
@@ -242,10 +244,12 @@
   "r_yr": "{0} babies",
   "r_lt5": "fewer than 5 (CBS does not publish smaller counts)",
   "r_rng": "{0} to {1}",
-  "r_rngn": "The age is a range: in some years fewer than 5 were born, and CBS does not publish those counts.",
-  "r_noage": "In most years fewer than 5 were born, and CBS does not publish those counts, so there is no average age here.",
   "r_peak0": "No clear peak year: most years are hidden or tied.",
   "r_now00": "In 2024: no babies.",
-  "wa_n": "{1} people in Israel are named {0}. Check your name:"
+  "wa_n": "{1} people in Israel are named {0}. Check your name:",
+  "w_h": "Why a range and not one number?",
+  "w_h0": "Why is there no average age here?",
+  "w_p": "When fewer than 5 people with a name were born in a year, CBS does not publish the number, so they cannot be identified. For {0} that happened in {1} of the {2} years, so we do not know exactly when {3} of them were born. The range runs from the youngest to the oldest average age that is possible. In the chart, those years are a low grey bar.",
+  "w_p0": "When fewer than 5 people with a name were born in a year, CBS does not publish the number, so they cannot be identified. For {0} that happened in {1} of the {2} years, so we do not know when {3} of them were born. That is too many to work out an average age. In the chart, those years are a low grey bar."
  }
 }
