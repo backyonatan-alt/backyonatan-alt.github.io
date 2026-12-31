@@ -328,7 +328,7 @@ c0();
 /* Find your name */
 let NIDX=null,SHARD={};
 const LATIN={};Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[e.toLowerCase()]=h);
-function loadNames(){if(!NIDX)NIDX=fetch(NAMES_URL+'index.json').then(r=>r.json()).then(j=>{document.getElementById('sl').innerHTML=j.top.map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');return j});return NIDX}
+function loadNames(){if(!NIDX)NIDX=fetch(NAMES_URL+'index.json').then(r=>r.json());return NIDX}
 function loadShard(k){const cp=k.codePointAt(0);if(!SHARD[cp])SHARD[cp]=fetch(NAMES_URL+cp+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));return SHARD[cp]}
 const clean=s=>s.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
 function findName(q,gi){
@@ -375,10 +375,13 @@ function findName(q,gi){
 }
 {const f=document.getElementById('sf'),q=document.getElementById('sq');
  q.addEventListener('focus',loadNames,{once:true});
- let sug='';q.addEventListener('input',()=>{const v=clean(q.value);if(!v||!/[\u05d0-\u05ea]/.test(v[0]))return;sug=v;
-  loadShard(v).then(S=>{if(sug!==v)return;const tot=n=>S[n].reduce((s,x)=>s+x[1],0);
-   const L=Object.keys(S).filter(n=>n.startsWith(v)).sort((a,b)=>tot(b)-tot(a)).slice(0,60);
-   document.getElementById('sl').innerHTML=L.map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})});
+ // Suggestions: nothing before two letters; then every name starting with those two letters, biggest first.
+ // The list changes only when the first two letters change, so the menu does not jump while typing.
+ let sug='';q.addEventListener('input',()=>{const v=clean(q.value),k=v.slice(0,2),dl=document.getElementById('sl');
+  if(v.length<2||!/^[\u05d0-\u05ea]/.test(v)){if(sug){sug='';dl.innerHTML=''}return}
+  if(k===sug)return;sug=k;
+  loadShard(k).then(S=>{if(sug!==k)return;const tot=n=>S[n].reduce((s,x)=>s+x[1],0);
+   dl.innerHTML=Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>tot(b)-tot(a)).slice(0,150).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})});
  f.addEventListener('submit',e=>{e.preventDefault();findName(q.value)});
  const u=new URLSearchParams(location.search),n=u.get('n');
  if(n){q.value=n;findName(n,u.get('g'));setTimeout(()=>document.getElementById('find').scrollIntoView({block:'start'}),300)}}
