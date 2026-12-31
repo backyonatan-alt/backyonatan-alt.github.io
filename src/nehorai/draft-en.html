@@ -375,6 +375,10 @@ function findName(q,gi){
 }
 {const f=document.getElementById('sf'),q=document.getElementById('sq');
  q.addEventListener('focus',loadNames,{once:true});
+ let sug='';q.addEventListener('input',()=>{const v=clean(q.value);if(!v||!/[\u05d0-\u05ea]/.test(v[0]))return;sug=v;
+  loadShard(v).then(S=>{if(sug!==v)return;const tot=n=>S[n].reduce((s,x)=>s+x[1],0);
+   const L=Object.keys(S).filter(n=>n.startsWith(v)).sort((a,b)=>tot(b)-tot(a)).slice(0,60);
+   document.getElementById('sl').innerHTML=L.map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})});
  f.addEventListener('submit',e=>{e.preventDefault();findName(q.value)});
  const u=new URLSearchParams(location.search),n=u.get('n');
  if(n){q.value=n;findName(n,u.get('g'));setTimeout(()=>document.getElementById('find').scrollIntoView({block:'start'}),300)}}
