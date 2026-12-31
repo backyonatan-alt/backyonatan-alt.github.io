@@ -64,6 +64,8 @@
   "r_now0": "ב-2024: פחות מחמישה תינוקות.",
   "r_k": "תינוקות בכל שנה. געו בעמודה כדי לראות את המספר",
   "wa_btn": "שתפו את התוצאה בוואטסאפ",
+  "jl_t": "יש שמות שקפצו פתאום בשנה אחת.",
+  "jl_a": "נחשו מה קרה באותה שנה",
   "wa_m": "ה{0} הממוצע בישראל בן {1}. הנהוראי הממוצע בן {2}. בדקו את השם שלכם:",
   "wa_f": "ה{0} הממוצעת בישראל בת {1}. הנהוראי הממוצע בן {2}. בדקו את השם שלכם:",
   "grp": [
@@ -223,6 +225,8 @@
   "r_now0": "In 2024: fewer than five babies.",
   "r_k": "Babies each year. Tap a bar to see the number",
   "wa_btn": "Share the result on WhatsApp",
+  "jl_t": "Some names suddenly jumped in a single year.",
+  "jl_a": "Guess what happened that year",
   "wa_m": "The average {0} in Israel is {1}. The average Nehorai is {2}. Check your name:",
   "wa_f": "The average {0} in Israel is {1}. The average Nehorai is {2}. Check your name:",
   "grp": [

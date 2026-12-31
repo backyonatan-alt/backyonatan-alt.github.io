@@ -30,6 +30,7 @@ def render(lang, theme=THEME, files=None):
     s = dict(STR[lang]); other = 'he' if lang == 'en' else 'en'
     js = dict(s)
     s.update(names_url='../names/' if (SITE and lang == 'en') else 'names/')
+    s.update(jumps_url=('../../jumps/en/' if lang == 'en' else '../jumps/') if SITE else ('https://yonatanback.com/jumps/' + ('en/' if lang == 'en' else '')))
     s.update(theme=theme, fonts=THEMES[theme].replace('&', '&amp;'))
     s.update(lang=lang, dir='rtl' if lang == 'he' else 'ltr', other=other, other_label='עברית' if other == 'he' else 'English')
     if SITE: s.update(home='../../' if lang == 'en' else '../he/', other_href='../' if lang == 'en' else 'en/')
