@@ -1,0 +1,18 @@
+# Name shapes (idea, Yonatan, 1 Jan 2027)
+
+What kinds of popularity curve do names have, and what does each say about the name? First look only, not a page.
+
+- `feat.py` curve per name: share of Jewish births of that sex, 5-year average, divided by the name's own peak. 659 names with 2,000+ people, from `../names.json`.
+- `name_types.py` the rules for six types, the lists, and how many names move when a threshold moves (1% to 6%).
+- `figure.py <node_modules with @fontsource/frank-ruhl-libre and assistant> <out.html>` the picture.
+
+| Type | Names | People | Typical span holding the middle half of births |
+|---|---|---|---|
+| always (never under 25% of peak) | 51 | 24% | 44 years |
+| back (fell to half or less, returned) | 36 | 7% | 37 |
+| old (peak by 1960, no return) | 105 | 9% | 23 |
+| flash (15 years or less above half of peak) | 95 | 10% | 11 |
+| hill (one wider wave) | 281 | 42% | 18 |
+| now (2024 at 80%+ of peak) | 91 | 9% | 14 |
+
+Limits: clustering (k-means on the curves, silhouette about 0.3 for 2 to 10 groups) finds no natural number of groups. The shapes are a continuum and the types are our cut. Data starts in 1949, so a rise before that is not seen. Immigrants are in, by birth year and current name: Boris and Irina in `old` are mostly people born abroad. `now` names are unfinished.
