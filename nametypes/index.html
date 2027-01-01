@@ -44,7 +44,9 @@ html[lang=en] h1{font-size:clamp(40px,10vw,76px)}
 h2{font:800 24px/1.25 var(--body);margin:0 0 6px}
 figure{margin:44px 0 20px;border-top:3px solid var(--ink);padding-top:10px}
 .find{border-top:3px solid var(--ink);padding-top:12px}
-form{display:flex;max-width:520px}
+form{display:flex;max-width:520px;position:relative}
+#sl{position:absolute;top:100%;inset-inline:0;z-index:40;margin:0;padding:0;list-style:none;background:#fff;border:2px solid var(--ink);border-top:0;max-height:266px;overflow-y:auto;overscroll-behavior:contain}#sl li{padding:7px 12px;min-height:44px;box-sizing:border-box;cursor:pointer;border-top:1px solid #e6e6e6}#sl li:first-child{border-top:0}#sl li.on,#sl li:hover{background:#eee}
+#q::-webkit-search-cancel-button{display:none}
 #q{flex:1;min-width:0;font:19px var(--body);border:2px solid var(--ink);border-inline-end:0;border-radius:0;padding:10px 12px;background:#fff;color:var(--ink);height:52px}
 form button{font:800 18px var(--body);border:0;background:var(--ink);color:#fff;padding:0 24px;height:52px;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:15px;color:var(--ink-2)}
@@ -75,7 +77,7 @@ svg{display:block;width:100%;overflow:visible}svg text{font:14px var(--body);fil
 <header><h1>איזה מין שם זה?</h1><p class="dek">פגשתם מישהי בשם קרן? אפשר לנחש בת כמה היא. פגשתם דוד? אין לכם מושג. לכל שם יש צורה, והיא מספרת עליו לא מעט.</p></header>
 <figure class="top"><h2>רק 8% מהשמות היו כאן תמיד</h2><div class="key"><span id="tk"></span></div><div id="tc"></div></figure>
 <section class="find"><h2>ומה הצורה של השם שלכם?</h2>
-<form id="f" autocomplete="off"><input id="q" type="search" list="sl" enterkeyhint="search" placeholder="הקלידו שם, למשל עומרי" aria-label="הקלידו שם, למשל עומרי"><datalist id="sl"></datalist><button>בדקו</button></form>
+<form id="f" autocomplete="off"><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sl" autocomplete="off" enterkeyhint="search" placeholder="הקלידו שם, למשל עומרי" aria-label="הקלידו שם, למשל עומרי"><button>בדקו</button><ul id="sl" role="listbox" aria-label="הקלידו שם, למשל עומרי" hidden></ul></form>
 <div class="chips" id="try"></div><div id="r" aria-live="polite"></div></section>
 <div class="tx" style="margin-top:40px"><p>פעם שם היה משהו שמקבלים: קראו לתינוק על שם סבא, סבתא או קרוב שנפטר. היום הרבה הורים פשוט בוחרים שם שהם אוהבים.</p><p id="b2"></p></div>
 <figure><h2>שש צורות של שמות</h2><div class="key"><span><i></i>כל קו אפור הוא שם. געו בשם כדי לראות אותו.</span><span>100% זה כשהשם היה הכי חזק</span></div><div class="six" id="six"></div></figure>
@@ -141,13 +143,20 @@ function show(n,g,rows){const R=$('r'),o=N[n]||{},nn=nm(n);R.textContent='';cur=
  const ky=mk('div','key','',h);const s1=mk('span','','',ky);mk('i','r','',s1);s1.append(nn);const s2=mk('span','','',ky);mk('i','','',s2);s2.append(L_.k_grp);mk('span','',L_.k_y,ky);
  const box=mk('div','','',h);cur=()=>lines(box,bgs[k],dec(enc),nn,innerWidth<620?230:300);cur();
  return[g,k]}
-$('f').onsubmit=e=>{e.preventDefault();find($('q').value,null,1);$('q').blur()};
-// Suggestions: nothing before two letters, then every name starting with those two, biggest first. The list changes only when
-// the first two letters change, so the menu does not jump while typing. English letters search the typed-in spellings.
-{let sug='';const dl=$('sl'),put=a=>{dl.textContent='';for(const x of a.slice(0,150))mk('option','',null,dl).value=x};
-$('q').addEventListener('input',()=>{const v=clean($('q').value),he=/^[\u05d0-\u05ea]/.test(v),k=(he?v:lat(v)).slice(0,2);if(k.length<2||(!he&&HE)){sug='';dl.textContent='';return}if(k===sug)return;sug=k;
- if(!he){const big=n=>Object.values(N[n]||{}).reduce((s,x)=>s+x[0],0);put(Object.keys(NE).sort((a,b)=>big(b)-big(a)).flatMap(n=>NE[n].filter(s=>lat(s).startsWith(k)).slice(0,1)));return}
- loadShard(k).then(S=>{if(sug!==k)return;const big=n=>S[n].reduce((s,x)=>s+x[1],0);put(Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>big(b)-big(a)))}).catch(()=>{if(sug===k)sug=''})})}
+// Enter and the button are handled directly too: a page inside an app may not be allowed to submit a form
+const send=e=>{e.preventDefault();find($('q').value,null,1);$('q').blur()};$('f').onsubmit=send;$('f').querySelector('button').onclick=send;
+// Suggestions: our own list, because the browser's built-in one (datalist) does not open everywhere, for example inside an app.
+// Nothing before two letters, then every name that starts with what was typed, biggest first. English letters search NE.
+{const q=$('q'),sl=$('sl');let at=-1,pool=[],key='';
+const mark=i=>{const c=sl.children;if(c[at]){c[at].classList.remove('on');c[at].setAttribute('aria-selected','false')}at=i;if(c[at]){c[at].classList.add('on');c[at].setAttribute('aria-selected','true');c[at].scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',c[at].id)}else q.removeAttribute('aria-activedescendant')};
+const close=()=>{sl.hidden=true;q.setAttribute('aria-expanded','false');mark(-1)};
+const go=s=>{q.value=s;close();find(s,null,1);q.blur()};
+const open=(v,he)=>{const a=he?pool.filter(n=>n.startsWith(v)):pool.map(n=>NE[n].find(s=>lat(s).startsWith(v))).filter(Boolean);sl.textContent='';at=-1;q.removeAttribute('aria-activedescendant');a.slice(0,150).forEach((x,i)=>{const o=mk('li','',x,sl);o.id='o'+i;o.setAttribute('role','option');o.setAttribute('aria-selected','false');o.onclick=()=>go(x)});sl.scrollTop=0;sl.hidden=!a.length||document.activeElement!==q;q.setAttribute('aria-expanded',String(!sl.hidden))};
+const type=()=>{const c=clean(q.value),he=/^[\u05d0-\u05ea]/.test(c),v=he?c:lat(c),k=v.slice(0,2);if(k.length<2||(!he&&HE)){key='';close();return}if(k===key){open(v,he);return}key=k;
+ if(!he){const big=n=>Object.values(N[n]||{}).reduce((s,x)=>s+x[0],0);pool=Object.keys(NE).sort((a,b)=>big(b)-big(a));open(v,he);return}
+ pool=[];close();loadShard(k).then(S=>{if(key!==k)return;const big=n=>S[n].reduce((s,x)=>s+x[1],0);pool=Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>big(b)-big(a));open(clean(q.value),he)}).catch(()=>{if(key===k)key=''})};
+q.addEventListener('input',type);q.addEventListener('click',()=>{if(sl.hidden)type()});q.addEventListener('blur',close);sl.addEventListener('mousedown',e=>e.preventDefault());
+q.addEventListener('keydown',e=>{const n=sl.children.length;if(e.key==='Escape'&&!sl.hidden){e.preventDefault();close()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!sl.hidden&&n){e.preventDefault();mark(e.key==='ArrowDown'?(at+1)%n:at<=0?n-1:at-1)}else if(e.key==='Enter'&&!e.isComposing){if(!sl.hidden&&at>=0){e.preventDefault();go(sl.children[at].textContent)}else send(e)}})}
 mk('span','',L_.s_try,$('try'));for(const [n,g] of ex){const b=mk('button','',nm(n),$('try'));b.type='button';b.onclick=()=>{$('q').value='';find(n,g)}}
 $('b2').textContent=TF(L_.b2,D.nbig);$('pf').textContent=TF(L_.pf,D.nspeed);for(const t of L_.m)mk('li','',t,$('m'));
 // six shapes
