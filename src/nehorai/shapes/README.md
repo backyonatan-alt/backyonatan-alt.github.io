@@ -27,3 +27,7 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 ## Draft page (Hebrew only for now, Yonatan 1 Jan 2027)
 
 `prep.py` writes `data.json`, `build.py` writes `draft.html` from `page.html` and `strings.json`. Review in `REVIEW.md`. Not on the site. Before it can be: his go, English text, `head()`, share images, home row. Figures typed in `strings.json` (37%, 18%, 20%, 41%, 63%, 16%, 4%, 11 and 44 years) must be rechecked if the data changes.
+
+## Opening chart, three options (1 Jan 2027)
+
+Yonatan asked for a big chart of the name types at the top, instead of the counts under each panel, with three options. `?o=a` share of each year's births by type, `?o=b` a circle per name sized by people, `?o=c` six example names. Delete the two he does not pick, with the option buttons (`#ot`) and their data (`byyear`, `pack`). He rejected every wording of "the name gives away the age" (מסגיר את הגיל): not good Hebrew. Say "קל לנחש גיל לפי השם".

@@ -23,14 +23,27 @@ for n,v in D['n'].items():
         if r[0]<2 and r[0] not in names.get(n,{}): names.setdefault(n,{})[r[0]]=[r[1]]
 B=[f for f in F if f['N']>=BIG]; tot=sum(f['N'] for f in B)
 for f in B: f['k']=kind(f); a,b=mid(f); f['iq']=int(b-a)
+def pack(G):  # circles sized by people, biggest in the middle, each at the first free spot on a tight spiral
+    X=np.zeros(0);Y_=X.copy();Rr=X.copy();out=[]
+    t=np.sqrt(np.arange(0,160000)); R=t*12; A=t*3.5449   # even spiral, one candidate about every 21 units
+    for i,f in enumerate(sorted(G,key=lambda f:-f['N'])):
+        r=f['N']**.5+4; px,py=R*np.cos(A+i),R*np.sin(A+i)
+        for s in range(0,len(t),4000):
+            q=slice(s,s+4000); ok=((px[q,None]-X)**2+(py[q,None]-Y_)**2>=(Rr+r)**2).all(1)
+            if ok.any(): j=s+int(ok.argmax()); break
+        X=np.append(X,px[j]);Y_=np.append(Y_,py[j]);Rr=np.append(Rr,r); out.append([f['n'],f['g'],f['N'],round(float(px[j])),round(float(py[j]))])
+    return out
 groups=[]
 for k in ORDER:
     G=[f for f in B if f['k']==k]
-    groups.append(dict(k=k,n=len(G),share=round(100*sum(f['N'] for f in G)/tot),span=float(np.median([f['iq'] for f in G])),
+    groups.append(dict(pack=pack(G),k=k,n=len(G),share=round(100*sum(f['N'] for f in G)/tot),span=float(np.median([f['iq'] for f in G])),
       sex=[round(100*sum(f['N'] for f in G if f['g']==g)/sum(f['N'] for f in B if f['g']==g),1) for g in(0,1)],
       lines=[enc(f['q']) for f in sorted(G,key=lambda f:-f['N'])[:60]]))
 T=[sum(max(r[7][i],0) for v in D['n'].values() for r in v if r[0]<2) for i in range(76)]
 kept=[round(100*sum(f['c'][i] for f in B if f['k']=='always')/T[i],2) for i in range(76)]
+# every type as a share of that year's births (3-year average); the rest are names under 2,000 people
+def sm(v): return [sum(v[max(0,i-1):i+2])/len(v[max(0,i-1):i+2]) for i in range(76)]
+TS=sm(T); byyear=[[round(100*x/t,1) for x,t in zip(sm([float(sum(f['c'][i] for f in B if f['k']==k)) for i in range(76)]),TS)] for k in ORDER]
 W=[f for f in B if f['start']<.2 and 1959<=f['peak']<=2012]
 def up(f):
     i=p=f['peak']-1949
@@ -42,7 +55,7 @@ for m in(r<=t[0],r>t[1]):
     for d in range(-20,21):
         v=[f['q'][f['peak']-1949+d] for f in S if 0<=f['peak']-1949+d<76]; line.append(round(float(np.median(v)),3) if len(v)>=.8*len(S) else None)
     speed.append(dict(n=len(S),rise=float(np.median(r[m])),line=line))
-json.dump(dict(names=names,groups=groups,kept=kept,speed=speed,nspeed=len(W),nbig=len(B)),open(os.path.join(H,'data.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(byyear=byyear,names=names,groups=groups,kept=kept,speed=speed,nspeed=len(W),nbig=len(B)),open(os.path.join(H,'data.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print(len(names),os.path.getsize(os.path.join(H,'data.json'))//1024,'KB'); print([(g['k'],g['n'],g['share'],g['span'],g['sex']) for g in groups]); print(kept[1],min(kept),1949+kept.index(min(kept)),kept[26],kept[-1]); print([(s['n'],s['rise'],s['line'][15:31]) for s in speed])
 print('borderline',sum(v[7]>=0 for n in names.values() for v in n.values() if len(v)>1),'of',len(F))
 for n in 'איתן יונתן נעמי קרן דוד רות מזל לביא עומרי שרה יובל'.split(): print(n,{g:v[:9] for g,v in names[n].items()})
