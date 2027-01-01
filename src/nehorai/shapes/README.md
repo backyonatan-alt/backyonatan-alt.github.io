@@ -28,6 +28,6 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 
 `prep.py` writes `data.json`, `build.py` writes `draft.html` from `page.html` and `strings.json`. Review in `REVIEW.md`. Not on the site. Before it can be: his go, English text, `head()`, share images, home row. Figures typed in `strings.json` (37%, 18%, 20%, 41%, 63%, 16%, 4%, 11 and 44 years) must be rechecked if the data changes.
 
-## Opening chart, three options (1 Jan 2027)
+## Opening chart (1 Jan 2027)
 
-Yonatan asked for a big chart of the name types at the top, instead of the counts under each panel, with three options. `?o=a` share of each year's births by type, `?o=b` a circle per name sized by people, `?o=c` six example names. Delete the two he does not pick, with the option buttons (`#ot`) and their data (`byyear`, `pack`). He rejected every wording of "the name gives away the age" (מסגיר את הגיל): not good Hebrew. Say "קל לנחש גיל לפי השם".
+Yonatan asked for a big chart of the name types at the top, instead of the counts under each panel. Round one (stacked share of births by type, a circle per name, six lines with a shape picker) he called all bad: do not bring them back. Round two in the draft: `?o=a` solid hills, one name per type; `?o=b` the name printed once per decade, sized by popularity; `?o=c` 24 names growing and shrinking as the years play (`&y=1977` freezes a year). Delete what he does not pick, with the option buttons (`#ot`). He also rejected every wording of "the name gives away the age" (מסגיר את הגיל).
