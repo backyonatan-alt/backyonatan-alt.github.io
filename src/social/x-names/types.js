@@ -1,4 +1,4 @@
-// Five pictures for the X thread "my names post went viral, so I dug in" (1 Jan 2027, v2, his framing). Posts 2 to 6; post 1 quotes the viral post. node types.js <shapes/data.json> <outdir>
+// Four pictures for the X thread "my names post went viral, so I dug in" (1 Jan 2027, v3, his angle in every post). Posts 2 to 5; post 1 quotes the viral post. node types.js <shapes/data.json> <outdir>
 // Same curves as /nametypes/: share of births, 5-year average, against the name's own peak. Gray lines = other names of that type.
 const {chromium}=require('playwright'),fs=require('fs');const [,,J,OUT]=process.argv,D=JSON.parse(fs.readFileSync(J));
 const FD='/home/claude/fonts/node_modules/@fontsource/';
@@ -8,9 +8,8 @@ const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',dec=s=>
 const P=[
 ['קרן',0,3,'תפס מהר, נעלם מהר','פתאום כולם, ואז כמעט אף אחד',[[1975,'1975: אחת מכל 32 בנות',-28,6,'l'],[2024,'2024: אחת מ-6,000 בערך',0,-62,'l']]],
 ['רונית, לימור, סיון, ספיר',0,3,'','כל אחד היה להיט לכמה שנים',[],['רונית','לימור','סיון','ספיר']],
-['דוד, משה, שרה',1,0,'','כמה מהתינוקות קיבלו שם שתמיד היה כאן',[[1950,'37% ב-1950',50,2,'r'],[1975,'18% ב-1975',0,62,'m'],[2024,'20% ב-2024',0,-34,'l']],'kept'],
-['רות',0,1,'הלך וחזר','נחלש פי ארבעה, ואז חזר לאט',[[1953,'1953: אחת מכל 61 בנות',150,14,'r'],[1979,'1979: אחת מכל 255',0,58,'m'],[2023,'2023: אחת מכל 89',0,-36,'l']]],
-['לביא',1,5,'עכשיו','אי אפשר לדעת כמה זה יחזיק',[[2004,'2004: אחד מכל 1,065 בנים',0,-34,'l'],[2024,'2024: אחד מכל 43',-50,14,'l']]]];
+['דוד',1,0,'תמיד כאן','נחלש, אבל אף פעם לא נעלם',[[1950,'1950: אחד מכל 22 בנים',80,-12,'r'],[2007,'2007: אחד מכל 53',0,62,'m'],[2024,'2024: אחד מכל 36',0,-34,'l']]],
+['יונתן',1,4,'גל ארוך','כמעט 50 שנה באופנה',[[1974,'1974: אחד מכל 358 בנים',0,66,'m'],[2009,'2009: אחד מכל 73',0,-24,'m'],[2024,'2024: אחד מכל 111',0,62,'l']]]];
 // "1 of N" = that year's Jewish boys or girls in the CBS table divided by the name's count (names.json)
 const W=1448,H=404,x=y=>(y-1949)/75*W,yy=v=>H-v*(H-40);
 const path=q=>q.map((v,i)=>`${i?'L':'M'}${(i/75*W).toFixed(1)},${yy(v).toFixed(1)}`).join('');
