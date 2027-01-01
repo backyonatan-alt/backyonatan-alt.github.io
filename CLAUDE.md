@@ -252,7 +252,7 @@ In both languages: nametypes, jumps, busline, nehorai, outside, passes, rain, sk
 - The six types are our own cut of a continuum. Say "I sorted them into six", never "there are six kinds of names". Never forecast what a current name will do.
 - Yonatan's picks, do not undo: explanation lines in everyday words, exact rules only in the method notes; never "השם מסגיר את הגיל" in any form; the chart at the top is a small list of six black bars (share of the names, not of people), no red, nothing bigger; researchers credited by name in the text and in a list at the end.
 - English page: common names are shown and searched in English spelling from `names_en.py` (typed by hand); any other name works in Hebrew letters.
-- Share images: `python3 src/nehorai/shapes/build.py && NODE_PATH=$(npm root -g) node src/nehorai/shapes/og.js <node_modules with @fontsource/frank-ruhl-libre and assistant>`.
+- Share images are light on purpose: two thin lines, Keren and David. He rejected six solid black shapes as too dark. `python3 src/nehorai/shapes/build.py && NODE_PATH=$(npm root -g) node src/nehorai/shapes/og.js <node_modules with @fontsource/frank-ruhl-libre and assistant>`.
 
 ## Sports notes (moneyball, moreyball, expected-goals)
 
