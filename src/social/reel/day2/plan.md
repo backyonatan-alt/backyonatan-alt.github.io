@@ -54,4 +54,4 @@ X (under 80 words):
 - Before the kit: open the timed link with the utm part once on a phone size.
 
 ## Version 2, 1 Jan 2027: day2-v2-9x16.mp4 and day2-v2-4x5.mp4 (use these, not day2-voice-*)
-He said the fusions and transitions between the parts were too coarse. Now: every clip has an eased time curve, 1 s dissolve from day map to Glow, slower turn and zooms with in-between frames from optical flow, night melts into 5:30, the dark band behind titles no longer blinks, titles and end card ease in. Same voice, words, numbers and length. Sharpest frame-to-frame jump fell from 8.1 to 2.7. Waiting for his OK.
+He said the fusions and transitions between the parts were too coarse. Now: every clip has an eased time curve, 1 s dissolve from day map to Glow, slower turn and zooms with in-between frames from optical flow, night melts into 5:30, the dark band behind titles no longer blinks, titles and end card ease in. Same voice, words, numbers and length. Sharpest frame-to-frame jump fell from 8.1 to 2.7. Approved by him 1 Jan 14:43 ("מצוין").
