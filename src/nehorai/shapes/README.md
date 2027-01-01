@@ -30,4 +30,4 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 
 ## Opening chart (1 Jan 2027)
 
-What Yonatan wants at the top: how many of the names are of each type (share of the 659 names, not of people, and not the curves). Two earlier rounds misread this and are gone. Now in the draft: `?o=a` bars, `?o=b` 100 real names split by type, `?o=c` rectangles by area with the curve inside. 43 / 16 / 14 / 14 / 8 / 5 percent. Delete what he does not pick, with the option buttons (`#ot`). He also rejected every wording of "the name gives away the age" (מסגיר את הגיל).
+A small bar list at the top: what share of the 659 names (not of people) is of each type, 43 / 16 / 14 / 14 / 8 / 5 percent. Yonatan found every large version too big (stacked areas, circles, hills, 100 names, rectangles): keep it small. He also rejected every wording of "the name gives away the age" (מסגיר את הגיל).
