@@ -28,8 +28,9 @@ Live at https://yonatanback.com/
 | `/nehorai/`, `/nehorai/en/` | Whatever Happened to Nehorai? (Hebrew page, title מה קרה לנהוראי?, RTL, plus an English version: the average Nehorai is 15, births per year 1980-2024, fifty fashionable names on one cycle, the 2010 top 20 today, names rising now; CBS first names table) | `src/nehorai/` (`page.html`, `strings.json`; `data/` + `prep.py` make `data.json`; `og.js` makes the share images) | `python3 src/nehorai/build.py site` |
 | `/busline/`, `/busline/en/` | How Often Does Your Bus Come in Pairs? (Hebrew page, title כמה פעמים הקו שלכם מגיע בזוגות?, RTL, plus an English version: pick a city in Israel and a bus line and see how often two buses come together, where on the route, one real morning, and the 5 PM ride) | `src/busline/` (`page.html`, `strings.json`, `cities.json`; `fetch.py` + `prep.py` make `busline/data/`; `og.js` makes the share images) | `python3 src/busline/build.py site` |
 | `/jumps/`, `/jumps/en/` | What Happened That Year? (Hebrew page, title מה קרה באותה שנה?, RTL, plus an English version: first names that jumped in one year, a guessing game of 8 random names out of 63, and a tab with all 76 names and the event behind each) | `src/jumps/` (`page.html`, `strings.json`, `stories.py`; counts from `src/nehorai/names.json`; `og.js` makes the share images) | `python3 src/jumps/build.py site` |
+| `/nametypes/`, `/nametypes/en/` | What Kind of Name Is That? (Hebrew page, title איזה מין שם זה?, RTL, plus an English version: common names sorted into six shapes of popularity since 1949; type a name to see its shape) | `src/nehorai/shapes/` (`page.html`, `strings.json`, `names_en.py`; `prep.py` makes `data.json` from `src/nehorai/names.json`; `og.js` makes the share images) | `python3 src/nehorai/shapes/build.py site` |
 
-Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor `cousins/index.html`, `cousins/he/index.html`, `settlements/en/index.html`, `streams/en/index.html`, `ships/en/index.html`, `dogfight/index.html`, `dogfight/he/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `block/en/index.html`, `streams/index.html`, `geddes/index.html`, `forecast/index.html`, `forecast/en/index.html`, `rain/index.html`, `rain/en/index.html`, `minifigs/index.html`, `minifigs/en/index.html`, `outside/index.html`, `outside/en/index.html`, `nehorai/index.html`, `nehorai/en/index.html` or the three sports `index.html` files (English and `he/`). They are build output and get overwritten.
+Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor `cousins/index.html`, `cousins/he/index.html`, `settlements/en/index.html`, `streams/en/index.html`, `ships/en/index.html`, `dogfight/index.html`, `dogfight/he/index.html`, `flyers/index.html`, `windsurf/index.html`, `winter/index.html`, `ships/index.html`, `settlements/index.html`, `block/index.html`, `block/en/index.html`, `streams/index.html`, `geddes/index.html`, `forecast/index.html`, `forecast/en/index.html`, `rain/index.html`, `rain/en/index.html`, `minifigs/index.html`, `minifigs/en/index.html`, `outside/index.html`, `outside/en/index.html`, `nehorai/index.html`, `nehorai/en/index.html`, `nametypes/index.html`, `nametypes/en/index.html` or the three sports `index.html` files (English and `he/`). They are build output and get overwritten.
 
 ## Rules for this site
 
@@ -61,7 +62,7 @@ Every article ships in Hebrew and English. New articles do it from day one. Olde
 - Translations are full translations, not summaries. Hebrew rules still apply (never שדה for field size, no chapter numbers). In English, add a short line where a Hebrew term needs explaining (kibbutz, moshav), and use everyday English spelling for place names.
 
 In both languages: minifigs, rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
-In both languages: jumps, busline, nehorai, outside, passes, rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
+In both languages: nametypes, jumps, busline, nehorai, outside, passes, rain, skyline, settlements, streams, forecast, block, ships, cousins, dogfight, winter, windsurf, geddes, flyers, moneyball, moreyball, expected-goals.
 
 `src/i18n.py` has shared helpers for two-language builds: `fill()` puts one language's strings into the template, `head()` writes the share tags, hreflang pair and GA tag.
 
@@ -244,6 +245,14 @@ In both languages: jumps, busline, nehorai, outside, passes, rain, skyline, sett
 - Never write "because of" for a name without a source (`src` empty): the page says "timing only". Fallen soldiers and 7 October names are in the list, never in the quiz (Yonatan, 30 Dec 2026). Names left out completely are in the README.
 - After adding a name run `node src/jumps/shot.js <dir>` (plays a round in both languages and widths) and check that the numbers typed in the story match `names.json`.
 - Share images: `NODE_PATH=$(npm root -g) node src/jumps/og.js <node_modules with @fontsource/frank-ruhl-libre and assistant>` from the drafts, so run `build.py` first.
+
+## Name types notes
+
+- Lives in `src/nehorai/shapes/`, published at `/nametypes/`. `build.py site` writes both pages, no argument writes `draft.html` and `draft-en.html`. Research, rules and limits in the README there.
+- The six types are our own cut of a continuum. Say "I sorted them into six", never "there are six kinds of names". Never forecast what a current name will do.
+- Yonatan's picks, do not undo: explanation lines in everyday words, exact rules only in the method notes; never "השם מסגיר את הגיל" in any form; the chart at the top is a small list of six black bars (share of the names, not of people), no red, nothing bigger; researchers credited by name in the text and in a list at the end.
+- English page: common names are shown and searched in English spelling from `names_en.py` (typed by hand); any other name works in Hebrew letters.
+- Share images: `python3 src/nehorai/shapes/build.py && NODE_PATH=$(npm root -g) node src/nehorai/shapes/og.js <node_modules with @fontsource/frank-ruhl-libre and assistant>`.
 
 ## Sports notes (moneyball, moreyball, expected-goals)
 

@@ -1,6 +1,6 @@
 # Name shapes (idea, Yonatan, 1 Jan 2027)
 
-What kinds of popularity curve do names have, and what does each say about the name? First look only, not a page.
+What kinds of popularity curve do names have, and what does each say about the name? Page: `/nametypes/`.
 
 - `feat.py` curve per name: share of Jewish births of that sex, 5-year average, divided by the name's own peak. 659 names with 2,000+ people, from `../names.json`.
 - `name_types.py` the rules for six types, the lists, and how many names move when a threshold moves (1% to 6%).
@@ -24,9 +24,9 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 - "Always" names were 37% of Jewish births in 1950, 18% in 1975 and 20% in 2024.
 - Landman (Hagira 8, 2018): in the 1960s parents stopped handing names down and started choosing them.
 
-## Draft page (Hebrew only for now, Yonatan 1 Jan 2027)
+## Page
 
-`prep.py` writes `data.json`, `build.py` writes `draft.html` from `page.html` and `strings.json`. Review in `REVIEW.md`. Not on the site. Before it can be: his go, English text, `head()`, share images, home row. Figures typed in `strings.json` (37%, 18%, 20%, 41%, 63%, 16%, 4%, 11 and 44 years) must be rechecked if the data changes.
+`prep.py` writes `data.json`, `build.py` the drafts, `build.py site` `/nametypes/` and `/nametypes/en/`. Review in `REVIEW.md`. Figures typed in `strings.json` (37%, 18%, 20%, 41%, 63%, 16%, 4%, 8%, 11 and 44 years) must be rechecked in both languages if the data changes.
 
 ## Opening chart (1 Jan 2027)
 

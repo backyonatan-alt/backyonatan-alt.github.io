@@ -11,10 +11,11 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--body);overflow-x:hidden}
 a{color:inherit}p{margin:0 0 14px}
-.back{display:inline-block;margin:14px 20px 0;font-size:15px;color:var(--muted);text-decoration:none}
+.topbar{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;padding:14px 20px 0;font-size:15px}.topbar a{color:#555;text-decoration:none;padding:6px 0}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}.tx{max-width:660px;margin-inline:auto}
 header{border-top:8px solid var(--ink);margin-top:12px;padding-top:14px}
 h1{font:900 clamp(46px,11vw,92px)/.98 var(--display);margin:0 0 12px}
+html[lang=en] h1{font-size:clamp(40px,10vw,76px)}
 .dek{font:500 21px/1.4 var(--display);max-width:660px;margin:0 0 20px}
 h2{font:800 24px/1.25 var(--body);margin:0 0 6px}
 figure{margin:44px 0 20px;border-top:3px solid var(--ink);padding-top:10px}
@@ -39,14 +40,14 @@ svg{display:block;width:100%;overflow:visible}svg text{font:14px var(--body);fil
 .six section{display:flex;flex-direction:column}.six h3{font:900 28px/1.1 var(--display);margin:0;border-top:1px solid var(--ink);padding-top:8px}.six p{font-size:16px;line-height:1.35;margin:4px 0 8px}.six .ru{min-height:2.7em}
 .m{font-size:15px;color:#555;border-top:1px solid var(--line);margin-top:48px;padding:14px 0 50px}.m h2{font-size:17px}.m ul{padding-inline-start:18px}
 .proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:12px;padding:3px 9px;z-index:9}
-.top{max-width:520px;margin:0 0 32px}.br{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;font-size:16px;line-height:27px}.br div{display:flex;align-items:center;gap:8px}.br i{height:13px;background:#111}.br b{font-weight:800}
+.top{max-width:520px;margin:0 0 32px}.br{display:grid;grid-template-columns:{{col}} minmax(0,1fr);align-items:center;font-size:16px;gap:8px;line-height:27px}.br div{display:flex;align-items:center;gap:8px}.br i{height:13px;background:#111}.br b{font-weight:800}.br small{font-size:14px;color:var(--muted)}
 @media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#try{gap:5px}#try button{padding:4px 8px}#try span{display:none}.res,.six{grid-template-columns:minmax(0,1fr)}.six .ru{min-height:0}.wrap{padding:0 16px}h2{font-size:22px}}
 </style>
 </head>
 <body>
 <span class="proto">{{draft}}</span>
-<a class="back" href="{{home}}">{{back}}</a>
+<div class="topbar"><a href="{{home}}">{{back}}</a><a href="{{other_href}}" lang="{{other}}" hreflang="{{other}}">{{other_label}}</a></div>
 <div class="wrap">
 <header><h1>{{title}}</h1><p class="dek">{{dek}}</p></header>
 <figure class="top"><h2>{{top_h}}</h2><div class="key"><span id="tk"></span></div><div id="tc"></div></figure>
@@ -64,13 +65,15 @@ svg{display:block;width:100%;overflow:visible}svg text{font:14px var(--body);fil
 <div class="tx"><p>{{ps}}</p><p>{{end}}</p><div class="m"><h2>{{cr_h}}</h2><ul><li><a href="https://www.ruppin.ac.il/media/a1aedzlm/10-%D7%9E%D7%A8%D7%90%D7%94-%D7%90%D7%95%D7%A0%D7%95%D7%9E%D7%A1%D7%98%D7%99%D7%AA-%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%AA-%D7%9C%D7%A0%D7%93%D7%9E%D7%9F-%D7%A1%D7%95%D7%A4%D7%99.pdf" target="_blank" rel="noopener">{{cr1}}</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2688844" target="_blank" rel="noopener" dir="ltr" lang="en" style="unicode-bidi:isolate">{{cr2}}</a></li><li><a href="https://online210.psych.wisc.edu/wp-content/uploads/PSY-210_Unit_Materials/PSY-210_Unit09_Materials/Silver_538_2014.pdf" target="_blank" rel="noopener" dir="ltr" lang="en" style="unicode-bidi:isolate">{{cr3}}</a></li></ul><h2>{{m_h}}</h2><ul id="m"></ul></div></div>
 </div>
 <script>{
-const D=/*DATA*/,L_=/*STR*/,HE=document.documentElement.lang==='he';
+const D=/*DATA*/,L_=/*STR*/,NE=/*NE*/,HE=document.documentElement.lang==='he';
 const $=i=>document.getElementById(i),F=n=>n.toLocaleString('en-US'),TF=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const A62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',dec=s=>s.match(/../g).map(c=>(A62.indexOf(c[0])*62+A62.indexOf(c[1]))/3843);
 const mk=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e};
 const el=(t,at,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in at)e.setAttribute(k,at[k]);p.append(e);return e};
 // anchors are left-to-right; words run in the page direction, numbers left to right
 const tx=(p,x,y,s,c,a='start',num)=>{const w=HE&&!num?{start:'end',end:'start',middle:'middle'}[a]:a,e=el('text',{x,y,class:c||'','text-anchor':w,direction:HE&&!num?'rtl':'ltr'},p);e.textContent=s;return e};
+// English page: show and accept the English spelling of common names
+const nm=n=>NE[n]?NE[n][0]:n,BACK={};for(const k in NE)for(const a of NE[k])BACK[a.toLowerCase().replace(/[^a-z]/g,'')]=k;
 const N=D.names,Y0=1949,ex=[['דוד',1],['רות',0],['יפה',0],['קרן',0],['עומרי',1],['לביא',1]];
 // one chart of names since 1949: grey lines behind, one red line in front
 function lines(box,bg,q,label,H=230){box.textContent='';const W=Math.max(260,box.clientWidth),l=42,r=10,t=24,b=24,s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':label||''},box);
@@ -82,30 +85,30 @@ function lines(box,bg,q,label,H=230){box.textContent='';const W=Math.max(260,box
   const p=q.indexOf(Math.max(...q)),px=x(p);el('circle',{cx:px,cy:y(q[p]),r:5,fill:'#e4002b'},s);const a=px<l+50?'start':px>W-60?'end':'middle';tx(s,px,y(q[p])-10,label,'h',a)}}
 const bgs=D.groups.map(g=>g.lines.map(dec));
 let cur=null;
-function show(n,g,user){n=n.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');if(!n)return;const R=$('r'),o=N[n];R.textContent='';cur=null;
- for(const b of $('try').querySelectorAll('button'))b.classList.toggle('on',b.textContent===n);
+function show(n,g,user){n=n.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');if(!n)return;n=BACK[n.toLowerCase().replace(/[^a-z]/g,'')]||n;const R=$('r'),o=N[n],nn=nm(n);R.textContent='';cur=null;
+ for(const b of $('try').querySelectorAll('button'))b.classList.toggle('on',b.textContent===nn);
  if(!o){mk('p','nt',TF(L_.none,n),R);return}
  const gs=Object.keys(o).sort((a,b)=>o[b][0]-o[a][0]);if(g==null||!o[g])g=gs[0];const v=o[g];
  const both=gs.filter(k=>o[k].length>1||o[k][0]>=100);if(both.length>1){const c=mk('div','chips','',R);for(const k of both){const b=mk('button',k==g?'on':'',L_['g'+k],c);b.type='button';b.onclick=()=>show(n,k)}}
- if(v.length<2){mk('p','nm',n,R);mk('p','nt',TF(L_.small,n,F(v[0])),R);return}
+ if(v.length<2){mk('p','nm',nn,R);mk('p','nt',TF(L_.small,nn,F(v[0])),R);return}
  const [tot,k,pk,a,b,run,now,al,ab,enc]=v,res=mk('div','res','',R),hd=mk('div','ra','',res),h=mk('div','rc','',res),c=mk('div','rb','',res);
- mk('p','nm',n,hd);mk('p','ty',L_.one[k],hd);const pt=pk<=1950?L_.pk0:pk;
- const age=TF(L_.age,n,a,b);mk('p','big',age,c);
+ mk('p','nm',nn,hd);mk('p','ty',L_.one[k],hd);const pt=pk<=1950?L_.pk0:pk;
+ const age=TF(L_.age,nn,a,b);mk('p','big',age,c);
  mk('p','ex',TF(L_['d'+k+((k===4&&dec(enc).slice(pk-Y0).every(v=>v>.49))||(k===3&&now>=50)||(k===1&&now<40)?'b':'')],pk<=1950?L_.pk0:L_.pk1+pk,run)+(al>=0?' '+TF(L_.near,L_.types[al]):''),hd);
  if(ab)mk('p','nt',L_.abroad,c);
  const fa=mk('div','fa','',c);for(const [x,y] of[[F(tot),L_.f_n],[pt,L_.f_pk],[now+'%',L_.f_now]]){const d=mk('div','','',fa);mk('b','',x,d);d.append(y)}
- const w=mk('a','wa',L_.wa_btn,c);w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent(TF(L_.wa,n,L_.one[k],age)+' {{share}}?n='+encodeURIComponent(n)+'&g='+g+'&utm_source=whatsapp&utm_medium=share');
- const ky=mk('div','key','',h);const s1=mk('span','','',ky);mk('i','r','',s1);s1.append(n);const s2=mk('span','','',ky);mk('i','','',s2);s2.append(L_.k_grp);mk('span','',L_.k_y,ky);
- const box=mk('div','','',h);cur=()=>lines(box,bgs[k],dec(enc),n,innerWidth<620?230:300);cur();
- if(user)try{gtag('event','name_type',{searched_name:n,name_type:k,from_story:'shapes'})}catch(e){}}
+ const w=mk('a','wa',L_.wa_btn,c);w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent(TF(L_.wa,nn,L_.one[k],age)+' {{share}}?n='+encodeURIComponent(n)+'&g='+g+'&utm_source=whatsapp&utm_medium=share');
+ const ky=mk('div','key','',h);const s1=mk('span','','',ky);mk('i','r','',s1);s1.append(nn);const s2=mk('span','','',ky);mk('i','','',s2);s2.append(L_.k_grp);mk('span','',L_.k_y,ky);
+ const box=mk('div','','',h);cur=()=>lines(box,bgs[k],dec(enc),nn,innerWidth<620?230:300);cur();
+ if(user)try{gtag('event','name_type',{searched_name:n,name_type:k,from_story:'nametypes',page_lang:document.documentElement.lang})}catch(e){}}
 $('f').onsubmit=e=>{e.preventDefault();show($('q').value,null,1);$('q').blur()};
-mk('span','',L_.s_try,$('try'));for(const [n,g] of ex){const b=mk('button','',n,$('try'));b.type='button';b.onclick=()=>{$('q').value='';show(n,g)}}
+mk('span','',L_.s_try,$('try'));for(const [n,g] of ex){const b=mk('button','',nm(n),$('try'));b.type='button';b.onclick=()=>{$('q').value='';show(n,g)}}
 $('b2').textContent=TF(L_.b2,D.nbig);$('pf').textContent=TF(L_.pf,D.nspeed);for(const t of L_.m)mk('li','',t,$('m'));
 // six shapes
 const pick=[['דוד','שלמה','שרה','יעל'],['רות','ישראל','נעמי','מלכה'],['יפה','מזל','שושנה','ציון'],['קרן','אלירן','סיון','ספיר'],['עומרי','נועה','נהוראי','מיכל'],['לביא','אביגיל','אריאל','ארי']],draw=[];
 pick.forEach((ns,k)=>{const s=mk('section','','',$('six'));mk('h3','',L_.types[k],s);mk('p','ru',L_.rule[k],s);const box=mk('div','','',s),c=mk('div','chips','',s);let on=ns[0];
- const go=()=>{const o=N[on],v=Object.values(o).find(v=>v[1]===k&&v.length>1);lines(box,bgs[k],dec(v[9]),on,210);for(const b of c.children)b.classList.toggle('on',b.textContent===on)};
- for(const n of ns){const b=mk('button','',n,c);b.type='button';b.onclick=()=>{on=n;go()}}
+ const go=()=>{const o=N[on],v=Object.values(o).find(v=>v[1]===k&&v.length>1);lines(box,bgs[k],dec(v[9]),nm(on),210);for(const b of c.children)b.classList.toggle('on',b.textContent===nm(on))};
+ for(const n of ns){const b=mk('button','',nm(n),c);b.type='button';b.onclick=()=>{on=n;go()}}
  draw.push(go)});
 // handed-down names as a share of births
 draw.push(()=>{const box=$('c60');box.textContent='';const W=box.clientWidth,H=270,l=42,r=12,t=20,b=26,s=el('svg',{viewBox:`0 0 ${W} ${H}`},box),x=i=>l+i/75*(W-l-r),y=v=>t+(1-v/40)*(H-t-b);
@@ -119,12 +122,12 @@ draw.push(()=>{const box=$('cf');box.textContent='';const W=box.clientWidth,H=28
  for(const d of[-20,-10,10,20])tx(s,x(d),H-b+18,Math.abs(d),'',d===20?'end':'middle',1);tx(s,x(0),H-b+18,L_.xf0,'','middle');tx(s,x(-10),H-6,L_.xf1,'','middle');tx(s,x(10),H-6,L_.xf2,'','middle');
  [['#111',1,'b',-14],['#e4002b',0,'h',26]].forEach(([c,k,cl,dy])=>{const v=D.speed[k].line;let d='';v.forEach((u,i)=>{if(u!=null)d+=(d?'L':'M')+x(i-20)+','+y(u)});el('path',{d,fill:'none',stroke:c,'stroke-width':3.5},s);el('circle',{cx:x(10),cy:y(v[30]),r:5,fill:c},s);tx(s,x(10),y(v[30])+dy,TF(L_.af,Math.round(v[30]*100)),cl,k?'start':'end')})});
 // women and men
-draw.push(()=>{const box=$('cs');box.textContent='';const W=box.clientWidth,row=42,H=6*row+26,s=el('svg',{viewBox:`0 0 ${W} ${H}`},box),lw=118,x=v=>HE?W-lw-v/50*(W-lw-16):lw+v/50*(W-lw-16);
+draw.push(()=>{const box=$('cs');box.textContent='';const W=box.clientWidth,row=42,H=6*row+26,s=el('svg',{viewBox:`0 0 ${W} ${H}`},box),lw=HE?118:156,x=v=>HE?W-lw-v/50*(W-lw-16):lw+v/50*(W-lw-16);
  for(const v of[0,10,20,30,40,50]){el('line',{x1:x(v),x2:x(v),y1:20,y2:H,stroke:v?'#e6e6e6':'#999'},s);tx(s,x(v),12,v+'%','','middle',1)}
  D.groups.forEach((g,k)=>{const y=20+row*(k+.5),[f,m]=g.sex;tx(s,HE?W:0,y+6,L_.types[k],'b',HE?'end':'start');el('line',{x1:x(f),x2:x(m),y1:y,y2:y,stroke:'#bbb','stroke-width':3},s);el('circle',{cx:x(m),cy:y,r:8,fill:'#111',stroke:'#fff','stroke-width':2},s);el('circle',{cx:x(f),cy:y,r:8,fill:'#e4002b',stroke:'#fff','stroke-width':2},s);
   if(k===0||k===3){const hi=Math.max(f,m),lo=Math.min(f,m),d=HE?-1:1;tx(s,x(hi)+d*14,y+6,Math.round(hi)+'%',hi===f?'h':'b',HE?'end':'start',1);tx(s,x(lo)-d*14,y+6,Math.round(lo)+'%',lo===f?'h':'b',HE?'start':'end',1)}})});
 // how many of the names are of each type
-$('tk').textContent=TF(L_.top_k,D.nbig);for(const k of[4,2,3,5,0,1]){const p=100*D.groups[k].n/D.nbig,r=mk('div','br','',$('tc'));mk('span','',L_.types[k],r);const t=mk('div','','',r);mk('i','','',t).style.width=p*1.9+'%';mk('b','',Math.round(p)+'%',t)}
+$('tk').textContent=TF(L_.top_k,D.nbig);[4,2,3,5,0,1].forEach((k,i)=>{const p=100*D.groups[k].n/D.nbig,r=mk('div','br','',$('tc'));const c=mk('span','',L_.types[k]+' ',r);mk('small','','('+L_.eg[i]+')',c);const t=mk('div','','',r);mk('i','','',t).style.width=p*1.9+'%';mk('b','',Math.round(p)+'%',t)})
 const all=()=>{cur&&cur();draw.forEach(f=>f())};
 const u=new URLSearchParams(location.search);show(u.get('n')||'קרן',u.get('g'));draw.forEach(f=>f());let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;all()}});
 }</script>
