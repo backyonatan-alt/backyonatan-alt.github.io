@@ -7,6 +7,7 @@
 import os, sys, json, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, '..'); from i18n import head
+sys.path.insert(0, 'shapes'); from names_en import NAMES
 SITE = len(sys.argv) > 1 and sys.argv[1] == 'site'
 OPTIONS = len(sys.argv) > 1 and sys.argv[1] == 'options'   # writes opt-a/b/c.html (+ -en) to compare looks
 G = 'https://fonts.googleapis.com/css2?display=swap&family='
@@ -37,6 +38,7 @@ def render(lang, theme=THEME, files=None):
     else: s.update(home='/' if lang == 'en' else '/he/', other_href=(files or ('draft.html', 'draft-en.html'))[0 if lang == 'en' else 1])
     page = tpl
     assert page.count('/*STR*/') == 1; page = page.replace('/*STR*/', json.dumps(js, ensure_ascii=False), 1)
+    assert page.count('/*NE*/') == 1; page = page.replace('/*NE*/', json.dumps(NAMES if lang == 'en' else {}, ensure_ascii=False), 1)
     missing = set(re.findall(r'\{\{(\w+)\}\}', page)) - set(s); assert not missing, missing
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: s[m.group(1)] if isinstance(s[m.group(1)], str) else m.group(0), page)
     if SITE:

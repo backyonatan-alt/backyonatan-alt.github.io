@@ -65,7 +65,9 @@ svg .b,svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejo
 .ages .me{border-color:var(--hi)}.ages .me b,.ages .me span{color:var(--hi);font-weight:700}
 .find{border-top:3px solid var(--ink);padding-top:10px;margin:30px 0}
 .find .fp{font-size:15px;color:var(--ink-2)}
-#sf{display:flex;gap:8px}
+#sf{display:flex;gap:8px;position:relative}
+#sl{position:absolute;top:calc(100% - 2px);inset-inline:0;z-index:40;margin:0;padding:0;list-style:none;font-size:17px;background:#fff;border:2px solid var(--ink);max-height:268px;overflow-y:auto;overscroll-behavior:contain}#sl li{padding:8px 12px;min-height:44px;box-sizing:border-box;cursor:pointer;border-top:1px solid #e6e6e6}#sl li:first-child{border-top:0}#sl li.on,#sl li:hover{background:#eee}
+#sq::-webkit-search-cancel-button{display:none}
 #sq{flex:1;min-width:0;font:16px var(--body);border:2px solid var(--ink);border-radius:0;padding:10px 12px;background:var(--surface);color:var(--ink)}
 #sf button{font:800 16px var(--body);border:0;background:var(--ink);color:#fff;padding:0 18px;min-height:46px;cursor:pointer}
 #sr{margin-top:14px}
@@ -161,7 +163,7 @@ footer{height:60px}
 <section class="find" id="find">
 <div class="ftitle">ומה עם השם שלכם?</div>
 <p class="fp">כל שם שניתן לפחות ל-20 אנשים שנולדו מ-1949, בנים ובנות, יהודים, מוסלמים, נוצרים ודרוזים.</p>
-<form id="sf" autocomplete="off"><input id="sq" type="search" placeholder="הקלידו שם, למשל נועה" aria-label="הקלידו שם, למשל נועה" list="sl" enterkeyhint="search"><datalist id="sl"></datalist><button type="submit">חפשו</button></form>
+<form id="sf" autocomplete="off"><input id="sq" type="search" placeholder="הקלידו שם, למשל נועה" aria-label="הקלידו שם, למשל נועה" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sl" autocomplete="off" enterkeyhint="search"><button type="submit">חפשו</button><ul id="sl" role="listbox" aria-label="הקלידו שם, למשל נועה" hidden></ul></form>
 <div id="sr" aria-live="polite"></div>
 </section>
 <div class="brief"><p>נהוראי פירושו אור, בארמית. זה גם שמו של רבי נהוראי, חכם מתקופת המשנה. עד שנות ה-80 כמעט לא נתנו אותו: כעשרה תינוקות בשנה.</p><p>ואז הוא התחיל לטפס. 20 ב-1990, 176 ב-2000, ו-765 ב-2010. באותה שנה הוא היה השם ה-17 הכי נפוץ בקרב בנים יהודים, לפני איתן ויעקב.</p><p>ב-2024 נולדו 309 נהוראים, והשם ירד למקום 56. בדקתי אם זה משהו שקרה לנהוראי, או משהו שקורה לכל השמות. כאן: הדרך של נהוראי, המחזור שכמעט כל שם אופנתי עובר, מי שרד מהטופ של 2010, ומי עולה עכשיו.</p></div>
@@ -328,14 +330,16 @@ function c0(){
 c0();
 /* Find your name */
 let NIDX=null,SHARD={};
-const LATIN={};Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[e.toLowerCase()]=h);
+// English spellings of common names, from the name types page; the ones this page already uses win
+const NE={},LATIN={},lat=s=>s.toLowerCase().replace(/[^a-z]/g,'');Object.entries(L_.names||{}).forEach(([h,e])=>NE[h]=[e,...(NE[h]||[]).filter(x=>x!==e)]);
+Object.entries(NE).forEach(([h,a])=>a.forEach(e=>{if(!LATIN[lat(e)])LATIN[lat(e)]=h}));Object.entries(L_.names||{}).forEach(([h,e])=>LATIN[lat(e)]=h);
 function loadNames(){if(!NIDX)NIDX=fetch(NAMES_URL+'index.json').then(r=>r.json());return NIDX}
 function loadShard(k){const cp=k.codePointAt(0);if(!SHARD[cp])SHARD[cp]=fetch(NAMES_URL+cp+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));return SHARD[cp]}
 const clean=s=>s.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
 function findName(q,gi,track){
   const out=document.getElementById('sr');q=clean(q);if(!q){out.innerHTML='';return}
   out.innerHTML=`<p class="msg">${L_.s_load}</p>`;
-  const key0=LATIN[q.toLowerCase()]||q;
+  const key0=LATIN[lat(q)]||q;
   Promise.all([loadNames(),loadShard(key0)]).then(([J,S])=>{
     const key=S[key0]?key0:null;
     if(track)try{gtag('event','name_search',{found:key?'yes':'no',searched_name:key||'',name_group:key?L_.grp[(S[key].find(x=>x[0]===+gi)||S[key].slice().sort((a,b)=>b[1]-a[1])[0])[0]]:'',from_story:'nehorai',page_lang:document.documentElement.lang})}catch(e){}
@@ -343,7 +347,7 @@ function findName(q,gi,track){
     const rows=S[key].slice().sort((a,b)=>b[1]-a[1]);let r=(gi!=null&&gi!=='')&&rows.find(x=>x[0]===+gi)||rows[0];
     out.innerHTML='';
     if(rows.length>1){const gt=document.createElement('div');gt.className='gt';rows.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=L_.grp[x[0]];if(x===r)b.className='on';b.onclick=()=>findName(key,x[0]);gt.appendChild(b)});out.appendChild(gt)}
-    const [g,tot,lo,hi,py,pn,rk,n24,ser]=r,fem=g%2===0,disp=NM(key);
+    const [g,tot,lo,hi,py,pn,rk,n24,ser]=r,fem=g%2===0,disp=NE[key]?NE[key][0]:NM(key);
     const bins=ser.split(',').map(x=>x===''?-1:+x),hid24=bins[bins.length-1]<0;
     const age=lo==null||hi-lo>20?null:lo===hi?String(lo):TF(L_.r_rng,lo,hi);
     const res=document.createElement('div');res.className='res';
@@ -379,14 +383,20 @@ function findName(q,gi,track){
 }
 {const f=document.getElementById('sf'),q=document.getElementById('sq');
  q.addEventListener('focus',loadNames,{once:true});
- // Suggestions: nothing before two letters; then every name starting with those two letters, biggest first.
- // The list changes only when the first two letters change, so the menu does not jump while typing.
- let sug='';q.addEventListener('input',()=>{const v=clean(q.value),k=v.slice(0,2),dl=document.getElementById('sl');
-  if(v.length<2||!/^[\u05d0-\u05ea]/.test(v)){if(sug){sug='';dl.innerHTML=''}return}
-  if(k===sug)return;sug=k;
-  loadShard(k).then(S=>{if(sug!==k)return;const tot=n=>S[n].reduce((s,x)=>s+x[1],0);
-   dl.innerHTML=Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>tot(b)-tot(a)).slice(0,150).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('')})});
- f.addEventListener('submit',e=>{e.preventDefault();findName(q.value,null,true)});
+ // Suggestions: our own list, because the browser's built-in one (datalist) does not open everywhere, for example inside an app.
+// Nothing before two letters, then every name that starts with what was typed, biggest first. English letters search NE.
+// The same dropdown as on the name types page (src/nehorai/shapes): change both.
+const sl=document.getElementById('sl'),send=e=>{e.preventDefault();close();findName(q.value,null,true);q.blur()};let at=-1,pool=[],key='';
+const mark=i=>{const c=sl.children;if(c[at]){c[at].classList.remove('on');c[at].setAttribute('aria-selected','false')}at=i;if(c[at]){c[at].classList.add('on');c[at].setAttribute('aria-selected','true');c[at].scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',c[at].id)}else q.removeAttribute('aria-activedescendant')};
+const close=()=>{sl.hidden=true;q.setAttribute('aria-expanded','false');mark(-1)};
+const go=s=>{q.value=s;close();findName(s,null,true);q.blur()};
+const open=(v,he)=>{const a=he?pool.filter(n=>n.startsWith(v)):pool.map(n=>NE[n].find(s=>lat(s).startsWith(v))).filter(Boolean);sl.textContent='';at=-1;q.removeAttribute('aria-activedescendant');a.slice(0,150).forEach((x,i)=>{const o=document.createElement('li');o.textContent=x;sl.append(o);o.id='o'+i;o.setAttribute('role','option');o.setAttribute('aria-selected','false');o.onclick=()=>go(x)});sl.scrollTop=0;sl.hidden=!a.length||document.activeElement!==q;q.setAttribute('aria-expanded',String(!sl.hidden))};
+const type=()=>{const c=clean(q.value),he=/^[\u05d0-\u05ea]/.test(c),v=he?c:lat(c),k=v.slice(0,2);if(k.length<2||(!he&&HE)){key='';close();return}if(k===key){open(v,he);return}key=k;
+ if(!he){pool=Object.keys(NE);loadNames().then(J=>{if(key!==k)return;const r=n=>(J.top.indexOf(n)+1)||999;pool.sort((a,b)=>r(a)-r(b));open(lat(clean(q.value)),he)});return}
+ pool=[];close();loadShard(k).then(S=>{if(key!==k)return;const big=n=>S[n].reduce((s,x)=>s+x[1],0);pool=Object.keys(S).filter(n=>n.startsWith(k)).sort((a,b)=>big(b)-big(a));open(clean(q.value),he)}).catch(()=>{if(key===k)key=''})};
+q.addEventListener('input',type);q.addEventListener('click',()=>{if(sl.hidden)type()});q.addEventListener('blur',close);sl.addEventListener('mousedown',e=>e.preventDefault());
+q.addEventListener('keydown',e=>{const n=sl.children.length;if(e.key==='Escape'&&!sl.hidden){e.preventDefault();close()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!sl.hidden&&n){e.preventDefault();mark(e.key==='ArrowDown'?(at+1)%n:at<=0?n-1:at-1)}else if(e.key==='Enter'&&!e.isComposing){if(!sl.hidden&&at>=0){e.preventDefault();go(sl.children[at].textContent)}else send(e)}})
+ f.addEventListener('submit',send);f.querySelector('button').addEventListener('click',send);
  const u=new URLSearchParams(location.search),n=u.get('n');
  if(n){q.value=n;findName(n,u.get('g'));setTimeout(()=>document.getElementById('find').scrollIntoView({block:'start'}),300)}}
 
