@@ -16,3 +16,10 @@ What kinds of popularity curve do names have, and what does each say about the n
 | now (2024 at 80%+ of peak) | 91 | 9% | 14 |
 
 Limits: clustering (k-means on the curves, silhouette about 0.3 for 2 to 10 groups) finds no natural number of groups. The shapes are a continuum and the types are our cut. Data starts in 1949, so a rise before that is not seen. Immigrants are in, by birth year and current name: Boris and Irina in `old` are mostly people born abroad. `now` names are unfinished.
+
+## Research (1 Jan 2027)
+
+Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests.py` holds the checks behind it.
+- Fast rise goes with fast fall (284 names, rank correlation 0.45), as Berger and Le Mens 2009 found in France and the US.
+- "Always" names were 37% of Jewish births in 1950, 18% in 1975 and 20% in 2024.
+- Landman (Hagira 8, 2018): in the 1960s parents stopped handing names down and started choosing them.
