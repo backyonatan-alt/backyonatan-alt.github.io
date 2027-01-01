@@ -1,0 +1,106 @@
+All slots, by Games:
+  1984 470M       worlds medals 1 best B  -> OG -  Shimshon Brokman / Eitan Friedlander
+  1992 judoW61    worlds medals 1 best B  -> OG S  Yael Arad
+  1992 windsurfM  worlds medals 1 best S  -> OG -  Amit Inbar
+  1996 grM82      worlds medals 1 best S  -> OG -  Gotcha Tsitsiashvili
+  1996 judoM78    worlds medals 1 best S  -> OG -  Oren Smadja
+  1996 judoW61    worlds medals 1 best S  -> OG -  Yael Arad
+  1996 windsurfM  worlds medals 1 best S  -> OG B  Gal Fridman
+  2000 grM130     worlds medals 1 best B  -> OG -  Yuri Yevseychik
+  2000 grM63      worlds medals 1 best B  -> OG -  Michael Beilin
+  2000 k1m500     worlds medals 1 best S  -> OG B  Michael Kolganov
+  2000 poleM      worlds medals 1 best B  -> OG -  Alex Averbukh
+  2000 windsurfM  worlds medals 3 best S  -> OG -  Amit Inbar
+  2004 470W       worlds medals 1 best B  -> OG -  Vered Buskila / Nike Kornecki
+  2004 grM63      worlds medals 1 best B  -> OG -  Michael Beilin
+  2004 grM84      worlds medals 1 best G  -> OG -  Gotcha Tsitsiashvili
+  2004 poleM      worlds medals 1 best S  -> OG -  Alex Averbukh
+  2004 windsurfM  worlds medals 2 best G  -> OG G  Gal Fridman
+  2004 windsurfW  worlds medals 1 best G  -> OG -  Lee Korzits
+  2008 470M       worlds medals 3 best B  -> OG -  Gidi Kliger / Udi Gal
+  2008 windsurfM  worlds medals 1 best B  -> OG B  Shahar Tzuberi
+  2012 470M       worlds medals 1 best B  -> OG -  Gidi Kliger / Eran Sela
+  2012 floorM     worlds medals 2 best B  -> OG -  Alex Shatilov
+  2012 judoW63    worlds medals 1 best B  -> OG -  Alice Schlesinger
+  2012 windsurfM  worlds medals 3 best S  -> OG -  Nimrod Mashiah
+  2012 windsurfW  worlds medals 2 best G  -> OG -  Lee Korzits
+  2016 judoM66    worlds medals 1 best B  -> OG -  Golan Pollack
+  2016 judoW63    worlds medals 2 best G  -> OG B  Yarden Gerbi
+  2016 tripleW    worlds medals 1 best S  -> OG -  Hanna Knyazyeva-Minenko
+  2016 windsurfW  worlds medals 3 best G  -> OG -  Lee Korzits, Maayan Davidovich
+  2021 floorM     worlds medals 2 best S  -> OG G  Artem Dolgopyat
+  2021 judoM66    worlds medals 1 best B  -> OG -  Tal Flicker
+  2021 judoM81    worlds medals 1 best G  -> OG -  Sagi Muki
+  2021 judoW52    worlds medals 1 best B  -> OG -  Gefen Primo
+  2021 rgAA       worlds medals 3 best S  -> OG G  Linoy Ashram
+  2021 windsurfW  worlds medals 2 best S  -> OG -  Katy Spychakov
+  2024 floorM     worlds medals 1 best G  -> OG S  Artem Dolgopyat
+  2024 im400W     worlds medals 1 best S  -> OG -  Anastasia Gorbenko
+  2024 judoM100   worlds medals 1 best B  -> OG B  Peter Paltchik
+  2024 judoMix    worlds medals 1 best B  -> OG -  Israel
+  2024 judoW78    worlds medals 1 best G  -> OG S  Inbar Lanir
+  2024 judoWp78   worlds medals 1 best B  -> OG S  Raz Hershko
+  2024 marM       worlds medals 1 best S  -> OG -  Maru Teferi
+  2024 marW       worlds medals 1 best B  -> OG -  Lonah Chemtai Salpeter
+  2024 rgGroup    worlds medals 2 best G  -> OG S  Israel
+  2024 windsurfW  worlds medals 6 best G  -> OG S  Daniela Peleg, Katy Spychakov, Maya Morris, Shahar Tibi, Sharon Kantor
+  2028 floorM     worlds medals 1 best B  -> OG -  Artem Dolgopyat
+  2028 judoW63    worlds medals 1 best S  -> OG -  Keren Primo
+  2028 judoWp78   worlds medals 1 best B  -> OG -  Raz Hershko
+  2028 keirinM    worlds medals 1 best S  -> OG -  Mikhail Yakovlev
+  2028 windsurfW  worlds medals 3 best G  -> OG -  Sharon Kantor, Tamar Steinberg
+
+Rates, 1984-2024 Games:
+  all slots                          14/45  medal  31%   gold 3/45
+  best Worlds medal = gold            6/11  medal  55%   gold 1/11
+  best Worlds medal = silver/bronze   8/34  medal  24%   gold 2/34
+  2+ Worlds medals in the cycle       6/13  medal  46%   gold 3/13
+  1 Worlds medal in the cycle         8/32  medal  25%   gold 0/32
+  medal in Games year or year before 10/30  medal  33%   gold 1/30
+  only earlier in the cycle           4/15  medal  27%   gold 2/15
+  Games 1984-2016                     6/29  medal  21%   gold 1/29
+  Games 2021-2024                     8/16  medal  50%   gold 2/16
+
+By sport:
+  judo                                5/13  medal  38%   gold 0/13
+  windsurf                            4/11  medal  36%   gold 1/11
+  gr                                  0/5   medal   0%   gold 0/5
+  470M                                0/3   medal   0%   gold 0/3
+  floor                               2/3   medal  67%   gold 1/3
+  pole                                0/2   medal   0%   gold 0/2
+  mar                                 0/2   medal   0%   gold 0/2
+  k1m                                 1/1   medal 100%   gold 0/1
+  470W                                0/1   medal   0%   gold 0/1
+  triple                              0/1   medal   0%   gold 0/1
+  rg                                  1/1   medal 100%   gold 1/1
+  im                                  0/1   medal   0%   gold 0/1
+  rgGrou                              1/1   medal 100%   gold 0/1
+
+Olympic medals 1992-2024 and whether a Worlds medal came first:
+  1992 S Yael Arad        yes
+  1992 B Oren Smadja      NO Worlds medal in cycle
+  1996 B Gal Fridman      yes
+  2000 B Michael Kolganov yes
+  2004 G Gal Fridman      yes
+  2004 B Arik Zeevi       NO Worlds medal in cycle
+  2008 B Shahar Tzuberi   yes
+  2016 B Yarden Gerbi     yes
+  2016 B Or Sasson        NO Worlds medal in cycle
+  2021 G Artem Dolgopyat  yes
+  2021 G Linoy Ashram     yes
+  2021 B Israel           NO Worlds medal in cycle
+  2024 G Tom Reuveny      NO Worlds medal in cycle
+  2024 S Artem Dolgopyat  yes
+  2024 S Inbar Lanir      yes
+  2024 B Peter Paltchik   yes
+  2024 S Raz Hershko      yes
+  2024 S Sharon Kantor    yes
+  2024 S Israel           yes
+  14/19 had one
+
+LA 2028 slots so far (Worlds 2024 after Paris to 2026):
+  floorM     1 medals best B  Artem Dolgopyat
+  judoW63    1 medals best S  Keren Primo
+  judoWp78   1 medals best B  Raz Hershko
+  keirinM    1 medals best S  Mikhail Yakovlev
+  windsurfW  3 medals best G  Sharon Kantor, Tamar Steinberg

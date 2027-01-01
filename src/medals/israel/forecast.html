@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לוס אנג׳לס 2028: התחזית לישראל</title>
+<meta name="claude:search" content="Draft of an interactive Hebrew data story section forecasting Israel's medals at the LA 2028 Olympics. One card per Israeli athlete with a World Championship medal since Paris, each with an odds ring based on how similar athletes worldwide did at past Games, a tap-to-open grid of those athletes, and an expected total.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=IBM+Plex+Sans+Hebrew:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14181f;--sub:#5b6270;--mute:#8a909b;--grid:#e7e9ee;--soft:#f3f5f8;--hi:#1d5fb4;--hi2:#c9daf2;--lo:#d3d7de}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 40px}
+h2{font:700 30px/1.15 "IBM Plex Sans Hebrew",Heebo,sans-serif;margin:0 0 8px}
+.dek{color:var(--sub);margin:0 0 18px}
+.card{border-bottom:1px solid var(--grid)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:14px;align-items:center;padding:14px 0;width:100%;background:none;border:0;text-align:right;font:inherit;color:inherit;cursor:pointer}
+.head:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:6px}
+.nm b{font-size:18px;display:block;line-height:1.25}.nm .ev{font-size:14px;color:var(--sub)}
+.pills{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:700;border:1.5px solid var(--hi);color:var(--hi)}
+.pill.g{background:var(--hi);color:#fff}
+.more{font-size:13px;color:var(--hi);margin-top:6px;font-weight:500}
+.ringbox{text-align:center}.ringbox small{display:block;font-size:12px;color:var(--sub);line-height:1.2;margin-top:2px}
+.ring{width:72px;height:72px;direction:ltr;display:block}.ring text{font:800 17px Heebo;fill:var(--ink)}
+.body{padding:0 0 18px}summary{list-style:none}summary::-webkit-details-marker{display:none}details[open] .more{color:var(--sub)}
+.body p{margin:0 0 10px;font-size:15px}.body p b{color:var(--hi)}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--lo);display:block}
+.dots i.m{background:var(--hi)}.dots i.gd{background:var(--hi);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.dkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--sub);margin-top:8px}
+.dkey span{display:flex;align-items:center;gap:5px}.dkey i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tip{font-size:13px;color:var(--sub);min-height:1.5em;margin-top:6px}
+.nowhere .ring circle:last-of-type{stroke:var(--hi2)}
+.total{margin-top:22px;padding:18px;background:var(--soft);border-radius:12px}
+.total .big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.total .big b{font:800 52px/1 Heebo;color:var(--hi)}
+.bar{height:14px;background:#fff;border-radius:7px;overflow:hidden;display:flex;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--hi)}.bar i+i{background:var(--hi2)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.gold{margin-top:10px;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
+@media(max-width:480px){h2{font-size:24px}.total .big b{font-size:42px}}
+</style></head><body><div class="wrap">
+<h2>לוס אנג׳לס 2028: בערך שתי מדליות לישראל, והסיכוי הגדול ביותר אצל הגלשניות</h2>
+<p class="dek">חמישה מקצועות שבהם ישראלים זכו במדליה באליפויות העולם מאז פריז. הסיכוי של כל אחד נלקח ממה שקרה לספורטאים מכל העולם שהיו באותה נקודה בדיוק במחזורים הקודמים. לחצו על כרטיס כדי לראות אותם.</p>
+<div id="cards"></div>
+<div class="total"><div class="big"><b id="tot">–</b><span>מדליות צפויות לישראל בלוס אנג׳לס</span></div>
+<div class="bar"><i id="barA"></i><i id="barB"></i></div><div class="scale"><span>0</span><span>7, כמו בפריז</span></div>
+<div class="gold" id="gold"></div></div>
+<p class="note">אליפויות העולם שנספרו: ג׳ודו, התעמלות וגלשנות 2025 ו־2026, אופניים 2024 (אחרי פריז) עד 2026. קבוצות ההשוואה: מדליסטים באליפויות העולם בג׳ודו, תרגיל קרקע, קירין וגלשנות לפני אולימפיאדות 2012 עד 2024, באותו שלב של המחזור. כשבענף עצמו יש פחות מ־15 ספורטאים כאלה, נלקחו כל ארבעת הענפים יחד. זו הערכה, לא תחזית מדויקת. מקור: ויקיפדיה (תוצאות אליפויות העולם והאולימפיאדות); טבלת מדליות ישראל.</p>
+</div>
+<script>{
+const D=/*DATA*/;
+const MH={G:'זהב',S:'כסף',B:'ארד'};
+const pct=p=>Math.round(p*100)+'%';
+const ring=(p,lab)=>{const r=29,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="#e7e9ee" stroke-width="7"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="#1d5fb4" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 36 36)"/><text x="36" y="42" text-anchor="middle">${lab||pct(p)}</text></svg>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cards=D.cards.map(c=>({...c,p:c.m/c.n,pg:c.g/c.n})).sort((a,b)=>b.p-a.p);
+const OM={G:'זהב',S:'כסף',B:'ארד','-':'בלי מדליה'};
+document.getElementById('cards').innerHTML=cards.map((c,i)=>`<details class="card" id="c${i}"><summary class="head">
+<div class="nm"><b>${c.who.join(' או ')}</b><span class="ev">${c.ev}. ${c.sub}</span><div class="pills">${c.meds.map(m=>`<span class="pill ${m[1]=='G'?'g':''}">${MH[m[1]]} ${m[0]}${c.who.length>1?' · '+m[2]:''}</span>`).join('')}</div><div class="more">מי היו במצב דומה?</div></div>
+<div class="ringbox">${ring(c.p)}<small>זהב: ${pct(c.pg)}</small></div></summary>
+<div class="body" id="b${i}"><p>${c.grp_he}${c.pooled?'':''}: <b>${c.m} מ־${c.n}</b> זכו במדליה באולימפיאדה שאחרי, ${c.g} מהם בזהב.</p>
+<div class="dots">${c.dots.map(d=>`<i class="${d[1]=='G'?'gd':d[1]!='-'?'m':''}" data-n="${esc(d[0])}" data-y="${d[2]==2020?'טוקיו':d[2]}" data-o="${OM[d[1]]}"></i>`).join('')}</div>
+<div class="dkey"><span><i style="background:var(--hi)"></i>מדליה אולימפית</span><span><i style="background:var(--hi);box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--ink)"></i>זהב</span><span><i style="background:var(--lo)"></i>בלי מדליה</span></div>
+<div class="tip">געו בנקודה לשם</div></div></details>`).join('')
++`<div class="card nowhere"><div class="head" style="cursor:default"><div class="nm"><b>מדליה משום מקום</b><span class="ev">ספורטאי שעוד לא זכה במדליה בעולם במחזור הזה, כמו תום ראובני לפני פריז</span><div class="more" style="color:var(--sub)">בכל אולימפיאדה מאז 1992 הגיעה בממוצע ${D.nowhere.lam.toFixed(1)} מדליה כזו</div></div><div class="ringbox">${ring(Math.min(1,D.nowhere.lam),D.nowhere.lam.toFixed(1))}<small>מדליות צפויות</small></div></div></div>`;
+document.querySelectorAll('.dots').forEach(d=>{const t=d.parentElement.querySelector('.tip');const show=e=>{const i=e.target.closest('i');if(i)t.innerHTML='<bdi>'+i.dataset.n+'</bdi> · אולימפיאדת '+i.dataset.y+': '+i.dataset.o};d.addEventListener('pointerover',show);d.addEventListener('click',show)});
+const ex=cards.reduce((s,c)=>s+c.p,0),nw=D.nowhere.lam;
+document.getElementById('tot').textContent=(ex+nw).toFixed(1);
+document.getElementById("barA").style.width=(ex/7*100)+'%';document.getElementById("barB").style.width=(nw/7*100)+'%';
+const pNoGold=cards.reduce((s,c)=>s*(1-c.pg),1)*Math.exp(-nw*D.nowhere.gold_share);
+document.getElementById('gold').innerHTML=`כחול כהה: ${ex.toFixed(1)} מהמקצועות שבכרטיסים. כחול בהיר: ${nw.toFixed(1)} משום מקום. הסיכוי לפחות לזהב אחד: <b>${pct(1-pNoGold)}</b>.`;
+}</script></body></html>

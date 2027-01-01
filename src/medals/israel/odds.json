@@ -1,0 +1,112 @@
+{
+ "all": {
+  "b": {
+   "gold": {
+    "n": 11,
+    "m": 6,
+    "g": 1
+   },
+   "multi": {
+    "n": 7,
+    "m": 2,
+    "g": 2
+   },
+   "single": {
+    "n": 27,
+    "m": 6,
+    "g": 0
+   }
+  },
+  "nowhere": {
+   "medals": 5,
+   "golds": 1,
+   "games": 9
+  }
+ },
+ "recent": {
+  "b": {
+   "gold": {
+    "n": 7,
+    "m": 5,
+    "g": 0
+   },
+   "multi": {
+    "n": 3,
+    "m": 2,
+    "g": 2
+   },
+   "single": {
+    "n": 10,
+    "m": 2,
+    "g": 0
+   }
+  },
+  "nowhere": {
+   "medals": 3,
+   "golds": 1,
+   "games": 3
+  }
+ },
+ "la": [
+  {
+   "s": "floorM",
+   "yrs": [
+    [
+     2026,
+     "B",
+     "Artem Dolgopyat"
+    ]
+   ]
+  },
+  {
+   "s": "judoW63",
+   "yrs": [
+    [
+     2026,
+     "S",
+     "Keren Primo"
+    ]
+   ]
+  },
+  {
+   "s": "judoWp78",
+   "yrs": [
+    [
+     2026,
+     "B",
+     "Raz Hershko"
+    ]
+   ]
+  },
+  {
+   "s": "keirinM",
+   "yrs": [
+    [
+     2024,
+     "S",
+     "Mikhail Yakovlev"
+    ]
+   ]
+  },
+  {
+   "s": "windsurfW",
+   "yrs": [
+    [
+     2025,
+     "S",
+     "Tamar Steinberg"
+    ],
+    [
+     2026,
+     "G",
+     "Tamar Steinberg"
+    ],
+    [
+     2026,
+     "S",
+     "Sharon Kantor"
+    ]
+   ]
+  }
+ ]
+}

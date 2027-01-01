@@ -1,0 +1,614 @@
+{
+ "buckets": [
+  {
+   "k": "gold",
+   "m": 6,
+   "n": 11
+  },
+  {
+   "k": "multi",
+   "m": 2,
+   "n": 7
+  },
+  {
+   "k": "single",
+   "m": 6,
+   "n": 27
+  }
+ ],
+ "olymp": [
+  {
+   "g": 1992,
+   "a": "Yael Arad",
+   "m": "S",
+   "w": true
+  },
+  {
+   "g": 1992,
+   "a": "Oren Smadja",
+   "m": "B",
+   "w": false
+  },
+  {
+   "g": 1996,
+   "a": "Gal Fridman",
+   "m": "B",
+   "w": true
+  },
+  {
+   "g": 2000,
+   "a": "Michael Kolganov",
+   "m": "B",
+   "w": true
+  },
+  {
+   "g": 2004,
+   "a": "Gal Fridman",
+   "m": "G",
+   "w": true
+  },
+  {
+   "g": 2004,
+   "a": "Arik Zeevi",
+   "m": "B",
+   "w": false
+  },
+  {
+   "g": 2008,
+   "a": "Shahar Tzuberi",
+   "m": "B",
+   "w": true
+  },
+  {
+   "g": 2016,
+   "a": "Yarden Gerbi",
+   "m": "B",
+   "w": true
+  },
+  {
+   "g": 2016,
+   "a": "Or Sasson",
+   "m": "B",
+   "w": false
+  },
+  {
+   "g": 2021,
+   "a": "Artem Dolgopyat",
+   "m": "G",
+   "w": true
+  },
+  {
+   "g": 2021,
+   "a": "Linoy Ashram",
+   "m": "G",
+   "w": true
+  },
+  {
+   "g": 2021,
+   "a": "Israel",
+   "m": "B",
+   "w": false
+  },
+  {
+   "g": 2024,
+   "a": "Tom Reuveny",
+   "m": "G",
+   "w": false
+  },
+  {
+   "g": 2024,
+   "a": "Artem Dolgopyat",
+   "m": "S",
+   "w": true
+  },
+  {
+   "g": 2024,
+   "a": "Inbar Lanir",
+   "m": "S",
+   "w": true
+  },
+  {
+   "g": 2024,
+   "a": "Peter Paltchik",
+   "m": "B",
+   "w": true
+  },
+  {
+   "g": 2024,
+   "a": "Raz Hershko",
+   "m": "S",
+   "w": true
+  },
+  {
+   "g": 2024,
+   "a": "Sharon Kantor",
+   "m": "S",
+   "w": true
+  },
+  {
+   "g": 2024,
+   "a": "Israel",
+   "m": "S",
+   "w": true
+  }
+ ],
+ "slots": [
+  {
+   "g": 1984,
+   "s": "470M",
+   "om": "-",
+   "who": "Shimshon Brokman / Eitan Friedlander",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 1992,
+   "s": "judoW61",
+   "om": "S",
+   "who": "Yael Arad",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 1992,
+   "s": "windsurfM",
+   "om": "-",
+   "who": "Amit Inbar",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 1996,
+   "s": "grM82",
+   "om": "-",
+   "who": "Gotcha Tsitsiashvili",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 1996,
+   "s": "judoM78",
+   "om": "-",
+   "who": "Oren Smadja",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 1996,
+   "s": "judoW61",
+   "om": "-",
+   "who": "Yael Arad",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 1996,
+   "s": "windsurfM",
+   "om": "B",
+   "who": "Gal Fridman",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2000,
+   "s": "grM130",
+   "om": "-",
+   "who": "Yuri Yevseychik",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2000,
+   "s": "grM63",
+   "om": "-",
+   "who": "Michael Beilin",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2000,
+   "s": "k1m500",
+   "om": "B",
+   "who": "Michael Kolganov",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2000,
+   "s": "poleM",
+   "om": "-",
+   "who": "Alex Averbukh",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2000,
+   "s": "windsurfM",
+   "om": "-",
+   "who": "Amit Inbar",
+   "best": "S",
+   "n": 3
+  },
+  {
+   "g": 2004,
+   "s": "470W",
+   "om": "-",
+   "who": "Vered Buskila / Nike Kornecki",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2004,
+   "s": "grM63",
+   "om": "-",
+   "who": "Michael Beilin",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2004,
+   "s": "grM84",
+   "om": "-",
+   "who": "Gotcha Tsitsiashvili",
+   "best": "G",
+   "n": 1
+  },
+  {
+   "g": 2004,
+   "s": "poleM",
+   "om": "-",
+   "who": "Alex Averbukh",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2004,
+   "s": "windsurfM",
+   "om": "G",
+   "who": "Gal Fridman",
+   "best": "G",
+   "n": 2
+  },
+  {
+   "g": 2004,
+   "s": "windsurfW",
+   "om": "-",
+   "who": "Lee Korzits",
+   "best": "G",
+   "n": 1
+  },
+  {
+   "g": 2008,
+   "s": "470M",
+   "om": "-",
+   "who": "Gidi Kliger / Udi Gal",
+   "best": "B",
+   "n": 3
+  },
+  {
+   "g": 2008,
+   "s": "windsurfM",
+   "om": "B",
+   "who": "Shahar Tzuberi",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2012,
+   "s": "470M",
+   "om": "-",
+   "who": "Gidi Kliger / Eran Sela",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2012,
+   "s": "floorM",
+   "om": "-",
+   "who": "Alex Shatilov",
+   "best": "B",
+   "n": 2
+  },
+  {
+   "g": 2012,
+   "s": "judoW63",
+   "om": "-",
+   "who": "Alice Schlesinger",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2012,
+   "s": "windsurfM",
+   "om": "-",
+   "who": "Nimrod Mashiah",
+   "best": "S",
+   "n": 3
+  },
+  {
+   "g": 2012,
+   "s": "windsurfW",
+   "om": "-",
+   "who": "Lee Korzits",
+   "best": "G",
+   "n": 2
+  },
+  {
+   "g": 2016,
+   "s": "judoM66",
+   "om": "-",
+   "who": "Golan Pollack",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2016,
+   "s": "judoW63",
+   "om": "B",
+   "who": "Yarden Gerbi",
+   "best": "G",
+   "n": 2
+  },
+  {
+   "g": 2016,
+   "s": "tripleW",
+   "om": "-",
+   "who": "Hanna Knyazyeva-Minenko",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2016,
+   "s": "windsurfW",
+   "om": "-",
+   "who": "Lee Korzits, Maayan Davidovich",
+   "best": "G",
+   "n": 3
+  },
+  {
+   "g": 2021,
+   "s": "floorM",
+   "om": "G",
+   "who": "Artem Dolgopyat",
+   "best": "S",
+   "n": 2
+  },
+  {
+   "g": 2021,
+   "s": "judoM66",
+   "om": "-",
+   "who": "Tal Flicker",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2021,
+   "s": "judoM81",
+   "om": "-",
+   "who": "Sagi Muki",
+   "best": "G",
+   "n": 1
+  },
+  {
+   "g": 2021,
+   "s": "judoW52",
+   "om": "-",
+   "who": "Gefen Primo",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2021,
+   "s": "rgAA",
+   "om": "G",
+   "who": "Linoy Ashram",
+   "best": "S",
+   "n": 3
+  },
+  {
+   "g": 2021,
+   "s": "windsurfW",
+   "om": "-",
+   "who": "Katy Spychakov",
+   "best": "S",
+   "n": 2
+  },
+  {
+   "g": 2024,
+   "s": "floorM",
+   "om": "S",
+   "who": "Artem Dolgopyat",
+   "best": "G",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "im400W",
+   "om": "-",
+   "who": "Anastasia Gorbenko",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "judoM100",
+   "om": "B",
+   "who": "Peter Paltchik",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "judoMix",
+   "om": "-",
+   "who": "Israel",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "judoW78",
+   "om": "S",
+   "who": "Inbar Lanir",
+   "best": "G",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "judoWp78",
+   "om": "S",
+   "who": "Raz Hershko",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "marM",
+   "om": "-",
+   "who": "Maru Teferi",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "marW",
+   "om": "-",
+   "who": "Lonah Chemtai Salpeter",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2024,
+   "s": "rgGroup",
+   "om": "S",
+   "who": "Israel",
+   "best": "G",
+   "n": 2
+  },
+  {
+   "g": 2024,
+   "s": "windsurfW",
+   "om": "S",
+   "who": "Daniela Peleg, Katy Spychakov, Maya Morris, Shahar Tibi, Sharon Kantor",
+   "best": "G",
+   "n": 6
+  },
+  {
+   "g": 2028,
+   "s": "floorM",
+   "om": "-",
+   "who": "Artem Dolgopyat",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2028,
+   "s": "judoW63",
+   "om": "-",
+   "who": "Keren Primo",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2028,
+   "s": "judoWp78",
+   "om": "-",
+   "who": "Raz Hershko",
+   "best": "B",
+   "n": 1
+  },
+  {
+   "g": 2028,
+   "s": "keirinM",
+   "om": "-",
+   "who": "Mikhail Yakovlev",
+   "best": "S",
+   "n": 1
+  },
+  {
+   "g": 2028,
+   "s": "windsurfW",
+   "om": "-",
+   "who": "Sharon Kantor, Tamar Steinberg",
+   "best": "G",
+   "n": 3
+  }
+ ],
+ "la": [
+  {
+   "s": "floorM",
+   "who": "Artem Dolgopyat",
+   "best": "B",
+   "n": 1,
+   "yrs": [
+    [
+     2026,
+     "B",
+     "Artem Dolgopyat"
+    ]
+   ]
+  },
+  {
+   "s": "judoW63",
+   "who": "Keren Primo",
+   "best": "S",
+   "n": 1,
+   "yrs": [
+    [
+     2026,
+     "S",
+     "Keren Primo"
+    ]
+   ]
+  },
+  {
+   "s": "judoWp78",
+   "who": "Raz Hershko",
+   "best": "B",
+   "n": 1,
+   "yrs": [
+    [
+     2026,
+     "B",
+     "Raz Hershko"
+    ]
+   ]
+  },
+  {
+   "s": "keirinM",
+   "who": "Mikhail Yakovlev",
+   "best": "S",
+   "n": 1,
+   "yrs": [
+    [
+     2024,
+     "S",
+     "Mikhail Yakovlev"
+    ]
+   ]
+  },
+  {
+   "s": "windsurfW",
+   "who": "Sharon Kantor, Tamar Steinberg",
+   "best": "G",
+   "n": 3,
+   "yrs": [
+    [
+     2025,
+     "S",
+     "Tamar Steinberg"
+    ],
+    [
+     2026,
+     "G",
+     "Tamar Steinberg"
+    ],
+    [
+     2026,
+     "S",
+     "Sharon Kantor"
+    ]
+   ]
+  }
+ ]
+}
