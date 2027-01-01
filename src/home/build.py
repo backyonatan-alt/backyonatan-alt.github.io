@@ -19,7 +19,7 @@ SITE = 'https://yonatanback.com/'
 # slug, page language, English card image, Hebrew home image, alt (en), title (en), blurb (en), title (he), blurb (he)
 STORIES = [
   dict(slug='nametypes', lang='he', langs=['he', 'en'], paths={'en': 'nametypes/en/'}, img_en='nametypes/card.png', img_he='nametypes/preview.png',
-       alt='Title card: What Kind of Name Is That? A red line for Keren with one sharp peak in the 1970s, and a grey line for David that never disappears',
+       alt='Title card: What Kind of Name Is That? Six thin black curves, one per type of name: David, Ruth, Yaffa, Keren, Omri and Lavi',
        t_en='What Kind of Name Is That?',
        b_en='Meet an Israeli called Keren and you can guess her age. Meet a David and you have no idea. Common names in Israel sorted into six shapes: type yours and see which one it is.',
        t_he='איזה מין שם זה?',
