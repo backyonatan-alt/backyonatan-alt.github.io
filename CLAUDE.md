@@ -48,6 +48,7 @@ Never hand-edit any `<article>/en/index.html` or `<article>/he/index.html`, nor 
 - After any page change, run `node src/check_layout.js <page files>` on both languages before pushing and on the live URLs after: it checks 390 and 1280 px and fails if anything sits off screen (a wide figure in an RTL page once slid off the left edge on desktop only). Check the whole page, not one chart.
 - Copy style: short plain sentences, no em dashes.
 - Every article has a green "Share on WhatsApp" / "שתפו בוואטסאפ" button above the More stories block, outside its panel, in its own framed strip with "Liked this story?" / "אהבתם את הסיפור?" and the story title so it reads as sharing this story (Yonatan's pick, 13 Dec 2026) (added by `/more.js`, link tagged `utm_source=whatsapp&utm_medium=share`, GA event `share`). Stories with a personal result (streams town) also get one under the result that sends the reader's own answer. Yonatan picked green and that label (9 Dec 2026).
+- Search boxes never use the browser's `<datalist>`: it did not open in the Claude app. Town searches (settlements, streams) share `src/suggest.js`, which their `build.py` puts into the page; the two names stories have the same dropdown over their own files.
 
 ## Languages
 

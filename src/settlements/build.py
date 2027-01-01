@@ -21,7 +21,7 @@ LANG = {
 
 def page(lang, site):
     L, S = LANG[lang], STR[lang]
-    html = rd('page.html').replace('/*MAP*/null', rd('map.json')).replace('/*DATA*/null', rd('data.json'))
+    html = rd('page.html').replace('/*SUGGEST*/', rd('../suggest.js')).replace('/*MAP*/null', rd('map.json')).replace('/*DATA*/null', rd('data.json'))
     html = html.replace('/*STR*/null', json.dumps(S, ensure_ascii=False)).replace('/*NAMES*/null', json.dumps(NAMES, ensure_ascii=False) if lang == 'en' else 'null')
     for k, v in S.items():
         if isinstance(v, str):
