@@ -52,3 +52,6 @@ X (under 80 words):
 - 30 Dec 11:48: the 2D button now shows on phones in the replay for first-time visitors too (live, both languages), so texts may say "tap 2D". Street search in the replay is still computers only.
 - 2D and Glow are public, timed links work on phone and computer (filming thread, 30 Dec). Street search inside the replay works on a computer only, so never promise it: say zoom in.
 - Before the kit: open the timed link with the utm part once on a phone size.
+
+## Version 2, 1 Jan 2027: day2-v2-9x16.mp4 and day2-v2-4x5.mp4 (use these, not day2-voice-*)
+He said the fusions and transitions between the parts were too coarse. Now: every clip has an eased time curve, 1 s dissolve from day map to Glow, slower turn and zooms with in-between frames from optical flow, night melts into 5:30, the dark band behind titles no longer blinks, titles and end card ease in. Same voice, words, numbers and length. Sharpest frame-to-frame jump fell from 8.1 to 2.7. Waiting for his OK.
