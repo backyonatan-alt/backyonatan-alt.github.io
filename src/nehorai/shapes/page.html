@@ -39,7 +39,7 @@ svg{display:block;width:100%;overflow:visible}svg text{font:14px var(--body);fil
 .six section{display:flex;flex-direction:column}.six h3{font:900 28px/1.1 var(--display);margin:0;border-top:1px solid var(--ink);padding-top:8px}.six p{font-size:16px;line-height:1.35;margin:4px 0 8px}.six .ru{min-height:2.7em}
 .m{font-size:15px;color:#555;border-top:1px solid var(--line);margin-top:48px;padding:14px 0 50px}.m h2{font-size:17px}.m ul{padding-inline-start:18px}
 .proto{position:fixed;bottom:8px;left:8px;background:var(--ink);color:#fff;font-size:12px;padding:3px 9px;z-index:9}
-.top{max-width:520px;margin:0 0 32px}.br{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;font-size:16px;line-height:27px}.br div{display:flex;align-items:center;gap:8px}.br i{height:13px;background:#111}.br b{font-weight:800}.br.r{color:var(--hi);font-weight:800}.br.r i{background:var(--hi)}
+.top{max-width:520px;margin:0 0 32px}.br{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;font-size:16px;line-height:27px}.br div{display:flex;align-items:center;gap:8px}.br i{height:13px;background:#111}.br b{font-weight:800}
 @media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#try{gap:5px}#try button{padding:4px 8px}#try span{display:none}.res,.six{grid-template-columns:minmax(0,1fr)}.six .ru{min-height:0}.wrap{padding:0 16px}h2{font-size:22px}}
 </style>
@@ -124,7 +124,7 @@ draw.push(()=>{const box=$('cs');box.textContent='';const W=box.clientWidth,row=
  D.groups.forEach((g,k)=>{const y=20+row*(k+.5),[f,m]=g.sex;tx(s,HE?W:0,y+6,L_.types[k],'b',HE?'end':'start');el('line',{x1:x(f),x2:x(m),y1:y,y2:y,stroke:'#bbb','stroke-width':3},s);el('circle',{cx:x(m),cy:y,r:8,fill:'#111',stroke:'#fff','stroke-width':2},s);el('circle',{cx:x(f),cy:y,r:8,fill:'#e4002b',stroke:'#fff','stroke-width':2},s);
   if(k===0||k===3){const hi=Math.max(f,m),lo=Math.min(f,m),d=HE?-1:1;tx(s,x(hi)+d*14,y+6,Math.round(hi)+'%',hi===f?'h':'b',HE?'end':'start',1);tx(s,x(lo)-d*14,y+6,Math.round(lo)+'%',lo===f?'h':'b',HE?'start':'end',1)}})});
 // how many of the names are of each type
-$('tk').textContent=TF(L_.top_k,D.nbig);for(const k of[4,2,3,5,0,1]){const p=100*D.groups[k].n/D.nbig,r=mk('div',k?'br':'br r','',$('tc'));mk('span','',L_.types[k],r);const t=mk('div','','',r);mk('i','','',t).style.width=p*1.9+'%';mk('b','',Math.round(p)+'%',t)}
+$('tk').textContent=TF(L_.top_k,D.nbig);for(const k of[4,2,3,5,0,1]){const p=100*D.groups[k].n/D.nbig,r=mk('div','br','',$('tc'));mk('span','',L_.types[k],r);const t=mk('div','','',r);mk('i','','',t).style.width=p*1.9+'%';mk('b','',Math.round(p)+'%',t)}
 const all=()=>{cur&&cur();draw.forEach(f=>f())};
 const u=new URLSearchParams(location.search);show(u.get('n')||'קרן',u.get('g'));draw.forEach(f=>f());let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;all()}});
 }</script>

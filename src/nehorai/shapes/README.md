@@ -30,4 +30,4 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 
 ## Opening chart (1 Jan 2027)
 
-A small bar list at the top: what share of the 659 names (not of people) is of each type, 43 / 16 / 14 / 14 / 8 / 5 percent. Yonatan found every large version too big (stacked areas, circles, hills, 100 names, rectangles): keep it small. He also rejected every wording of "the name gives away the age" (מסגיר את הגיל).
+A small bar list at the top: what share of the 659 names (not of people) is of each type, 43 / 16 / 14 / 14 / 8 / 5 percent. Yonatan found every large version too big (stacked areas, circles, hills, 100 names, rectangles): keep it small. He also rejected every wording of "the name gives away the age" (מסגיר את הגיל). All bars black, his pick: no red on "תמיד כאן".
