@@ -48,7 +48,8 @@ h2 em{font-style:normal;color:var(--dead)}
 .key li{display:grid;grid-template-columns:11.5em 1fr 2.6em;gap:10px;align-items:center;font-size:16px;color:#c9d1df}
 .key .bar{height:9px;border-radius:2px;box-shadow:0 0 10px currentColor;background:currentColor;justify-self:start}
 .key b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--txt);text-align:end}
-.find{display:flex;gap:8px;margin:0 0 14px}
+.find{display:flex;gap:8px;margin:0 0 14px;position:relative}
+#sl{position:absolute;top:calc(100% + 3px);inset-inline:0;z-index:40;margin:0;padding:0;list-style:none;background:#0f1626;color:var(--txt);border:1px solid #5a6b8c;border-radius:8px;max-height:264px;overflow-y:auto;overscroll-behavior:contain}#sl li{padding:9px 12px;min-height:44px;box-sizing:border-box;cursor:pointer;border-top:1px solid #233049}#sl li:first-child{border-top:0}#sl li.on,#sl li:hover{background:#22304d}
 .find input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px solid #33405a;border-radius:8px;background:#0f1626;color:var(--txt)}
 .find input::placeholder{color:#6f7a8f}
 .find button{font:inherit;font-weight:500;padding:9px 16px;border:0;border-radius:8px;background:var(--txt);color:#0a0f1a;cursor:pointer}
@@ -115,7 +116,7 @@ body.hero .proto{margin:26px max(20px,calc(50vw - 320px)) 0}
 <div class="stage">
  <div class="mapbox" id="mapbox"><canvas id="base"></canvas><canvas id="anim"></canvas><canvas id="top"></canvas><button class="replay" id="replay" type="button">Play again</button></div>
  <div class="side">
-  <div class="top"><form class="find" id="find"><input id="q" list="towns" placeholder="Search for a town" autocomplete="off"><datalist id="towns"></datalist><button>Drop</button></form>
+  <div class="top"><form class="find" id="find"><input id="q" placeholder="Search for a town" autocomplete="off"><button>Drop</button><ul id="sl" hidden></ul></form>
   <div class="card" id="card"><div class="where">Tap anywhere on the map</div></div></div>
   <div class="more"><h2 id="finding"></h2>
   <ul class="key" id="key"></ul></div>
@@ -2234,8 +2235,29 @@ function drop(lat,lon,name){
   a.addEventListener('click',()=>{window.gtag&&gtag('event','share',{method:'whatsapp',content_type:'streams',item_id:tw[0]})});card.appendChild(a)}
 }
 box.addEventListener('click',e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;drop(P.lat0-y/P.S,P.lon0+x/(P.k*P.S))});
-D.towns.forEach(t=>t.push(TN(t[0])));const dl=document.getElementById('towns');dl.innerHTML=D.towns.map(t=>'<option value="'+t[3].replace(/"/g,'&quot;')+'">').join('');
-document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('q').value.trim(),n=s=>s.replace(/[\s\-־']/g,'').toLowerCase(),t=D.towns.find(t=>t[3]===v)||D.towns.find(t=>n(t[3])===n(v))||D.towns.find(t=>n(t[3]).startsWith(n(v)));if(t&&v){drop(t[1],t[2],t[3]);box.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+D.towns.forEach(t=>t.push(TN(t[0])));
+// Town search dropdown, shared by settlements and streams (their build.py puts it in place of /*SUGGEST*/).
+// Our own list, because the browser's built-in one (datalist) does not open everywhere, for example inside the Claude app.
+// Nothing before two letters, then names that start with what was typed, then names with a later word that does, A to Z.
+// The names stories have the same dropdown over their own files (src/nehorai/page.html, src/nehorai/shapes/page.html).
+// suggest(input, ul, names, pick) returns best(): the exact name typed, or else the first suggestion, or ''.
+function suggest(q,sl,names,pick){
+ const nz=s=>s.replace(/[\u0591-\u05BD\u05BF-\u05C7'"\u05F3\u05F4\u2019`]/g,'').replace(/[\s\-\u05BE()]+/g,' ').trim().toLowerCase();
+ const all=names.slice().sort((a,b)=>a.localeCompare(b,document.documentElement.lang)).map(n=>[n,nz(n)]);let at=-1;
+ const match=()=>{const v=nz(q.value);if(v.length<2)return[];return all.filter(x=>x[1].startsWith(v)).concat(all.filter(x=>!x[1].startsWith(v)&&x[1].includes(' '+v))).map(x=>x[0])};
+ const best=()=>{const v=q.value.trim(),z=nz(v);if(!z)return'';return(all.find(x=>x[0]===v)||all.find(x=>x[1]===z)||[match()[0]||''])[0]};
+ const mark=i=>{const c=sl.children;if(c[at]){c[at].classList.remove('on');c[at].setAttribute('aria-selected','false')}at=i;if(c[at]){c[at].classList.add('on');c[at].setAttribute('aria-selected','true');c[at].scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',c[at].id)}else q.removeAttribute('aria-activedescendant')};
+ const close=()=>{sl.hidden=true;q.setAttribute('aria-expanded','false');mark(-1)};
+ const go=n=>{if(!n)return;q.value=n;close();q.blur();pick(n)};
+ const open=()=>{const a=match();mark(-1);sl.textContent='';a.slice(0,150).forEach((n,i)=>{const o=document.createElement('li');o.textContent=n;o.id=sl.id+i;o.setAttribute('role','option');o.setAttribute('aria-selected','false');o.onclick=()=>go(n);sl.append(o)});sl.scrollTop=0;sl.hidden=!a.length;q.setAttribute('aria-expanded',String(!sl.hidden))};
+ for(const [k,v] of [['role','combobox'],['aria-autocomplete','list'],['aria-expanded','false'],['aria-controls',sl.id]])q.setAttribute(k,v);sl.setAttribute('role','listbox');
+ q.addEventListener('input',open);q.addEventListener('click',()=>{if(sl.hidden)open()});q.addEventListener('blur',close);sl.addEventListener('mousedown',e=>e.preventDefault());
+ q.addEventListener('keydown',e=>{const n=sl.children.length;if(e.key==='Escape'&&!sl.hidden){e.preventDefault();close()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!sl.hidden&&n){e.preventDefault();mark(e.key==='ArrowDown'?(at+1)%n:at<=0?n-1:at-1)}else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go(!sl.hidden&&at>=0?sl.children[at].textContent:best())}});
+ return{best,go}}
+
+{const f=document.getElementById('find'),sg=suggest(document.getElementById('q'),document.getElementById('sl'),D.towns.map(t=>t[3]),n=>{const t=D.towns.find(t=>t[3]===n);drop(t[1],t[2],t[3]);box.scrollIntoView({behavior:'smooth',block:'nearest'})}),send=e=>{e.preventDefault();sg.go(sg.best())};
+// the button is handled directly too: a page inside an app may not be allowed to submit a form
+f.addEventListener('submit',send);f.querySelector('button').addEventListener('click',send)}
 // legend and finding, from the computed shares (Israel with the West Bank and Gaza)
 const S=D.stats.both,pc=v=>Math.round(v*100)+'%';
 function legend(){document.getElementById('finding').innerHTML=L_.finding.replace('{p}',pc(S[2]));
