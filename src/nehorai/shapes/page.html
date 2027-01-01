@@ -139,7 +139,7 @@ function area(box,W){const H=W<600?400:440,l=42,r=6,t=10,b=26,s=el('svg',{viewBo
   const e=el('path',{d:d+'Z',fill:k===sel?'#e4002b':g[k],stroke:'#fff','stroke-width':2,style:'cursor:pointer'},s);e.onclick=()=>{sel=k;top()};const b0=base;mid[k]=i=>(b0[i]+up[i])/2;base=up}
  for(const k of ord){const i=at[k]-Y0;const c=(k===sel?'w':'n')+' u',Y=y(mid[k](i))+6;if(k===2&&W<600){const w=L_.types[k].split(' '),j=w.length-1;tx(s,x(i),Y-10,w.slice(0,j).join(' '),c,'middle');tx(s,x(i),Y+9,w[j],c,'middle')}else tx(s,x(i),Y,L_.types[k],c,'middle')}
  tx(s,x(W<600?20:14),y((base[14]+100)/2)+5,L_.other,'u','middle');
- const V=D.byyear[sel];for(const [i,a] of[[1,'start'],[75,'end']]){const thin=V[i]<6;if(!thin)tx(s,x(i)+(a==='start'?8:-8),y(mid[sel](i))+6,Math.round(V[i])+'%','w u',a,1)}
+ const V=D.byyear[sel];for(const [i,a] of[[1,'start'],[75,'end']]){const thin=V[i]<6;if(!thin)tx(s,x(i)+(a==='start'?8:-8),y(mid[sel](i))+6,Math.round(sel?V[i]:D.kept[i])+'%','w u',a,1)}
  for(const v of[0,50,100])tx(s,l-6,y(v)+5,v+'%','','end',1);for(const v of[1950,1975,2000,2024])tx(s,x(v-Y0),H-4,v,'',v===2024?'end':v===1950?'start':'middle',1)}
 function bubbles(box,W){pack=pack||D.groups.map(g=>{const P=g.pack.map(([n,g,v,x,y])=>({n,g,v,x,y,r:Math.sqrt(v)+4}));return{P,R:Math.max(...P.map(o=>Math.hypot(o.x,o.y)+o.r))}});
  const C=W<600?2:3,rows=6/C,cw=[...Array(C)].map((_,c)=>Math.max(...[...Array(rows)].map((_,r)=>pack[r*C+c].R))),gap=W<600?8:30,z=(W-gap*(C-1))/(2*cw.reduce((a,b)=>a+b)),rh=[...Array(rows)].map((_,r)=>Math.max(...[...Array(C)].map((_,c)=>pack[r*C+c].R))*z);
