@@ -23,3 +23,7 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 - Fast rise goes with fast fall (284 names, rank correlation 0.45), as Berger and Le Mens 2009 found in France and the US.
 - "Always" names were 37% of Jewish births in 1950, 18% in 1975 and 20% in 2024.
 - Landman (Hagira 8, 2018): in the 1960s parents stopped handing names down and started choosing them.
+
+## Draft page (Hebrew only for now, Yonatan 1 Jan 2027)
+
+`prep.py` writes `data.json`, `build.py` writes `draft.html` from `page.html` and `strings.json`. Review in `REVIEW.md`. Not on the site. Before it can be: his go, English text, `head()`, share images, home row. Figures typed in `strings.json` (37%, 18%, 20%, 41%, 63%, 16%, 4%, 11 and 44 years) must be rechecked if the data changes.
