@@ -1,0 +1,2 @@
+# audio.sh <cut voice wav> <sfx wav> <out wav>: voice on top, sounds low under it and lower still while he speaks
+ffmpeg -v error -y -i $1 -i $2 -filter_complex "[0]highpass=f=70,afftdn=nr=8:nf=-50,loudnorm=I=-15:TP=-2:LRA=11,aresample=48000,asplit[v][k];[1]loudnorm=I=-27:TP=-6,aresample=48000[s];[s][k]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=350[d];[v][d]amix=2:normalize=0,alimiter=limit=0.84:level=0" -ac 2 -ar 48000 $3
