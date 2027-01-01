@@ -23,10 +23,16 @@ for n,v in D['n'].items():
         if r[0]<2 and r[0] not in names.get(n,{}): names.setdefault(n,{})[r[0]]=[r[1]]
 B=[f for f in F if f['N']>=BIG]; tot=sum(f['N'] for f in B)
 for f in B: f['k']=kind(f); a,b=mid(f); f['iq']=int(b-a)
+used=set()
+def names_for(G):  # as many example names as the type has out of 100, no repeats, no names mostly born abroad
+    out=[]
+    for f in sorted(G,key=lambda f:-f['N']):
+        if f['n'] not in used and f['n'] not in ABROAD and len(out)<round(100*len(G)/len(B)): out.append(f['n']); used.add(f['n'])
+    return out
 groups=[]
 for k in ORDER:
     G=[f for f in B if f['k']==k]
-    groups.append(dict(k=k,n=len(G),share=round(100*sum(f['N'] for f in G)/tot),span=float(np.median([f['iq'] for f in G])),
+    groups.append(dict(top=names_for(G),k=k,n=len(G),share=round(100*sum(f['N'] for f in G)/tot),span=float(np.median([f['iq'] for f in G])),
       sex=[round(100*sum(f['N'] for f in G if f['g']==g)/sum(f['N'] for f in B if f['g']==g),1) for g in(0,1)],
       lines=[enc(f['q']) for f in sorted(G,key=lambda f:-f['N'])[:60]]))
 T=[sum(max(r[7][i],0) for v in D['n'].values() for r in v if r[0]<2) for i in range(76)]

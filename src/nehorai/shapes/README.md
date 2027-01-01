@@ -30,4 +30,4 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 
 ## Opening chart (1 Jan 2027)
 
-Yonatan asked for a big chart of the name types at the top, instead of the counts under each panel. Round one (stacked share of births by type, a circle per name, six lines with a shape picker) he called all bad: do not bring them back. Round two in the draft: `?o=a` solid hills, one name per type; `?o=b` the name printed once per decade, sized by popularity; `?o=c` 24 names growing and shrinking as the years play (`&y=1977` freezes a year). Delete what he does not pick, with the option buttons (`#ot`). He also rejected every wording of "the name gives away the age" (מסגיר את הגיל).
+What Yonatan wants at the top: how many of the names are of each type (share of the 659 names, not of people, and not the curves). Two earlier rounds misread this and are gone. Now in the draft: `?o=a` bars, `?o=b` 100 real names split by type, `?o=c` rectangles by area with the curve inside. 43 / 16 / 14 / 14 / 8 / 5 percent. Delete what he does not pick, with the option buttons (`#ot`). He also rejected every wording of "the name gives away the age" (מסגיר את הגיל).
