@@ -8,8 +8,6 @@
 "s_ph": "הקלידו שם, למשל עומרי",
 "s_btn": "בדקו",
 "s_try": "או נסו:",
-"g0": "בנות",
-"g1": "בנים",
 "types": [
 "תמיד כאן",
 "הלכו וחזרו",
@@ -53,7 +51,7 @@
 "k_grp": "שמות אחרים מאותה צורה",
 "k_y": "100% זה כשהשם היה הכי חזק",
 "small": "יש בישראל {1} אנשים בשם {0} שנולדו מ-1949. זה מעט מדי כדי לראות צורה ברורה, אז לא ניחשנו. הצורות כאן הן רק לשמות של 1,000 איש ומעלה.",
-"none": "לא מצאנו את השם {0}. יש כאן רק שמות של יהודים, של 20 איש ומעלה. אולי בכתיב אחר?",
+"none": "לא מצאנו את השם {0}. יש כאן רק שמות של 20 איש ומעלה. נסו כתיב אחר.",
 "wa_btn": "שתפו בוואטסאפ",
 "wa": "{0} זה {1}. {2} בדקו את השם שלכם:",
 "b1": "פעם שם היה משהו שמקבלים: קראו לתינוק על שם סבא, סבתא או קרוב שנפטר. היום הרבה הורים פשוט בוחרים שם שהם אוהבים.",
@@ -87,7 +85,7 @@
 "end": "ולמי שבוחר עכשיו שם: לביא, אריאל ואביגיל בשיא שלהם. אולי הם יהיו הדוד הבא, ואולי הקרן הבאה. הקו שלהם עוד לא נגמר.",
 "m_h": "איך זה עובד",
 "m": [
-"הנתונים: הלמ״ס, הודעה 391/2025, לוח 1. שמות של יהודים, לפי שנת לידה, 1949 עד 2024. הלמ״ס סופרת את השם שיש לאנשים היום, כולל עולים.",
+"הנתונים: הלמ״ס, הודעה 391/2025, לוח 1. שמות של יהודים, לפי שנת לידה, 1949 עד 2024. הלמ״ס סופרת את השם שיש לאנשים היום, כולל עולים. בחיפוש יש גם שמות של מוסלמים, נוצרים ודרוזים, בלי צורה.",
 "כל קו הוא החלק של השם מכל הבנים או הבנות שנולדו באותה שנה, בממוצע של חמש שנים, לעומת השיא של השם עצמו. שנה עם פחות מחמישה תינוקות מוסתרת בלוח ונספרה כאפס.",
 "הכללים, לפי הסדר: הלכו וחזרו הם שמות שירדו לחצי או פחות בין שתי תקופות חזקות. תמיד כאן לא ירדו מתחת לרבע מהשיא. עכשיו נמצאים היום ב-80% מהשיא או יותר. של סבא וסבתא היו בשיא עד 1960. הבזק היו מעל חצי מהשיא עד 15 שנה, וגל ארוך יותר מזה.",
 "שש הצורות הן החלוקה שלי, לפי כללים קבועים. הצורות זולגות זו לזו, ושם שנמצא על הגבול מסומן בחיפוש. החישובים על הקבוצות הם ל-659 שמות של 2,000 איש ומעלה, והחיפוש נותן צורה לשמות של 1,000 ומעלה. שם שיש גם לבנים וגם לבנות נספר פעם אחת לכל מין.",
@@ -108,7 +106,24 @@
 "לביא",
 "דוד",
 "רות"
-]
+],
+"grp": [
+"בנות יהודיות",
+"בנים יהודים",
+"בנות מוסלמיות",
+"בנים מוסלמים",
+"בנות נוצריות-ערביות",
+"בנים נוצרים-ערבים",
+"בנות דרוזיות",
+"בנים דרוזים"
+],
+"s_load": "טוען את השמות…",
+"r_k": "תינוקות בכל שנה. געו בעמודה כדי לראות את המספר",
+"r_yr": "{0} תינוקות",
+"r_lt5": "פחות מ-5 (הלמ״ס לא מפרסמת מספר קטן יותר)",
+"s_err": "החיפוש לא נטען. נסו שוב בעוד רגע.",
+"nogrp": "יש בישראל {1} אנשים בשם {0} בקבוצה הזו שנולדו מ-1949. מיינתי לצורות רק שמות של יהודים, אז כאן רואים רק כמה נולדו בכל שנה.",
+"small2": "יש בישראל {1} אנשים בשם {0} בקבוצה הזו שנולדו מ-1949. זה מעט מדי כדי לראות צורה ברורה, אז לא ניחשנו. הצורות כאן הן רק לשמות של 1,000 איש ומעלה."
 },
 "en": {
 "title": "What Kind of Name Is That?",
@@ -119,8 +134,6 @@
 "s_ph": "A name, like Omri or עומרי",
 "s_btn": "Check",
 "s_try": "Or try:",
-"g0": "Girls",
-"g1": "Boys",
 "types": [
 "Always here",
 "Left and came back",
@@ -166,7 +179,7 @@
 "k_grp": "Other names with the same shape",
 "k_y": "100% is when the name was strongest",
 "small": "There are {1} people named {0} in Israel born since 1949. That is too few to see a clear shape, so we did not guess. Shapes here are only for names with 1,000 people or more.",
-"none": "We could not find {0}. Only the most common names work in English letters, so try it in Hebrew. The page covers Jewish names with 20 people or more.",
+"none": "We could not find {0}. Only the most common names work in English letters, so try it in Hebrew. The search has names with 20 people or more.",
 "wa_btn": "Share on WhatsApp",
 "wa": "{0}: {1}. {2} Check your name:",
 "b1": "A name used to be something you were given: babies were named after a grandparent or a relative who had died. Today many parents simply pick a name they like.",
@@ -200,7 +213,7 @@
 "end": "And if you are picking a name now: Lavi, Ariel and Avigail are at their peak. Maybe they will be the next David, and maybe the next Keren. Their line is not finished yet.",
 "m_h": "How this works",
 "m": [
-"Data: Israel's Central Bureau of Statistics (CBS), release 391/2025, table 1. Names of Jews by year of birth, 1949 to 2024. The CBS counts the name people have today, immigrants included.",
+"Data: Israel's Central Bureau of Statistics (CBS), release 391/2025, table 1. Names of Jews by year of birth, 1949 to 2024. The CBS counts the name people have today, immigrants included. The search also has Muslim, Christian and Druze names, without a shape.",
 "Each line is the name's share of all boys or girls born that year, as a five-year average, compared with the name's own peak. A year with fewer than five babies is hidden in the table and was counted as zero.",
 "The rules, in order: left and came back are names that fell to half or less between two strong periods. Always here never fell below a quarter of their peak. Now are at 80% of their peak or more today. Grandparents peaked by 1960. Flash names spent up to 15 years above half their peak, and a long wave is anything longer.",
 "The six shapes are my own split, by fixed rules. They blend into each other, and a name right on a border is marked in the search. Group figures are for 659 names with 2,000 people or more, and the search gives a shape to names with 1,000 or more. A name used for both boys and girls is counted once for each.",
@@ -220,6 +233,23 @@
 "cr_h": "The studies behind this page",
 "cr1": "Shlomit Landman, ⁧״מבעד למראה האונומסטית: שיקוף התגבשות תרבותית במגזר היהודי בישראל״⁩, Hagira (Migration), issue 8, 2018, in Hebrew",
 "cr2": "Jonah Berger, Gaël Le Mens, “How adoption speed affects the abandonment of cultural tastes”, PNAS, 2009",
-"cr3": "Nate Silver, Allison McCann, “How to Tell Someone’s Age When All You Know Is Their Name”, FiveThirtyEight, 2014"
+"cr3": "Nate Silver, Allison McCann, “How to Tell Someone’s Age When All You Know Is Their Name”, FiveThirtyEight, 2014",
+"grp": [
+"Jewish girls",
+"Jewish boys",
+"Muslim girls",
+"Muslim boys",
+"Arab Christian girls",
+"Arab Christian boys",
+"Druze girls",
+"Druze boys"
+],
+"s_load": "Loading the names…",
+"r_k": "Babies each year. Tap a bar to see the number",
+"r_yr": "{0} babies",
+"r_lt5": "fewer than 5 (CBS does not publish smaller counts)",
+"s_err": "The search did not load. Try again in a moment.",
+"nogrp": "There are {1} people named {0} in this group in Israel, born since 1949. I sorted only Jewish names into shapes, so here you see just how many were born each year.",
+"small2": "There are {1} people named {0} in this group in Israel, born since 1949. That is too few to see a clear shape, so we did not guess. Shapes here are only for names with 1,000 people or more."
 }
 }

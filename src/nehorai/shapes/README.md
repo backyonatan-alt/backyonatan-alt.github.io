@@ -31,3 +31,6 @@ Write-up with sources: https://claude.ai/artifact/U1QRsZVAwC65tEY4QVZF1q. `tests
 ## Opening chart (1 Jan 2027)
 
 A small bar list at the top: what share of the 659 names (not of people) is of each type, 43 / 16 / 14 / 14 / 8 / 5 percent. Yonatan found every large version too big (stacked areas, circles, hills, 100 names, rectangles): keep it small. He also rejected every wording of "the name gives away the age" (מסגיר את הגיל). All bars black, his pick: no red on "תמיד כאן".
+
+## Search
+Same search as the Nehorai page, on the same files (`src/nehorai/names.py`, published at `/nehorai/names/`): suggestions from two letters, biggest first, all 8,813 names, a button per group. The site page loads one file per first letter; the drafts carry all the files inside. Names under 1,000 people and the Muslim, Christian and Druze groups get a yearly chart and no shape. The English page also suggests the English spellings in `names_en.py`. Each typed search sends the GA event `name_search` with `from_story: nametypes` and `name_type`.

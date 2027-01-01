@@ -251,6 +251,7 @@ In both languages: nametypes, jumps, busline, nehorai, outside, passes, rain, sk
 - Lives in `src/nehorai/shapes/`, published at `/nametypes/`. `build.py site` writes both pages, no argument writes `draft.html` and `draft-en.html`. Research, rules and limits in the README there.
 - The six types are our own cut of a continuum. Say "I sorted them into six", never "there are six kinds of names". Never forecast what a current name will do.
 - Yonatan's picks, do not undo: explanation lines in everyday words, exact rules only in the method notes; never "השם מסגיר את הגיל" in any form; the chart at the top is a small list of six black bars (share of the names, not of people), no red, nothing bigger; researchers credited by name in the text and in a list at the end.
+- The search is the Nehorai page's search on the same `/nehorai/names/` files (Yonatan asked for it, 1 Jan 2027). If one changes, change both. Only Jewish names of 1,000 people or more get a shape; the rest get a yearly chart.
 - English page: common names are shown and searched in English spelling from `names_en.py` (typed by hand); any other name works in Hebrew letters.
 - Share images are light on purpose: six small curves as thin black lines, no fill, no red. He rejected solid shapes as too dark, and a red Keren line against David. `python3 src/nehorai/shapes/build.py && NODE_PATH=$(npm root -g) node src/nehorai/shapes/og.js <node_modules with @fontsource/frank-ruhl-libre and assistant>`.
 
