@@ -89,7 +89,7 @@ function show(n,g,user){n=n.trim().replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g
  const [tot,k,pk,a,b,run,now,al,ab,enc]=v,res=mk('div','res','',R),hd=mk('div','ra','',res),h=mk('div','rc','',res),c=mk('div','rb','',res);
  mk('p','nm',n,hd);mk('p','ty',L_.one[k],hd);const pt=pk<=1950?L_.pk0:pk;
  const age=TF(L_.age,n,a,b),sp=b-a,tell=L_.tell[sp<=12?0:sp<35?1:2];mk('p','big',age+' '+tell,c);
- mk('p','ex',TF(L_[k===4&&dec(enc).slice(pk-Y0).every(v=>v>.49)?'d4b':'d'+k],pk<=1950?L_.pk0:L_.pk1+pk,run)+(al>=0?' '+TF(L_.near,L_.types[al]):''),hd);
+ mk('p','ex',TF(L_['d'+k+((k===4&&dec(enc).slice(pk-Y0).every(v=>v>.49))||(k===3&&now>=50)||(k===1&&now<40)?'b':'')],pk<=1950?L_.pk0:L_.pk1+pk,run)+(al>=0?' '+TF(L_.near,L_.types[al]):''),hd);
  if(ab)mk('p','nt',L_.abroad,c);
  const fa=mk('div','fa','',c);for(const [x,y] of[[F(tot),L_.f_n],[pt,L_.f_pk],[now+'%',L_.f_now]]){const d=mk('div','','',fa);mk('b','',x,d);d.append(y)}
  const w=mk('a','wa',L_.wa_btn,c);w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent(TF(L_.wa,n,L_.one[k],age)+' {{share}}?n='+encodeURIComponent(n)+'&g='+g+'&utm_source=whatsapp&utm_medium=share');
@@ -104,7 +104,7 @@ const pick=[['דוד','שלמה','שרה','יעל'],['רות','ישראל','נע
 pick.forEach((ns,k)=>{const G=D.groups[k],s=mk('section','','',$('six'));mk('h3','',L_.types[k],s);mk('p','ru',L_.rule[k],s);const box=mk('div','','',s),c=mk('div','chips','',s);let on=ns[0];
  const go=()=>{const o=N[on],v=Object.values(o).find(v=>v[1]===k&&v.length>1);lines(box,bgs[k],dec(v[9]),on,210);for(const b of c.children)b.classList.toggle('on',b.textContent===on)};
  for(const n of ns){const b=mk('button','',n,c);b.type='button';b.onclick=()=>{on=n;go()}}
- mk('p','mt',TF(L_.meta,G.n,G.share),s);mk('p','mt',TF(L_.meta2,G.span),s);draw.push(go)});
+ mk('p','mt',TF(L_.meta,G.n,G.share),s);mk('p','mt',L_.tell[G.span<=12?0:G.span<35?1:2],s);draw.push(go)});
 // handed-down names as a share of births
 draw.push(()=>{const box=$('c60');box.textContent='';const W=box.clientWidth,H=270,l=42,r=12,t=20,b=26,s=el('svg',{viewBox:`0 0 ${W} ${H}`},box),x=i=>l+i/75*(W-l-r),y=v=>t+(1-v/40)*(H-t-b);
  for(const v of[0,10,20,30,40]){el('line',{x1:l,x2:W-r,y1:y(v),y2:y(v),stroke:v?'#e6e6e6':'#999'},s);tx(s,l-6,y(v)+5,v+'%','','end',1)}for(const v of[1950,1975,2000,2024])tx(s,x(v-Y0),H-4,v,'',v===2024?'end':'middle',1);
